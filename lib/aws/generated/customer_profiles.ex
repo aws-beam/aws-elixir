@@ -343,6 +343,31 @@ defmodule AWS.CustomerProfiles do
 
   ## Example:
 
+      batch_get_intent_for_profile_request() :: %{
+        required("Intents") => list(list(any())()),
+        required("KeyName") => String.t() | atom(),
+        required("KeyValues") => list(String.t() | atom())
+      }
+
+  """
+  @type batch_get_intent_for_profile_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_intent_for_profile_response() :: %{
+        "Errors" => list(intent_error()),
+        "Intents" => list(intent_result())
+      }
+
+  """
+  @type batch_get_intent_for_profile_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       batch_get_profile_error() :: %{
         "Code" => String.t() | atom(),
         "Message" => String.t() | atom(),
@@ -709,6 +734,7 @@ defmodule AWS.CustomerProfiles do
       create_event_trigger_request() :: %{
         optional("Description") => String.t() | atom(),
         optional("EventTriggerLimits") => event_trigger_limits(),
+        optional("IntentFilterDefinition") => intent_filter_definition(),
         optional("SegmentFilter") => String.t() | atom(),
         optional("Tags") => map(),
         required("EventTriggerConditions") => list(event_trigger_condition()),
@@ -728,6 +754,7 @@ defmodule AWS.CustomerProfiles do
         "EventTriggerConditions" => list(event_trigger_condition()),
         "EventTriggerLimits" => event_trigger_limits(),
         "EventTriggerName" => String.t() | atom(),
+        "IntentFilterDefinition" => intent_filter_definition(),
         "LastUpdatedAt" => non_neg_integer(),
         "ObjectTypeName" => String.t() | atom(),
         "SegmentFilter" => String.t() | atom(),
@@ -1168,6 +1195,24 @@ defmodule AWS.CustomerProfiles do
 
   """
   @type delete_integration_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_intent_definition_request() :: %{}
+
+  """
+  @type delete_intent_definition_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_intent_definition_response() :: %{}
+
+  """
+  @type delete_intent_definition_response() :: %{}
 
   @typedoc """
 
@@ -1981,6 +2026,7 @@ defmodule AWS.CustomerProfiles do
         "EventTriggerConditions" => list(event_trigger_condition()),
         "EventTriggerLimits" => event_trigger_limits(),
         "EventTriggerName" => String.t() | atom(),
+        "IntentFilterDefinition" => intent_filter_definition(),
         "LastUpdatedAt" => non_neg_integer(),
         "ObjectTypeName" => String.t() | atom(),
         "SegmentFilter" => String.t() | atom(),
@@ -2052,6 +2098,30 @@ defmodule AWS.CustomerProfiles do
 
   """
   @type get_integration_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_intent_definition_request() :: %{}
+
+  """
+  @type get_intent_definition_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_intent_definition_response() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "DomainName" => String.t() | atom(),
+        "IntentDomain" => list(any()),
+        "Intents" => list(list()),
+        "LastUpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type get_intent_definition_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2694,6 +2764,105 @@ defmodule AWS.CustomerProfiles do
 
   ## Example:
 
+      intent() :: %{
+        "IntentDomain" => list(any()),
+        "Type" => list(any())
+      }
+
+  """
+  @type intent() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      intent_error() :: %{
+        "Code" => list(any()),
+        "IntentType" => list(any()),
+        "Message" => String.t() | atom()
+      }
+
+  """
+  @type intent_error() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      intent_filter_condition() :: %{
+        "ComparisonOperator" => list(any()),
+        "Intent" => intent(),
+        "Values" => list(String.t() | atom())
+      }
+
+  """
+  @type intent_filter_condition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      intent_filter_definition() :: %{
+        "Groups" => list(intent_filter_group()),
+        "LogicalOperator" => list(any())
+      }
+
+  """
+  @type intent_filter_definition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      intent_filter_group() :: %{
+        "Conditions" => list(intent_filter_condition()),
+        "LogicalOperator" => list(any())
+      }
+
+  """
+  @type intent_filter_group() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      intent_result() :: %{
+        "IntentType" => list(any()),
+        "Summary" => String.t() | atom(),
+        "Value" => String.t() | atom()
+      }
+
+  """
+  @type intent_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      intent_type_group() :: %{
+        "IntentDomain" => list(any()),
+        "Types" => list(intent_type_info())
+      }
+
+  """
+  @type intent_type_group() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      intent_type_info() :: %{
+        "Description" => String.t() | atom(),
+        "IntentType" => list(any())
+      }
+
+  """
+  @type intent_type_info() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       internal_server_exception() :: %{
         "Message" => String.t() | atom()
       }
@@ -2725,6 +2894,17 @@ defmodule AWS.CustomerProfiles do
 
   """
   @type job_stats() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      last_search_intent_config() :: %{
+        "Enabled" => boolean()
+      }
+
+  """
+  @type last_search_intent_config() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3055,6 +3235,31 @@ defmodule AWS.CustomerProfiles do
 
   """
   @type list_integrations_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_intent_types_request() :: %{
+        optional("IntentDomain") => list(any()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_intent_types_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_intent_types_response() :: %{
+        "Items" => list(intent_type_group()),
+        "NextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_intent_types_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3698,6 +3903,17 @@ defmodule AWS.CustomerProfiles do
 
   ## Example:
 
+      price_sensitivity_config() :: %{
+        "Enabled" => boolean()
+      }
+
+  """
+  @type price_sensitivity_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       profile() :: %{
         "AccountNumber" => String.t() | atom(),
         "AdditionalInformation" => String.t() | atom(),
@@ -3923,6 +4139,35 @@ defmodule AWS.CustomerProfiles do
 
   """
   @type put_integration_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_intent_definition_request() :: %{
+        optional("Tags") => map(),
+        required("Intents") => list(list())
+      }
+
+  """
+  @type put_intent_definition_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_intent_definition_response() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "DomainName" => String.t() | atom(),
+        "IntentDefinitionArn" => String.t() | atom(),
+        "IntentDomain" => list(any()),
+        "Intents" => list(list()),
+        "LastUpdatedAt" => non_neg_integer(),
+        "Tags" => map()
+      }
+
+  """
+  @type put_intent_definition_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -4900,6 +5145,7 @@ defmodule AWS.CustomerProfiles do
         optional("Description") => String.t() | atom(),
         optional("EventTriggerConditions") => list(event_trigger_condition()),
         optional("EventTriggerLimits") => event_trigger_limits(),
+        optional("IntentFilterDefinition") => intent_filter_definition(),
         optional("ObjectTypeName") => String.t() | atom(),
         optional("SegmentFilter") => String.t() | atom()
       }
@@ -4917,6 +5163,7 @@ defmodule AWS.CustomerProfiles do
         "EventTriggerConditions" => list(event_trigger_condition()),
         "EventTriggerLimits" => event_trigger_limits(),
         "EventTriggerName" => String.t() | atom(),
+        "IntentFilterDefinition" => intent_filter_definition(),
         "LastUpdatedAt" => non_neg_integer(),
         "ObjectTypeName" => String.t() | atom(),
         "SegmentFilter" => String.t() | atom(),
@@ -5001,6 +5248,17 @@ defmodule AWS.CustomerProfiles do
 
   ## Example:
 
+      upgrade_upsell_propensity_config() :: %{
+        "Enabled" => boolean()
+      }
+
+  """
+  @type upgrade_upsell_propensity_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       upload_job_item() :: %{
         "CompletedAt" => non_neg_integer(),
         "CreatedAt" => non_neg_integer(),
@@ -5025,6 +5283,17 @@ defmodule AWS.CustomerProfiles do
 
   """
   @type value_range() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      web_session_summary_config() :: %{
+        "Enabled" => boolean()
+      }
+
+  """
+  @type web_session_summary_config() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -5085,6 +5354,13 @@ defmodule AWS.CustomerProfiles do
           | access_denied_exception()
 
   @type batch_get_calculated_attribute_for_profile_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
+  @type batch_get_intent_for_profile_errors() ::
           throttling_exception()
           | resource_not_found_exception()
           | internal_server_exception()
@@ -5252,6 +5528,13 @@ defmodule AWS.CustomerProfiles do
           | bad_request_exception()
           | access_denied_exception()
 
+  @type delete_intent_definition_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
   @type delete_profile_errors() ::
           throttling_exception()
           | resource_not_found_exception()
@@ -5400,6 +5683,13 @@ defmodule AWS.CustomerProfiles do
           | access_denied_exception()
 
   @type get_integration_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
+  @type get_intent_definition_errors() ::
           throttling_exception()
           | resource_not_found_exception()
           | internal_server_exception()
@@ -5616,6 +5906,12 @@ defmodule AWS.CustomerProfiles do
           | bad_request_exception()
           | access_denied_exception()
 
+  @type list_intent_types_errors() ::
+          throttling_exception()
+          | internal_server_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
   @type list_object_type_attribute_values_errors() ::
           throttling_exception()
           | resource_not_found_exception()
@@ -5744,6 +6040,13 @@ defmodule AWS.CustomerProfiles do
           | access_denied_exception()
 
   @type put_integration_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
+  @type put_intent_definition_errors() ::
           throttling_exception()
           | resource_not_found_exception()
           | internal_server_exception()
@@ -5974,6 +6277,61 @@ defmodule AWS.CustomerProfiles do
       ) do
     url_path =
       "/domains/#{AWS.Util.encode_uri(domain_name)}/calculated-attributes/#{AWS.Util.encode_uri(calculated_attribute_name)}/batch-get-for-profiles"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Returns intents for a profile.
+
+  Predictive Intent analyzes the recent web clickstream activity of the profile to
+  generate the requested intents. The profile is identified using a search key,
+  which consists of a `KeyName` and a `KeyValues` list.
+
+  The search key must match exactly one profile. If no profile matches the search
+  key, the operation returns a `ResourceNotFoundException`. If more than one
+  profile matches the search key, the operation returns a `BadRequestException`.
+
+  The operation supports partial success. Intents that can't be generated, for
+  example because the intent type isn't enabled in the intent definition or the
+  profile doesn't have enough recent activity, are returned in `Errors`.
+  """
+  @spec batch_get_intent_for_profile(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          batch_get_intent_for_profile_request(),
+          list()
+        ) ::
+          {:ok, batch_get_intent_for_profile_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_intent_for_profile_errors()}
+  def batch_get_intent_for_profile(
+        %Client{} = client,
+        domain_name,
+        intent_domain,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/domains/#{AWS.Util.encode_uri(domain_name)}/intents/#{AWS.Util.encode_uri(intent_domain)}/batch-get-for-profile"
 
     headers = []
     custom_headers = []
@@ -6970,6 +7328,49 @@ defmodule AWS.CustomerProfiles do
   end
 
   @doc """
+  Deletes the intent definition for an intent domain in a domain.
+  """
+  @spec delete_intent_definition(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          delete_intent_definition_request(),
+          list()
+        ) ::
+          {:ok, delete_intent_definition_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_intent_definition_errors()}
+  def delete_intent_definition(
+        %Client{} = client,
+        domain_name,
+        intent_domain,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/domains/#{AWS.Util.encode_uri(domain_name)}/intents/#{AWS.Util.encode_uri(intent_domain)}"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Deletes the standard customer profile and all data pertaining to the profile.
   """
   @spec delete_profile(map(), String.t() | atom(), delete_profile_request(), list()) ::
@@ -7700,6 +8101,26 @@ defmodule AWS.CustomerProfiles do
       options,
       200
     )
+  end
+
+  @doc """
+  Returns the intent definition for an intent domain in a domain.
+  """
+  @spec get_intent_definition(map(), String.t() | atom(), String.t() | atom(), list()) ::
+          {:ok, get_intent_definition_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_intent_definition_errors()}
+  def get_intent_definition(%Client{} = client, domain_name, intent_domain, options \\ []) do
+    url_path =
+      "/domains/#{AWS.Util.encode_uri(domain_name)}/intents/#{AWS.Util.encode_uri(intent_domain)}"
+
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -8821,6 +9242,58 @@ defmodule AWS.CustomerProfiles do
   end
 
   @doc """
+  Returns the Predictive Intent types that you can enable in an intent definition,
+  grouped by intent domain.
+  """
+  @spec list_intent_types(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_intent_types_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_intent_types_errors()}
+  def list_intent_types(
+        %Client{} = client,
+        intent_domain \\ nil,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/intent-types"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(intent_domain) do
+        [{"intent-domain", intent_domain} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"max-results", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"next-token", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   The ListObjectTypeAttributeValues API provides access to the most recent
   distinct values for any specified attribute, making it valuable for real-time
   data validation and consistency checks within your object types.
@@ -9662,6 +10135,50 @@ defmodule AWS.CustomerProfiles do
           | {:error, put_integration_errors()}
   def put_integration(%Client{} = client, domain_name, input, options \\ []) do
     url_path = "/domains/#{AWS.Util.encode_uri(domain_name)}/integrations"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :put,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates or updates the intent definition for an intent domain in a domain.
+
+  The intent definition specifies which Predictive Intent types are enabled. Each
+  request replaces the full set of intent configurations, so include every intent
+  type that you want to keep.
+
+  To add or remove tags on an existing intent definition, see
+  [TagResource](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html)/[UntagResource](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html).
+  """
+  @spec put_intent_definition(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          put_intent_definition_request(),
+          list()
+        ) ::
+          {:ok, put_intent_definition_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_intent_definition_errors()}
+  def put_intent_definition(%Client{} = client, domain_name, intent_domain, input, options \\ []) do
+    url_path =
+      "/domains/#{AWS.Util.encode_uri(domain_name)}/intents/#{AWS.Util.encode_uri(intent_domain)}"
+
     headers = []
     custom_headers = []
     query_params = []

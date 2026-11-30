@@ -263,6 +263,33 @@ defmodule AWS.EC2 do
 
   ## Example:
       
+      accept_transit_gateway_sse_connect_attachment_request() :: %{
+        optional("DryRun") => boolean(),
+        required("TransitGatewayAttachmentId") => String.t() | atom()
+      }
+      
+  """
+  @type accept_transit_gateway_sse_connect_attachment_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      accept_transit_gateway_sse_connect_attachment_result() :: %{
+        "TransitGatewayAttachment" => transit_gateway_attachment()
+      }
+      
+  """
+  @type accept_transit_gateway_sse_connect_attachment_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
       accept_transit_gateway_vpc_attachment_request() :: %{
         optional("DryRun") => boolean(),
         required("TransitGatewayAttachmentId") => String.t() | atom()
@@ -6101,11 +6128,93 @@ defmodule AWS.EC2 do
 
   ## Example:
       
-      create_secondary_network_request() :: %{
+      create_secondary_network_acl_association_request() :: %{
         optional("ClientToken") => String.t() | atom(),
         optional("DryRun") => boolean(),
         optional("TagSpecifications") => list(tag_specification()),
-        required("Ipv4CidrBlock") => String.t() | atom(),
+        required("SecondaryNetworkAclId") => String.t() | atom(),
+        required("SecondarySubnetId") => String.t() | atom()
+      }
+      
+  """
+  @type create_secondary_network_acl_association_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_secondary_network_acl_association_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "SecondaryNetworkAclAssociation" => secondary_network_acl_association()
+      }
+      
+  """
+  @type create_secondary_network_acl_association_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_secondary_network_acl_entries_request() :: %{
+        optional("DryRun") => boolean(),
+        required("Entries") => list(secondary_network_acl_entry_request()),
+        required("SecondaryNetworkAclId") => String.t() | atom()
+      }
+      
+  """
+  @type create_secondary_network_acl_entries_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_secondary_network_acl_entries_result() :: %{
+        "SecondaryNetworkAclEntries" => list(secondary_network_acl_entry())
+      }
+      
+  """
+  @type create_secondary_network_acl_entries_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_secondary_network_acl_request() :: %{
+        optional("AddressType") => list(any()),
+        optional("ClientToken") => String.t() | atom(),
+        optional("DryRun") => boolean(),
+        optional("TagSpecifications") => list(tag_specification()),
+        required("SecondaryNetworkId") => String.t() | atom()
+      }
+      
+  """
+  @type create_secondary_network_acl_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_secondary_network_acl_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "SecondaryNetworkAcl" => secondary_network_acl()
+      }
+      
+  """
+  @type create_secondary_network_acl_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_secondary_network_request() :: %{
+        optional("AvailabilityZone") => String.t() | atom(),
+        optional("AvailabilityZoneId") => String.t() | atom(),
+        optional("ClientToken") => String.t() | atom(),
+        optional("DefaultNativeVlan") => integer(),
+        optional("DryRun") => boolean(),
+        optional("Ipv4CidrBlock") => String.t() | atom(),
+        optional("TagSpecifications") => list(tag_specification()),
+        optional("VlanMode") => list(any()),
         required("NetworkType") => list(any())
       }
       
@@ -6133,8 +6242,9 @@ defmodule AWS.EC2 do
         optional("AvailabilityZoneId") => String.t() | atom(),
         optional("ClientToken") => String.t() | atom(),
         optional("DryRun") => boolean(),
+        optional("Ipv4CidrBlock") => String.t() | atom(),
+        optional("Ipv6CidrBlock") => String.t() | atom(),
         optional("TagSpecifications") => list(tag_specification()),
-        required("Ipv4CidrBlock") => String.t() | atom(),
         required("SecondaryNetworkId") => String.t() | atom()
       }
       
@@ -7184,6 +7294,187 @@ defmodule AWS.EC2 do
       
   """
   @type create_verified_access_trust_provider_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_gateway_allowed_advertisement_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("IpamPoolId") => String.t() | atom(),
+        optional("Ipv4CidrBlock") => String.t() | atom(),
+        optional("Ipv4NetmaskLength") => integer(),
+        optional("Ipv6CidrBlock") => String.t() | atom(),
+        optional("Ipv6NetmaskLength") => integer(),
+        optional("Types") => list(list(any())()),
+        required("VirtualEdgeNetworkGatewayId") => String.t() | atom()
+      }
+      
+  """
+  @type create_virtual_edge_network_gateway_allowed_advertisement_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_gateway_allowed_advertisement_result() :: %{
+        "VirtualEdgeNetworkGatewayAllowedAdvertisement" => virtual_edge_network_gateway_allowed_advertisement()
+      }
+      
+  """
+  @type create_virtual_edge_network_gateway_allowed_advertisement_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_gateway_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("DryRun") => boolean(),
+        optional("TagSpecifications") => list(tag_specification()),
+        required("SecondaryNetworkId") => String.t() | atom()
+      }
+      
+  """
+  @type create_virtual_edge_network_gateway_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_gateway_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGateway" => virtual_edge_network_gateway()
+      }
+      
+  """
+  @type create_virtual_edge_network_gateway_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_gateway_route_table_association_request() :: %{
+        optional("BgpOptions") => virtual_edge_network_gateway_route_table_association_bgp_options_request(),
+        optional("ClientToken") => String.t() | atom(),
+        optional("DryRun") => boolean(),
+        optional("TagSpecifications") => list(tag_specification()),
+        required("SecondarySubnetId") => String.t() | atom(),
+        required("VirtualEdgeNetworkGatewayRouteTableId") => String.t() | atom()
+      }
+      
+  """
+  @type create_virtual_edge_network_gateway_route_table_association_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_gateway_route_table_association_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRouteTableAssociation" => virtual_edge_network_gateway_route_table_association()
+      }
+      
+  """
+  @type create_virtual_edge_network_gateway_route_table_association_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_gateway_route_table_request() :: %{
+        optional("AddressType") => list(any()),
+        optional("ClientToken") => String.t() | atom(),
+        optional("DryRun") => boolean(),
+        optional("TagSpecifications") => list(tag_specification()),
+        required("VirtualEdgeNetworkGatewayId") => String.t() | atom()
+      }
+      
+  """
+  @type create_virtual_edge_network_gateway_route_table_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_gateway_route_table_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRouteTable" => virtual_edge_network_gateway_route_table()
+      }
+      
+  """
+  @type create_virtual_edge_network_gateway_route_table_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_gateway_routes_request() :: %{
+        optional("DryRun") => boolean(),
+        required("Routes") => list(virtual_edge_network_gateway_route_request()),
+        required("VirtualEdgeNetworkGatewayRouteTableId") => String.t() | atom()
+      }
+      
+  """
+  @type create_virtual_edge_network_gateway_routes_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_gateway_routes_result() :: %{
+        "VirtualEdgeNetworkGatewayRoutes" => list(virtual_edge_network_gateway_route())
+      }
+      
+  """
+  @type create_virtual_edge_network_gateway_routes_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_route_server_peer_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("DryRun") => boolean(),
+        optional("Ipv4PeerAddressRange") => String.t() | atom(),
+        optional("Ipv6PeerAddressRange") => String.t() | atom(),
+        optional("RouteServerEndpoint") => list(any()),
+        optional("TagSpecifications") => list(tag_specification()),
+        required("AmazonSideAsn") => float(),
+        required("BgpOptions") => virtual_edge_network_route_server_peer_bgp_options_request(),
+        required("SecondarySubnetId") => String.t() | atom()
+      }
+      
+  """
+  @type create_virtual_edge_network_route_server_peer_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      create_virtual_edge_network_route_server_peer_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "VirtualEdgeNetworkRouteServerPeer" => virtual_edge_network_route_server_peer()
+      }
+      
+  """
+  @type create_virtual_edge_network_route_server_peer_result() :: %{
+          (String.t() | atom()) => any()
+        }
 
   @typedoc """
 
@@ -9038,6 +9329,80 @@ defmodule AWS.EC2 do
 
   ## Example:
       
+      delete_secondary_network_acl_association_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("DryRun") => boolean(),
+        required("SecondaryNetworkAclAssociationId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_secondary_network_acl_association_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_secondary_network_acl_association_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "SecondaryNetworkAclAssociation" => secondary_network_acl_association()
+      }
+      
+  """
+  @type delete_secondary_network_acl_association_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_secondary_network_acl_entries_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Entries") => list(secondary_network_acl_entry_key_request()),
+        required("SecondaryNetworkAclId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_secondary_network_acl_entries_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_secondary_network_acl_entries_result() :: %{
+        "SecondaryNetworkAclEntries" => list(secondary_network_acl_entry())
+      }
+      
+  """
+  @type delete_secondary_network_acl_entries_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_secondary_network_acl_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("DryRun") => boolean(),
+        required("SecondaryNetworkAclId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_secondary_network_acl_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_secondary_network_acl_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "SecondaryNetworkAcl" => secondary_network_acl()
+      }
+      
+  """
+  @type delete_secondary_network_acl_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       delete_secondary_network_request() :: %{
         optional("ClientToken") => String.t() | atom(),
         optional("DryRun") => boolean(),
@@ -9765,6 +10130,172 @@ defmodule AWS.EC2 do
       
   """
   @type delete_verified_access_trust_provider_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_gateway_allowed_advertisement_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Ipv4CidrBlock") => String.t() | atom(),
+        optional("Ipv6CidrBlock") => String.t() | atom(),
+        required("VirtualEdgeNetworkGatewayId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_virtual_edge_network_gateway_allowed_advertisement_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_gateway_allowed_advertisement_result() :: %{
+        "VirtualEdgeNetworkGatewayAllowedAdvertisement" => virtual_edge_network_gateway_allowed_advertisement()
+      }
+      
+  """
+  @type delete_virtual_edge_network_gateway_allowed_advertisement_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_gateway_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("DryRun") => boolean(),
+        required("VirtualEdgeNetworkGatewayId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_virtual_edge_network_gateway_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_gateway_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGateway" => virtual_edge_network_gateway()
+      }
+      
+  """
+  @type delete_virtual_edge_network_gateway_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_gateway_route_table_association_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("DryRun") => boolean(),
+        required("VirtualEdgeNetworkGatewayRouteTableAssociationId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_virtual_edge_network_gateway_route_table_association_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_gateway_route_table_association_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRouteTableAssociation" => virtual_edge_network_gateway_route_table_association()
+      }
+      
+  """
+  @type delete_virtual_edge_network_gateway_route_table_association_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_gateway_route_table_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("DryRun") => boolean(),
+        required("VirtualEdgeNetworkGatewayRouteTableId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_virtual_edge_network_gateway_route_table_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_gateway_route_table_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRouteTable" => virtual_edge_network_gateway_route_table()
+      }
+      
+  """
+  @type delete_virtual_edge_network_gateway_route_table_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_gateway_routes_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Ipv4DestinationCidrBlocks") => list(String.t() | atom()),
+        optional("Ipv6DestinationCidrBlocks") => list(String.t() | atom()),
+        required("VirtualEdgeNetworkGatewayRouteTableId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_virtual_edge_network_gateway_routes_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_gateway_routes_result() :: %{
+        "VirtualEdgeNetworkGatewayRoutes" => list(virtual_edge_network_gateway_route())
+      }
+      
+  """
+  @type delete_virtual_edge_network_gateway_routes_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_route_server_peer_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("DryRun") => boolean(),
+        required("VirtualEdgeNetworkRouteServerPeerId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_virtual_edge_network_route_server_peer_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_virtual_edge_network_route_server_peer_result() :: %{
+        "ClientToken" => String.t() | atom(),
+        "VirtualEdgeNetworkRouteServerPeer" => virtual_edge_network_route_server_peer()
+      }
+      
+  """
+  @type delete_virtual_edge_network_route_server_peer_result() :: %{
+          (String.t() | atom()) => any()
+        }
 
   @typedoc """
 
@@ -13917,6 +14448,86 @@ defmodule AWS.EC2 do
 
   ## Example:
       
+      describe_secondary_network_acl_associations_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Filters") => list(filter()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("SecondaryNetworkAclAssociationIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type describe_secondary_network_acl_associations_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_secondary_network_acl_associations_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "SecondaryNetworkAclAssociations" => list(secondary_network_acl_association())
+      }
+      
+  """
+  @type describe_secondary_network_acl_associations_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_secondary_network_acl_entries_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Filters") => list(filter()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+      
+  """
+  @type describe_secondary_network_acl_entries_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_secondary_network_acl_entries_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "SecondaryNetworkAclEntries" => list(secondary_network_acl_entry())
+      }
+      
+  """
+  @type describe_secondary_network_acl_entries_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_secondary_network_acls_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Filters") => list(filter()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("SecondaryNetworkAclIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type describe_secondary_network_acls_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_secondary_network_acls_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "SecondaryNetworkAcls" => list(secondary_network_acl())
+      }
+      
+  """
+  @type describe_secondary_network_acls_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       describe_secondary_networks_request() :: %{
         optional("DryRun") => boolean(),
         optional("Filters") => list(filter()),
@@ -15061,6 +15672,246 @@ defmodule AWS.EC2 do
       
   """
   @type describe_verified_access_trust_providers_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_allowed_advertisements_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Filters") => list(filter()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_allowed_advertisements_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_allowed_advertisements_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayAllowedAdvertisements" => list(virtual_edge_network_gateway_allowed_advertisement())
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_allowed_advertisements_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_route_table_associations_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Filters") => list(filter()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("VirtualEdgeNetworkGatewayRouteTableAssociationIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_route_table_associations_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_route_table_associations_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRouteTableAssociations" => list(virtual_edge_network_gateway_route_table_association())
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_route_table_associations_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_route_table_fib_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Filters") => list(filter()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("VirtualEdgeNetworkGatewayRouteTableId") => String.t() | atom()
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_route_table_fib_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_route_table_fib_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRoutes" => list(virtual_edge_network_gateway_route_fib_entry())
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_route_table_fib_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_route_table_rib_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Filters") => list(filter()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("VirtualEdgeNetworkGatewayRouteTableId") => String.t() | atom()
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_route_table_rib_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_route_table_rib_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRoutes" => list(virtual_edge_network_gateway_route_rib_entry())
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_route_table_rib_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_route_tables_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Filters") => list(filter()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("VirtualEdgeNetworkGatewayRouteTableIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_route_tables_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_route_tables_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRouteTables" => list(virtual_edge_network_gateway_route_table())
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_route_tables_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_routes_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Filters") => list(filter()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_routes_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateway_routes_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRoutes" => list(virtual_edge_network_gateway_route())
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateway_routes_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateways_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Filters") => list(filter()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("VirtualEdgeNetworkGatewayIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateways_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_gateways_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "VirtualEdgeNetworkGateways" => list(virtual_edge_network_gateway())
+      }
+      
+  """
+  @type describe_virtual_edge_network_gateways_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_route_server_peers_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Filters") => list(filter()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("VirtualEdgeNetworkRouteServerPeerIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type describe_virtual_edge_network_route_server_peers_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_virtual_edge_network_route_server_peers_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "VirtualEdgeNetworkRouteServerPeers" => list(virtual_edge_network_route_server_peer())
+      }
+      
+  """
+  @type describe_virtual_edge_network_route_server_peers_result() :: %{
+          (String.t() | atom()) => any()
+        }
 
   @typedoc """
 
@@ -23173,6 +24024,7 @@ defmodule AWS.EC2 do
       instance_secondary_interface() :: %{
         "Attachment" => instance_secondary_interface_attachment(),
         "InterfaceType" => list(any()),
+        "Ipv6Addresses" => list(instance_secondary_interface_ipv6_address()),
         "MacAddress" => String.t() | atom(),
         "OwnerId" => String.t() | atom(),
         "PrivateIpAddresses" => list(instance_secondary_interface_private_ip_address()),
@@ -23180,7 +24032,8 @@ defmodule AWS.EC2 do
         "SecondaryNetworkId" => String.t() | atom(),
         "SecondarySubnetId" => String.t() | atom(),
         "SourceDestCheck" => boolean(),
-        "Status" => list(any())
+        "Status" => list(any()),
+        "VlanMode" => list(any())
       }
       
   """
@@ -23195,12 +24048,35 @@ defmodule AWS.EC2 do
         "AttachmentId" => String.t() | atom(),
         "DeleteOnTermination" => boolean(),
         "DeviceIndex" => integer(),
+        "EnaQueueCount" => integer(),
         "NetworkCardIndex" => integer(),
         "Status" => list(any())
       }
       
   """
   @type instance_secondary_interface_attachment() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      instance_secondary_interface_ipv6_address() :: %{
+        "Ipv6Address" => String.t() | atom()
+      }
+      
+  """
+  @type instance_secondary_interface_ipv6_address() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      instance_secondary_interface_ipv6_address_request() :: %{
+        "Ipv6Address" => String.t() | atom()
+      }
+      
+  """
+  @type instance_secondary_interface_ipv6_address_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -23233,11 +24109,15 @@ defmodule AWS.EC2 do
       instance_secondary_interface_specification_request() :: %{
         "DeleteOnTermination" => boolean(),
         "DeviceIndex" => integer(),
+        "EnaQueueCount" => integer(),
         "InterfaceType" => list(any()),
+        "Ipv6AddressCount" => integer(),
+        "Ipv6Addresses" => list(instance_secondary_interface_ipv6_address_request()),
         "NetworkCardIndex" => integer(),
         "PrivateIpAddressCount" => integer(),
         "PrivateIpAddresses" => list(instance_secondary_interface_private_ip_address_request()),
-        "SecondarySubnetId" => String.t() | atom()
+        "SecondarySubnetId" => String.t() | atom(),
+        "VlanMode" => list(any())
       }
       
   """
@@ -25043,11 +25923,15 @@ defmodule AWS.EC2 do
       launch_template_instance_secondary_interface_specification() :: %{
         "DeleteOnTermination" => boolean(),
         "DeviceIndex" => integer(),
+        "EnaQueueCount" => integer(),
         "InterfaceType" => list(any()),
+        "Ipv6AddressCount" => integer(),
+        "Ipv6Addresses" => list(launch_template_secondary_interface_ipv6_address()),
         "NetworkCardIndex" => integer(),
         "PrivateIpAddressCount" => integer(),
         "PrivateIpAddresses" => list(secondary_interface_private_ip_address_specification()),
-        "SecondarySubnetId" => String.t() | atom()
+        "SecondarySubnetId" => String.t() | atom(),
+        "VlanMode" => list(any())
       }
       
   """
@@ -25062,11 +25946,15 @@ defmodule AWS.EC2 do
       launch_template_instance_secondary_interface_specification_request() :: %{
         "DeleteOnTermination" => boolean(),
         "DeviceIndex" => integer(),
+        "EnaQueueCount" => integer(),
         "InterfaceType" => list(any()),
+        "Ipv6AddressCount" => integer(),
+        "Ipv6Addresses" => list(launch_template_secondary_interface_ipv6_address_request()),
         "NetworkCardIndex" => integer(),
         "PrivateIpAddressCount" => integer(),
         "PrivateIpAddresses" => list(secondary_interface_private_ip_address_specification_request()),
-        "SecondarySubnetId" => String.t() | atom()
+        "SecondarySubnetId" => String.t() | atom(),
+        "VlanMode" => list(any())
       }
       
   """
@@ -25201,6 +26089,30 @@ defmodule AWS.EC2 do
       
   """
   @type launch_template_private_dns_name_options_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      launch_template_secondary_interface_ipv6_address() :: %{
+        "Ipv6Address" => String.t() | atom()
+      }
+      
+  """
+  @type launch_template_secondary_interface_ipv6_address() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      launch_template_secondary_interface_ipv6_address_request() :: %{
+        "Ipv6Address" => String.t() | atom()
+      }
+      
+  """
+  @type launch_template_secondary_interface_ipv6_address_request() :: %{
+          (String.t() | atom()) => any()
+        }
 
   @typedoc """
 
@@ -30697,6 +31609,33 @@ defmodule AWS.EC2 do
 
   ## Example:
       
+      reject_transit_gateway_sse_connect_attachment_request() :: %{
+        optional("DryRun") => boolean(),
+        required("TransitGatewayAttachmentId") => String.t() | atom()
+      }
+      
+  """
+  @type reject_transit_gateway_sse_connect_attachment_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      reject_transit_gateway_sse_connect_attachment_result() :: %{
+        "TransitGatewayAttachment" => transit_gateway_attachment()
+      }
+      
+  """
+  @type reject_transit_gateway_sse_connect_attachment_result() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
       reject_transit_gateway_vpc_attachment_request() :: %{
         optional("DryRun") => boolean(),
         required("TransitGatewayAttachmentId") => String.t() | atom()
@@ -32762,6 +33701,7 @@ defmodule AWS.EC2 do
         "Attachment" => secondary_interface_attachment(),
         "AvailabilityZone" => String.t() | atom(),
         "AvailabilityZoneId" => String.t() | atom(),
+        "Ipv6Addresses" => list(secondary_interface_ipv6_address()),
         "MacAddress" => String.t() | atom(),
         "OwnerId" => String.t() | atom(),
         "PrivateIpv4Addresses" => list(secondary_interface_ipv4_address()),
@@ -32773,7 +33713,8 @@ defmodule AWS.EC2 do
         "SecondarySubnetId" => String.t() | atom(),
         "SourceDestCheck" => boolean(),
         "Status" => list(any()),
-        "Tags" => list(tag())
+        "Tags" => list(tag()),
+        "VlanMode" => list(any())
       }
       
   """
@@ -32788,6 +33729,7 @@ defmodule AWS.EC2 do
         "AttachmentId" => String.t() | atom(),
         "DeleteOnTermination" => boolean(),
         "DeviceIndex" => integer(),
+        "EnaQueueCount" => integer(),
         "InstanceId" => String.t() | atom(),
         "InstanceOwnerId" => String.t() | atom(),
         "NetworkCardIndex" => integer(),
@@ -32807,6 +33749,17 @@ defmodule AWS.EC2 do
       
   """
   @type secondary_interface_ipv4_address() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      secondary_interface_ipv6_address() :: %{
+        "Ipv6Address" => String.t() | atom()
+      }
+      
+  """
+  @type secondary_interface_ipv6_address() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -32839,6 +33792,9 @@ defmodule AWS.EC2 do
   ## Example:
       
       secondary_network() :: %{
+        "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom(),
+        "DefaultNativeVlan" => integer(),
         "Ipv4CidrBlockAssociations" => list(secondary_network_ipv4_cidr_block_association()),
         "OwnerId" => String.t() | atom(),
         "SecondaryNetworkArn" => String.t() | atom(),
@@ -32846,11 +33802,150 @@ defmodule AWS.EC2 do
         "State" => list(any()),
         "StateReason" => String.t() | atom(),
         "Tags" => list(tag()),
-        "Type" => list(any())
+        "Type" => list(any()),
+        "VlanMode" => list(any())
       }
       
   """
   @type secondary_network() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      secondary_network_acl() :: %{
+        "AddressType" => list(any()),
+        "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom(),
+        "OwnerId" => String.t() | atom(),
+        "SecondaryNetworkAclArn" => String.t() | atom(),
+        "SecondaryNetworkAclId" => String.t() | atom(),
+        "SecondaryNetworkId" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => String.t() | atom(),
+        "Tags" => list(tag())
+      }
+      
+  """
+  @type secondary_network_acl() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      secondary_network_acl_association() :: %{
+        "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom(),
+        "OwnerId" => String.t() | atom(),
+        "SecondaryNetworkAclAssociationArn" => String.t() | atom(),
+        "SecondaryNetworkAclAssociationId" => String.t() | atom(),
+        "SecondaryNetworkAclId" => String.t() | atom(),
+        "SecondarySubnetId" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => String.t() | atom(),
+        "Tags" => list(tag())
+      }
+      
+  """
+  @type secondary_network_acl_association() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      secondary_network_acl_entry() :: %{
+        "Action" => list(any()),
+        "Direction" => list(any()),
+        "IcmpTypeCode" => secondary_network_acl_entry_icmp_type_code(),
+        "Ipv4CidrBlock" => String.t() | atom(),
+        "Ipv6CidrBlock" => String.t() | atom(),
+        "OwnerId" => String.t() | atom(),
+        "PortRange" => secondary_network_acl_entry_port_range(),
+        "Protocol" => integer(),
+        "RuleNumber" => integer(),
+        "SecondaryNetworkAclId" => String.t() | atom()
+      }
+      
+  """
+  @type secondary_network_acl_entry() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      secondary_network_acl_entry_icmp_type_code() :: %{
+        "Code" => integer(),
+        "Type" => integer()
+      }
+      
+  """
+  @type secondary_network_acl_entry_icmp_type_code() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      secondary_network_acl_entry_icmp_type_code_request() :: %{
+        "Code" => integer(),
+        "Type" => integer()
+      }
+      
+  """
+  @type secondary_network_acl_entry_icmp_type_code_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      secondary_network_acl_entry_key_request() :: %{
+        "Direction" => list(any()),
+        "RuleNumber" => integer()
+      }
+      
+  """
+  @type secondary_network_acl_entry_key_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      secondary_network_acl_entry_port_range() :: %{
+        "From" => integer(),
+        "To" => integer()
+      }
+      
+  """
+  @type secondary_network_acl_entry_port_range() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      secondary_network_acl_entry_port_range_request() :: %{
+        "From" => integer(),
+        "To" => integer()
+      }
+      
+  """
+  @type secondary_network_acl_entry_port_range_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      secondary_network_acl_entry_request() :: %{
+        "Action" => list(any()),
+        "Direction" => list(any()),
+        "IcmpTypeCode" => secondary_network_acl_entry_icmp_type_code_request(),
+        "Ipv4CidrBlock" => String.t() | atom(),
+        "Ipv6CidrBlock" => String.t() | atom(),
+        "PortRange" => secondary_network_acl_entry_port_range_request(),
+        "Protocol" => integer(),
+        "RuleNumber" => integer()
+      }
+      
+  """
+  @type secondary_network_acl_entry_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -32874,6 +33969,7 @@ defmodule AWS.EC2 do
         "AvailabilityZone" => String.t() | atom(),
         "AvailabilityZoneId" => String.t() | atom(),
         "Ipv4CidrBlockAssociations" => list(secondary_subnet_ipv4_cidr_block_association()),
+        "Ipv6CidrBlockAssociations" => list(secondary_subnet_ipv6_cidr_block_association()),
         "OwnerId" => String.t() | atom(),
         "SecondaryNetworkId" => String.t() | atom(),
         "SecondaryNetworkType" => list(any()),
@@ -32900,6 +33996,20 @@ defmodule AWS.EC2 do
       
   """
   @type secondary_subnet_ipv4_cidr_block_association() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      secondary_subnet_ipv6_cidr_block_association() :: %{
+        "AssociationId" => String.t() | atom(),
+        "Ipv6CidrBlock" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => String.t() | atom()
+      }
+      
+  """
+  @type secondary_subnet_ipv6_cidr_block_association() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -36216,6 +37326,327 @@ defmodule AWS.EC2 do
 
   ## Example:
       
+      virtual_edge_network_gateway() :: %{
+        "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom(),
+        "OwnerId" => String.t() | atom(),
+        "SecondaryNetworkId" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => String.t() | atom(),
+        "Tags" => list(tag()),
+        "VirtualEdgeNetworkGatewayArn" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayId" => String.t() | atom()
+      }
+      
+  """
+  @type virtual_edge_network_gateway() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_allowed_advertisement() :: %{
+        "IpamPoolId" => String.t() | atom(),
+        "Ipv4CidrBlock" => String.t() | atom(),
+        "Ipv6CidrBlock" => String.t() | atom(),
+        "OwnerId" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => String.t() | atom(),
+        "Types" => list(list(any())()),
+        "VirtualEdgeNetworkGatewayId" => String.t() | atom()
+      }
+      
+  """
+  @type virtual_edge_network_gateway_allowed_advertisement() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route() :: %{
+        "Ipv4DestinationCidrBlock" => String.t() | atom(),
+        "Ipv6DestinationCidrBlock" => String.t() | atom(),
+        "Mtu" => integer(),
+        "OwnerId" => String.t() | atom(),
+        "ReachabilityScopes" => list(list(any())()),
+        "RoutePreference" => integer(),
+        "TargetType" => list(any()),
+        "Targets" => list(virtual_edge_network_gateway_route_target()),
+        "VirtualEdgeNetworkGatewayRouteTableId" => String.t() | atom()
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route_fib_entry() :: %{
+        "Ipv4DestinationCidrBlock" => String.t() | atom(),
+        "Ipv6DestinationCidrBlock" => String.t() | atom(),
+        "Mtu" => integer(),
+        "TargetType" => list(any()),
+        "Targets" => list(virtual_edge_network_gateway_route_target())
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route_fib_entry() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route_request() :: %{
+        "Ipv4DestinationCidrBlock" => String.t() | atom(),
+        "Ipv6DestinationCidrBlock" => String.t() | atom(),
+        "ReachabilityScopes" => list(list(any())()),
+        "RoutePreference" => integer(),
+        "TargetType" => list(any()),
+        "Targets" => list(virtual_edge_network_gateway_route_target_request())
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route_rib_entry() :: %{
+        "AnnouncementTarget" => list(any()),
+        "AsPathLength" => integer(),
+        "BorderScope" => list(any()),
+        "Filtered" => boolean(),
+        "FilteredReason" => list(any()),
+        "InternetScope" => list(any()),
+        "Ipv4DestinationCidrBlock" => String.t() | atom(),
+        "Ipv6DestinationCidrBlock" => String.t() | atom(),
+        "LocalPref" => integer(),
+        "Med" => integer(),
+        "Mtu" => integer(),
+        "Origin" => list(any()),
+        "PrependCount" => integer(),
+        "RoutePreference" => integer(),
+        "Status" => list(any()),
+        "TargetType" => list(any()),
+        "Targets" => list(virtual_edge_network_gateway_route_target())
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route_rib_entry() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route_table() :: %{
+        "AddressType" => list(any()),
+        "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom(),
+        "OwnerId" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => String.t() | atom(),
+        "Tags" => list(tag()),
+        "VirtualEdgeNetworkGatewayId" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRouteTableArn" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRouteTableId" => String.t() | atom()
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route_table() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route_table_association() :: %{
+        "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom(),
+        "BgpOptions" => virtual_edge_network_gateway_route_table_association_bgp_options(),
+        "OwnerId" => String.t() | atom(),
+        "SecondarySubnetId" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => String.t() | atom(),
+        "Tags" => list(tag()),
+        "VirtualEdgeNetworkGatewayRouteTableAssociationArn" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRouteTableAssociationId" => String.t() | atom(),
+        "VirtualEdgeNetworkGatewayRouteTableId" => String.t() | atom()
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route_table_association() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route_table_association_bgp_options() :: %{
+        "RouteFilter" => virtual_edge_network_gateway_route_table_association_route_filter(),
+        "RoutePropagationEnabled" => boolean()
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route_table_association_bgp_options() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route_table_association_bgp_options_request() :: %{
+        "RouteFilter" => virtual_edge_network_gateway_route_table_association_route_filter_request(),
+        "RoutePropagationEnabled" => boolean()
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route_table_association_bgp_options_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route_table_association_route_filter() :: %{
+        "MaxPrefixLength" => integer()
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route_table_association_route_filter() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route_table_association_route_filter_request() :: %{
+        "MaxPrefixLength" => integer()
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route_table_association_route_filter_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route_target() :: %{
+        "Ipv4Address" => String.t() | atom(),
+        "Ipv6Address" => String.t() | atom(),
+        "SecondaryInterfaceId" => String.t() | atom(),
+        "SecondarySubnetId" => String.t() | atom(),
+        "Weight" => integer()
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route_target() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_gateway_route_target_request() :: %{
+        "Ipv4Address" => String.t() | atom(),
+        "Ipv6Address" => String.t() | atom(),
+        "SecondaryInterfaceId" => String.t() | atom(),
+        "SecondarySubnetId" => String.t() | atom(),
+        "Weight" => integer()
+      }
+      
+  """
+  @type virtual_edge_network_gateway_route_target_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_route_server_peer() :: %{
+        "AmazonSideAsn" => float(),
+        "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom(),
+        "BgpOptions" => virtual_edge_network_route_server_peer_bgp_options(),
+        "Ipv4PeerAddressRange" => String.t() | atom(),
+        "Ipv6PeerAddressRange" => String.t() | atom(),
+        "OwnerId" => String.t() | atom(),
+        "RouteServerEndpoint" => list(any()),
+        "SecondarySubnetId" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => String.t() | atom(),
+        "Tags" => list(tag()),
+        "VirtualEdgeNetworkRouteServerPeerArn" => String.t() | atom(),
+        "VirtualEdgeNetworkRouteServerPeerId" => String.t() | atom()
+      }
+      
+  """
+  @type virtual_edge_network_route_server_peer() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_route_server_peer_bfd_configuration() :: %{
+        "Duration" => integer(),
+        "Multiplier" => integer()
+      }
+      
+  """
+  @type virtual_edge_network_route_server_peer_bfd_configuration() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_route_server_peer_bfd_configuration_request() :: %{
+        "Duration" => integer(),
+        "Multiplier" => integer()
+      }
+      
+  """
+  @type virtual_edge_network_route_server_peer_bfd_configuration_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_route_server_peer_bgp_options() :: %{
+        "BfdConfiguration" => virtual_edge_network_route_server_peer_bfd_configuration(),
+        "PeerAsn" => float(),
+        "PeerLivenessDetection" => list(any())
+      }
+      
+  """
+  @type virtual_edge_network_route_server_peer_bgp_options() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      virtual_edge_network_route_server_peer_bgp_options_request() :: %{
+        "BfdConfiguration" => virtual_edge_network_route_server_peer_bfd_configuration_request(),
+        "PeerAsn" => float(),
+        "PeerLivenessDetection" => list(any())
+      }
+      
+  """
+  @type virtual_edge_network_route_server_peer_bgp_options_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
       volume() :: %{
         "Attachments" => list(volume_attachment()),
         "AvailabilityZone" => String.t() | atom(),
@@ -37149,6 +38580,32 @@ defmodule AWS.EC2 do
       metadata()
 
     Request.request_post(client, meta, "AcceptTransitGatewayPeeringAttachment", input, options)
+  end
+
+  @doc """
+  Accepts an SSE Connect attachment to a transit gateway.
+
+  To use this operation, you must have ownership of the transit gateway
+  and must have shared it with the SSE Connect owner using Amazon Web Services
+  Resource Access Manager (Amazon Web Services RAM).
+
+  The attachment must be in the `pendingAcceptance` state. To reject the
+  attachment, use
+  `RejectTransitGatewaySseConnectAttachment`.
+  """
+  @spec accept_transit_gateway_sse_connect_attachment(
+          map(),
+          accept_transit_gateway_sse_connect_attachment_request(),
+          list()
+        ) ::
+          {:ok, accept_transit_gateway_sse_connect_attachment_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def accept_transit_gateway_sse_connect_attachment(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AcceptTransitGatewaySseConnectAttachment", input, options)
   end
 
   @doc """
@@ -40839,9 +42296,6 @@ defmodule AWS.EC2 do
 
   @doc """
   Creates a secondary network.
-
-  The allowed size for a secondary network CIDR block is between /28 netmask (16
-  IP addresses) and /12 netmask (1,048,576 IP addresses).
   """
   @spec create_secondary_network(map(), create_secondary_network_request(), list()) ::
           {:ok, create_secondary_network_result(), any()}
@@ -40855,16 +42309,87 @@ defmodule AWS.EC2 do
   end
 
   @doc """
+  Creates a secondary network ACL in a secondary network.
+
+  A secondary network ACL provides stateless filtering of inbound and outbound
+  traffic for the secondary subnets that it is associated with.
+
+  A secondary network ACL doesn't filter traffic between instances in the same
+  secondary subnet. Traffic that matches no entry is denied. This operation is
+  supported only for `virtual-edge` secondary networks.
+  """
+  @spec create_secondary_network_acl(map(), create_secondary_network_acl_request(), list()) ::
+          {:ok, create_secondary_network_acl_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def create_secondary_network_acl(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateSecondaryNetworkAcl", input, options)
+  end
+
+  @doc """
+  Associates a secondary network ACL with a secondary subnet.
+
+  The secondary network ACL and the secondary subnet must belong to the same
+  secondary network. The address family of the secondary network ACL must match
+  the address family of the secondary subnet's CIDR block. This operation is
+  supported only for secondary subnets in `virtual-edge` secondary networks.
+  """
+  @spec create_secondary_network_acl_association(
+          map(),
+          create_secondary_network_acl_association_request(),
+          list()
+        ) ::
+          {:ok, create_secondary_network_acl_association_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def create_secondary_network_acl_association(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateSecondaryNetworkAclAssociation", input, options)
+  end
+
+  @doc """
+  Creates one or more entries in a secondary network ACL.
+
+  Each secondary network ACL has a set of numbered ingress entries and a separate
+  set of numbered egress entries. When determining whether a packet is allowed in
+  or out of a secondary subnet that is associated with the secondary network ACL,
+  we process the entries in ascending order by rule number. Each entry must have a
+  unique combination of direction and rule number in the secondary network ACL.
+  """
+  @spec create_secondary_network_acl_entries(
+          map(),
+          create_secondary_network_acl_entries_request(),
+          list()
+        ) ::
+          {:ok, create_secondary_network_acl_entries_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def create_secondary_network_acl_entries(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateSecondaryNetworkAclEntries", input, options)
+  end
+
+  @doc """
   Creates a secondary subnet in a secondary network.
 
   A secondary subnet CIDR block must not overlap with the CIDR block of an
   existing secondary subnet in the secondary network. After you create a secondary
   subnet, you can't change its CIDR block.
 
-  The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP
-  addresses) and /12 netmask (1,048,576 IP addresses). Amazon reserves the first
-  four IP addresses and the last IP address in each secondary subnet for internal
-  use.
+  For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask.
+  For an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask.
+  Amazon Web Services reserves IP addresses in each secondary subnet for internal
+  use. In an `rdma` secondary subnet, Amazon Web Services reserves the first four
+  IP addresses and the last IP address. In a `virtual-edge` secondary subnet,
+  Amazon Web Services reserves the first five IP addresses and the last IP
+  address.
   """
   @spec create_secondary_subnet(map(), create_secondary_subnet_request(), list()) ::
           {:ok, create_secondary_subnet_result(), any()}
@@ -41689,6 +43214,173 @@ defmodule AWS.EC2 do
       metadata()
 
     Request.request_post(client, meta, "CreateVerifiedAccessTrustProvider", input, options)
+  end
+
+  @doc """
+  Creates a virtual edge network gateway in a secondary network.
+
+  The secondary network must have the network type `virtual-edge`. The virtual
+  edge network gateway is in the same Availability Zone as the secondary network.
+  """
+  @spec create_virtual_edge_network_gateway(
+          map(),
+          create_virtual_edge_network_gateway_request(),
+          list()
+        ) ::
+          {:ok, create_virtual_edge_network_gateway_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def create_virtual_edge_network_gateway(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateVirtualEdgeNetworkGateway", input, options)
+  end
+
+  @doc """
+  Creates an allowed advertisement for a virtual edge network gateway.
+
+  An allowed advertisement specifies a CIDR block that the virtual edge network
+  gateway is allowed to advertise, and where the CIDR block can be advertised.
+
+  Specify one of the following combinations:
+
+    *
+
+  `IpamPoolId` and exactly one of `Ipv4CidrBlock` or `Ipv6CidrBlock`, to allow a
+  CIDR block from an IPAM pool.
+
+    *
+  Exactly one of `Ipv4NetmaskLength` or `Ipv6NetmaskLength`, without `IpamPoolId`
+  or a CIDR block, to have Amazon allocate a CIDR block of that size for you.
+  """
+  @spec create_virtual_edge_network_gateway_allowed_advertisement(
+          map(),
+          create_virtual_edge_network_gateway_allowed_advertisement_request(),
+          list()
+        ) ::
+          {:ok, create_virtual_edge_network_gateway_allowed_advertisement_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def create_virtual_edge_network_gateway_allowed_advertisement(
+        %Client{} = client,
+        input,
+        options \\ []
+      ) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Creates a route table for a virtual edge network gateway.
+  """
+  @spec create_virtual_edge_network_gateway_route_table(
+          map(),
+          create_virtual_edge_network_gateway_route_table_request(),
+          list()
+        ) ::
+          {:ok, create_virtual_edge_network_gateway_route_table_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def create_virtual_edge_network_gateway_route_table(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "CreateVirtualEdgeNetworkGatewayRouteTable",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Associates a virtual edge network gateway route table with a secondary subnet.
+
+  The secondary subnet must be in the same secondary network as the route table.
+  The address family of the route table must match the address family of the
+  secondary subnet CIDR block.
+  """
+  @spec create_virtual_edge_network_gateway_route_table_association(
+          map(),
+          create_virtual_edge_network_gateway_route_table_association_request(),
+          list()
+        ) ::
+          {:ok, create_virtual_edge_network_gateway_route_table_association_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def create_virtual_edge_network_gateway_route_table_association(
+        %Client{} = client,
+        input,
+        options \\ []
+      ) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "CreateVirtualEdgeNetworkGatewayRouteTableAssociation",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Creates one or more static routes in a virtual edge network gateway route table.
+
+  The request creates all of the specified routes or none of them. Each
+  destination CIDR block must be unique in the request and must not already exist
+  in the route table.
+  """
+  @spec create_virtual_edge_network_gateway_routes(
+          map(),
+          create_virtual_edge_network_gateway_routes_request(),
+          list()
+        ) ::
+          {:ok, create_virtual_edge_network_gateway_routes_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def create_virtual_edge_network_gateway_routes(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateVirtualEdgeNetworkGatewayRoutes", input, options)
+  end
+
+  @doc """
+  Creates a virtual edge network route server peer in a secondary subnet.
+
+  A route server peer authorizes Border Gateway Protocol (BGP) sessions between a
+  route server endpoint and your instances that run a BGP daemon in the secondary
+  subnet.
+
+  Each secondary subnet has two route server endpoints, `endpoint-1` and
+  `endpoint-2`. Each route server peer connects to one endpoint, so for
+  redundancy, create a route server peer for each endpoint with the same settings.
+  """
+  @spec create_virtual_edge_network_route_server_peer(
+          map(),
+          create_virtual_edge_network_route_server_peer_request(),
+          list()
+        ) ::
+          {:ok, create_virtual_edge_network_route_server_peer_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def create_virtual_edge_network_route_server_peer(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateVirtualEdgeNetworkRouteServerPeer", input, options)
   end
 
   @doc """
@@ -43208,8 +44900,9 @@ defmodule AWS.EC2 do
   @doc """
   Deletes a secondary network.
 
-  You must delete all secondary subnets in the secondary network before you can
-  delete the secondary network.
+  You must delete all secondary subnets, virtual edge network gateways, and
+  secondary network ACLs in the secondary network before you can delete the
+  secondary network.
   """
   @spec delete_secondary_network(map(), delete_secondary_network_request(), list()) ::
           {:ok, delete_secondary_network_result(), any()}
@@ -43223,9 +44916,70 @@ defmodule AWS.EC2 do
   end
 
   @doc """
+  Deletes a secondary network ACL.
+
+  You must delete all associations for the secondary network ACL before you can
+  delete it. You don't need to delete its entries first.
+  """
+  @spec delete_secondary_network_acl(map(), delete_secondary_network_acl_request(), list()) ::
+          {:ok, delete_secondary_network_acl_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def delete_secondary_network_acl(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteSecondaryNetworkAcl", input, options)
+  end
+
+  @doc """
+  Deletes an association between a secondary network ACL and a secondary subnet.
+
+  A secondary subnet that isn't associated with a secondary network ACL denies all
+  inbound and outbound traffic.
+  """
+  @spec delete_secondary_network_acl_association(
+          map(),
+          delete_secondary_network_acl_association_request(),
+          list()
+        ) ::
+          {:ok, delete_secondary_network_acl_association_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def delete_secondary_network_acl_association(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteSecondaryNetworkAclAssociation", input, options)
+  end
+
+  @doc """
+  Deletes one or more entries from a secondary network ACL.
+
+  You identify each entry by its direction and rule number.
+  """
+  @spec delete_secondary_network_acl_entries(
+          map(),
+          delete_secondary_network_acl_entries_request(),
+          list()
+        ) ::
+          {:ok, delete_secondary_network_acl_entries_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def delete_secondary_network_acl_entries(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteSecondaryNetworkAclEntries", input, options)
+  end
+
+  @doc """
   Deletes a secondary subnet.
 
   A secondary subnet must not contain any secondary interfaces prior to deletion.
+
+  A `virtual-edge` secondary subnet also must not have a route table association,
+  route server peers, or a secondary network ACL association prior to deletion.
   """
   @spec delete_secondary_subnet(map(), delete_secondary_subnet_request(), list()) ::
           {:ok, delete_secondary_subnet_result(), any()}
@@ -43789,6 +45543,157 @@ defmodule AWS.EC2 do
       metadata()
 
     Request.request_post(client, meta, "DeleteVerifiedAccessTrustProvider", input, options)
+  end
+
+  @doc """
+  Deletes a virtual edge network gateway.
+
+  A virtual edge network gateway must not have any route tables or allowed
+  advertisements prior to deletion.
+  """
+  @spec delete_virtual_edge_network_gateway(
+          map(),
+          delete_virtual_edge_network_gateway_request(),
+          list()
+        ) ::
+          {:ok, delete_virtual_edge_network_gateway_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def delete_virtual_edge_network_gateway(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteVirtualEdgeNetworkGateway", input, options)
+  end
+
+  @doc """
+  Deletes an allowed advertisement from a virtual edge network gateway.
+
+  An allowed advertisement is identified by the ID of the virtual edge network
+  gateway and its CIDR block.
+
+  An allowed advertisement must not be used by a secondary subnet, and must not
+  cover an advertised route, prior to deletion.
+  """
+  @spec delete_virtual_edge_network_gateway_allowed_advertisement(
+          map(),
+          delete_virtual_edge_network_gateway_allowed_advertisement_request(),
+          list()
+        ) ::
+          {:ok, delete_virtual_edge_network_gateway_allowed_advertisement_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def delete_virtual_edge_network_gateway_allowed_advertisement(
+        %Client{} = client,
+        input,
+        options \\ []
+      ) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Deletes a virtual edge network gateway route table.
+
+  A route table must not have any route table associations prior to deletion. You
+  don't need to delete the routes in the route table first.
+  """
+  @spec delete_virtual_edge_network_gateway_route_table(
+          map(),
+          delete_virtual_edge_network_gateway_route_table_request(),
+          list()
+        ) ::
+          {:ok, delete_virtual_edge_network_gateway_route_table_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def delete_virtual_edge_network_gateway_route_table(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "DeleteVirtualEdgeNetworkGatewayRouteTable",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Deletes an association between a virtual edge network gateway route table and a
+  secondary subnet.
+  """
+  @spec delete_virtual_edge_network_gateway_route_table_association(
+          map(),
+          delete_virtual_edge_network_gateway_route_table_association_request(),
+          list()
+        ) ::
+          {:ok, delete_virtual_edge_network_gateway_route_table_association_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def delete_virtual_edge_network_gateway_route_table_association(
+        %Client{} = client,
+        input,
+        options \\ []
+      ) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Deletes one or more static routes from a virtual edge network gateway route
+  table.
+
+  You identify each route by its destination CIDR block. Route deletions are
+  atomic: either all of the specified routes are deleted or none of them are.
+  """
+  @spec delete_virtual_edge_network_gateway_routes(
+          map(),
+          delete_virtual_edge_network_gateway_routes_request(),
+          list()
+        ) ::
+          {:ok, delete_virtual_edge_network_gateway_routes_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def delete_virtual_edge_network_gateway_routes(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteVirtualEdgeNetworkGatewayRoutes", input, options)
+  end
+
+  @doc """
+  Deletes a virtual edge network route server peer.
+  """
+  @spec delete_virtual_edge_network_route_server_peer(
+          map(),
+          delete_virtual_edge_network_route_server_peer_request(),
+          list()
+        ) ::
+          {:ok, delete_virtual_edge_network_route_server_peer_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def delete_virtual_edge_network_route_server_peer(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteVirtualEdgeNetworkRouteServerPeer", input, options)
   end
 
   @doc """
@@ -47420,6 +49325,56 @@ defmodule AWS.EC2 do
   end
 
   @doc """
+  Describes one or more secondary network ACL associations.
+  """
+  @spec describe_secondary_network_acl_associations(
+          map(),
+          describe_secondary_network_acl_associations_request(),
+          list()
+        ) ::
+          {:ok, describe_secondary_network_acl_associations_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def describe_secondary_network_acl_associations(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeSecondaryNetworkAclAssociations", input, options)
+  end
+
+  @doc """
+  Describes the entries in your secondary network ACLs.
+  """
+  @spec describe_secondary_network_acl_entries(
+          map(),
+          describe_secondary_network_acl_entries_request(),
+          list()
+        ) ::
+          {:ok, describe_secondary_network_acl_entries_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def describe_secondary_network_acl_entries(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeSecondaryNetworkAclEntries", input, options)
+  end
+
+  @doc """
+  Describes one or more secondary network ACLs.
+  """
+  @spec describe_secondary_network_acls(map(), describe_secondary_network_acls_request(), list()) ::
+          {:ok, describe_secondary_network_acls_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def describe_secondary_network_acls(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeSecondaryNetworkAcls", input, options)
+  end
+
+  @doc """
   Describes one or more secondary networks.
   """
   @spec describe_secondary_networks(map(), describe_secondary_networks_request(), list()) ::
@@ -48318,6 +50273,223 @@ defmodule AWS.EC2 do
       metadata()
 
     Request.request_post(client, meta, "DescribeVerifiedAccessTrustProviders", input, options)
+  end
+
+  @doc """
+  Describes the allowed advertisements for your virtual edge network gateways.
+  """
+  @spec describe_virtual_edge_network_gateway_allowed_advertisements(
+          map(),
+          describe_virtual_edge_network_gateway_allowed_advertisements_request(),
+          list()
+        ) ::
+          {:ok, describe_virtual_edge_network_gateway_allowed_advertisements_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def describe_virtual_edge_network_gateway_allowed_advertisements(
+        %Client{} = client,
+        input,
+        options \\ []
+      ) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Describes one or more virtual edge network gateway route table associations.
+  """
+  @spec describe_virtual_edge_network_gateway_route_table_associations(
+          map(),
+          describe_virtual_edge_network_gateway_route_table_associations_request(),
+          list()
+        ) ::
+          {:ok, describe_virtual_edge_network_gateway_route_table_associations_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def describe_virtual_edge_network_gateway_route_table_associations(
+        %Client{} = client,
+        input,
+        options \\ []
+      ) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Describes the forwarding information base (FIB) of a virtual edge network
+  gateway route table.
+
+  The FIB contains the routes that are applied to traffic. For more information
+  about viewing all candidate routes, including routes that are filtered out of
+  the FIB, see `DescribeVirtualEdgeNetworkGatewayRouteTableRib`.
+  """
+  @spec describe_virtual_edge_network_gateway_route_table_fib(
+          map(),
+          describe_virtual_edge_network_gateway_route_table_fib_request(),
+          list()
+        ) ::
+          {:ok, describe_virtual_edge_network_gateway_route_table_fib_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def describe_virtual_edge_network_gateway_route_table_fib(
+        %Client{} = client,
+        input,
+        options \\ []
+      ) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "DescribeVirtualEdgeNetworkGatewayRouteTableFib",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Describes the routing information base (RIB) of a virtual edge network gateway
+  route table.
+
+  The RIB contains all candidate routes for the route table, including static
+  routes and routes learned from route server peers. For each route, `filtered`
+  indicates whether the route is filtered out of the forwarding information base
+  (FIB), and `filteredReason` indicates why. To view only the routes that are
+  applied to traffic, use `DescribeVirtualEdgeNetworkGatewayRouteTableFib`.
+  """
+  @spec describe_virtual_edge_network_gateway_route_table_rib(
+          map(),
+          describe_virtual_edge_network_gateway_route_table_rib_request(),
+          list()
+        ) ::
+          {:ok, describe_virtual_edge_network_gateway_route_table_rib_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def describe_virtual_edge_network_gateway_route_table_rib(
+        %Client{} = client,
+        input,
+        options \\ []
+      ) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "DescribeVirtualEdgeNetworkGatewayRouteTableRib",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Describes one or more virtual edge network gateway route tables.
+
+  To view the routes in a route table, use
+  `DescribeVirtualEdgeNetworkGatewayRoutes`,
+  `DescribeVirtualEdgeNetworkGatewayRouteTableRib`, or
+  `DescribeVirtualEdgeNetworkGatewayRouteTableFib`.
+  """
+  @spec describe_virtual_edge_network_gateway_route_tables(
+          map(),
+          describe_virtual_edge_network_gateway_route_tables_request(),
+          list()
+        ) ::
+          {:ok, describe_virtual_edge_network_gateway_route_tables_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def describe_virtual_edge_network_gateway_route_tables(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "DescribeVirtualEdgeNetworkGatewayRouteTables",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Describes the static routes in your virtual edge network gateway route tables.
+
+  This operation returns only static routes. For more information about viewing
+  all routes in a route table, including routes learned from route server peers,
+  see `DescribeVirtualEdgeNetworkGatewayRouteTableRib`.
+  """
+  @spec describe_virtual_edge_network_gateway_routes(
+          map(),
+          describe_virtual_edge_network_gateway_routes_request(),
+          list()
+        ) ::
+          {:ok, describe_virtual_edge_network_gateway_routes_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def describe_virtual_edge_network_gateway_routes(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeVirtualEdgeNetworkGatewayRoutes", input, options)
+  end
+
+  @doc """
+  Describes one or more virtual edge network gateways.
+  """
+  @spec describe_virtual_edge_network_gateways(
+          map(),
+          describe_virtual_edge_network_gateways_request(),
+          list()
+        ) ::
+          {:ok, describe_virtual_edge_network_gateways_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def describe_virtual_edge_network_gateways(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeVirtualEdgeNetworkGateways", input, options)
+  end
+
+  @doc """
+  Describes one or more virtual edge network route server peers.
+  """
+  @spec describe_virtual_edge_network_route_server_peers(
+          map(),
+          describe_virtual_edge_network_route_server_peers_request(),
+          list()
+        ) ::
+          {:ok, describe_virtual_edge_network_route_server_peers_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def describe_virtual_edge_network_route_server_peers(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "DescribeVirtualEdgeNetworkRouteServerPeers",
+      input,
+      options
+    )
   end
 
   @doc """
@@ -55938,6 +58110,32 @@ defmodule AWS.EC2 do
       metadata()
 
     Request.request_post(client, meta, "RejectTransitGatewayPeeringAttachment", input, options)
+  end
+
+  @doc """
+  Rejects an SSE Connect attachment to a transit gateway.
+
+  To use this operation, you must have ownership of the transit gateway
+  and must have shared it with the SSE Connect owner using Amazon Web Services
+  Resource Access Manager (Amazon Web Services RAM).
+
+  The attachment must be in the `pendingAcceptance` state. To accept the
+  attachment, use
+  `AcceptTransitGatewaySseConnectAttachment`.
+  """
+  @spec reject_transit_gateway_sse_connect_attachment(
+          map(),
+          reject_transit_gateway_sse_connect_attachment_request(),
+          list()
+        ) ::
+          {:ok, reject_transit_gateway_sse_connect_attachment_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def reject_transit_gateway_sse_connect_attachment(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "RejectTransitGatewaySseConnectAttachment", input, options)
   end
 
   @doc """

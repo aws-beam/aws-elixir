@@ -1622,6 +1622,7 @@ defmodule AWS.CloudFormation do
       
       hook_result_summary() :: %{
         "FailureMode" => list(any()),
+        "HookCategory" => list(any()),
         "HookExecutionTarget" => String.t() | atom(),
         "HookResultId" => String.t() | atom(),
         "HookStatusReason" => String.t() | atom(),
@@ -1812,6 +1813,7 @@ defmodule AWS.CloudFormation do
   ## Example:
       
       list_hook_results_input() :: %{
+        optional("HookCategory") => list(any()),
         optional("NextToken") => String.t() | atom(),
         optional("Status") => list(any()),
         optional("TargetId") => String.t() | atom(),
@@ -5841,6 +5843,19 @@ defmodule AWS.CloudFormation do
 
   `TargetId` and `TargetType`: Returns summaries for a specific
   Hook invocation target.
+
+    *
+
+  `HookCategory` only: Returns summaries for the specified category.
+
+    *
+
+  `HookCategory`, `TargetId`, and `TargetType` set to
+  `CHANGE_SET`: Returns summaries for the specified category and change
+  set.
+
+  A response can contain no results and a `NextToken`. Continue calling with
+  `NextToken` until no token is returned.
   """
   @spec list_hook_results(map(), list_hook_results_input(), list()) ::
           {:ok, list_hook_results_output(), any()}

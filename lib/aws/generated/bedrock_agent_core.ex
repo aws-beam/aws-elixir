@@ -168,11 +168,39 @@ defmodule AWS.BedrockAgentCore do
 
       amount() :: %{
         "currency" => list(any()),
-        "value" => [String.t() | atom()]
+        "value" => String.t() | atom()
       }
 
   """
   @type amount() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      authorize_payment_intent_request() :: %{
+        optional("agentName") => String.t() | atom(),
+        optional("clientToken") => String.t() | atom(),
+        optional("partnerCallbackResult") => String.t() | atom(),
+        optional("userId") => String.t() | atom(),
+        required("paymentIntentId") => String.t() | atom(),
+        required("paymentManagerArn") => String.t() | atom()
+      }
+
+  """
+  @type authorize_payment_intent_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      authorize_payment_intent_response() :: %{
+        "capture" => capture(),
+        "paymentIntent" => payment_intent()
+      }
+
+  """
+  @type authorize_payment_intent_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -457,6 +485,76 @@ defmodule AWS.BedrockAgentCore do
 
   """
   @type browser_session_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      cancel_payment_intent_request() :: %{
+        optional("agentName") => String.t() | atom(),
+        optional("clientToken") => String.t() | atom(),
+        optional("userId") => String.t() | atom(),
+        required("paymentIntentId") => String.t() | atom(),
+        required("paymentManagerArn") => String.t() | atom()
+      }
+
+  """
+  @type cancel_payment_intent_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      cancel_payment_intent_response() :: %{
+        "paymentIntent" => payment_intent()
+      }
+
+  """
+  @type cancel_payment_intent_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      capture() :: %{
+        "captureAmount" => payment_intent_amount(),
+        "captureId" => String.t() | atom(),
+        "createdAt" => non_neg_integer(),
+        "partnerCaptureReference" => String.t() | atom(),
+        "status" => list(any()),
+        "updatedAt" => non_neg_integer()
+      }
+
+  """
+  @type capture() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      capture_payment_intent_request() :: %{
+        optional("agentName") => String.t() | atom(),
+        optional("captureAmount") => payment_intent_amount(),
+        optional("clientToken") => String.t() | atom(),
+        optional("userId") => String.t() | atom(),
+        required("paymentIntentId") => String.t() | atom(),
+        required("paymentManagerArn") => String.t() | atom()
+      }
+
+  """
+  @type capture_payment_intent_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      capture_payment_intent_response() :: %{
+        "capture" => capture(),
+        "paymentIntent" => payment_intent()
+      }
+
+  """
+  @type capture_payment_intent_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -805,6 +903,36 @@ defmodule AWS.BedrockAgentCore do
 
   ## Example:
 
+      create_buyer_approval_url_request() :: %{
+        optional("agentName") => String.t() | atom(),
+        optional("clientToken") => String.t() | atom(),
+        optional("userId") => String.t() | atom(),
+        required("parentOrigin") => String.t() | atom(),
+        required("paymentIntentId") => String.t() | atom(),
+        required("paymentManagerArn") => String.t() | atom()
+      }
+
+  """
+  @type create_buyer_approval_url_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_buyer_approval_url_response() :: %{
+        "buyerApprovalUrl" => String.t() | atom(),
+        "expiresAt" => non_neg_integer(),
+        "paymentIntentId" => String.t() | atom(),
+        "paymentIntentVersion" => integer()
+      }
+
+  """
+  @type create_buyer_approval_url_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       create_event_input() :: %{
         optional("branch") => branch(),
         optional("clientToken") => [String.t() | atom()],
@@ -858,6 +986,34 @@ defmodule AWS.BedrockAgentCore do
 
   """
   @type create_payment_instrument_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_payment_intent_request() :: %{
+        optional("agentName") => String.t() | atom(),
+        optional("clientToken") => String.t() | atom(),
+        optional("userId") => String.t() | atom(),
+        required("captureStrategy") => list(any()),
+        required("checkoutDetails") => payment_intent_checkout_details(),
+        required("paymentConnectorId") => String.t() | atom(),
+        required("paymentManagerArn") => String.t() | atom()
+      }
+
+  """
+  @type create_payment_intent_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_payment_intent_response() :: %{
+        "paymentIntent" => payment_intent()
+      }
+
+  """
+  @type create_payment_intent_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2072,6 +2228,31 @@ defmodule AWS.BedrockAgentCore do
 
   ## Example:
 
+      get_payment_intent_request() :: %{
+        optional("agentName") => String.t() | atom(),
+        optional("userId") => String.t() | atom(),
+        required("paymentIntentId") => String.t() | atom(),
+        required("paymentManagerArn") => String.t() | atom()
+      }
+
+  """
+  @type get_payment_intent_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_payment_intent_response() :: %{
+        "paymentIntent" => payment_intent()
+      }
+
+  """
+  @type get_payment_intent_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_payment_session_request() :: %{
         optional("agentName") => String.t() | atom(),
         optional("userId") => String.t() | atom(),
@@ -2734,6 +2915,36 @@ defmodule AWS.BedrockAgentCore do
 
   """
   @type ingest_data_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      initiate_payment_intent_request() :: %{
+        optional("agentName") => String.t() | atom(),
+        optional("clientToken") => String.t() | atom(),
+        optional("userId") => String.t() | atom(),
+        required("paymentIntentId") => String.t() | atom(),
+        required("paymentManagerArn") => String.t() | atom()
+      }
+
+  """
+  @type initiate_payment_intent_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      initiate_payment_intent_response() :: %{
+        "partnerIntentData" => any(),
+        "partnerIntentReference" => String.t() | atom(),
+        "paymentConnectorId" => String.t() | atom(),
+        "paymentIntentId" => String.t() | atom(),
+        "paymentManagerArn" => String.t() | atom()
+      }
+
+  """
+  @type initiate_payment_intent_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3669,6 +3880,18 @@ defmodule AWS.BedrockAgentCore do
 
   ## Example:
 
+      merchant() :: %{
+        "name" => String.t() | atom(),
+        "website" => String.t() | atom()
+      }
+
+  """
+  @type merchant() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       message_metadata() :: %{
         "eventId" => [String.t() | atom()],
         "messageIndex" => [integer()]
@@ -3877,6 +4100,29 @@ defmodule AWS.BedrockAgentCore do
 
   ## Example:
 
+      pay_pal_token_request_input() :: %{}
+
+  """
+  @type pay_pal_token_request_input() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      pay_pal_token_response_output() :: %{
+        "bearerToken" => String.t() | atom(),
+        "environment" => list(any()),
+        "scope" => String.t() | atom(),
+        "tokenExpiry" => [float()]
+      }
+
+  """
+  @type pay_pal_token_response_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       payment_instrument() :: %{
         "createdAt" => non_neg_integer(),
         "paymentConnectorId" => String.t() | atom(),
@@ -3909,6 +4155,86 @@ defmodule AWS.BedrockAgentCore do
 
   """
   @type payment_instrument_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      payment_intent() :: %{
+        "authorizedAmount" => payment_intent_amount(),
+        "buyerApprovalStatus" => list(any()),
+        "captureStrategy" => list(any()),
+        "capturedAmount" => payment_intent_amount(),
+        "captures" => list(capture()),
+        "checkoutDetails" => payment_intent_checkout_details(),
+        "createdAt" => non_neg_integer(),
+        "partnerAuthorizationReference" => String.t() | atom(),
+        "partnerIntentReference" => String.t() | atom(),
+        "paymentConnectorId" => String.t() | atom(),
+        "paymentIntentId" => String.t() | atom(),
+        "paymentManagerArn" => String.t() | atom(),
+        "status" => list(any()),
+        "updatedAt" => non_neg_integer(),
+        "version" => integer()
+      }
+
+  """
+  @type payment_intent() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      payment_intent_amount() :: %{
+        "currency" => list(any()),
+        "value" => String.t() | atom()
+      }
+
+  """
+  @type payment_intent_amount() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      payment_intent_amount_breakdown() :: %{
+        "discount" => payment_intent_amount(),
+        "shipping" => payment_intent_amount(),
+        "tax" => payment_intent_amount()
+      }
+
+  """
+  @type payment_intent_amount_breakdown() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      payment_intent_checkout_details() :: %{
+        "amountBreakdown" => payment_intent_amount_breakdown(),
+        "amountMode" => list(any()),
+        "lineItems" => list(payment_line_item()),
+        "merchant" => merchant(),
+        "referenceId" => String.t() | atom(),
+        "returnUrl" => String.t() | atom(),
+        "totalAmount" => payment_intent_amount()
+      }
+
+  """
+  @type payment_intent_checkout_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      payment_line_item() :: %{
+        "amount" => payment_intent_amount(),
+        "quantity" => [integer()],
+        "sku" => String.t() | atom()
+      }
+
+  """
+  @type payment_line_item() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -4872,6 +5198,27 @@ defmodule AWS.BedrockAgentCore do
 
   ## Example:
 
+      stripe_token_request_input() :: %{}
+
+  """
+  @type stripe_token_request_input() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      stripe_token_response_output() :: %{
+        "bearerToken" => String.t() | atom(),
+        "publishableKey" => String.t() | atom()
+      }
+
+  """
+  @type stripe_token_response_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       subscription_required_exception() :: %{
         "message" => [String.t() | atom()],
         "productName" => [String.t() | atom()],
@@ -5399,6 +5746,14 @@ defmodule AWS.BedrockAgentCore do
   """
   @type web_search_user_location() :: %{(String.t() | atom()) => any()}
 
+  @type authorize_payment_intent_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type batch_create_memory_records_errors() ::
           validation_exception()
           | throttled_exception()
@@ -5423,6 +5778,22 @@ defmodule AWS.BedrockAgentCore do
           | resource_not_found_exception()
           | access_denied_exception()
 
+  @type cancel_payment_intent_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type capture_payment_intent_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type complete_resource_token_auth_errors() ::
           validation_exception()
           | unauthorized_exception()
@@ -5436,6 +5807,14 @@ defmodule AWS.BedrockAgentCore do
           | unauthorized_exception()
           | throttling_exception()
           | service_quota_exceeded_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_buyer_approval_url_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
           | internal_server_exception()
           | conflict_exception()
           | access_denied_exception()
@@ -5454,6 +5833,15 @@ defmodule AWS.BedrockAgentCore do
           validation_exception()
           | throttling_exception()
           | subscription_required_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_payment_intent_errors() ::
+          validation_exception()
+          | throttling_exception()
           | service_quota_exceeded_exception()
           | resource_not_found_exception()
           | internal_server_exception()
@@ -5641,6 +6029,13 @@ defmodule AWS.BedrockAgentCore do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type get_payment_intent_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type get_payment_session_errors() ::
           validation_exception()
           | throttling_exception()
@@ -5709,6 +6104,14 @@ defmodule AWS.BedrockAgentCore do
           | service_quota_exceeded_exception()
           | service_exception()
           | resource_not_found_exception()
+          | access_denied_exception()
+
+  @type initiate_payment_intent_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type invoke_agent_runtime_errors() ::
@@ -6040,6 +6443,57 @@ defmodule AWS.BedrockAgentCore do
   end
 
   @doc """
+  Authorize a payment intent with its stored payment connector.
+
+  Completes provider authorization and transitions the intent to AUTHORIZED
+  (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT —
+  funds captured).
+  For Stripe this is a server-side verify of the browser-confirmed authorization;
+  for
+  PayPal/Amazon Pay it is a mandatory server call that produces the
+  authorization/charge-permission.
+
+  The partnerCallbackResult varies by partner:
+  - Stripe: not required (confirmed client-side)
+  - PayPal: not required
+  - Amazon Pay: amazonCheckoutSessionId (required)
+
+  Authentication: IAM or OAuth
+  """
+  @spec authorize_payment_intent(map(), authorize_payment_intent_request(), list()) ::
+          {:ok, authorize_payment_intent_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, authorize_payment_intent_errors()}
+  def authorize_payment_intent(%Client{} = client, input, options \\ []) do
+    url_path = "/payments/authorizePaymentIntent"
+
+    {headers, input} =
+      [
+        {"agentName", "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"},
+        {"userId", "X-Amzn-Bedrock-AgentCore-Payments-User-Id"}
+      ]
+      |> Request.build_params(input)
+
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Creates multiple memory records in a single batch operation for the specified
   memory with custom content.
   """
@@ -6145,6 +6599,106 @@ defmodule AWS.BedrockAgentCore do
   end
 
   @doc """
+  Cancel a payment intent.
+
+  Cancels an intent that has not been captured: a pre-authorization intent is
+  abandoned
+  (CANCELLED), and an authorized (held) intent has its authorization released /
+  voided.
+  Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.
+
+  Authentication: IAM or OAuth
+  """
+  @spec cancel_payment_intent(map(), cancel_payment_intent_request(), list()) ::
+          {:ok, cancel_payment_intent_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, cancel_payment_intent_errors()}
+  def cancel_payment_intent(%Client{} = client, input, options \\ []) do
+    url_path = "/payments/cancelPaymentIntent"
+
+    {headers, input} =
+      [
+        {"agentName", "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"},
+        {"userId", "X-Amzn-Bedrock-AgentCore-Payments-User-Id"}
+      ]
+      |> Request.build_params(input)
+
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Capture previously-authorized funds for a payment intent (FUTURE capture
+  strategy).
+
+  Settles funds held at Authorize using the intent's
+  partnerAuthorizationReference.
+  Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used
+  for
+  INSTANT intents (already captured at Authorize). Supported for Stripe and
+  PayPal.
+
+  If the provider accepts the capture but has not settled it yet (e.g. PayPal
+  capture status
+  PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted
+  in the intent's
+  capturedAmount, and the intent status is unchanged. Do not retry with a new
+  clientToken: the
+  capture already exists at the provider. Any later CapturePaymentIntent call
+  first refreshes
+  pending captures, and GetPaymentIntent lists them.
+
+  Authentication: IAM or OAuth
+  """
+  @spec capture_payment_intent(map(), capture_payment_intent_request(), list()) ::
+          {:ok, capture_payment_intent_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, capture_payment_intent_errors()}
+  def capture_payment_intent(%Client{} = client, input, options \\ []) do
+    url_path = "/payments/capturePaymentIntent"
+
+    {headers, input} =
+      [
+        {"agentName", "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"},
+        {"userId", "X-Amzn-Bedrock-AgentCore-Payments-User-Id"}
+      ]
+      |> Request.build_params(input)
+
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Confirms the user authentication session for obtaining OAuth2.0 tokens for a
   resource.
   """
@@ -6208,6 +6762,45 @@ defmodule AWS.BedrockAgentCore do
   end
 
   @doc """
+  Create an opaque URL for collecting buyer approval of the current PaymentIntent
+  version.
+
+  Authentication: IAM or OAuth
+  """
+  @spec create_buyer_approval_url(map(), create_buyer_approval_url_request(), list()) ::
+          {:ok, create_buyer_approval_url_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_buyer_approval_url_errors()}
+  def create_buyer_approval_url(%Client{} = client, input, options \\ []) do
+    url_path = "/payments/createBuyerApprovalUrl"
+
+    {headers, input} =
+      [
+        {"agentName", "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"},
+        {"userId", "X-Amzn-Bedrock-AgentCore-Payments-User-Id"}
+      ]
+      |> Request.build_params(input)
+
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      201
+    )
+  end
+
+  @doc """
   Creates an event in an AgentCore Memory resource.
 
   Events represent interactions or activities that occur within a session and are
@@ -6254,6 +6847,50 @@ defmodule AWS.BedrockAgentCore do
           | {:error, create_payment_instrument_errors()}
   def create_payment_instrument(%Client{} = client, input, options \\ []) do
     url_path = "/payments/createPaymentInstrument"
+
+    {headers, input} =
+      [
+        {"agentName", "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"},
+        {"userId", "X-Amzn-Bedrock-AgentCore-Payments-User-Id"}
+      ]
+      |> Request.build_params(input)
+
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      201
+    )
+  end
+
+  @doc """
+  Create a new payment intent.
+
+  A payment intent represents a customer's intention to make a payment. It
+  captures the
+  checkout details (line items, total amount, return URL) and serves as the entry
+  point
+  for the traditional payment flow before a specific connector is selected.
+
+  Authentication: IAM or OAuth
+  """
+  @spec create_payment_intent(map(), create_payment_intent_request(), list()) ::
+          {:ok, create_payment_intent_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_payment_intent_errors()}
+  def create_payment_intent(%Client{} = client, input, options \\ []) do
+    url_path = "/payments/createPaymentIntent"
 
     {headers, input} =
       [
@@ -7093,6 +7730,46 @@ defmodule AWS.BedrockAgentCore do
   end
 
   @doc """
+  Get a payment intent by ID.
+
+  Returns the full payment intent record from the database.
+
+  Authentication: IAM or OAuth
+  """
+  @spec get_payment_intent(map(), get_payment_intent_request(), list()) ::
+          {:ok, get_payment_intent_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_payment_intent_errors()}
+  def get_payment_intent(%Client{} = client, input, options \\ []) do
+    url_path = "/payments/getPaymentIntent"
+
+    {headers, input} =
+      [
+        {"agentName", "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"},
+        {"userId", "X-Amzn-Bedrock-AgentCore-Payments-User-Id"}
+      ]
+      |> Request.build_params(input)
+
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Get a payment session.
   """
   @spec get_payment_session(map(), get_payment_session_request(), list()) ::
@@ -7363,6 +8040,49 @@ defmodule AWS.BedrockAgentCore do
       input,
       options,
       202
+    )
+  end
+
+  @doc """
+  Initiate the approved payment intent with its stored payment connector.
+
+  Creates a partner-side payment session only after Buyer Approval is confirmed
+  for the current
+  PaymentIntent version. The connector is selected at CreatePaymentIntent and
+  loaded by the service.
+
+  Authentication: IAM or OAuth
+  """
+  @spec initiate_payment_intent(map(), initiate_payment_intent_request(), list()) ::
+          {:ok, initiate_payment_intent_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, initiate_payment_intent_errors()}
+  def initiate_payment_intent(%Client{} = client, input, options \\ []) do
+    url_path = "/payments/initiatePaymentIntent"
+
+    {headers, input} =
+      [
+        {"agentName", "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"},
+        {"userId", "X-Amzn-Bedrock-AgentCore-Payments-User-Id"}
+      ]
+      |> Request.build_params(input)
+
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
     )
   end
 

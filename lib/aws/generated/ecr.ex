@@ -221,6 +221,7 @@ defmodule AWS.ECR do
         optional("registryId") => String.t() | atom(),
         optional("upstreamRegistry") => list(any()),
         optional("upstreamRepositoryPrefix") => String.t() | atom(),
+        optional("upstreamRoleArn") => String.t() | atom(),
         required("ecrRepositoryPrefix") => String.t() | atom(),
         required("upstreamRegistryUrl") => String.t() | atom()
       }
@@ -240,7 +241,8 @@ defmodule AWS.ECR do
         "registryId" => String.t() | atom(),
         "upstreamRegistry" => list(any()),
         "upstreamRegistryUrl" => String.t() | atom(),
-        "upstreamRepositoryPrefix" => String.t() | atom()
+        "upstreamRepositoryPrefix" => String.t() | atom(),
+        "upstreamRoleArn" => String.t() | atom()
       }
       
   """
@@ -396,7 +398,8 @@ defmodule AWS.ECR do
         "ecrRepositoryPrefix" => String.t() | atom(),
         "registryId" => String.t() | atom(),
         "upstreamRegistryUrl" => String.t() | atom(),
-        "upstreamRepositoryPrefix" => String.t() | atom()
+        "upstreamRepositoryPrefix" => String.t() | atom(),
+        "upstreamRoleArn" => String.t() | atom()
       }
       
   """
@@ -1797,7 +1800,8 @@ defmodule AWS.ECR do
         "updatedAt" => non_neg_integer(),
         "upstreamRegistry" => list(any()),
         "upstreamRegistryUrl" => String.t() | atom(),
-        "upstreamRepositoryPrefix" => String.t() | atom()
+        "upstreamRepositoryPrefix" => String.t() | atom(),
+        "upstreamRoleArn" => String.t() | atom()
       }
       
   """
@@ -2863,6 +2867,7 @@ defmodule AWS.ECR do
         optional("credentialArn") => String.t() | atom(),
         optional("customRoleArn") => String.t() | atom(),
         optional("registryId") => String.t() | atom(),
+        optional("upstreamRoleArn") => String.t() | atom(),
         required("ecrRepositoryPrefix") => String.t() | atom()
       }
       
@@ -2879,7 +2884,8 @@ defmodule AWS.ECR do
         "ecrRepositoryPrefix" => String.t() | atom(),
         "registryId" => String.t() | atom(),
         "updatedAt" => non_neg_integer(),
-        "upstreamRepositoryPrefix" => String.t() | atom()
+        "upstreamRepositoryPrefix" => String.t() | atom(),
+        "upstreamRoleArn" => String.t() | atom()
       }
       
   """
@@ -2982,7 +2988,8 @@ defmodule AWS.ECR do
         "isValid" => boolean(),
         "registryId" => String.t() | atom(),
         "upstreamRegistryUrl" => String.t() | atom(),
-        "upstreamRepositoryPrefix" => String.t() | atom()
+        "upstreamRepositoryPrefix" => String.t() | atom(),
+        "upstreamRoleArn" => String.t() | atom()
       }
       
   """

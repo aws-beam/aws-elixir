@@ -174,6 +174,15 @@ defmodule AWS.S3Tables do
 
   ## Example:
 
+      delete_storage_lens_configuration_request() :: %{}
+
+  """
+  @type delete_storage_lens_configuration_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
       delete_table_bucket_encryption_request() :: %{}
 
   """
@@ -316,6 +325,32 @@ defmodule AWS.S3Tables do
 
   ## Example:
 
+      get_channel_request() :: %{
+        optional("channelId") => String.t() | atom(),
+        required("tableARN") => String.t() | atom()
+      }
+
+  """
+  @type get_channel_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_channel_response() :: %{
+        "approximateNumberOfBufferedRows" => [float()],
+        "errorCode" => list(any()),
+        "errorMessage" => [String.t() | atom()],
+        "state" => list(any())
+      }
+
+  """
+  @type get_channel_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_namespace_request() :: %{}
 
   """
@@ -336,6 +371,26 @@ defmodule AWS.S3Tables do
 
   """
   @type get_namespace_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_storage_lens_configuration_request() :: %{}
+
+  """
+  @type get_storage_lens_configuration_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_storage_lens_configuration_response() :: %{
+        "storageLensConfiguration" => storage_lens_configuration()
+      }
+
+  """
+  @type get_storage_lens_configuration_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -999,6 +1054,29 @@ defmodule AWS.S3Tables do
 
   ## Example:
 
+      list_storage_lens_configurations_request() :: %{
+        optional("nextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_storage_lens_configurations_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_storage_lens_configurations_response() :: %{
+        "nextToken" => String.t() | atom(),
+        "storageLensConfigurations" => list(storage_lens_configuration_summary())
+      }
+
+  """
+  @type list_storage_lens_configurations_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       list_table_buckets_request() :: %{
         optional("continuationToken") => String.t() | atom(),
         optional("maxBuckets") => integer(),
@@ -1333,6 +1411,55 @@ defmodule AWS.S3Tables do
 
   ## Example:
 
+      put_rows_request() :: %{
+        optional("channelId") => String.t() | atom(),
+        optional("checksumAlgorithm") => list(any()),
+        required("payload") => [binary()],
+        required("payloadFormat") => list(any()),
+        required("tableARN") => String.t() | atom()
+      }
+
+  """
+  @type put_rows_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_rows_response() :: %{
+        "acceptedRows" => [float()]
+      }
+
+  """
+  @type put_rows_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_storage_lens_configuration_request() :: %{
+        optional("tags") => map(),
+        required("storageLensConfiguration") => storage_lens_configuration()
+      }
+
+  """
+  @type put_storage_lens_configuration_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_storage_lens_configuration_response() :: %{
+        "arn" => String.t() | atom()
+      }
+
+  """
+  @type put_storage_lens_configuration_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       put_table_bucket_encryption_request() :: %{
         required("encryptionConfiguration") => encryption_configuration()
       }
@@ -1545,6 +1672,22 @@ defmodule AWS.S3Tables do
 
   ## Example:
 
+      s3_bucket_destination() :: %{
+        "accountId" => String.t() | atom(),
+        "arn" => String.t() | atom(),
+        "encryption" => encryption_configuration(),
+        "format" => list(any()),
+        "outputSchemaVersion" => list(any()),
+        "prefix" => [String.t() | atom()]
+      }
+
+  """
+  @type s3_bucket_destination() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       schema_field() :: %{
         "id" => [integer()],
         "name" => [String.t() | atom()],
@@ -1569,6 +1712,17 @@ defmodule AWS.S3Tables do
 
   """
   @type schema_v2_field() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      service_unavailable_exception() :: %{
+        "message" => String.t() | atom()
+      }
+
+  """
+  @type service_unavailable_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1609,6 +1763,97 @@ defmodule AWS.S3Tables do
 
   """
   @type storage_class_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      storage_lens_aws_org() :: %{
+        "arn" => String.t() | atom()
+      }
+
+  """
+  @type storage_lens_aws_org() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      storage_lens_configuration() :: %{
+        "advancedMetricsCategories" => list(list(any())()),
+        "awsOrg" => storage_lens_aws_org(),
+        "dataExport" => storage_lens_data_export(),
+        "exclude" => storage_lens_scope(),
+        "id" => String.t() | atom(),
+        "include" => storage_lens_scope(),
+        "isEnabled" => [boolean()],
+        "storageLensArn" => String.t() | atom()
+      }
+
+  """
+  @type storage_lens_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      storage_lens_configuration_item() :: %{
+        "isEnabled" => [boolean()]
+      }
+
+  """
+  @type storage_lens_configuration_item() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      storage_lens_configuration_summary() :: %{
+        "homeRegion" => String.t() | atom(),
+        "id" => String.t() | atom(),
+        "isEnabled" => [boolean()],
+        "storageLensArn" => String.t() | atom()
+      }
+
+  """
+  @type storage_lens_configuration_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      storage_lens_data_export() :: %{
+        "cloudWatchMetrics" => storage_lens_configuration_item(),
+        "s3BucketDestination" => s3_bucket_destination(),
+        "storageLensTableDestination" => storage_lens_table_destination()
+      }
+
+  """
+  @type storage_lens_data_export() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      storage_lens_scope() :: %{
+        "regions" => list(String.t() | atom()),
+        "tableBuckets" => list(String.t() | atom())
+      }
+
+  """
+  @type storage_lens_scope() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      storage_lens_table_destination() :: %{
+        "encryption" => encryption_configuration(),
+        "isEnabled" => [boolean()]
+      }
+
+  """
+  @type storage_lens_table_destination() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1958,6 +2203,14 @@ defmodule AWS.S3Tables do
           | conflict_exception()
           | bad_request_exception()
 
+  @type delete_storage_lens_configuration_errors() ::
+          too_many_requests_exception()
+          | not_found_exception()
+          | internal_server_error_exception()
+          | forbidden_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
   @type delete_table_errors() ::
           too_many_requests_exception()
           | not_found_exception()
@@ -2033,12 +2286,28 @@ defmodule AWS.S3Tables do
           | bad_request_exception()
           | access_denied_exception()
 
+  @type get_channel_errors() ::
+          too_many_requests_exception()
+          | not_found_exception()
+          | internal_server_error_exception()
+          | forbidden_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
   @type get_namespace_errors() ::
           too_many_requests_exception()
           | not_found_exception()
           | internal_server_error_exception()
           | forbidden_exception()
           | conflict_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
+  @type get_storage_lens_configuration_errors() ::
+          too_many_requests_exception()
+          | not_found_exception()
+          | internal_server_error_exception()
+          | forbidden_exception()
           | bad_request_exception()
           | access_denied_exception()
 
@@ -2215,6 +2484,14 @@ defmodule AWS.S3Tables do
           | bad_request_exception()
           | access_denied_exception()
 
+  @type list_storage_lens_configurations_errors() ::
+          too_many_requests_exception()
+          | not_found_exception()
+          | internal_server_error_exception()
+          | forbidden_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
   @type list_table_buckets_errors() ::
           too_many_requests_exception()
           | not_found_exception()
@@ -2247,6 +2524,22 @@ defmodule AWS.S3Tables do
           | forbidden_exception()
           | conflict_exception()
           | bad_request_exception()
+
+  @type put_rows_errors() ::
+          too_many_requests_exception()
+          | service_unavailable_exception()
+          | not_found_exception()
+          | internal_server_error_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
+  @type put_storage_lens_configuration_errors() ::
+          too_many_requests_exception()
+          | internal_server_error_exception()
+          | forbidden_exception()
+          | conflict_exception()
+          | bad_request_exception()
+          | access_denied_exception()
 
   @type put_table_bucket_encryption_errors() ::
           too_many_requests_exception()
@@ -2659,6 +2952,54 @@ defmodule AWS.S3Tables do
       input,
       options,
       204
+    )
+  end
+
+  @doc """
+  Deletes an Amazon S3 Storage Lens for Tables configuration.
+
+  Send the request to the configuration's home Region. For more information, see
+  [Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for
+  Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html)
+  in the *Amazon Simple Storage Service User Guide*.
+
+  ## Definitions
+
+  ### Permissions
+
+  You must have the `s3tables:DeleteStorageLensConfiguration` permission to use
+  this operation. For more information, see [Setting Amazon S3 Storage Lens for Tables
+  permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
+  in the *Amazon Simple Storage Service User Guide*.
+  """
+  @spec delete_storage_lens_configuration(
+          map(),
+          String.t() | atom(),
+          delete_storage_lens_configuration_request(),
+          list()
+        ) ::
+          {:ok, nil, any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_storage_lens_configuration_errors()}
+  def delete_storage_lens_configuration(%Client{} = client, storage_lens_id, input, options \\ []) do
+    url_path = "/storagelens/#{AWS.Util.encode_uri(storage_lens_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
     )
   end
 
@@ -3090,6 +3431,58 @@ defmodule AWS.S3Tables do
   end
 
   @doc """
+  Gets the current state of a table's channel in Amazon S3 Tables.
+
+  The operation returns the following information about the channel:
+
+    * The state of the channel
+
+    * The approximate number of rows that the channel has buffered and
+  not yet committed to the table
+
+    * An error code and a message that describe the error, if an error
+  blocks commits
+
+  The default channel is created the first time that `PutRows` writes to the
+  table. Until then, `GetChannel` fails with a `NotFoundException` error.
+
+  ## Definitions
+
+  ### Permissions
+
+  To use this operation, you must have the `s3tables:GetChannel` permission on the
+  table.
+  """
+  @spec get_channel(map(), String.t() | atom() | nil, String.t() | atom(), list()) ::
+          {:ok, get_channel_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_channel_errors()}
+  def get_channel(%Client{} = client, channel_id \\ nil, table_arn, options \\ []) do
+    url_path = "/tables/channel"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(channel_id) do
+        [{"channelId", channel_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(table_arn) do
+        [{"tableArn", table_arn} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Gets details about a namespace.
 
   For more information, see [Table namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace.html)
@@ -3110,6 +3503,39 @@ defmodule AWS.S3Tables do
     url_path =
       "/namespaces/#{AWS.Util.encode_uri(table_bucket_arn)}/#{AWS.Util.encode_uri(namespace)}"
 
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Gets an Amazon S3 Storage Lens for Tables configuration.
+
+  Send the request to the configuration's home Region. For more information, see
+  [Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for
+  Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html)
+  in the *Amazon Simple Storage Service User Guide*. For a complete list of S3
+  Storage Lens for Tables metrics, see [Amazon S3 Storage Lens for Tables metrics glossary](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html)
+  in the *Amazon Simple Storage Service User Guide*.
+
+  ## Definitions
+
+  ### Permissions
+
+  You must have the `s3tables:GetStorageLensConfiguration` permission to use this
+  operation. For more information, see [Setting Amazon S3 Storage Lens for Tables permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
+  in the *Amazon Simple Storage Service User Guide*.
+  """
+  @spec get_storage_lens_configuration(map(), String.t() | atom(), list()) ::
+          {:ok, get_storage_lens_configuration_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_storage_lens_configuration_errors()}
+  def get_storage_lens_configuration(%Client{} = client, storage_lens_id, options \\ []) do
+    url_path = "/storagelens/#{AWS.Util.encode_uri(storage_lens_id)}"
     headers = []
     query_params = []
 
@@ -3901,6 +4327,49 @@ defmodule AWS.S3Tables do
   end
 
   @doc """
+  Lists the Amazon S3 Storage Lens for Tables configurations in your account whose
+  home Region is the Region that you send the request to.
+
+  For more information, see [Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for
+  Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html)
+  in the *Amazon Simple Storage Service User Guide*.
+
+  Results are paginated. To get the next page of results, pass the `nextToken`
+  from a response in your next request. Continue until a response has no
+  `nextToken`.
+
+  ## Definitions
+
+  ### Permissions
+
+  You must have the `s3tables:ListStorageLensConfigurations` permission to use
+  this operation. For more information, see [Setting Amazon S3 Storage Lens for Tables
+  permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
+  in the *Amazon Simple Storage Service User Guide*.
+  """
+  @spec list_storage_lens_configurations(map(), String.t() | atom() | nil, list()) ::
+          {:ok, list_storage_lens_configurations_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_storage_lens_configurations_errors()}
+  def list_storage_lens_configurations(%Client{} = client, next_token \\ nil, options \\ []) do
+    url_path = "/storagelens"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Lists table buckets for your account.
 
   For more information, see [S3 Table buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets.html)
@@ -4166,8 +4635,8 @@ defmodule AWS.S3Tables do
 
   ### Permissions
 
-  For tables and table buckets, you must have the `s3tables:ListTagsForResource`
-  permission to use this operation.
+  For tables, table buckets, and S3 Storage Lens for Tables configurations, you
+  must have the `s3tables:ListTagsForResource` permission to use this operation.
   """
   @spec list_tags_for_resource(map(), String.t() | atom(), list()) ::
           {:ok, list_tags_for_resource_response(), any()}
@@ -4182,6 +4651,164 @@ defmodule AWS.S3Tables do
     meta = metadata()
 
     Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  The `PutRows` operation writes rows to a channel of a table in Amazon S3 Tables,
+  so that you can stream data into the table.
+
+  The following limits apply to each request:
+
+    * The maximum payload size is 50 MiB (52,428,800 bytes). If the
+  payload is larger, the request fails with a `BadRequestException` error.
+
+    * The maximum number of rows in a payload is 500,000. If the payload
+  contains more rows, the request fails with a `BadRequestException` error.
+
+    * Only the `default` channel is supported. If you specify any other
+  `channelId`, the request fails with a `BadRequestException` error.
+
+  You can gzip-compress the request body and set `Content-Encoding: gzip`. The 50
+  MiB limit applies to the request body and, if the body is compressed, also to
+  the decompressed body. The data decoded from the payload is also limited to 50
+  MiB.
+
+  To send Avro, set `payloadFormat` to `AVRO`. The payload of each request must be
+  a single Apache Avro Object Container File (OCF) with at least one row. To write
+  more files, send a separate request for each one. Each field of the writer
+  schema must match a column of the table. The row limit counts the rows in the
+  file.
+
+  ## Definitions
+
+  ### Permissions
+
+  To use this operation, you must have all of the following permissions on the
+  table. Amazon S3 Tables doesn't have a separate `s3tables:PutRows` permission.
+
+     `s3tables:GetTableData`
+
+     `s3tables:PutTableData`
+
+     `s3tables:GetTableMetadataLocation`
+
+     `s3tables:UpdateTableMetadataLocation`
+  """
+  @spec put_rows(map(), put_rows_request(), list()) ::
+          {:ok, put_rows_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_rows_errors()}
+  def put_rows(%Client{} = client, input, options \\ []) do
+    url_path = "/tables/rows"
+
+    {headers, input} =
+      [
+        {"checksumAlgorithm", "x-amz-sdk-checksum-algorithm"},
+        {"payloadFormat", "x-amz-payload-format"}
+      ]
+      |> Request.build_params(input)
+
+    custom_headers = []
+
+    {query_params, input} =
+      [
+        {"channelId", "channelId"},
+        {"tableARN", "tableArn"}
+      ]
+      |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates a new Amazon S3 Storage Lens for Tables configuration, or replaces an
+  existing configuration that has the same ID.
+
+  A configuration reports daily metrics about how the data in your table buckets
+  is stored, accessed, and maintained. For more information, see [Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage
+  Lens for
+  Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html)
+  in the *Amazon Simple Storage Service User Guide*. For a complete list of S3
+  Storage Lens for Tables metrics, see [Amazon S3 Storage Lens for Tables metrics glossary](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html)
+  in the *Amazon Simple Storage Service User Guide*.
+
+  The Amazon Web Services Region that you send the request to becomes the
+  configuration's home Region, and you can't change it later. You can create a
+  configuration only in a supported home Region.
+
+  ## Definitions
+
+  ### Permissions
+
+  To use this operation, you must have the following permissions:
+
+     `s3tables:PutStorageLensConfiguration`
+
+     `s3tables:TagResource` – Required if you specify `tags`.
+
+     `s3tables:UntagResource` – Required if the request removes tags
+  from an existing configuration.
+
+     `s3tables:CreateTableBucket` and `s3tables:PutTableBucketPolicy` –
+  Required if you enable `storageLensTableDestination`. S3 Storage Lens uses them
+  to create the Amazon Web Services managed table bucket `aws-s3` in your account.
+
+     `organizations:DescribeOrganization` and
+  `organizations:ListAWSServiceAccessForOrganization` – Required if you specify
+  `awsOrg`.
+
+     `organizations:ListDelegatedAdministrators` – Required if you
+  specify `awsOrg` in a delegated administrator account.
+
+     `iam:CreateServiceLinkedRole` – Required if you specify `awsOrg`
+  and the service-linked role `AWSServiceRoleForS3StorageLens` doesn't exist in
+  your account.
+
+  For more information, see [Setting Amazon S3 Storage Lens for Tables permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html)
+  in the *Amazon Simple Storage Service User Guide*.
+  """
+  @spec put_storage_lens_configuration(
+          map(),
+          String.t() | atom(),
+          put_storage_lens_configuration_request(),
+          list()
+        ) ::
+          {:ok, put_storage_lens_configuration_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_storage_lens_configuration_errors()}
+  def put_storage_lens_configuration(%Client{} = client, storage_lens_id, input, options \\ []) do
+    url_path = "/storagelens/#{AWS.Util.encode_uri(storage_lens_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :put,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4819,9 +5446,13 @@ defmodule AWS.S3Tables do
   The migration runs asynchronously: this operation returns the migration ID and
   its initial state, and you track progress with `GetTableMigration`.
 
-  The namespace must already exist, and a table with the specified name must not.
+  The namespace must already exist. If a table with the specified name already
+  exists, the request fails with a `ConflictException`. The request has no client
+  token. If a request times out, call `ListTableMigrations` to check whether the
+  migration started before you retry.
+
   The migration creates the table during planning and commits data to it as it
-  runs. Until you call `CompleteTableMigration`, you can read the table but you
+  runs. Until you call `CompleteTableMigration`, you can read the table, but you
   can't write to it. If the migration fails or is cancelled, the table and the
   data already committed to it remain.
 
@@ -4830,10 +5461,9 @@ defmodule AWS.S3Tables do
   `migrationOutput`. If you set `reviewMigrationPlan` to `true`, the migration
   waits in the `pendingReview` state so that you can review the reports, and
   continues only when you call `UpdateTableMigration` with `requestedState` set to
-  `queued`. If you don't continue or cancel the migration within 30 days, the
-  migration fails. Otherwise it continues to migrate the data, and writes the
-  object migration report when the migration ends. If planning fails, the
-  migration writes no object migration report.
+  `queued`. Otherwise, it continues to migrate the data, and writes the object
+  migration report when the migration ends. If planning fails, the migration
+  writes no object migration report.
 
   ## Definitions
 
@@ -4844,7 +5474,8 @@ defmodule AWS.S3Tables do
 
      You must have the `iam:PassRole` permission on the role that you
   specify in `roleARN`, with a condition that allows passing it to
-  `migration.s3tables.amazonaws.com`. The associated resource is the table bucket.
+  `migration.s3tables.amazonaws.com`. Set the `iam:AssociatedResourceArn`
+  condition key to the table bucket ARN.
 
      If `destinationTable` specifies SSE-KMS encryption, you must have
   the `kms:DescribeKey` and `kms:GenerateDataKey` permissions on the KMS key. You
@@ -4884,14 +5515,18 @@ defmodule AWS.S3Tables do
   The sync runs asynchronously: this operation returns the migration ID of the
   sync and its initial state, and you track progress with `GetTableMigration`.
 
-  A sync uses the source, destination and data migration settings of the table's
+  A sync uses the source, destination, and data migration settings of the table's
   migration, and plans the work and writes its reports in the same way as
-  `StartTableMigration`. You can sync after a start or sync that succeeded, failed
-  or was cancelled, if an earlier start or sync of the table has a valid plan
-  (`hasValidPlan`). You can't sync a table while a start or sync is in progress
-  for it, and you can sync a table until you call `CompleteTableMigration` for it.
-  If a source object that an earlier migration migrated has since been
-  overwritten, the sync fails.
+  `StartTableMigration`. You can sync after a start or sync that succeeded,
+  failed, or was cancelled, if an earlier start or sync of the table has a valid
+  plan (`hasValidPlan`). You can't sync a table while a start or sync is in
+  progress for it, and you can sync a table until you call
+  `CompleteTableMigration` for it.
+
+  If you overwrite a source object after an earlier migration migrated it, the
+  sync fails. If no earlier start or sync of the table has a valid plan, you can't
+  sync the table. To migrate it again, delete the destination table and start a
+  new migration.
 
   ## Definitions
 
@@ -4902,7 +5537,8 @@ defmodule AWS.S3Tables do
 
      You must have the `iam:PassRole` permission on the role that you
   specify in `roleARN`, with a condition that allows passing it to
-  `migration.s3tables.amazonaws.com`. The associated resource is the table.
+  `migration.s3tables.amazonaws.com`. Set the `iam:AssociatedResourceArn`
+  condition key to the table ARN.
   """
   @spec sync_table_migration(map(), sync_table_migration_request(), list()) ::
           {:ok, sync_table_migration_response(), any()}
@@ -4945,8 +5581,8 @@ defmodule AWS.S3Tables do
 
   ### Permissions
 
-  For tables and table buckets, you must have the `s3tables:TagResource`
-  permission to use this operation.
+  For tables, table buckets, and S3 Storage Lens for Tables configurations, you
+  must have the `s3tables:TagResource` permission to use this operation.
   """
   @spec tag_resource(map(), String.t() | atom(), tag_resource_request(), list()) ::
           {:ok, tag_resource_response(), any()}
@@ -4986,8 +5622,8 @@ defmodule AWS.S3Tables do
 
   ### Permissions
 
-  For tables and table buckets, you must have the `s3tables:UntagResource`
-  permission to use this operation.
+  For tables, table buckets, and S3 Storage Lens for Tables configurations, you
+  must have the `s3tables:UntagResource` permission to use this operation.
   """
   @spec untag_resource(map(), String.t() | atom(), untag_resource_request(), list()) ::
           {:ok, untag_resource_response(), any()}
@@ -5084,12 +5720,17 @@ defmodule AWS.S3Tables do
   destination table.
 
   Set `requestedState` to `queued` to continue a migration in the `pendingReview`
-  state; the migration moves to `queued` or `migrating`. Set it to `cancelled` to
-  cancel a migration in the `new`, `planning`, `pendingReview`, `queued` or
-  `migrating` state; the migration moves to `cancelling`, finishes the work in
-  progress, and then ends in the `cancelled` state, or in the `failed` state if
-  any objects failed to migrate. Data that the migration already committed stays
-  in the destination table.
+  state. The migration then moves to `queued` or `migrating`. Set it to
+  `cancelled` to cancel a migration that's `new`, `planning`, `pendingReview`,
+  `queued`, or `migrating`. A migration in the `new` state moves directly to
+  `cancelled`. From the other states, the migration moves to `cancelling` and
+  finishes the work in progress. It then ends in the `cancelled` state, or in the
+  `failed` state if any objects failed to migrate. Data that the migration already
+  committed stays in the destination table.
+
+  If you request `queued` for a migration that's already `queued` or `migrating`,
+  the request fails with a `ConflictException`. From any other state except
+  `pendingReview`, it fails with a `BadRequestException`.
 
   ## Definitions
 

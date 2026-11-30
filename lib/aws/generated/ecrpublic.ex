@@ -27,6 +27,70 @@ defmodule AWS.ECRPUBLIC do
 
   ## Example:
       
+      associate_repositories_request() :: %{
+        optional("registryId") => String.t() | atom(),
+        required("associatedRepositoryName") => String.t() | atom(),
+        required("associatedRepositoryType") => list(any()),
+        required("repositoryName") => String.t() | atom(),
+        required("repositoryType") => list(any())
+      }
+      
+  """
+  @type associate_repositories_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_repositories_response() :: %{
+        "associatedRepositoryName" => String.t() | atom(),
+        "associatedRepositoryType" => list(any()),
+        "registryId" => String.t() | atom(),
+        "repositoryName" => String.t() | atom(),
+        "repositoryType" => list(any())
+      }
+      
+  """
+  @type associate_repositories_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associated_repository() :: %{
+        "repositoryName" => String.t() | atom(),
+        "repositoryType" => list(any())
+      }
+      
+  """
+  @type associated_repository() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      association_already_exists_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type association_already_exists_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      association_not_found_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type association_not_found_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       authorization_data() :: %{
         "authorizationToken" => String.t() | atom(),
         "expiresAt" => non_neg_integer()
@@ -41,6 +105,7 @@ defmodule AWS.ECRPUBLIC do
       
       batch_check_layer_availability_request() :: %{
         optional("registryId") => String.t() | atom(),
+        optional("repositoryType") => list(any()),
         required("layerDigests") => list(String.t() | atom()),
         required("repositoryName") => String.t() | atom()
       }
@@ -66,6 +131,7 @@ defmodule AWS.ECRPUBLIC do
       
       batch_delete_image_request() :: %{
         optional("registryId") => String.t() | atom(),
+        optional("repositoryType") => list(any()),
         required("imageIds") => list(image_identifier()),
         required("repositoryName") => String.t() | atom()
       }
@@ -91,6 +157,7 @@ defmodule AWS.ECRPUBLIC do
       
       complete_layer_upload_request() :: %{
         optional("registryId") => String.t() | atom(),
+        optional("repositoryType") => list(any()),
         required("layerDigests") => list(String.t() | atom()),
         required("repositoryName") => String.t() | atom(),
         required("uploadId") => String.t() | atom()
@@ -107,11 +174,67 @@ defmodule AWS.ECRPUBLIC do
         "layerDigest" => String.t() | atom(),
         "registryId" => String.t() | atom(),
         "repositoryName" => String.t() | atom(),
+        "repositoryType" => list(any()),
         "uploadId" => String.t() | atom()
       }
       
   """
   @type complete_layer_upload_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      conflict_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type conflict_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      container_image_details() :: %{
+        "architecture" => String.t() | atom(),
+        "author" => String.t() | atom(),
+        "imageHash" => String.t() | atom(),
+        "imageTags" => list(String.t() | atom()),
+        "platform" => String.t() | atom(),
+        "pushedAt" => non_neg_integer(),
+        "registry" => String.t() | atom(),
+        "repositoryName" => String.t() | atom()
+      }
+      
+  """
+  @type container_image_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_premium_repository_request() :: %{
+        optional("catalogData") => repository_catalog_data_input(),
+        optional("tags") => list(tag()),
+        required("marketplaceProducts") => list(String.t() | atom()),
+        required("repositoryName") => String.t() | atom()
+      }
+      
+  """
+  @type create_premium_repository_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_premium_repository_response() :: %{
+        "catalogData" => repository_catalog_data(),
+        "premiumRepository" => premium_repository()
+      }
+      
+  """
+  @type create_premium_repository_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -137,6 +260,95 @@ defmodule AWS.ECRPUBLIC do
       
   """
   @type create_repository_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      cvss_score() :: %{
+        "baseScore" => float(),
+        "scoringVector" => String.t() | atom(),
+        "source" => String.t() | atom(),
+        "version" => String.t() | atom()
+      }
+      
+  """
+  @type cvss_score() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      cvss_score_adjustment() :: %{
+        "metric" => String.t() | atom(),
+        "reason" => String.t() | atom()
+      }
+      
+  """
+  @type cvss_score_adjustment() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      cvss_score_details() :: %{
+        "adjustments" => list(cvss_score_adjustment()),
+        "score" => float(),
+        "scoreSource" => String.t() | atom(),
+        "scoringVector" => String.t() | atom(),
+        "version" => String.t() | atom()
+      }
+      
+  """
+  @type cvss_score_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_premium_repository_policy_request() :: %{
+        optional("registryId") => String.t() | atom(),
+        required("repositoryName") => String.t() | atom()
+      }
+      
+  """
+  @type delete_premium_repository_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_premium_repository_policy_response() :: %{
+        "policyText" => String.t() | atom(),
+        "registryId" => String.t() | atom(),
+        "repositoryName" => String.t() | atom()
+      }
+      
+  """
+  @type delete_premium_repository_policy_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_premium_repository_request() :: %{
+        optional("registryId") => String.t() | atom(),
+        required("repositoryName") => String.t() | atom()
+      }
+      
+  """
+  @type delete_premium_repository_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_premium_repository_response() :: %{
+        "premiumRepository" => premium_repository()
+      }
+      
+  """
+  @type delete_premium_repository_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -191,10 +403,135 @@ defmodule AWS.ECRPUBLIC do
 
   ## Example:
       
+      deletion_not_allowed_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type deletion_not_allowed_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_entitled_image_tags_request() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        required("registryAlias") => String.t() | atom(),
+        required("repositoryName") => String.t() | atom()
+      }
+      
+  """
+  @type describe_entitled_image_tags_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_entitled_image_tags_response() :: %{
+        "imageTagDetails" => list(entitled_image_tag_detail()),
+        "nextToken" => String.t() | atom(),
+        "registryAlias" => String.t() | atom(),
+        "repositoryName" => String.t() | atom()
+      }
+      
+  """
+  @type describe_entitled_image_tags_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_entitled_images_request() :: %{
+        optional("imageIds") => list(image_identifier()),
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        required("registryAlias") => String.t() | atom(),
+        required("repositoryName") => String.t() | atom()
+      }
+      
+  """
+  @type describe_entitled_images_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_entitled_images_response() :: %{
+        "imageDetails" => list(entitled_image_detail()),
+        "nextToken" => String.t() | atom(),
+        "registryAlias" => String.t() | atom(),
+        "repositoryName" => String.t() | atom()
+      }
+      
+  """
+  @type describe_entitled_images_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_entitled_repositories_request() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom()
+      }
+      
+  """
+  @type describe_entitled_repositories_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_entitled_repositories_response() :: %{
+        "nextToken" => String.t() | atom(),
+        "repositories" => list(entitled_repository())
+      }
+      
+  """
+  @type describe_entitled_repositories_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_image_scan_findings_request() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        optional("registryId") => String.t() | atom(),
+        optional("repositoryType") => list(any()),
+        required("imageId") => image_identifier(),
+        required("repositoryName") => String.t() | atom()
+      }
+      
+  """
+  @type describe_image_scan_findings_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_image_scan_findings_response() :: %{
+        "imageId" => image_identifier(),
+        "imageScanFindings" => image_scan_findings(),
+        "imageScanStatus" => image_scan_status(),
+        "nextToken" => String.t() | atom(),
+        "registryId" => String.t() | atom(),
+        "repositoryName" => String.t() | atom()
+      }
+      
+  """
+  @type describe_image_scan_findings_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       describe_image_tags_request() :: %{
         optional("maxResults") => integer(),
         optional("nextToken") => String.t() | atom(),
         optional("registryId") => String.t() | atom(),
+        optional("repositoryType") => list(any()),
         required("repositoryName") => String.t() | atom()
       }
       
@@ -222,6 +559,7 @@ defmodule AWS.ECRPUBLIC do
         optional("maxResults") => integer(),
         optional("nextToken") => String.t() | atom(),
         optional("registryId") => String.t() | atom(),
+        optional("repositoryType") => list(any()),
         required("repositoryName") => String.t() | atom()
       }
       
@@ -239,6 +577,32 @@ defmodule AWS.ECRPUBLIC do
       
   """
   @type describe_images_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_premium_repositories_request() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        optional("registryId") => String.t() | atom(),
+        optional("repositoryNames") => list(String.t() | atom())
+      }
+      
+  """
+  @type describe_premium_repositories_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_premium_repositories_response() :: %{
+        "nextToken" => String.t() | atom(),
+        "repositories" => list(premium_repository())
+      }
+      
+  """
+  @type describe_premium_repositories_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -294,12 +658,102 @@ defmodule AWS.ECRPUBLIC do
 
   ## Example:
       
+      disassociate_repositories_request() :: %{
+        optional("registryId") => String.t() | atom(),
+        required("associatedRepositoryName") => String.t() | atom(),
+        required("associatedRepositoryType") => list(any()),
+        required("repositoryName") => String.t() | atom(),
+        required("repositoryType") => list(any())
+      }
+      
+  """
+  @type disassociate_repositories_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_repositories_response() :: %{
+        "associatedRepositoryName" => String.t() | atom(),
+        "associatedRepositoryType" => list(any()),
+        "registryId" => String.t() | atom(),
+        "repositoryName" => String.t() | atom(),
+        "repositoryType" => list(any())
+      }
+      
+  """
+  @type disassociate_repositories_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       empty_upload_exception() :: %{
         "message" => String.t() | atom()
       }
       
   """
   @type empty_upload_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      entitled_image_detail() :: %{
+        "artifactMediaType" => String.t() | atom(),
+        "imageDigest" => String.t() | atom(),
+        "imageManifestMediaType" => String.t() | atom(),
+        "imagePushedAt" => non_neg_integer(),
+        "imageSizeInBytes" => float(),
+        "imageStatus" => list(any()),
+        "imageTags" => list(String.t() | atom()),
+        "repositoryName" => String.t() | atom(),
+        "scheduledDeletionAt" => non_neg_integer()
+      }
+      
+  """
+  @type entitled_image_detail() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      entitled_image_tag_detail() :: %{
+        "createdAt" => non_neg_integer(),
+        "imageDetail" => referenced_image_detail(),
+        "imageTag" => String.t() | atom()
+      }
+      
+  """
+  @type entitled_image_tag_detail() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      entitled_repository() :: %{
+        "entitledViaProductId" => String.t() | atom(),
+        "registryAlias" => String.t() | atom(),
+        "registryDisplayName" => String.t() | atom(),
+        "repositoryArn" => String.t() | atom(),
+        "repositoryName" => String.t() | atom(),
+        "repositoryUri" => String.t() | atom(),
+        "state" => list(any())
+      }
+      
+  """
+  @type entitled_repository() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      entitlement_not_found_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type entitlement_not_found_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -320,6 +774,79 @@ defmodule AWS.ECRPUBLIC do
       
   """
   @type get_authorization_token_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_download_url_for_publisher_report_request() :: %{
+        required("reportId") => String.t() | atom()
+      }
+      
+  """
+  @type get_download_url_for_publisher_report_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_download_url_for_publisher_report_response() :: %{
+        "downloadUrl" => String.t() | atom(),
+        "reportId" => String.t() | atom()
+      }
+      
+  """
+  @type get_download_url_for_publisher_report_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_premium_repository_catalog_data_request() :: %{
+        optional("registryId") => String.t() | atom(),
+        required("repositoryName") => String.t() | atom()
+      }
+      
+  """
+  @type get_premium_repository_catalog_data_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_premium_repository_catalog_data_response() :: %{
+        "catalogData" => repository_catalog_data(),
+        "registryId" => String.t() | atom(),
+        "repositoryName" => String.t() | atom()
+      }
+      
+  """
+  @type get_premium_repository_catalog_data_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_premium_repository_policy_request() :: %{
+        optional("registryId") => String.t() | atom(),
+        required("repositoryName") => String.t() | atom()
+      }
+      
+  """
+  @type get_premium_repository_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_premium_repository_policy_response() :: %{
+        "policyText" => String.t() | atom(),
+        "registryId" => String.t() | atom(),
+        "repositoryName" => String.t() | atom()
+      }
+      
+  """
+  @type get_premium_repository_policy_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -398,7 +925,9 @@ defmodule AWS.ECRPUBLIC do
         "imageManifest" => String.t() | atom(),
         "imageManifestMediaType" => String.t() | atom(),
         "registryId" => String.t() | atom(),
-        "repositoryName" => String.t() | atom()
+        "repositoryName" => String.t() | atom(),
+        "repositoryType" => list(any()),
+        "subjectManifestDigest" => String.t() | atom()
       }
       
   """
@@ -425,9 +954,13 @@ defmodule AWS.ECRPUBLIC do
         "imageManifestMediaType" => String.t() | atom(),
         "imagePushedAt" => non_neg_integer(),
         "imageSizeInBytes" => float(),
+        "imageStatus" => list(any()),
         "imageTags" => list(String.t() | atom()),
         "registryId" => String.t() | atom(),
-        "repositoryName" => String.t() | atom()
+        "repositoryName" => String.t() | atom(),
+        "repositoryType" => list(any()),
+        "scheduledDeletionAt" => non_neg_integer(),
+        "subjectManifestDigest" => String.t() | atom()
       }
       
   """
@@ -484,6 +1017,59 @@ defmodule AWS.ECRPUBLIC do
 
   ## Example:
       
+      image_scan_finding() :: %{
+        "awsAccountId" => String.t() | atom(),
+        "description" => String.t() | atom(),
+        "exploitAvailable" => String.t() | atom(),
+        "findingId" => String.t() | atom(),
+        "firstObservedAt" => non_neg_integer(),
+        "fixAvailable" => String.t() | atom(),
+        "lastObservedAt" => non_neg_integer(),
+        "packageVulnerabilityDetails" => package_vulnerability_details(),
+        "remediation" => remediation(),
+        "resources" => list(resource()),
+        "score" => float(),
+        "scoreDetails" => score_details(),
+        "severity" => String.t() | atom(),
+        "status" => String.t() | atom(),
+        "title" => String.t() | atom(),
+        "type" => String.t() | atom(),
+        "updatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type image_scan_finding() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      image_scan_findings() :: %{
+        "findingSeverityCounts" => map(),
+        "findings" => list(image_scan_finding()),
+        "imageScanCompletedAt" => non_neg_integer(),
+        "vulnerabilitySourceUpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type image_scan_findings() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      image_scan_status() :: %{
+        "description" => String.t() | atom(),
+        "status" => list(any())
+      }
+      
+  """
+  @type image_scan_status() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       image_tag_already_exists_exception() :: %{
         "message" => String.t() | atom()
       }
@@ -510,6 +1096,7 @@ defmodule AWS.ECRPUBLIC do
       
       initiate_layer_upload_request() :: %{
         optional("registryId") => String.t() | atom(),
+        optional("repositoryType") => list(any()),
         required("repositoryName") => String.t() | atom()
       }
       
@@ -651,6 +1238,32 @@ defmodule AWS.ECRPUBLIC do
 
   ## Example:
       
+      list_publisher_reports_request() :: %{
+        optional("granularity") => list(any()),
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        optional("reportType") => list(any())
+      }
+      
+  """
+  @type list_publisher_reports_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_publisher_reports_response() :: %{
+        "nextToken" => String.t() | atom(),
+        "reports" => list(publisher_report())
+      }
+      
+  """
+  @type list_publisher_reports_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       list_tags_for_resource_request() :: %{
         required("resourceArn") => String.t() | atom()
       }
@@ -673,11 +1286,89 @@ defmodule AWS.ECRPUBLIC do
 
   ## Example:
       
+      package_vulnerability_details() :: %{
+        "cvss" => list(cvss_score()),
+        "referenceUrls" => list(String.t() | atom()),
+        "relatedVulnerabilities" => list(String.t() | atom()),
+        "source" => String.t() | atom(),
+        "sourceUrl" => String.t() | atom(),
+        "vendorCreatedAt" => non_neg_integer(),
+        "vendorSeverity" => String.t() | atom(),
+        "vendorUpdatedAt" => non_neg_integer(),
+        "vulnerabilityId" => String.t() | atom(),
+        "vulnerablePackages" => list(vulnerable_package())
+      }
+      
+  """
+  @type package_vulnerability_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      premium_repository() :: %{
+        "associatedRepositories" => list(associated_repository()),
+        "createdAt" => non_neg_integer(),
+        "marketplaceProducts" => list(String.t() | atom()),
+        "registryId" => String.t() | atom(),
+        "repositoryArn" => String.t() | atom(),
+        "repositoryName" => String.t() | atom(),
+        "repositoryUri" => String.t() | atom(),
+        "state" => list(any())
+      }
+      
+  """
+  @type premium_repository() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      publisher_report() :: %{
+        "createdAt" => non_neg_integer(),
+        "granularity" => list(any()),
+        "period" => publisher_report_period(),
+        "reportId" => String.t() | atom(),
+        "reportType" => list(any()),
+        "sizeInBytes" => float()
+      }
+      
+  """
+  @type publisher_report() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      publisher_report_not_found_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type publisher_report_not_found_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      publisher_report_period() :: %{
+        "endDate" => String.t() | atom(),
+        "startDate" => String.t() | atom()
+      }
+      
+  """
+  @type publisher_report_period() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       put_image_request() :: %{
         optional("imageDigest") => String.t() | atom(),
         optional("imageManifestMediaType") => String.t() | atom(),
         optional("imageTag") => String.t() | atom(),
         optional("registryId") => String.t() | atom(),
+        optional("repositoryType") => list(any()),
         required("imageManifest") => String.t() | atom(),
         required("repositoryName") => String.t() | atom()
       }
@@ -700,8 +1391,62 @@ defmodule AWS.ECRPUBLIC do
 
   ## Example:
       
+      put_premium_repository_catalog_data_request() :: %{
+        optional("registryId") => String.t() | atom(),
+        required("catalogData") => repository_catalog_data_input(),
+        required("repositoryName") => String.t() | atom()
+      }
+      
+  """
+  @type put_premium_repository_catalog_data_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      put_premium_repository_catalog_data_response() :: %{
+        "catalogData" => repository_catalog_data(),
+        "registryId" => String.t() | atom(),
+        "repositoryName" => String.t() | atom()
+      }
+      
+  """
+  @type put_premium_repository_catalog_data_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      put_premium_repository_products_request() :: %{
+        optional("registryId") => String.t() | atom(),
+        required("marketplaceProducts") => list(String.t() | atom()),
+        required("repositoryName") => String.t() | atom()
+      }
+      
+  """
+  @type put_premium_repository_products_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      put_premium_repository_products_response() :: %{
+        "marketplaceProducts" => list(String.t() | atom()),
+        "registryId" => String.t() | atom(),
+        "repositoryName" => String.t() | atom()
+      }
+      
+  """
+  @type put_premium_repository_products_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       put_registry_catalog_data_request() :: %{
-        optional("displayName") => String.t() | atom()
+        optional("description") => String.t() | atom(),
+        optional("displayName") => String.t() | atom(),
+        optional("logoImageBlob") => binary()
       }
       
   """
@@ -746,12 +1491,26 @@ defmodule AWS.ECRPUBLIC do
 
   ## Example:
       
+      recommendation() :: %{
+        "text" => String.t() | atom(),
+        "url" => String.t() | atom()
+      }
+      
+  """
+  @type recommendation() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       referenced_image_detail() :: %{
         "artifactMediaType" => String.t() | atom(),
         "imageDigest" => String.t() | atom(),
         "imageManifestMediaType" => String.t() | atom(),
         "imagePushedAt" => non_neg_integer(),
-        "imageSizeInBytes" => float()
+        "imageSizeInBytes" => float(),
+        "imageStatus" => list(any()),
+        "scheduledDeletionAt" => non_neg_integer()
       }
       
   """
@@ -774,6 +1533,8 @@ defmodule AWS.ECRPUBLIC do
       
       registry() :: %{
         "aliases" => list(registry_alias()),
+        "premiumRegistryUri" => String.t() | atom(),
+        "premiumStatus" => list(any()),
         "registryArn" => String.t() | atom(),
         "registryId" => String.t() | atom(),
         "registryUri" => String.t() | atom(),
@@ -802,7 +1563,9 @@ defmodule AWS.ECRPUBLIC do
   ## Example:
       
       registry_catalog_data() :: %{
-        "displayName" => String.t() | atom()
+        "description" => String.t() | atom(),
+        "displayName" => String.t() | atom(),
+        "logoUrl" => String.t() | atom()
       }
       
   """
@@ -823,7 +1586,19 @@ defmodule AWS.ECRPUBLIC do
 
   ## Example:
       
+      remediation() :: %{
+        "recommendation" => recommendation()
+      }
+      
+  """
+  @type remediation() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       repository() :: %{
+        "associatedRepositories" => list(associated_repository()),
         "createdAt" => non_neg_integer(),
         "registryId" => String.t() | atom(),
         "repositoryArn" => String.t() | atom(),
@@ -852,6 +1627,9 @@ defmodule AWS.ECRPUBLIC do
       repository_catalog_data() :: %{
         "aboutText" => String.t() | atom(),
         "architectures" => list(String.t() | atom()),
+        "artifactTypes" => list(list(any())()),
+        "badges" => list(list(any())()),
+        "categories" => list(list(any())()),
         "description" => String.t() | atom(),
         "logoUrl" => String.t() | atom(),
         "marketplaceCertified" => boolean(),
@@ -869,6 +1647,7 @@ defmodule AWS.ECRPUBLIC do
       repository_catalog_data_input() :: %{
         "aboutText" => String.t() | atom(),
         "architectures" => list(String.t() | atom()),
+        "categories" => list(list(any())()),
         "description" => String.t() | atom(),
         "logoImageBlob" => binary(),
         "operatingSystems" => list(String.t() | atom()),
@@ -926,12 +1705,115 @@ defmodule AWS.ECRPUBLIC do
 
   ## Example:
       
+      resource() :: %{
+        "details" => resource_details(),
+        "type" => String.t() | atom()
+      }
+      
+  """
+  @type resource() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      resource_details() :: %{
+        "containerImage" => container_image_details()
+      }
+      
+  """
+  @type resource_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      scan_not_found_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type scan_not_found_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      score_details() :: %{
+        "cvss" => cvss_score_details()
+      }
+      
+  """
+  @type score_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       server_exception() :: %{
         "message" => String.t() | atom()
       }
       
   """
   @type server_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      set_image_status_request() :: %{
+        optional("deprecationPeriodDays") => integer(),
+        optional("registryId") => String.t() | atom(),
+        required("imageId") => image_identifier(),
+        required("repositoryName") => String.t() | atom(),
+        required("repositoryType") => list(any()),
+        required("status") => list(any())
+      }
+      
+  """
+  @type set_image_status_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      set_image_status_response() :: %{
+        "imageId" => image_identifier(),
+        "repositoryName" => String.t() | atom(),
+        "repositoryType" => list(any()),
+        "scheduledDeletionAt" => non_neg_integer(),
+        "status" => list(any())
+      }
+      
+  """
+  @type set_image_status_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      set_premium_repository_policy_request() :: %{
+        optional("force") => boolean(),
+        optional("registryId") => String.t() | atom(),
+        required("policyText") => String.t() | atom(),
+        required("repositoryName") => String.t() | atom()
+      }
+      
+  """
+  @type set_premium_repository_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      set_premium_repository_policy_response() :: %{
+        "policyText" => String.t() | atom(),
+        "registryId" => String.t() | atom(),
+        "repositoryName" => String.t() | atom()
+      }
+      
+  """
+  @type set_premium_repository_policy_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -959,6 +1841,34 @@ defmodule AWS.ECRPUBLIC do
       
   """
   @type set_repository_policy_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      set_repository_state_request() :: %{
+        optional("registryId") => String.t() | atom(),
+        required("repositoryName") => String.t() | atom(),
+        required("repositoryType") => list(any()),
+        required("state") => list(any())
+      }
+      
+  """
+  @type set_repository_state_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      set_repository_state_response() :: %{
+        "registryId" => String.t() | atom(),
+        "repositoryName" => String.t() | atom(),
+        "repositoryType" => list(any()),
+        "state" => list(any())
+      }
+      
+  """
+  @type set_repository_state_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1042,6 +1952,7 @@ defmodule AWS.ECRPUBLIC do
       
       upload_layer_part_request() :: %{
         optional("registryId") => String.t() | atom(),
+        optional("repositoryType") => list(any()),
         required("layerPartBlob") => binary(),
         required("partFirstByte") => float(),
         required("partLastByte") => float(),
@@ -1060,6 +1971,7 @@ defmodule AWS.ECRPUBLIC do
         "lastByteReceived" => float(),
         "registryId" => String.t() | atom(),
         "repositoryName" => String.t() | atom(),
+        "repositoryType" => list(any()),
         "uploadId" => String.t() | atom()
       }
       
@@ -1077,6 +1989,44 @@ defmodule AWS.ECRPUBLIC do
   """
   @type upload_not_found_exception() :: %{(String.t() | atom()) => any()}
 
+  @typedoc """
+
+  ## Example:
+      
+      validation_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type validation_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      vulnerable_package() :: %{
+        "arch" => String.t() | atom(),
+        "epoch" => integer(),
+        "filePath" => String.t() | atom(),
+        "fixedInVersion" => String.t() | atom(),
+        "name" => String.t() | atom(),
+        "packageManager" => String.t() | atom(),
+        "release" => String.t() | atom(),
+        "sourceLayerHash" => String.t() | atom(),
+        "version" => String.t() | atom()
+      }
+      
+  """
+  @type vulnerable_package() :: %{(String.t() | atom()) => any()}
+
+  @type associate_repositories_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | repository_not_found_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+          | association_already_exists_exception()
+
   @type batch_check_layer_availability_errors() ::
           unsupported_command_exception()
           | server_exception()
@@ -1089,6 +2039,7 @@ defmodule AWS.ECRPUBLIC do
           | server_exception()
           | repository_not_found_exception()
           | invalid_parameter_exception()
+          | deletion_not_allowed_exception()
 
   @type complete_layer_upload_errors() ::
           upload_not_found_exception()
@@ -1102,6 +2053,16 @@ defmodule AWS.ECRPUBLIC do
           | invalid_layer_exception()
           | empty_upload_exception()
 
+  @type create_premium_repository_errors() ::
+          validation_exception()
+          | unsupported_command_exception()
+          | too_many_tags_exception()
+          | server_exception()
+          | repository_already_exists_exception()
+          | limit_exceeded_exception()
+          | invalid_tag_parameter_exception()
+          | invalid_parameter_exception()
+
   @type create_repository_errors() ::
           unsupported_command_exception()
           | too_many_tags_exception()
@@ -1109,6 +2070,22 @@ defmodule AWS.ECRPUBLIC do
           | repository_already_exists_exception()
           | limit_exceeded_exception()
           | invalid_tag_parameter_exception()
+          | invalid_parameter_exception()
+
+  @type delete_premium_repository_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | repository_not_found_exception()
+          | repository_not_empty_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+
+  @type delete_premium_repository_policy_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | repository_policy_not_found_exception()
+          | repository_not_found_exception()
+          | limit_exceeded_exception()
           | invalid_parameter_exception()
 
   @type delete_repository_errors() ::
@@ -1125,6 +2102,35 @@ defmodule AWS.ECRPUBLIC do
           | repository_not_found_exception()
           | invalid_parameter_exception()
 
+  @type describe_entitled_image_tags_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+          | entitlement_not_found_exception()
+
+  @type describe_entitled_images_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+          | image_not_found_exception()
+          | entitlement_not_found_exception()
+
+  @type describe_entitled_repositories_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+
+  @type describe_image_scan_findings_errors() ::
+          validation_exception()
+          | server_exception()
+          | scan_not_found_exception()
+          | repository_not_found_exception()
+          | invalid_parameter_exception()
+          | image_not_found_exception()
+
   @type describe_image_tags_errors() ::
           unsupported_command_exception()
           | server_exception()
@@ -1138,6 +2144,13 @@ defmodule AWS.ECRPUBLIC do
           | invalid_parameter_exception()
           | image_not_found_exception()
 
+  @type describe_premium_repositories_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | repository_not_found_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+
   @type describe_registries_errors() ::
           unsupported_command_exception() | server_exception() | invalid_parameter_exception()
 
@@ -1147,8 +2160,39 @@ defmodule AWS.ECRPUBLIC do
           | repository_not_found_exception()
           | invalid_parameter_exception()
 
+  @type disassociate_repositories_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | repository_not_found_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+          | association_not_found_exception()
+
   @type get_authorization_token_errors() ::
           unsupported_command_exception() | server_exception() | invalid_parameter_exception()
+
+  @type get_download_url_for_publisher_report_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | publisher_report_not_found_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+
+  @type get_premium_repository_catalog_data_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | repository_not_found_exception()
+          | repository_catalog_data_not_found_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+
+  @type get_premium_repository_policy_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | repository_policy_not_found_exception()
+          | repository_not_found_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
 
   @type get_registry_catalog_data_errors() :: unsupported_command_exception() | server_exception()
 
@@ -1173,6 +2217,12 @@ defmodule AWS.ECRPUBLIC do
           | registry_not_found_exception()
           | invalid_parameter_exception()
 
+  @type list_publisher_reports_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+
   @type list_tags_for_resource_errors() ::
           unsupported_command_exception()
           | server_exception()
@@ -1180,7 +2230,8 @@ defmodule AWS.ECRPUBLIC do
           | invalid_parameter_exception()
 
   @type put_image_errors() ::
-          unsupported_command_exception()
+          validation_exception()
+          | unsupported_command_exception()
           | server_exception()
           | repository_not_found_exception()
           | registry_not_found_exception()
@@ -1191,6 +2242,21 @@ defmodule AWS.ECRPUBLIC do
           | image_tag_already_exists_exception()
           | image_digest_does_not_match_exception()
           | image_already_exists_exception()
+          | conflict_exception()
+
+  @type put_premium_repository_catalog_data_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | repository_not_found_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+
+  @type put_premium_repository_products_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | repository_not_found_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
 
   @type put_registry_catalog_data_errors() ::
           unsupported_command_exception() | server_exception() | invalid_parameter_exception()
@@ -1201,10 +2267,33 @@ defmodule AWS.ECRPUBLIC do
           | repository_not_found_exception()
           | invalid_parameter_exception()
 
+  @type set_image_status_errors() ::
+          validation_exception()
+          | unsupported_command_exception()
+          | server_exception()
+          | repository_not_found_exception()
+          | invalid_parameter_exception()
+          | image_not_found_exception()
+          | conflict_exception()
+
+  @type set_premium_repository_policy_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | repository_not_found_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_exception()
+
   @type set_repository_policy_errors() ::
           unsupported_command_exception()
           | server_exception()
           | repository_not_found_exception()
+          | invalid_parameter_exception()
+
+  @type set_repository_state_errors() ::
+          unsupported_command_exception()
+          | server_exception()
+          | repository_not_found_exception()
+          | limit_exceeded_exception()
           | invalid_parameter_exception()
 
   @type tag_resource_errors() ::
@@ -1247,6 +2336,27 @@ defmodule AWS.ECRPUBLIC do
       signing_name: "ecr-public",
       target_prefix: "SpencerFrontendService"
     }
+  end
+
+  @doc """
+  Associates a repository with another repository of a different type in the same
+  public
+  registry, so that the Amazon ECR Public Gallery shows them side by side.
+
+  One repository must be
+  `FREE` and the other must be `PREMIUM`. Both repositories must
+  already exist, and each repository can have at most one associated repository.
+  """
+  @spec associate_repositories(map(), associate_repositories_request(), list()) ::
+          {:ok, associate_repositories_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, associate_repositories_errors()}
+  def associate_repositories(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AssociateRepositories", input, options)
   end
 
   @doc """
@@ -1332,10 +2442,32 @@ defmodule AWS.ECRPUBLIC do
   end
 
   @doc """
+  Creates a premium repository in a public registry for paid content that's sold
+  through
+  Amazon Web Services Marketplace.
+
+  Your registry must be verified and have an approved custom registry alias;
+  otherwise, the request fails with `ValidationException`. The repository starts
+  in the `DRAFT` state, and you make it available with
+  `SetRepositoryState`.
+  """
+  @spec create_premium_repository(map(), create_premium_repository_request(), list()) ::
+          {:ok, create_premium_repository_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_premium_repository_errors()}
+  def create_premium_repository(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreatePremiumRepository", input, options)
+  end
+
+  @doc """
   Creates a repository in a public registry.
 
-  For more information, see [Amazon ECR repositories](https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html)
-  in the *Amazon Elastic Container Registry User Guide*.
+  For more information, see [Public repositories](https://docs.aws.amazon.com/AmazonECR/latest/public/public-repositories.html)
+  in the *Amazon Elastic Container Registry Public User Guide*.
   """
   @spec create_repository(map(), create_repository_request(), list()) ::
           {:ok, create_repository_response(), any()}
@@ -1347,6 +2479,46 @@ defmodule AWS.ECRPUBLIC do
       metadata()
 
     Request.request_post(client, meta, "CreateRepository", input, options)
+  end
+
+  @doc """
+  Deletes a premium repository in a public registry.
+
+  The repository must be empty before
+  you can delete it. While the repository is in the `DRAFT` state, you can remove
+  images with `BatchDeleteImage`; after it leaves the `DRAFT` state,
+  deprecate images with `SetImageStatus`.
+  """
+  @spec delete_premium_repository(map(), delete_premium_repository_request(), list()) ::
+          {:ok, delete_premium_repository_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_premium_repository_errors()}
+  def delete_premium_repository(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeletePremiumRepository", input, options)
+  end
+
+  @doc """
+  Deletes the repository policy that's associated with the specified premium
+  repository.
+  """
+  @spec delete_premium_repository_policy(
+          map(),
+          delete_premium_repository_policy_request(),
+          list()
+        ) ::
+          {:ok, delete_premium_repository_policy_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_premium_repository_policy_errors()}
+  def delete_premium_repository_policy(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeletePremiumRepositoryPolicy", input, options)
   end
 
   @doc """
@@ -1381,6 +2553,85 @@ defmodule AWS.ECRPUBLIC do
       metadata()
 
     Request.request_post(client, meta, "DeleteRepositoryPolicy", input, options)
+  end
+
+  @doc """
+  Returns the image tag details for a premium repository that you're entitled to
+  through
+  an Amazon Web Services Marketplace purchase.
+  """
+  @spec describe_entitled_image_tags(map(), describe_entitled_image_tags_request(), list()) ::
+          {:ok, describe_entitled_image_tags_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_entitled_image_tags_errors()}
+  def describe_entitled_image_tags(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeEntitledImageTags", input, options)
+  end
+
+  @doc """
+  Returns metadata about the images in a premium repository that you're entitled
+  to
+  through an Amazon Web Services Marketplace purchase.
+  """
+  @spec describe_entitled_images(map(), describe_entitled_images_request(), list()) ::
+          {:ok, describe_entitled_images_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_entitled_images_errors()}
+  def describe_entitled_images(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeEntitledImages", input, options)
+  end
+
+  @doc """
+  Returns the premium repositories that you're entitled to through your active
+  Amazon Web Services Marketplace
+  purchases.
+
+  Amazon ECR looks up your purchases by calling the Amazon Web Services
+  Marketplace `SearchAgreements`
+  operation on your behalf, so you need permission for the
+  `aws-marketplace:SearchAgreements` action in addition to
+  `ecr-public:DescribeEntitledRepositories`.
+  """
+  @spec describe_entitled_repositories(map(), describe_entitled_repositories_request(), list()) ::
+          {:ok, describe_entitled_repositories_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_entitled_repositories_errors()}
+  def describe_entitled_repositories(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeEntitledRepositories", input, options)
+  end
+
+  @doc """
+  Returns the scan status and vulnerability findings for an image in a premium
+  repository.
+
+  Images in premium repositories are scanned automatically when they're pushed,
+  and are
+  rescanned as new vulnerabilities are published. Image scanning isn't currently
+  supported
+  for free repositories.
+  """
+  @spec describe_image_scan_findings(map(), describe_image_scan_findings_request(), list()) ::
+          {:ok, describe_image_scan_findings_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_image_scan_findings_errors()}
+  def describe_image_scan_findings(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeImageScanFindings", input, options)
   end
 
   @doc """
@@ -1422,6 +2673,26 @@ defmodule AWS.ECRPUBLIC do
   end
 
   @doc """
+  Describes the premium repositories in a public registry, including their Amazon
+  Web Services Marketplace products,
+  associated repositories, and state.
+
+  Repositories in the `DRAFT`,
+  `AVAILABLE`, and `HIDDEN` states are returned.
+  """
+  @spec describe_premium_repositories(map(), describe_premium_repositories_request(), list()) ::
+          {:ok, describe_premium_repositories_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_premium_repositories_errors()}
+  def describe_premium_repositories(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribePremiumRepositories", input, options)
+  end
+
+  @doc """
   Returns details for a public registry.
   """
   @spec describe_registries(map(), describe_registries_request(), list()) ::
@@ -1452,6 +2723,24 @@ defmodule AWS.ECRPUBLIC do
   end
 
   @doc """
+  Removes the association between two repositories in a public registry.
+
+  One repository
+  must be `FREE` and the other must be `PREMIUM`.
+  """
+  @spec disassociate_repositories(map(), disassociate_repositories_request(), list()) ::
+          {:ok, disassociate_repositories_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, disassociate_repositories_errors()}
+  def disassociate_repositories(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DisassociateRepositories", input, options)
+  end
+
+  @doc """
   Retrieves an authorization token.
 
   An authorization token represents your IAM
@@ -1472,6 +2761,63 @@ defmodule AWS.ECRPUBLIC do
       metadata()
 
     Request.request_post(client, meta, "GetAuthorizationToken", input, options)
+  end
+
+  @doc """
+  Returns a URL that you can use to download a publisher report as a compressed
+  CSV file.
+
+  You can download only reports for your own account. Use `ListPublisherReports`
+  to get the report IDs.
+  """
+  @spec get_download_url_for_publisher_report(
+          map(),
+          get_download_url_for_publisher_report_request(),
+          list()
+        ) ::
+          {:ok, get_download_url_for_publisher_report_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_download_url_for_publisher_report_errors()}
+  def get_download_url_for_publisher_report(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetDownloadUrlForPublisherReport", input, options)
+  end
+
+  @doc """
+  Retrieves the catalog data that's associated with a premium repository.
+  """
+  @spec get_premium_repository_catalog_data(
+          map(),
+          get_premium_repository_catalog_data_request(),
+          list()
+        ) ::
+          {:ok, get_premium_repository_catalog_data_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_premium_repository_catalog_data_errors()}
+  def get_premium_repository_catalog_data(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetPremiumRepositoryCatalogData", input, options)
+  end
+
+  @doc """
+  Retrieves the repository policy for the specified premium repository.
+  """
+  @spec get_premium_repository_policy(map(), get_premium_repository_policy_request(), list()) ::
+          {:ok, get_premium_repository_policy_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_premium_repository_policy_errors()}
+  def get_premium_repository_policy(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetPremiumRepositoryPolicy", input, options)
   end
 
   @doc """
@@ -1548,6 +2894,27 @@ defmodule AWS.ECRPUBLIC do
   end
 
   @doc """
+  Lists the publisher reports for your public registry that were created in the
+  last 365
+  days.
+
+  Each report is a compressed CSV file. Reports include images in your premium
+  repositories and in free repositories that are associated with a premium
+  repository.
+  """
+  @spec list_publisher_reports(map(), list_publisher_reports_request(), list()) ::
+          {:ok, list_publisher_reports_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_publisher_reports_errors()}
+  def list_publisher_reports(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListPublisherReports", input, options)
+  end
+
+  @doc """
   List the tags for an Amazon ECR Public resource.
   """
   @spec list_tags_for_resource(map(), list_tags_for_resource_request(), list()) ::
@@ -1589,6 +2956,58 @@ defmodule AWS.ECRPUBLIC do
   end
 
   @doc """
+  Updates the catalog data for a premium repository.
+
+  Fields that you include replace the
+  stored values, and fields that you leave out aren't changed. A premium
+  repository is listed
+  in the Amazon ECR Public Gallery when it's `AVAILABLE` and at least one of its
+  Amazon Web Services Marketplace
+  products is public.
+  """
+  @spec put_premium_repository_catalog_data(
+          map(),
+          put_premium_repository_catalog_data_request(),
+          list()
+        ) ::
+          {:ok, put_premium_repository_catalog_data_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_premium_repository_catalog_data_errors()}
+  def put_premium_repository_catalog_data(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "PutPremiumRepositoryCatalogData", input, options)
+  end
+
+  @doc """
+  Replaces the list of Amazon Web Services Marketplace products for a premium
+  repository.
+
+  You must specify the full
+  list of products, from one to five. To add a product, include it with the
+  existing
+  products.
+
+  You can remove a product only while the repository is in the `DRAFT` state.
+  After the repository leaves the `DRAFT` state, you can only add products. A
+  request that leaves out an existing product fails with
+  `InvalidParameterException`.
+  """
+  @spec put_premium_repository_products(map(), put_premium_repository_products_request(), list()) ::
+          {:ok, put_premium_repository_products_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_premium_repository_products_errors()}
+  def put_premium_repository_products(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "PutPremiumRepositoryProducts", input, options)
+  end
+
+  @doc """
   Create or update the catalog data for a public registry.
   """
   @spec put_registry_catalog_data(map(), put_registry_catalog_data_request(), list()) ::
@@ -1619,11 +3038,52 @@ defmodule AWS.ECRPUBLIC do
   end
 
   @doc """
+  Sets the status of an image in a premium repository to `ACTIVE` or
+  `DEPRECATED`.
+
+  When you deprecate an image, Amazon ECR deletes it after the
+  deprecation period ends. You can't use this operation while the repository is in
+  the
+  `DRAFT` state.
+  """
+  @spec set_image_status(map(), set_image_status_request(), list()) ::
+          {:ok, set_image_status_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, set_image_status_errors()}
+  def set_image_status(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "SetImageStatus", input, options)
+  end
+
+  @doc """
+  Applies a repository policy to the specified premium repository to control
+  access
+  permissions.
+
+  For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html)
+  in the *Amazon Elastic Container Registry Public User Guide*.
+  """
+  @spec set_premium_repository_policy(map(), set_premium_repository_policy_request(), list()) ::
+          {:ok, set_premium_repository_policy_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, set_premium_repository_policy_errors()}
+  def set_premium_repository_policy(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "SetPremiumRepositoryPolicy", input, options)
+  end
+
+  @doc """
   Applies a repository policy to the specified public repository to control access
   permissions.
 
-  For more information, see [Amazon ECR Repository Policies](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html)
-  in the *Amazon Elastic Container Registry User Guide*.
+  For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html)
+  in the *Amazon Elastic Container Registry Public User Guide*.
   """
   @spec set_repository_policy(map(), set_repository_policy_request(), list()) ::
           {:ok, set_repository_policy_response(), any()}
@@ -1635,6 +3095,27 @@ defmodule AWS.ECRPUBLIC do
       metadata()
 
     Request.request_post(client, meta, "SetRepositoryPolicy", input, options)
+  end
+
+  @doc """
+  Sets the state of a premium repository.
+
+  Use the state to control whether the repository
+  is shown in the Amazon ECR Public Gallery. A premium repository is listed in the
+  Amazon ECR Public Gallery when it's `AVAILABLE` and at least one of its Amazon
+  Web Services Marketplace
+  products is public.
+  """
+  @spec set_repository_state(map(), set_repository_state_request(), list()) ::
+          {:ok, set_repository_state_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, set_repository_state_errors()}
+  def set_repository_state(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "SetRepositoryState", input, options)
   end
 
   @doc """

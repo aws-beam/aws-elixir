@@ -174,6 +174,31 @@ defmodule AWS.EFS do
 
   ## Example:
 
+      create_mount_session_request() :: %{
+        optional("NetworkOrigin") => list(any()),
+        optional("PreferredAvailabilityZoneId") => String.t() | atom()
+      }
+
+  """
+  @type create_mount_session_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_mount_session_response() :: %{
+        "Endpoints" => list(mount_session_endpoint()),
+        "FileSystemId" => String.t() | atom(),
+        "PreferredAvailabilityZoneId" => String.t() | atom()
+      }
+
+  """
+  @type create_mount_session_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       create_mount_target_request() :: %{
         optional("IpAddress") => String.t() | atom(),
         optional("IpAddressType") => list(any()),
@@ -775,6 +800,22 @@ defmodule AWS.EFS do
 
   ## Example:
 
+      mount_session_endpoint() :: %{
+        "AvailabilityZoneId" => String.t() | atom(),
+        "Ipv4Address" => String.t() | atom(),
+        "Ipv6Address" => String.t() | atom(),
+        "IssuedAt" => non_neg_integer(),
+        "MountToken" => String.t() | atom(),
+        "Port" => integer()
+      }
+
+  """
+  @type mount_session_endpoint() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       mount_target_conflict() :: %{
         "ErrorCode" => String.t() | atom(),
         "Message" => String.t() | atom()
@@ -797,6 +838,7 @@ defmodule AWS.EFS do
         "MountTargetId" => String.t() | atom(),
         "NetworkInterfaceId" => String.t() | atom(),
         "OwnerId" => String.t() | atom(),
+        "StatusMessage" => String.t() | atom(),
         "SubnetId" => String.t() | atom(),
         "VpcId" => String.t() | atom()
       }
@@ -1151,14 +1193,23 @@ defmodule AWS.EFS do
   @type create_file_system_errors() ::
           unsupported_availability_zone()
           | throughput_limit_exceeded()
+          | throttling_exception()
           | internal_server_error()
           | insufficient_throughput_capacity()
           | file_system_limit_exceeded()
           | file_system_already_exists()
           | bad_request()
 
+  @type create_mount_session_errors() ::
+          throttling_exception()
+          | internal_server_error()
+          | incorrect_file_system_life_cycle_state()
+          | file_system_not_found()
+          | bad_request()
+
   @type create_mount_target_errors() ::
           unsupported_availability_zone()
+          | throttling_exception()
           | subnet_not_found()
           | security_group_not_found()
           | security_group_limit_exceeded()
@@ -1200,13 +1251,15 @@ defmodule AWS.EFS do
           | bad_request()
 
   @type delete_mount_target_errors() ::
-          mount_target_not_found()
+          throttling_exception()
+          | mount_target_not_found()
           | internal_server_error()
           | dependency_timeout()
           | bad_request()
 
   @type delete_replication_configuration_errors() ::
-          replication_not_found()
+          throttling_exception()
+          | replication_not_found()
           | internal_server_error()
           | file_system_not_found()
           | bad_request()
@@ -1267,7 +1320,8 @@ defmodule AWS.EFS do
           | access_point_not_found()
 
   @type modify_mount_target_security_groups_errors() ::
-          security_group_not_found()
+          throttling_exception()
+          | security_group_not_found()
           | security_group_limit_exceeded()
           | mount_target_not_found()
           | internal_server_error()
@@ -1517,81 +1571,70 @@ defmodule AWS.EFS do
   end
 
   @doc """
+  Creates a mount session for an Amazon EFS file system and returns a set of
+  endpoints that you can use to mount the file system.
+
+  Each endpoint includes an IP address, a
+  port, and a mount token that a client presents when it connects to the endpoint.
+
+  To create a mount session, the file system's lifecycle state must be
+  `available`. For more information, see `DescribeFileSystems`.
+
+  This operation requires permissions for the
+  `elasticfilesystem:CreateMountSession` action.
+  """
+  @spec create_mount_session(map(), String.t() | atom(), create_mount_session_request(), list()) ::
+          {:ok, create_mount_session_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_mount_session_errors()}
+  def create_mount_session(%Client{} = client, file_system_id, input, options \\ []) do
+    url_path = "/2015-02-01/file-systems/#{AWS.Util.encode_uri(file_system_id)}/mount-sessions"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Creates a mount target for a file system.
 
   You can then mount the file system on EC2
-  instances by using the mount target.
+  instances by using the mount target. For more information about mount targets,
+  see [Managing mount targets](https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html).
 
-  You can create one mount target in each Availability Zone in your VPC. All EC2
-  instances
-  in a VPC within a given Availability Zone share a single mount target for a
-  given file system. If
-  you have multiple subnets in an Availability Zone, you create a mount target in
-  one of the subnets.
-  EC2 instances do not need to be in the same subnet as the mount target in order
-  to
-  access their file system.
+  To create a mount target for an EFS file system, the file system's
+  lifecycle state must be `available`. For more information, see
+  `DescribeFileSystems`.
 
-  You can create only one mount target for a One Zone file system. You must
-  create that mount target in the same Availability Zone in which the file system
-  is located. Use the
-  `AvailabilityZoneName` and `AvailabiltyZoneId` properties in the
-  `DescribeFileSystems` response object to get this information. Use the
-  `subnetId` associated with the file system's Availability Zone when creating the
-  mount
-  target.
-
-  For more information, see [Amazon EFS: How it Works](https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html).
-
-  To create a mount target for a file system, the file system's lifecycle state
-  must be
-  `available`. For more information, see `DescribeFileSystems`.
-
-  In the request, provide the following:
-
-    *
-  The file system ID for which you are creating the mount
-  target.
-
-    *
-  A subnet ID, which determines the following:
-
-      *
-  The VPC in which Amazon EFS creates the mount target
-
-      *
-  The Availability Zone in which Amazon EFS creates the mount target
-
-      *
-  The IP address range from which Amazon EFS selects the IP address of the mount
-  target
-  (if you don't specify an IP address in the request)
-
-  After creating the mount target, Amazon EFS returns a response that includes, a
-  `MountTargetId` and an `IpAddress`. You use this IP address when
-  mounting the file system in an EC2 instance. You can also use the mount target's
-  DNS name when mounting the file system. The EC2 instance on which you mount the
+  After creating the mount target, Amazon EFS returns a response that includes a
+  `MountTargetId` and an IP address (`IpAddress` or
+  `Ipv6Address`). You use this IP address when mounting the file system in an
+  EC2 instance. You can also use the mount target's DNS name when mounting the
   file
-  system by using the mount target can resolve the mount target's DNS name to its
-  IP
-  address. For more information, see [How it Works: Implementation
-  Overview](https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html#how-it-works-implementation).
+  system. The EC2 instance on which you mount the file system by using the mount
+  target
+  can resolve the mount target's DNS name to its IP address. For more information,
+  see
+  [How Amazon EFS works](https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html).
 
   Note that you can create mount targets for a file system in only one VPC, and
   there can be
-  only one mount target per Availability Zone. That is, if the file system already
-  has one or more
-  mount targets created for it, the subnet specified in the request to add another
-  mount target
-  must meet the following requirements:
-
-    *
-  Must belong to the same VPC as the subnets of the existing mount targets
-
-    *
-  Must not be in the same Availability Zone as any of the subnets of the existing
-  mount
-  targets
+  only one mount target per Availability Zone. For more information, see [Creating mount
+  targets](https://docs.aws.amazon.com/efs/latest/ug/manage-fs-access-create-delete-mount-targets.html).
 
   If the request satisfies the requirements, Amazon EFS does the following:
 
@@ -1599,27 +1642,14 @@ defmodule AWS.EFS do
   Creates a new mount target in the specified subnet.
 
     *
-  Also creates a new network interface in the subnet as follows:
+  Creates a new network interface in the subnet with the folowing:
 
       *
-  If the request provides an `IpAddress`, Amazon EFS assigns that
-  IP address to the network interface. Otherwise, Amazon EFS assigns a free
-  address in the subnet (in the same way that the Amazon EC2
-  `CreateNetworkInterface` call does when a request does not specify a
-  primary private IP address).
-
-      *
-  If the request provides `SecurityGroups`, this network interface is
-  associated with those security groups. Otherwise, it belongs to the default
-  security
-  group for the subnet's VPC.
-
-      *
-  Assigns the description
+  The description
 
   ```
-  Mount target *fsmt-id* for
-  file system *fs-id*
+  Mount target *fsmt-id* for file system
+  *fs-id*
 
   ```
 
@@ -1642,34 +1672,22 @@ defmodule AWS.EFS do
   is the `FileSystemId`.
 
       *
-  Sets the `requesterManaged` property of the network interface to
-  `true`, and the `requesterId` value to
+  The `requesterManaged` property of the network interface set to
+  `true`, and the `requesterId` value set to
   `EFS`.
 
-  Each Amazon EFS mount target has one corresponding requester-managed
-  EC2 network interface. After the network interface is created, Amazon EFS
-  sets the `NetworkInterfaceId` field in the mount target's description to
-  the network interface ID, and the `IpAddress` field to its address. If network
-  interface creation fails, the entire `CreateMountTarget` operation
-  fails.
+  Each mount target has one corresponding requester-managed EC2 network
+  interface. After the network interface is created, Amazon EFS sets the
+  `NetworkInterfaceId` field in the mount target's description to the
+  network interface ID, and the IP address to its address. If network interface
+  creation
+  fails, the entire `CreateMountTarget` operation fails.
 
   The `CreateMountTarget` call returns only after creating the network
   interface, but while the mount target state is still `creating`, you can check
   the mount target creation status by calling the `DescribeMountTargets`
   operation, which among other things returns the mount
   target state.
-
-  We recommend that you create a mount target in each of the Availability Zones.
-  There are cost
-  considerations for using a file system in an Availability Zone through a mount
-  target created in
-  another Availability Zone. For more information, see [Amazon EFS pricing](http://aws.amazon.com/efs/pricing/). In addition, by always using a
-  mount target local to the
-  instance's Availability Zone, you eliminate a partial failure scenario. If the
-  Availability Zone in
-  which your mount target is created goes down, then you can't access your file
-  system
-  through that mount target.
 
   This operation requires permissions for the following action on the file
   system:
@@ -1678,8 +1696,11 @@ defmodule AWS.EFS do
 
   `elasticfilesystem:CreateMountTarget`
 
-  This operation also requires permissions for the following Amazon EC2
-  actions:
+  Unless you use the [Amazon EFS service-linked role](https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html),
+  which performs these actions on
+  your behalf by default, this operation also requires permissions for the
+  following Amazon
+  EC2 actions:
 
     *
 
@@ -2003,9 +2024,11 @@ defmodule AWS.EFS do
   `DescribeMountTargets` operation, which returns a list of mount target
   descriptions for the given file system.
 
-  The operation also requires permissions for the following Amazon EC2 action on
-  the
-  mount target's network interface:
+  Unless you use the [Amazon EFS service-linked role](https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html),
+  which performs this action on
+  your behalf by default, this operation also requires permissions for the
+  following Amazon
+  EC2 action on the mount target's network interface:
 
     *
 
@@ -2209,15 +2232,39 @@ defmodule AWS.EFS do
   associated with the user making the request, in the current Amazon Web Services
   Region.
   """
-  @spec describe_account_preferences(map(), list()) ::
+  @spec describe_account_preferences(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, describe_account_preferences_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, describe_account_preferences_errors()}
-  def describe_account_preferences(%Client{} = client, options \\ []) do
+  def describe_account_preferences(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
     url_path = "/2015-02-01/account-preferences"
     headers = []
     query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
 
     meta = metadata()
 
@@ -2434,6 +2481,8 @@ defmodule AWS.EFS do
   that you specify in `FileSystemId`, or on the file system of the mount target
   that
   you specify in `MountTargetId`.
+
+  The corresponding CLI command is `describe-mount-targets`.
   """
   @spec describe_mount_targets(
           map(),
@@ -2687,7 +2736,9 @@ defmodule AWS.EFS do
     *
 
   `ec2:ModifyNetworkInterfaceAttribute` action on the mount target's network
-  interface.
+  interface. Unless you use the [Amazon EFS service-linked role](https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html),
+  which performs this action on your behalf by default, you must have this
+  permission.
   """
   @spec modify_mount_target_security_groups(
           map(),

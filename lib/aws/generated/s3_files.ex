@@ -108,6 +108,31 @@ defmodule AWS.S3Files do
 
   ## Example:
 
+      create_mount_session_request() :: %{
+        optional("networkOrigin") => list(any()),
+        optional("preferredAvailabilityZoneId") => String.t() | atom()
+      }
+
+  """
+  @type create_mount_session_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_mount_session_response() :: %{
+        "endpoints" => list(mount_session_endpoint()),
+        "fileSystemId" => String.t() | atom(),
+        "preferredAvailabilityZoneId" => String.t() | atom()
+      }
+
+  """
+  @type create_mount_session_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       create_mount_target_request() :: %{
         optional("ipAddressType") => list(any()),
         optional("ipv4Address") => String.t() | atom(),
@@ -526,6 +551,22 @@ defmodule AWS.S3Files do
 
   ## Example:
 
+      mount_session_endpoint() :: %{
+        "availabilityZoneId" => String.t() | atom(),
+        "ipv4Address" => String.t() | atom(),
+        "ipv6Address" => String.t() | atom(),
+        "issuedAt" => [non_neg_integer()],
+        "mountToken" => String.t() | atom(),
+        "port" => [integer()]
+      }
+
+  """
+  @type mount_session_endpoint() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       posix_user() :: %{
         "gid" => float(),
         "secondaryGids" => list(float()),
@@ -718,6 +759,12 @@ defmodule AWS.S3Files do
           | internal_server_exception()
           | conflict_exception()
 
+  @type create_mount_session_errors() ::
+          validation_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+
   @type create_mount_target_errors() ::
           validation_exception()
           | service_quota_exceeded_exception()
@@ -869,6 +916,39 @@ defmodule AWS.S3Files do
       input,
       options,
       201
+    )
+  end
+
+  @doc """
+  Creates a mount session for an S3 File System and returns a set of endpoints
+  that you can use to mount the file system.
+
+  Each endpoint includes an IP address, a port, and a mount token that a client
+  presents when it connects to the endpoint.
+  """
+  @spec create_mount_session(map(), String.t() | atom(), create_mount_session_request(), list()) ::
+          {:ok, create_mount_session_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_mount_session_errors()}
+  def create_mount_session(%Client{} = client, file_system_id, input, options \\ []) do
+    url_path = "/file-systems/#{AWS.Util.encode_uri(file_system_id)}/mount-sessions"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
     )
   end
 

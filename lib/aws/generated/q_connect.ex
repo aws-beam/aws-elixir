@@ -777,6 +777,41 @@ defmodule AWS.QConnect do
 
   ## Example:
 
+      context_configuration() :: %{
+        "entries" => list(context_configuration_entry()),
+        "maxMergedContextCharacters" => integer()
+      }
+
+  """
+  @type context_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      context_configuration_entry() :: %{
+        "dataConfiguration" => data_configuration(),
+        "destinationConfiguration" => destination_configuration()
+      }
+
+  """
+  @type context_configuration_entry() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      context_data_destination_configuration() :: %{
+        "key" => String.t() | atom()
+      }
+
+  """
+  @type context_data_destination_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       conversation_context() :: %{
         "selfServiceConversationHistory" => list(self_service_conversation_history())
       }
@@ -1310,6 +1345,30 @@ defmodule AWS.QConnect do
 
   ## Example:
 
+      data_configuration() :: %{
+        "contextFulfillmentConfiguration" => list(),
+        "contextFulfillmentTiming" => String.t() | atom()
+      }
+
+  """
+  @type data_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      data_request_fulfillment_configuration() :: %{
+        "dataRequestType" => String.t() | atom(),
+        "maxSingleContextCharacters" => integer()
+      }
+
+  """
+  @type data_request_fulfillment_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       data_summary() :: %{
         "details" => list(),
         "reference" => list()
@@ -1634,6 +1693,18 @@ defmodule AWS.QConnect do
 
   """
   @type dependency_failed_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      destination_configuration() :: %{
+        "destination" => list(),
+        "destinationType" => String.t() | atom()
+      }
+
+  """
+  @type destination_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3337,6 +3408,7 @@ defmodule AWS.QConnect do
 
       orchestration_a_i_agent_configuration() :: %{
         "connectInstanceArn" => String.t() | atom(),
+        "contextConfiguration" => context_configuration(),
         "inputSchemas" => list(any()),
         "locale" => String.t() | atom(),
         "multiAgentConfigurations" => list(list()),

@@ -109,6 +109,19 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      account_model() :: %{
+        "ModelId" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "Status" => list(any())
+      }
+      
+  """
+  @type account_model() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       account_modification() :: %{
         "DedicatedTenancyManagementCidrRange" => String.t() | atom(),
         "DedicatedTenancySupport" => list(any()),
@@ -132,6 +145,322 @@ defmodule AWS.WorkSpaces do
       
   """
   @type active_directory_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agent_enforced_policy() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "Owner" => list(any()),
+        "PolicyBody" => String.t() | atom()
+      }
+      
+  """
+  @type agent_enforced_policy() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agent_enforced_policy_association() :: %{
+        "ErrorCode" => list(any()),
+        "ErrorMessage" => String.t() | atom(),
+        "PolicyId" => String.t() | atom(),
+        "SyncStatus" => list(any())
+      }
+      
+  """
+  @type agent_enforced_policy_association() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agent_enforced_policy_error() :: %{
+        "ErrorCode" => list(any()),
+        "Message" => String.t() | atom(),
+        "PolicyId" => String.t() | atom()
+      }
+      
+  """
+  @type agent_enforced_policy_error() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agent_enforced_policy_list_summary() :: %{
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "Owner" => list(any())
+      }
+      
+  """
+  @type agent_enforced_policy_list_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agent_enforced_policy_summary() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "Owner" => list(any())
+      }
+      
+  """
+  @type agent_enforced_policy_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agent_runtime() :: %{
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom()
+      }
+      
+  """
+  @type agent_runtime() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agent_runtime_error() :: %{
+        "AgentRuntimeId" => String.t() | atom(),
+        "ErrorCode" => list(any()),
+        "Message" => String.t() | atom()
+      }
+      
+  """
+  @type agent_runtime_error() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_account_setup() :: %{
+        "ErrorCode" => list(any()),
+        "ErrorMessage" => String.t() | atom(),
+        "Status" => list(any())
+      }
+      
+  """
+  @type agentic_account_setup() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_connector() :: %{
+        "ActivationStatus" => list(any()),
+        "AllowedTools" => list(String.t() | atom()),
+        "ApiKeySecretArn" => String.t() | atom(),
+        "Args" => list(String.t() | atom()),
+        "AuthType" => list(any()),
+        "BlockedTools" => list(String.t() | atom()),
+        "Command" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "Description" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "OAuthConfig" => agentic_connector_o_auth_config(),
+        "ServerType" => list(any()),
+        "UpdatedAt" => non_neg_integer(),
+        "Url" => String.t() | atom()
+      }
+      
+  """
+  @type agentic_connector() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_connector_error() :: %{
+        "AgenticConnectorId" => String.t() | atom(),
+        "ErrorCode" => list(any()),
+        "Message" => String.t() | atom()
+      }
+      
+  """
+  @type agentic_connector_error() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_connector_o_auth_config() :: %{
+        "AuthorizationUrl" => String.t() | atom(),
+        "ClientId" => String.t() | atom(),
+        "ClientSecretArn" => String.t() | atom(),
+        "Scopes" => list(String.t() | atom()),
+        "TokenUrl" => String.t() | atom()
+      }
+      
+  """
+  @type agentic_connector_o_auth_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_connector_summary() :: %{
+        "ActivationStatus" => list(any()),
+        "AuthType" => list(any()),
+        "Description" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "ServerType" => list(any())
+      }
+      
+  """
+  @type agentic_connector_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_context() :: %{
+        "ContextBody" => String.t() | atom(),
+        "ContextBodySizeBytes" => integer(),
+        "ContextType" => list(any()),
+        "CreatedAt" => non_neg_integer(),
+        "Description" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "TargetFilePath" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type agentic_context() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_context_error() :: %{
+        "AgenticContextId" => String.t() | atom(),
+        "ErrorCode" => list(any()),
+        "Message" => String.t() | atom()
+      }
+      
+  """
+  @type agentic_context_error() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_context_metadata() :: %{
+        "ContextBodySizeBytes" => integer(),
+        "ContextType" => list(any()),
+        "CreatedAt" => non_neg_integer(),
+        "Description" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "TargetFilePath" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type agentic_context_metadata() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_context_summary() :: %{
+        "ContextType" => list(any()),
+        "Description" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom()
+      }
+      
+  """
+  @type agentic_context_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_persona_configuration() :: %{
+        "AgentEnforcedPolicyId" => String.t() | atom(),
+        "AgentRuntimeId" => String.t() | atom(),
+        "AgenticConnectorIds" => list(String.t() | atom()),
+        "AgenticContextIds" => list(String.t() | atom()),
+        "CreatedAt" => non_neg_integer(),
+        "Description" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "ModelIds" => list(String.t() | atom()),
+        "Name" => String.t() | atom(),
+        "WorkspaceEnforcedPolicyId" => String.t() | atom()
+      }
+      
+  """
+  @type agentic_persona_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_persona_configuration_error() :: %{
+        "AgenticPersonaConfigurationId" => String.t() | atom(),
+        "ErrorCode" => list(any()),
+        "Message" => String.t() | atom()
+      }
+      
+  """
+  @type agentic_persona_configuration_error() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_persona_configuration_summary() :: %{
+        "Description" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom()
+      }
+      
+  """
+  @type agentic_persona_configuration_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_runtime_state() :: %{
+        "ErrorCode" => list(any()),
+        "ErrorMessage" => String.t() | atom(),
+        "Status" => list(any())
+      }
+      
+  """
+  @type agentic_runtime_state() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agentic_workspace_configuration() :: %{
+        "AgentEnforcedPolicy" => agent_enforced_policy_association(),
+        "AgentRuntime" => workspace_agent_runtime(),
+        "AgenticRuntimeState" => agentic_runtime_state(),
+        "Connectors" => list(workspace_agentic_connector()),
+        "Contexts" => list(workspace_agentic_context()),
+        "Models" => list(workspace_model()),
+        "WorkspaceEnforcedPolicy" => workspace_enforced_policy_association()
+      }
+      
+  """
+  @type agentic_workspace_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -188,6 +517,47 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      associate_account_models_request() :: %{
+        required("ModelIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type associate_account_models_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_account_models_result() :: %{}
+      
+  """
+  @type associate_account_models_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_agent_enforced_policy_request() :: %{
+        required("PolicyId") => String.t() | atom(),
+        required("WorkspaceId") => String.t() | atom()
+      }
+      
+  """
+  @type associate_agent_enforced_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_agent_enforced_policy_result() :: %{}
+      
+  """
+  @type associate_agent_enforced_policy_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
       associate_connection_alias_request() :: %{
         required("AliasId") => String.t() | atom(),
         required("ResourceId") => String.t() | atom()
@@ -232,6 +602,48 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      associate_workspace_agentic_connectors_request() :: %{
+        required("AgenticConnectorIds") => list(String.t() | atom()),
+        required("WorkspaceId") => String.t() | atom()
+      }
+      
+  """
+  @type associate_workspace_agentic_connectors_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_workspace_agentic_connectors_result() :: %{}
+      
+  """
+  @type associate_workspace_agentic_connectors_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_workspace_agentic_contexts_request() :: %{
+        required("AgenticContextIds") => list(String.t() | atom()),
+        required("WorkspaceId") => String.t() | atom()
+      }
+      
+  """
+  @type associate_workspace_agentic_contexts_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_workspace_agentic_contexts_result() :: %{}
+      
+  """
+  @type associate_workspace_agentic_contexts_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
       associate_workspace_application_request() :: %{
         required("ApplicationId") => String.t() | atom(),
         required("WorkspaceId") => String.t() | atom()
@@ -250,6 +662,48 @@ defmodule AWS.WorkSpaces do
       
   """
   @type associate_workspace_application_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_workspace_enforced_policy_request() :: %{
+        required("PolicyId") => String.t() | atom(),
+        required("WorkspaceId") => String.t() | atom()
+      }
+      
+  """
+  @type associate_workspace_enforced_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_workspace_enforced_policy_result() :: %{}
+      
+  """
+  @type associate_workspace_enforced_policy_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_workspace_models_request() :: %{
+        required("ModelIds") => list(String.t() | atom()),
+        required("WorkspaceId") => String.t() | atom()
+      }
+      
+  """
+  @type associate_workspace_models_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_workspace_models_result() :: %{}
+      
+  """
+  @type associate_workspace_models_result() :: %{}
 
   @typedoc """
 
@@ -283,6 +737,167 @@ defmodule AWS.WorkSpaces do
       
   """
   @type authorize_ip_rules_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_agent_enforced_policy_request() :: %{
+        required("PolicyIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type batch_get_agent_enforced_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_agent_enforced_policy_result() :: %{
+        "Errors" => list(agent_enforced_policy_error()),
+        "Policies" => list(agent_enforced_policy())
+      }
+      
+  """
+  @type batch_get_agent_enforced_policy_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_agent_runtime_request() :: %{
+        required("AgentRuntimeIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type batch_get_agent_runtime_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_agent_runtime_result() :: %{
+        "AgentRuntimes" => list(agent_runtime()),
+        "Errors" => list(agent_runtime_error())
+      }
+      
+  """
+  @type batch_get_agent_runtime_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_agentic_connector_request() :: %{
+        required("AgenticConnectorIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type batch_get_agentic_connector_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_agentic_connector_result() :: %{
+        "Connectors" => list(agentic_connector()),
+        "Errors" => list(agentic_connector_error())
+      }
+      
+  """
+  @type batch_get_agentic_connector_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_agentic_context_metadata_request() :: %{
+        required("AgenticContextIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type batch_get_agentic_context_metadata_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_agentic_context_metadata_result() :: %{
+        "AgenticContextMetadata" => list(agentic_context_metadata()),
+        "Errors" => list(agentic_context_error())
+      }
+      
+  """
+  @type batch_get_agentic_context_metadata_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_agentic_persona_configuration_request() :: %{
+        required("AgenticPersonaConfigurationIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type batch_get_agentic_persona_configuration_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_agentic_persona_configuration_result() :: %{
+        "AgenticPersonaConfigurations" => list(agentic_persona_configuration()),
+        "Errors" => list(agentic_persona_configuration_error())
+      }
+      
+  """
+  @type batch_get_agentic_persona_configuration_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_model_request() :: %{
+        required("ModelIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type batch_get_model_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_model_result() :: %{
+        "Errors" => list(model_error()),
+        "Models" => list(model())
+      }
+      
+  """
+  @type batch_get_model_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_workspace_enforced_policy_request() :: %{
+        required("PolicyIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type batch_get_workspace_enforced_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_get_workspace_enforced_policy_result() :: %{
+        "Errors" => list(workspace_enforced_policy_error()),
+        "Policies" => list(workspace_enforced_policy())
+      }
+      
+  """
+  @type batch_get_workspace_enforced_policy_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -388,6 +1003,7 @@ defmodule AWS.WorkSpaces do
   ## Example:
       
       conflict_exception() :: %{
+        "ResourceId" => String.t() | atom(),
         "message" => String.t() | atom()
       }
       
@@ -497,6 +1113,89 @@ defmodule AWS.WorkSpaces do
       
   """
   @type create_account_link_invitation_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_agent_enforced_policy_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("Tags") => list(tag()),
+        required("Name") => String.t() | atom(),
+        required("PolicyBody") => String.t() | atom()
+      }
+      
+  """
+  @type create_agent_enforced_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_agent_enforced_policy_result() :: %{
+        "PolicySummary" => agent_enforced_policy_summary()
+      }
+      
+  """
+  @type create_agent_enforced_policy_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_agentic_context_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("ContextBody") => String.t() | atom(),
+        optional("Description") => String.t() | atom(),
+        optional("Tags") => list(tag()),
+        required("ContextType") => list(any()),
+        required("Name") => String.t() | atom(),
+        required("TargetFilePath") => String.t() | atom()
+      }
+      
+  """
+  @type create_agentic_context_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_agentic_context_result() :: %{
+        "AgenticContextId" => String.t() | atom()
+      }
+      
+  """
+  @type create_agentic_context_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_agentic_persona_configuration_request() :: %{
+        optional("AgentEnforcedPolicyId") => String.t() | atom(),
+        optional("AgenticConnectorIds") => list(String.t() | atom()),
+        optional("AgenticContextIds") => list(String.t() | atom()),
+        optional("ClientToken") => String.t() | atom(),
+        optional("Description") => String.t() | atom(),
+        optional("Tags") => list(tag()),
+        optional("WorkspaceEnforcedPolicyId") => String.t() | atom(),
+        required("ModelIds") => list(String.t() | atom()),
+        required("Name") => String.t() | atom()
+      }
+      
+  """
+  @type create_agentic_persona_configuration_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_agentic_persona_configuration_result() :: %{
+        "AgenticPersonaConfigurationId" => String.t() | atom()
+      }
+      
+  """
+  @type create_agentic_persona_configuration_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -667,6 +1366,31 @@ defmodule AWS.WorkSpaces do
       
   """
   @type create_workspace_bundle_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_workspace_enforced_policy_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("Tags") => list(tag()),
+        required("Name") => String.t() | atom(),
+        required("PolicyBody") => String.t() | atom()
+      }
+      
+  """
+  @type create_workspace_enforced_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_workspace_enforced_policy_result() :: %{
+        "PolicySummary" => workspace_enforced_policy_summary()
+      }
+      
+  """
+  @type create_workspace_enforced_policy_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -850,6 +1574,66 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      delete_agent_enforced_policy_request() :: %{
+        required("PolicyId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_agent_enforced_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_agent_enforced_policy_result() :: %{}
+      
+  """
+  @type delete_agent_enforced_policy_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_agentic_context_request() :: %{
+        required("AgenticContextId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_agentic_context_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_agentic_context_result() :: %{}
+      
+  """
+  @type delete_agentic_context_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_agentic_persona_configuration_request() :: %{
+        required("AgenticPersonaConfigurationId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_agentic_persona_configuration_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_agentic_persona_configuration_result() :: %{}
+      
+  """
+  @type delete_agentic_persona_configuration_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
       delete_client_branding_request() :: %{
         required("Platforms") => list(list(any())()),
         required("ResourceId") => String.t() | atom()
@@ -968,6 +1752,26 @@ defmodule AWS.WorkSpaces do
       
   """
   @type delete_workspace_bundle_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_workspace_enforced_policy_request() :: %{
+        required("PolicyId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_workspace_enforced_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_workspace_enforced_policy_result() :: %{}
+      
+  """
+  @type delete_workspace_enforced_policy_result() :: %{}
 
   @typedoc """
 
@@ -1667,6 +2471,26 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      disassociate_account_models_request() :: %{
+        required("ModelIds") => list(String.t() | atom())
+      }
+      
+  """
+  @type disassociate_account_models_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_account_models_result() :: %{}
+      
+  """
+  @type disassociate_account_models_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
       disassociate_connection_alias_request() :: %{
         required("AliasId") => String.t() | atom()
       }
@@ -1708,6 +2532,48 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      disassociate_workspace_agentic_connectors_request() :: %{
+        required("AgenticConnectorIds") => list(String.t() | atom()),
+        required("WorkspaceId") => String.t() | atom()
+      }
+      
+  """
+  @type disassociate_workspace_agentic_connectors_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_workspace_agentic_connectors_result() :: %{}
+      
+  """
+  @type disassociate_workspace_agentic_connectors_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_workspace_agentic_contexts_request() :: %{
+        required("AgenticContextIds") => list(String.t() | atom()),
+        required("WorkspaceId") => String.t() | atom()
+      }
+      
+  """
+  @type disassociate_workspace_agentic_contexts_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_workspace_agentic_contexts_result() :: %{}
+      
+  """
+  @type disassociate_workspace_agentic_contexts_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
       disassociate_workspace_application_request() :: %{
         required("ApplicationId") => String.t() | atom(),
         required("WorkspaceId") => String.t() | atom()
@@ -1726,6 +2592,27 @@ defmodule AWS.WorkSpaces do
       
   """
   @type disassociate_workspace_application_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_workspace_models_request() :: %{
+        required("ModelIds") => list(String.t() | atom()),
+        required("WorkspaceId") => String.t() | atom()
+      }
+      
+  """
+  @type disassociate_workspace_models_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_workspace_models_result() :: %{}
+      
+  """
+  @type disassociate_workspace_models_result() :: %{}
 
   @typedoc """
 
@@ -1800,6 +2687,70 @@ defmodule AWS.WorkSpaces do
       
   """
   @type get_account_link_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_agentic_account_setup_request() :: %{}
+      
+  """
+  @type get_agentic_account_setup_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_agentic_account_setup_result() :: %{
+        "AgenticAccountSetup" => agentic_account_setup()
+      }
+      
+  """
+  @type get_agentic_account_setup_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_agentic_context_request() :: %{
+        required("AgenticContextId") => String.t() | atom()
+      }
+      
+  """
+  @type get_agentic_context_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_agentic_context_result() :: %{
+        "AgenticContext" => agentic_context()
+      }
+      
+  """
+  @type get_agentic_context_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_agentic_workspace_configuration_request() :: %{
+        required("WorkspaceId") => String.t() | atom()
+      }
+      
+  """
+  @type get_agentic_workspace_configuration_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_agentic_workspace_configuration_result() :: %{
+        "AgenticWorkspaceConfiguration" => agentic_workspace_configuration()
+      }
+      
+  """
+  @type get_agentic_workspace_configuration_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2085,6 +3036,129 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      list_account_models_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+      
+  """
+  @type list_account_models_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_account_models_result() :: %{
+        "Models" => list(account_model()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_account_models_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_agent_enforced_policies_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("Owner") => list(any())
+      }
+      
+  """
+  @type list_agent_enforced_policies_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_agent_enforced_policies_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "PolicySummaries" => list(agent_enforced_policy_list_summary())
+      }
+      
+  """
+  @type list_agent_enforced_policies_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_agentic_connectors_request() :: %{
+        optional("ActivationStatus") => list(any()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+      
+  """
+  @type list_agentic_connectors_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_agentic_connectors_result() :: %{
+        "AgenticConnectorSummaries" => list(agentic_connector_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_agentic_connectors_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_agentic_contexts_request() :: %{
+        optional("ContextType") => list(any()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+      
+  """
+  @type list_agentic_contexts_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_agentic_contexts_result() :: %{
+        "AgenticContextSummaries" => list(agentic_context_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_agentic_contexts_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_agentic_persona_configurations_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+      
+  """
+  @type list_agentic_persona_configurations_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_agentic_persona_configurations_result() :: %{
+        "AgenticPersonaConfigurationSummaries" => list(agentic_persona_configuration_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_agentic_persona_configurations_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       list_available_management_cidr_ranges_request() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
@@ -2105,6 +3179,55 @@ defmodule AWS.WorkSpaces do
       
   """
   @type list_available_management_cidr_ranges_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_supported_models_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+      
+  """
+  @type list_supported_models_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_supported_models_result() :: %{
+        "ModelSummaries" => list(model_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_supported_models_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_workspace_enforced_policies_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("Owner") => list(any())
+      }
+      
+  """
+  @type list_workspace_enforced_policies_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_workspace_enforced_policies_result() :: %{
+        "NextToken" => String.t() | atom(),
+        "PolicySummaries" => list(workspace_enforced_policy_list_summary())
+      }
+      
+  """
+  @type list_workspace_enforced_policies_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2141,6 +3264,43 @@ defmodule AWS.WorkSpaces do
       
   """
   @type migrate_workspace_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      model() :: %{
+        "ModelId" => String.t() | atom(),
+        "Name" => String.t() | atom()
+      }
+      
+  """
+  @type model() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      model_error() :: %{
+        "ErrorCode" => list(any()),
+        "Message" => String.t() | atom(),
+        "ModelId" => String.t() | atom()
+      }
+      
+  """
+  @type model_error() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      model_summary() :: %{
+        "ModelId" => String.t() | atom(),
+        "Name" => String.t() | atom()
+      }
+      
+  """
+  @type model_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2463,6 +3623,17 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      policy_apply_failed_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type policy_apply_failed_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       reboot_request() :: %{
         "WorkspaceId" => String.t() | atom()
       }
@@ -2659,6 +3830,7 @@ defmodule AWS.WorkSpaces do
       
       resource_not_found_exception() :: %{
         "ResourceId" => String.t() | atom(),
+        "ResourceType" => String.t() | atom(),
         "message" => String.t() | atom()
       }
       
@@ -2763,6 +3935,21 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      service_quota_exceeded_exception() :: %{
+        "QuotaCode" => String.t() | atom(),
+        "ResourceId" => String.t() | atom(),
+        "ResourceType" => String.t() | atom(),
+        "ServiceCode" => String.t() | atom(),
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type service_quota_exceeded_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       snapshot() :: %{
         "SnapshotTime" => non_neg_integer()
       }
@@ -2797,6 +3984,28 @@ defmodule AWS.WorkSpaces do
       
   """
   @type standby_workspaces_properties() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      start_agentic_account_setup_request() :: %{
+        optional("ClientToken") => String.t() | atom()
+      }
+      
+  """
+  @type start_agentic_account_setup_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      start_agentic_account_setup_result() :: %{
+        "AgenticAccountSetup" => agentic_account_setup()
+      }
+      
+  """
+  @type start_agentic_account_setup_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3019,6 +4228,17 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      throttling_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type throttling_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       timeout_settings() :: %{
         "DisconnectTimeoutInSeconds" => integer(),
         "IdleDisconnectTimeoutInSeconds" => integer(),
@@ -3049,6 +4269,29 @@ defmodule AWS.WorkSpaces do
       
   """
   @type unsupported_workspace_configuration_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_agentic_connector_activation_status_request() :: %{
+        required("ActivationStatus") => list(any()),
+        required("AgenticConnectorId") => String.t() | atom()
+      }
+      
+  """
+  @type update_agentic_connector_activation_status_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_agentic_connector_activation_status_result() :: %{
+        "AgenticConnector" => agentic_connector()
+      }
+      
+  """
+  @type update_agentic_connector_activation_status_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3286,6 +4529,7 @@ defmodule AWS.WorkSpaces do
         "UserName" => String.t() | atom(),
         "UserVolumeEncryptionEnabled" => boolean(),
         "VolumeEncryptionKey" => String.t() | atom(),
+        "WorkspaceCategory" => list(any()),
         "WorkspaceId" => String.t() | atom(),
         "WorkspaceName" => String.t() | atom(),
         "WorkspaceProperties" => workspace_properties()
@@ -3313,6 +4557,44 @@ defmodule AWS.WorkSpaces do
       
   """
   @type workspace_access_properties() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      workspace_agent_runtime() :: %{
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom()
+      }
+      
+  """
+  @type workspace_agent_runtime() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      workspace_agentic_connector() :: %{
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom()
+      }
+      
+  """
+  @type workspace_agentic_connector() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      workspace_agentic_context() :: %{
+        "ContextType" => list(any()),
+        "FileName" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom()
+      }
+      
+  """
+  @type workspace_agentic_context() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3410,6 +4692,75 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      workspace_enforced_policy() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "Owner" => list(any()),
+        "PolicyBody" => String.t() | atom()
+      }
+      
+  """
+  @type workspace_enforced_policy() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      workspace_enforced_policy_association() :: %{
+        "ErrorCode" => list(any()),
+        "ErrorMessage" => String.t() | atom(),
+        "PolicyId" => String.t() | atom(),
+        "SyncStatus" => list(any())
+      }
+      
+  """
+  @type workspace_enforced_policy_association() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      workspace_enforced_policy_error() :: %{
+        "ErrorCode" => list(any()),
+        "Message" => String.t() | atom(),
+        "PolicyId" => String.t() | atom()
+      }
+      
+  """
+  @type workspace_enforced_policy_error() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      workspace_enforced_policy_list_summary() :: %{
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "Owner" => list(any())
+      }
+      
+  """
+  @type workspace_enforced_policy_list_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      workspace_enforced_policy_summary() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "Owner" => list(any())
+      }
+      
+  """
+  @type workspace_enforced_policy_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       workspace_image() :: %{
         "Created" => non_neg_integer(),
         "Description" => String.t() | atom(),
@@ -3427,6 +4778,18 @@ defmodule AWS.WorkSpaces do
       
   """
   @type workspace_image() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      workspace_model() :: %{
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom()
+      }
+      
+  """
+  @type workspace_model() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3452,6 +4815,7 @@ defmodule AWS.WorkSpaces do
   ## Example:
       
       workspace_request() :: %{
+        "AgenticPersonaConfigurationId" => String.t() | atom(),
         "BundleId" => String.t() | atom(),
         "DirectoryId" => String.t() | atom(),
         "Ipv6Address" => String.t() | atom(),
@@ -3570,6 +4934,22 @@ defmodule AWS.WorkSpaces do
           | conflict_exception()
           | access_denied_exception()
 
+  @type associate_account_models_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type associate_agent_enforced_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | policy_apply_failed_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type associate_connection_alias_errors() ::
           resource_not_found_exception()
           | resource_associated_exception()
@@ -3586,6 +4966,22 @@ defmodule AWS.WorkSpaces do
           | invalid_parameter_values_exception()
           | access_denied_exception()
 
+  @type associate_workspace_agentic_connectors_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type associate_workspace_agentic_contexts_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type associate_workspace_application_errors() ::
           resource_not_found_exception()
           | resource_in_use_exception()
@@ -3598,12 +4994,49 @@ defmodule AWS.WorkSpaces do
           | application_not_supported_exception()
           | access_denied_exception()
 
+  @type associate_workspace_enforced_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | policy_apply_failed_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type associate_workspace_models_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type authorize_ip_rules_errors() ::
           resource_not_found_exception()
           | resource_limit_exceeded_exception()
           | invalid_resource_state_exception()
           | invalid_parameter_values_exception()
           | access_denied_exception()
+
+  @type batch_get_agent_enforced_policy_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
+  @type batch_get_agent_runtime_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
+  @type batch_get_agentic_connector_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
+  @type batch_get_agentic_context_metadata_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
+  @type batch_get_agentic_persona_configuration_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
+  @type batch_get_model_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
+  @type batch_get_workspace_enforced_policy_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
 
   @type copy_workspace_image_errors() ::
           resource_unavailable_exception()
@@ -3617,6 +5050,29 @@ defmodule AWS.WorkSpaces do
   @type create_account_link_invitation_errors() ::
           validation_exception()
           | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_agent_enforced_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_agentic_context_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_agentic_persona_configuration_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
           | conflict_exception()
           | access_denied_exception()
 
@@ -3671,6 +5127,13 @@ defmodule AWS.WorkSpaces do
           | invalid_parameter_values_exception()
           | access_denied_exception()
 
+  @type create_workspace_enforced_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type create_workspace_image_errors() ::
           resource_not_found_exception()
           | resource_limit_exceeded_exception()
@@ -3695,6 +5158,27 @@ defmodule AWS.WorkSpaces do
           validation_exception()
           | resource_not_found_exception()
           | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type delete_agent_enforced_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type delete_agentic_context_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type delete_agentic_persona_configuration_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
           | conflict_exception()
           | access_denied_exception()
 
@@ -3729,6 +5213,13 @@ defmodule AWS.WorkSpaces do
           resource_not_found_exception()
           | resource_associated_exception()
           | invalid_parameter_values_exception()
+          | access_denied_exception()
+
+  @type delete_workspace_enforced_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type delete_workspace_image_errors() ::
@@ -3850,6 +5341,12 @@ defmodule AWS.WorkSpaces do
           | invalid_parameter_values_exception()
           | access_denied_exception()
 
+  @type disassociate_account_models_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type disassociate_connection_alias_errors() ::
           resource_not_found_exception()
           | operation_not_supported_exception()
@@ -3864,6 +5361,20 @@ defmodule AWS.WorkSpaces do
           | invalid_parameter_values_exception()
           | access_denied_exception()
 
+  @type disassociate_workspace_agentic_connectors_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type disassociate_workspace_agentic_contexts_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type disassociate_workspace_application_errors() ::
           resource_not_found_exception()
           | resource_in_use_exception()
@@ -3871,10 +5382,31 @@ defmodule AWS.WorkSpaces do
           | invalid_parameter_values_exception()
           | access_denied_exception()
 
+  @type disassociate_workspace_models_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type get_account_link_errors() ::
           validation_exception()
           | resource_not_found_exception()
           | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_agentic_account_setup_errors() :: throttling_exception() | access_denied_exception()
+
+  @type get_agentic_context_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | access_denied_exception()
+
+  @type get_agentic_workspace_configuration_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
           | access_denied_exception()
 
   @type import_client_branding_errors() ::
@@ -3902,8 +5434,29 @@ defmodule AWS.WorkSpaces do
   @type list_account_links_errors() ::
           validation_exception() | internal_server_exception() | access_denied_exception()
 
+  @type list_account_models_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
+  @type list_agent_enforced_policies_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
+  @type list_agentic_connectors_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
+  @type list_agentic_contexts_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
+  @type list_agentic_persona_configurations_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
   @type list_available_management_cidr_ranges_errors() ::
           invalid_parameter_values_exception() | access_denied_exception()
+
+  @type list_supported_models_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
+  @type list_workspace_enforced_policies_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
 
   @type migrate_workspace_errors() ::
           resource_unavailable_exception()
@@ -4017,6 +5570,9 @@ defmodule AWS.WorkSpaces do
           | invalid_parameter_values_exception()
           | access_denied_exception()
 
+  @type start_agentic_account_setup_errors() ::
+          validation_exception() | throttling_exception() | access_denied_exception()
+
   @type start_workspaces_pool_errors() ::
           resource_not_found_exception()
           | resource_limit_exceeded_exception()
@@ -4045,6 +5601,14 @@ defmodule AWS.WorkSpaces do
           | operation_not_supported_exception()
           | operation_in_progress_exception()
           | invalid_parameter_values_exception()
+          | access_denied_exception()
+
+  @type update_agentic_connector_activation_status_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type update_connect_client_add_in_errors() ::
@@ -4126,6 +5690,49 @@ defmodule AWS.WorkSpaces do
   end
 
   @doc """
+  Adds models from the supported model catalog to your account's model list.
+
+  The operation ignores models that are already on the list. You can specify up to
+  25 models in a request. If a model isn't in the supported model catalog, the
+  operation returns an error. If the request would exceed the maximum number of
+  models on your account's model list, the operation returns
+  `ServiceQuotaExceededException`.
+  """
+  @spec associate_account_models(map(), associate_account_models_request(), list()) ::
+          {:ok, associate_account_models_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, associate_account_models_errors()}
+  def associate_account_models(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AssociateAccountModels", input, options)
+  end
+
+  @doc """
+  Associates an agent-enforced policy with the specified WorkSpace, replacing its
+  current agent-enforced policy.
+
+  If the WorkSpace can't apply the policy, the policy stays associated and the
+  operation returns `PolicyApplyFailedException`. If the WorkSpace is in a state
+  that doesn't allow the change, the policy is being deleted, or another request
+  changed the WorkSpace's agent-enforced policy at the same time, the operation
+  returns `ConflictException`.
+  """
+  @spec associate_agent_enforced_policy(map(), associate_agent_enforced_policy_request(), list()) ::
+          {:ok, associate_agent_enforced_policy_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, associate_agent_enforced_policy_errors()}
+  def associate_agent_enforced_policy(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AssociateAgentEnforcedPolicy", input, options)
+  end
+
+  @doc """
   Associates the specified connection alias with the specified directory to enable
   cross-Region redirection.
 
@@ -4165,6 +5772,54 @@ defmodule AWS.WorkSpaces do
   end
 
   @doc """
+  Associates agentic connectors with the specified WorkSpace.
+
+  The operation ignores connectors that are already associated with the WorkSpace.
+  The connectors must be activated for your account. To activate a connector, call
+  `UpdateAgenticConnectorActivationStatus`. A WorkSpace can have up to 25
+  connectors. If the request would exceed this limit, the operation returns
+  `ServiceQuotaExceededException`.
+  """
+  @spec associate_workspace_agentic_connectors(
+          map(),
+          associate_workspace_agentic_connectors_request(),
+          list()
+        ) ::
+          {:ok, associate_workspace_agentic_connectors_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, associate_workspace_agentic_connectors_errors()}
+  def associate_workspace_agentic_connectors(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AssociateWorkspaceAgenticConnectors", input, options)
+  end
+
+  @doc """
+  Associates agentic contexts with the specified WorkSpace.
+
+  The operation ignores contexts that are already associated with the WorkSpace. A
+  WorkSpace can have up to 50 contexts. If the request would exceed this limit,
+  the operation returns `ServiceQuotaExceededException`.
+  """
+  @spec associate_workspace_agentic_contexts(
+          map(),
+          associate_workspace_agentic_contexts_request(),
+          list()
+        ) ::
+          {:ok, associate_workspace_agentic_contexts_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, associate_workspace_agentic_contexts_errors()}
+  def associate_workspace_agentic_contexts(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AssociateWorkspaceAgenticContexts", input, options)
+  end
+
+  @doc """
   Associates the specified application to the specified WorkSpace.
   """
   @spec associate_workspace_application(map(), associate_workspace_application_request(), list()) ::
@@ -4177,6 +5832,52 @@ defmodule AWS.WorkSpaces do
       metadata()
 
     Request.request_post(client, meta, "AssociateWorkspaceApplication", input, options)
+  end
+
+  @doc """
+  Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing
+  its current WorkSpace-enforced policy.
+
+  If the WorkSpace can't apply the policy, the policy stays associated and the
+  operation returns `PolicyApplyFailedException`. If the WorkSpace is in a state
+  that doesn't allow the change, the policy is being deleted, or another request
+  changed the WorkSpace's WorkSpace-enforced policy at the same time, the
+  operation returns `ConflictException`.
+  """
+  @spec associate_workspace_enforced_policy(
+          map(),
+          associate_workspace_enforced_policy_request(),
+          list()
+        ) ::
+          {:ok, associate_workspace_enforced_policy_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, associate_workspace_enforced_policy_errors()}
+  def associate_workspace_enforced_policy(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AssociateWorkspaceEnforcedPolicy", input, options)
+  end
+
+  @doc """
+  Associates models with the specified WorkSpace.
+
+  The models must be on your account's model list. The operation ignores models
+  that are already associated with the WorkSpace. A WorkSpace can have up to 25
+  models. If the request would exceed this limit, the operation returns
+  `ServiceQuotaExceededException`.
+  """
+  @spec associate_workspace_models(map(), associate_workspace_models_request(), list()) ::
+          {:ok, associate_workspace_models_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, associate_workspace_models_errors()}
+  def associate_workspace_models(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AssociateWorkspaceModels", input, options)
   end
 
   @doc """
@@ -4196,6 +5897,130 @@ defmodule AWS.WorkSpaces do
       metadata()
 
     Request.request_post(client, meta, "AuthorizeIpRules", input, options)
+  end
+
+  @doc """
+  Describes the specified agent-enforced policies.
+  """
+  @spec batch_get_agent_enforced_policy(map(), batch_get_agent_enforced_policy_request(), list()) ::
+          {:ok, batch_get_agent_enforced_policy_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_agent_enforced_policy_errors()}
+  def batch_get_agent_enforced_policy(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "BatchGetAgentEnforcedPolicy", input, options)
+  end
+
+  @doc """
+  Describes the specified agent runtimes.
+  """
+  @spec batch_get_agent_runtime(map(), batch_get_agent_runtime_request(), list()) ::
+          {:ok, batch_get_agent_runtime_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_agent_runtime_errors()}
+  def batch_get_agent_runtime(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "BatchGetAgentRuntime", input, options)
+  end
+
+  @doc """
+  Describes the specified agentic connectors.
+  """
+  @spec batch_get_agentic_connector(map(), batch_get_agentic_connector_request(), list()) ::
+          {:ok, batch_get_agentic_connector_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_agentic_connector_errors()}
+  def batch_get_agentic_connector(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "BatchGetAgenticConnector", input, options)
+  end
+
+  @doc """
+  Describes the specified agentic contexts, without their bodies.
+
+  To get the body of a context, call `GetAgenticContext`. If you don't have
+  permission to describe any one of the specified contexts, the operation returns
+  `AccessDeniedException` and no results.
+  """
+  @spec batch_get_agentic_context_metadata(
+          map(),
+          batch_get_agentic_context_metadata_request(),
+          list()
+        ) ::
+          {:ok, batch_get_agentic_context_metadata_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_agentic_context_metadata_errors()}
+  def batch_get_agentic_context_metadata(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "BatchGetAgenticContextMetadata", input, options)
+  end
+
+  @doc """
+  Describes the specified agentic persona configurations.
+
+  If you don't have permission to describe any one of the specified persona
+  configurations, the operation returns `AccessDeniedException` and no results.
+  """
+  @spec batch_get_agentic_persona_configuration(
+          map(),
+          batch_get_agentic_persona_configuration_request(),
+          list()
+        ) ::
+          {:ok, batch_get_agentic_persona_configuration_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_agentic_persona_configuration_errors()}
+  def batch_get_agentic_persona_configuration(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "BatchGetAgenticPersonaConfiguration", input, options)
+  end
+
+  @doc """
+  Describes the specified models from the supported model catalog.
+  """
+  @spec batch_get_model(map(), batch_get_model_request(), list()) ::
+          {:ok, batch_get_model_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_model_errors()}
+  def batch_get_model(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "BatchGetModel", input, options)
+  end
+
+  @doc """
+  Describes the specified WorkSpace-enforced policies.
+  """
+  @spec batch_get_workspace_enforced_policy(
+          map(),
+          batch_get_workspace_enforced_policy_request(),
+          list()
+        ) ::
+          {:ok, batch_get_workspace_enforced_policy_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_workspace_enforced_policy_errors()}
+  def batch_get_workspace_enforced_policy(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "BatchGetWorkspaceEnforcedPolicy", input, options)
   end
 
   @doc """
@@ -4243,6 +6068,74 @@ defmodule AWS.WorkSpaces do
       metadata()
 
     Request.request_post(client, meta, "CreateAccountLinkInvitation", input, options)
+  end
+
+  @doc """
+  Creates an agent-enforced policy, which the agent on the WorkSpace applies.
+
+  The name must be unique among the agent-enforced policies in your account. If it
+  isn't, the operation returns `ConflictException`, and its `ResourceId`
+  identifies the existing policy. If your account would exceed its maximum number
+  of agent-enforced policies, the operation returns
+  `ServiceQuotaExceededException`.
+  """
+  @spec create_agent_enforced_policy(map(), create_agent_enforced_policy_request(), list()) ::
+          {:ok, create_agent_enforced_policy_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_agent_enforced_policy_errors()}
+  def create_agent_enforced_policy(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateAgentEnforcedPolicy", input, options)
+  end
+
+  @doc """
+  Creates an agentic context, which is Markdown content that the service writes to
+  a file on the WorkSpace for the agent to use.
+
+  The name must be unique among the contexts in your account. If it isn't, the
+  operation returns `ConflictException`, and its `ResourceId` identifies the
+  existing context. If the tags would exceed the limit of 50 tags per resource,
+  the operation returns `ServiceQuotaExceededException`.
+  """
+  @spec create_agentic_context(map(), create_agentic_context_request(), list()) ::
+          {:ok, create_agentic_context_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_agentic_context_errors()}
+  def create_agentic_context(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateAgenticContext", input, options)
+  end
+
+  @doc """
+  Creates an Amazon WorkSpaces agentic persona configuration with the specified
+  models, connectors, contexts, and enforced policies.
+
+  The name must be unique among the persona configurations in your account.
+
+  If the name is in use, the operation returns `ConflictException`, and its
+  `ResourceId` identifies the existing persona configuration. If you exceed the
+  persona or tag limit, it returns `ServiceQuotaExceededException`.
+  """
+  @spec create_agentic_persona_configuration(
+          map(),
+          create_agentic_persona_configuration_request(),
+          list()
+        ) ::
+          {:ok, create_agentic_persona_configuration_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_agentic_persona_configuration_errors()}
+  def create_agentic_persona_configuration(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateAgenticPersonaConfiguration", input, options)
   end
 
   @doc """
@@ -4405,6 +6298,31 @@ defmodule AWS.WorkSpaces do
   end
 
   @doc """
+  Creates a WorkSpace-enforced policy, which the WorkSpace applies.
+
+  The name must be unique among the WorkSpace-enforced policies in your account.
+  If it isn't, the operation returns `ConflictException`, and its `ResourceId`
+  identifies the existing policy. If your account would exceed its maximum number
+  of WorkSpace-enforced policies, the operation returns
+  `ServiceQuotaExceededException`.
+  """
+  @spec create_workspace_enforced_policy(
+          map(),
+          create_workspace_enforced_policy_request(),
+          list()
+        ) ::
+          {:ok, create_workspace_enforced_policy_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_workspace_enforced_policy_errors()}
+  def create_workspace_enforced_policy(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateWorkspaceEnforcedPolicy", input, options)
+  end
+
+  @doc """
   Creates a new WorkSpace image from an existing WorkSpace.
   """
   @spec create_workspace_image(map(), create_workspace_image_request(), list()) ::
@@ -4494,6 +6412,70 @@ defmodule AWS.WorkSpaces do
       metadata()
 
     Request.request_post(client, meta, "DeleteAccountLinkInvitation", input, options)
+  end
+
+  @doc """
+  Deletes an agent-enforced policy that you created.
+
+  You can't undo this action. You can't delete a policy that Amazon owns. If you
+  try, the operation returns `ValidationException`. You can't delete a policy that
+  a persona configuration or a WorkSpace uses. If you try, the operation returns
+  `ConflictException`, and its `ResourceId` identifies a persona configuration or
+  WorkSpace that uses the policy.
+  """
+  @spec delete_agent_enforced_policy(map(), delete_agent_enforced_policy_request(), list()) ::
+          {:ok, delete_agent_enforced_policy_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_agent_enforced_policy_errors()}
+  def delete_agent_enforced_policy(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteAgentEnforcedPolicy", input, options)
+  end
+
+  @doc """
+  Deletes an agentic context.
+
+  You can't undo this action. You can't delete a context that a persona
+  configuration or WorkSpace uses. If you try, the operation returns
+  `ConflictException`, and its `ResourceId` identifies a persona configuration or
+  WorkSpace that uses the context.
+  """
+  @spec delete_agentic_context(map(), delete_agentic_context_request(), list()) ::
+          {:ok, delete_agentic_context_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_agentic_context_errors()}
+  def delete_agentic_context(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteAgenticContext", input, options)
+  end
+
+  @doc """
+  Deletes an agentic persona configuration.
+
+  You can't undo this action. Deleting a persona configuration doesn't affect
+  WorkSpaces that you already created with it. If another request is already
+  deleting the persona configuration, the operation returns `ConflictException`.
+  """
+  @spec delete_agentic_persona_configuration(
+          map(),
+          delete_agentic_persona_configuration_request(),
+          list()
+        ) ::
+          {:ok, delete_agentic_persona_configuration_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_agentic_persona_configuration_errors()}
+  def delete_agentic_persona_configuration(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteAgenticPersonaConfiguration", input, options)
   end
 
   @doc """
@@ -4621,6 +6603,31 @@ defmodule AWS.WorkSpaces do
       metadata()
 
     Request.request_post(client, meta, "DeleteWorkspaceBundle", input, options)
+  end
+
+  @doc """
+  Deletes a WorkSpace-enforced policy that you created.
+
+  You can't undo this action. You can't delete a policy that Amazon owns. If you
+  try, the operation returns `ValidationException`. You can't delete a policy that
+  a persona configuration or a WorkSpace uses. If you try, the operation returns
+  `ConflictException`, and its `ResourceId` identifies a persona configuration or
+  WorkSpace that uses the policy.
+  """
+  @spec delete_workspace_enforced_policy(
+          map(),
+          delete_workspace_enforced_policy_request(),
+          list()
+        ) ::
+          {:ok, delete_workspace_enforced_policy_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_workspace_enforced_policy_errors()}
+  def delete_workspace_enforced_policy(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteWorkspaceEnforcedPolicy", input, options)
   end
 
   @doc """
@@ -5134,6 +7141,27 @@ defmodule AWS.WorkSpaces do
   end
 
   @doc """
+  Removes models from your account's model list.
+
+  The operation ignores models that aren't on the list. WorkSpaces and persona
+  configurations that use a removed model continue to reference it in their
+  configuration, but the service blocks requests to the model. Your account must
+  keep at least one model. If the request would remove the last model, the
+  operation returns `ValidationException`.
+  """
+  @spec disassociate_account_models(map(), disassociate_account_models_request(), list()) ::
+          {:ok, disassociate_account_models_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, disassociate_account_models_errors()}
+  def disassociate_account_models(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DisassociateAccountModels", input, options)
+  end
+
+  @doc """
   Disassociates a connection alias from a directory.
 
   Disassociating a connection alias
@@ -5176,6 +7204,52 @@ defmodule AWS.WorkSpaces do
   end
 
   @doc """
+  Disassociates agentic connectors from the specified WorkSpace.
+
+  The operation ignores connectors that aren't associated with the WorkSpace. If
+  the WorkSpace is in a state that doesn't allow the change, the operation returns
+  `ConflictException`.
+  """
+  @spec disassociate_workspace_agentic_connectors(
+          map(),
+          disassociate_workspace_agentic_connectors_request(),
+          list()
+        ) ::
+          {:ok, disassociate_workspace_agentic_connectors_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, disassociate_workspace_agentic_connectors_errors()}
+  def disassociate_workspace_agentic_connectors(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DisassociateWorkspaceAgenticConnectors", input, options)
+  end
+
+  @doc """
+  Disassociates agentic contexts from the specified WorkSpace.
+
+  The operation ignores contexts that aren't associated with the WorkSpace. If the
+  WorkSpace is in a state that doesn't allow the change, the operation returns
+  `ConflictException`.
+  """
+  @spec disassociate_workspace_agentic_contexts(
+          map(),
+          disassociate_workspace_agentic_contexts_request(),
+          list()
+        ) ::
+          {:ok, disassociate_workspace_agentic_contexts_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, disassociate_workspace_agentic_contexts_errors()}
+  def disassociate_workspace_agentic_contexts(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DisassociateWorkspaceAgenticContexts", input, options)
+  end
+
+  @doc """
   Disassociates the specified application from a WorkSpace.
   """
   @spec disassociate_workspace_application(
@@ -5195,6 +7269,26 @@ defmodule AWS.WorkSpaces do
   end
 
   @doc """
+  Disassociates models from the specified WorkSpace.
+
+  The operation ignores models that aren't associated with the WorkSpace. A
+  WorkSpace must keep at least one model. If the request would remove the last
+  model, the operation returns `ValidationException`. If the WorkSpace is in a
+  state that doesn't allow the change, the operation returns `ConflictException`.
+  """
+  @spec disassociate_workspace_models(map(), disassociate_workspace_models_request(), list()) ::
+          {:ok, disassociate_workspace_models_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, disassociate_workspace_models_errors()}
+  def disassociate_workspace_models(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DisassociateWorkspaceModels", input, options)
+  end
+
+  @doc """
   Retrieves account link information.
   """
   @spec get_account_link(map(), get_account_link_request(), list()) ::
@@ -5207,6 +7301,59 @@ defmodule AWS.WorkSpaces do
       metadata()
 
     Request.request_post(client, meta, "GetAccountLink", input, options)
+  end
+
+  @doc """
+  Describes the agentic setup of your account in the current Region.
+
+  If you haven't set up your account, the status is `NOT_SET_UP`.
+  """
+  @spec get_agentic_account_setup(map(), get_agentic_account_setup_request(), list()) ::
+          {:ok, get_agentic_account_setup_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_agentic_account_setup_errors()}
+  def get_agentic_account_setup(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetAgenticAccountSetup", input, options)
+  end
+
+  @doc """
+  Describes an agentic context, including its body.
+  """
+  @spec get_agentic_context(map(), get_agentic_context_request(), list()) ::
+          {:ok, get_agentic_context_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_agentic_context_errors()}
+  def get_agentic_context(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetAgenticContext", input, options)
+  end
+
+  @doc """
+  Describes the agentic configuration of the specified WorkSpace, including its
+  models, agent runtime, connectors, contexts, enforced policies, and agent
+  health.
+  """
+  @spec get_agentic_workspace_configuration(
+          map(),
+          get_agentic_workspace_configuration_request(),
+          list()
+        ) ::
+          {:ok, get_agentic_workspace_configuration_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_agentic_workspace_configuration_errors()}
+  def get_agentic_workspace_configuration(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetAgenticWorkspaceConfiguration", input, options)
   end
 
   @doc """
@@ -5313,6 +7460,102 @@ defmodule AWS.WorkSpaces do
   end
 
   @doc """
+  Lists the models on your account's model list, sorted by model ID.
+
+  This operation is paginated. To get the next page, pass the `NextToken` from the
+  previous response.
+  """
+  @spec list_account_models(map(), list_account_models_request(), list()) ::
+          {:ok, list_account_models_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_account_models_errors()}
+  def list_account_models(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListAccountModels", input, options)
+  end
+
+  @doc """
+  Lists the agent-enforced policies that you can use, including policies that
+  Amazon owns.
+
+  This operation is paginated. To get the next page, pass the `NextToken` from the
+  previous response.
+  """
+  @spec list_agent_enforced_policies(map(), list_agent_enforced_policies_request(), list()) ::
+          {:ok, list_agent_enforced_policies_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_agent_enforced_policies_errors()}
+  def list_agent_enforced_policies(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListAgentEnforcedPolicies", input, options)
+  end
+
+  @doc """
+  Lists the agentic connectors available to your account, with their activation
+  status.
+
+  This operation is paginated. To get the next page, pass the `NextToken` from the
+  previous response.
+  """
+  @spec list_agentic_connectors(map(), list_agentic_connectors_request(), list()) ::
+          {:ok, list_agentic_connectors_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_agentic_connectors_errors()}
+  def list_agentic_connectors(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListAgenticConnectors", input, options)
+  end
+
+  @doc """
+  Lists the agentic contexts in your account.
+
+  This operation is paginated. To get the next page, pass the `NextToken` from the
+  previous response.
+  """
+  @spec list_agentic_contexts(map(), list_agentic_contexts_request(), list()) ::
+          {:ok, list_agentic_contexts_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_agentic_contexts_errors()}
+  def list_agentic_contexts(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListAgenticContexts", input, options)
+  end
+
+  @doc """
+  Lists the agentic persona configurations in your account.
+
+  This operation is paginated. To get the next page, pass the `NextToken` from the
+  previous response.
+  """
+  @spec list_agentic_persona_configurations(
+          map(),
+          list_agentic_persona_configurations_request(),
+          list()
+        ) ::
+          {:ok, list_agentic_persona_configurations_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_agentic_persona_configurations_errors()}
+  def list_agentic_persona_configurations(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListAgenticPersonaConfigurations", input, options)
+  end
+
+  @doc """
   Retrieves a list of IP address ranges, specified as IPv4 CIDR blocks, that you
   can use
   for the network management interface when you enable Bring Your Own License
@@ -5343,6 +7586,48 @@ defmodule AWS.WorkSpaces do
       metadata()
 
     Request.request_post(client, meta, "ListAvailableManagementCidrRanges", input, options)
+  end
+
+  @doc """
+  Lists the models that you can add to your account's model list, sorted by model
+  ID.
+
+  This operation is paginated. To get the next page, pass the `NextToken` from the
+  previous response.
+  """
+  @spec list_supported_models(map(), list_supported_models_request(), list()) ::
+          {:ok, list_supported_models_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_supported_models_errors()}
+  def list_supported_models(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListSupportedModels", input, options)
+  end
+
+  @doc """
+  Lists the WorkSpace-enforced policies that you can use, including policies that
+  Amazon owns.
+
+  This operation is paginated. To get the next page, pass the `NextToken` from the
+  previous response.
+  """
+  @spec list_workspace_enforced_policies(
+          map(),
+          list_workspace_enforced_policies_request(),
+          list()
+        ) ::
+          {:ok, list_workspace_enforced_policies_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_workspace_enforced_policies_errors()}
+  def list_workspace_enforced_policies(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListWorkspaceEnforcedPolicies", input, options)
   end
 
   @doc """
@@ -5713,6 +7998,25 @@ defmodule AWS.WorkSpaces do
   end
 
   @doc """
+  Starts setting up Agentic WorkSpaces for your account in the current Region.
+
+  Setup is asynchronous. To track its progress, call `GetAgenticAccountSetup`. If
+  setup fails, this operation doesn't return an error. Instead,
+  `GetAgenticAccountSetup` returns the `SETUP_FAILED` status.
+  """
+  @spec start_agentic_account_setup(map(), start_agentic_account_setup_request(), list()) ::
+          {:ok, start_agentic_account_setup_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, start_agentic_account_setup_errors()}
+  def start_agentic_account_setup(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "StartAgenticAccountSetup", input, options)
+  end
+
+  @doc """
   Starts the specified WorkSpaces.
 
   You cannot start a WorkSpace unless it has a running mode of `AutoStop` or
@@ -5900,6 +8204,31 @@ defmodule AWS.WorkSpaces do
       metadata()
 
     Request.request_post(client, meta, "TerminateWorkspacesPoolSession", input, options)
+  end
+
+  @doc """
+  Activates or deactivates an agentic connector for your account.
+
+  Your account setup must be `READY` first. The change is asynchronous. To track
+  it, check the connector's `ActivationStatus`. You can repeat the same change
+  safely. An account can have up to 25 activated connectors. If activating a
+  connector would exceed this limit, the operation returns
+  `ServiceQuotaExceededException`.
+  """
+  @spec update_agentic_connector_activation_status(
+          map(),
+          update_agentic_connector_activation_status_request(),
+          list()
+        ) ::
+          {:ok, update_agentic_connector_activation_status_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_agentic_connector_activation_status_errors()}
+  def update_agentic_connector_activation_status(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "UpdateAgenticConnectorActivationStatus", input, options)
   end
 
   @doc """

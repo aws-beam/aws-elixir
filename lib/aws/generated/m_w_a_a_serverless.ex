@@ -81,6 +81,7 @@ defmodule AWS.MWAAServerless do
         optional("Environment") => environment(),
         optional("LoggingConfiguration") => logging_configuration(),
         optional("NetworkConfiguration") => network_configuration(),
+        optional("OnBehalfOf") => list(any()),
         optional("Tags") => map(),
         optional("TriggerMode") => String.t() | atom(),
         required("DefinitionS3Location") => definition_s3_location(),
@@ -225,10 +226,12 @@ defmodule AWS.MWAAServerless do
         "EncryptionConfiguration" => encryption_configuration(),
         "EngineVersion" => list(integer()),
         "Environment" => environment(),
+        "IdentityContextStatus" => identity_context_status(),
         "LoggingConfiguration" => logging_configuration(),
         "ModifiedAt" => non_neg_integer(),
         "Name" => String.t() | atom(),
         "NetworkConfiguration" => network_configuration(),
+        "OnBehalfOf" => on_behalf_of_details(),
         "RoleArn" => String.t() | atom(),
         "ScheduleConfiguration" => schedule_configuration(),
         "TriggerMode" => String.t() | atom(),
@@ -255,6 +258,7 @@ defmodule AWS.MWAAServerless do
   ## Example:
       
       get_workflow_run_response() :: %{
+        "OnBehalfOf" => on_behalf_of_details(),
         "OverrideParameters" => map(),
         "RunDetail" => workflow_run_detail(),
         "RunId" => String.t() | atom(),
@@ -265,6 +269,19 @@ defmodule AWS.MWAAServerless do
       
   """
   @type get_workflow_run_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      identity_context_status() :: %{
+        "ExpiresAt" => non_neg_integer(),
+        "Reason" => [String.t() | atom()],
+        "Status" => list(any())
+      }
+      
+  """
+  @type identity_context_status() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -417,6 +434,17 @@ defmodule AWS.MWAAServerless do
       
   """
   @type network_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      on_behalf_of_details() :: %{
+        "Subject" => String.t() | atom()
+      }
+      
+  """
+  @type on_behalf_of_details() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -626,6 +654,7 @@ defmodule AWS.MWAAServerless do
         optional("Environment") => environment(),
         optional("LoggingConfiguration") => logging_configuration(),
         optional("NetworkConfiguration") => network_configuration(),
+        optional("OnBehalfOf") => list(any()),
         optional("TriggerMode") => String.t() | atom(),
         required("DefinitionS3Location") => definition_s3_location(),
         required("RoleArn") => String.t() | atom()
@@ -945,15 +974,11 @@ defmodule AWS.MWAAServerless do
   end
 
   @doc """
-  Deletes a workflow and all its versions.
+  Deletes a workflow.
 
-  This operation permanently removes the workflow and cannot be undone. Amazon
-  Managed Workflows for Apache Airflow Serverless ensures that all associated
-  resources are properly cleaned up, including stopping any running executions,
-  removing scheduled triggers, and cleaning up execution history. The deletion
-  process respects the multi-tenant isolation boundaries and ensures that no
-  residual data or configurations remain that could affect other customers or
-  workflows.
+  By default, this operation deletes the workflow and all of its versions. To
+  delete only a specific version, provide the `WorkflowVersion` parameter. This
+  operation is permanent and can't be undone.
   """
   @spec delete_workflow(map(), delete_workflow_request(), list()) ::
           {:ok, delete_workflow_response(), any()}

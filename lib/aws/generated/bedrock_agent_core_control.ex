@@ -181,6 +181,40 @@ defmodule AWS.BedrockAgentCoreControl do
 
   ## Example:
 
+      amazon_pay_configuration_input() :: %{
+        "amazonPayRegion" => list(any()),
+        "authorizationToken" => String.t() | atom(),
+        "authorizationTokenConfig" => secret_reference(),
+        "authorizationTokenSource" => list(any()),
+        "environment" => list(any()),
+        "merchantId" => String.t() | atom(),
+        "storeId" => String.t() | atom()
+      }
+
+  """
+  @type amazon_pay_configuration_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      amazon_pay_configuration_output() :: %{
+        "amazonPayRegion" => list(any()),
+        "authorizationTokenArn" => secret(),
+        "authorizationTokenJsonKey" => String.t() | atom(),
+        "authorizationTokenSource" => list(any()),
+        "environment" => list(any()),
+        "merchantId" => String.t() | atom(),
+        "storeId" => String.t() | atom()
+      }
+
+  """
+  @type amazon_pay_configuration_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       api_gateway_target_configuration() :: %{
         "apiGatewayToolConfiguration" => api_gateway_tool_configuration(),
         "restApiId" => [String.t() | atom()],
@@ -876,6 +910,17 @@ defmodule AWS.BedrockAgentCoreControl do
 
   ## Example:
 
+      cpu_configuration() :: %{
+        "architecture" => list(any())
+      }
+
+  """
+  @type cpu_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       cpu_options() :: %{
         "nestedVirtualization" => list(any())
       }
@@ -924,6 +969,7 @@ defmodule AWS.BedrockAgentCoreControl do
         optional("authorizerConfiguration") => list(),
         optional("capacityProviderConfiguration") => capacity_provider_configuration(),
         optional("clientToken") => String.t() | atom(),
+        optional("cpuConfigurations") => list(cpu_configuration()),
         optional("description") => String.t() | atom(),
         optional("environmentVariables") => map(),
         optional("filesystemConfigurations") => list(list()),
@@ -3353,6 +3399,7 @@ defmodule AWS.BedrockAgentCoreControl do
         "allowedPorts" => list(list()),
         "authorizerConfiguration" => list(),
         "capacityProviderConfiguration" => capacity_provider_configuration(),
+        "cpuConfigurations" => list(cpu_configuration()),
         "createdAt" => non_neg_integer(),
         "description" => String.t() | atom(),
         "environmentVariables" => map(),
@@ -6978,6 +7025,36 @@ defmodule AWS.BedrockAgentCoreControl do
 
   ## Example:
 
+      pay_pal_configuration_input() :: %{
+        "clientId" => String.t() | atom(),
+        "clientSecret" => String.t() | atom(),
+        "clientSecretConfig" => secret_reference(),
+        "clientSecretSource" => list(any()),
+        "environment" => list(any())
+      }
+
+  """
+  @type pay_pal_configuration_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pay_pal_configuration_output() :: %{
+        "clientId" => String.t() | atom(),
+        "clientSecretArn" => secret(),
+        "clientSecretJsonKey" => String.t() | atom(),
+        "clientSecretSource" => list(any()),
+        "environment" => list(any())
+      }
+
+  """
+  @type pay_pal_configuration_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       payment_connector_summary() :: %{
         "lastUpdatedAt" => non_neg_integer(),
         "name" => String.t() | atom(),
@@ -8129,6 +8206,35 @@ defmodule AWS.BedrockAgentCoreControl do
 
   ## Example:
 
+      stripe_configuration_input() :: %{
+        "publishableKey" => String.t() | atom(),
+        "restrictedKey" => String.t() | atom(),
+        "restrictedKeyConfig" => secret_reference(),
+        "restrictedKeySource" => list(any())
+      }
+
+  """
+  @type stripe_configuration_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      stripe_configuration_output() :: %{
+        "connectedAccountId" => String.t() | atom(),
+        "publishableKey" => String.t() | atom(),
+        "restrictedKeyArn" => secret(),
+        "restrictedKeyJsonKey" => String.t() | atom(),
+        "restrictedKeySource" => list(any())
+      }
+
+  """
+  @type stripe_configuration_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       stripe_privy_configuration_input() :: %{
         "appId" => String.t() | atom(),
         "appSecret" => String.t() | atom(),
@@ -8569,6 +8675,7 @@ defmodule AWS.BedrockAgentCoreControl do
         optional("authorizerConfiguration") => list(),
         optional("capacityProviderConfiguration") => capacity_provider_configuration(),
         optional("clientToken") => String.t() | atom(),
+        optional("cpuConfigurations") => list(cpu_configuration()),
         optional("description") => String.t() | atom(),
         optional("environmentVariables") => map(),
         optional("filesystemConfigurations") => list(list()),

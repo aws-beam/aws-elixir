@@ -18,6 +18,17 @@ defmodule AWS.EMR do
 
   ## Example:
       
+      access_denied_exception() :: %{
+        "Message" => String.t() | atom()
+      }
+      
+  """
+  @type access_denied_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       add_instance_fleet_input() :: %{
         required("ClusterId") => String.t() | atom(),
         required("InstanceFleet") => instance_fleet_config()
@@ -447,6 +458,17 @@ defmodule AWS.EMR do
       
   """
   @type configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      conflict_exception() :: %{
+        "Message" => String.t() | atom()
+      }
+      
+  """
+  @type conflict_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1121,6 +1143,28 @@ defmodule AWS.EMR do
       
   """
   @type get_studio_session_mapping_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_system_tables_configuration_input() :: %{
+        optional("Platform") => list(any())
+      }
+      
+  """
+  @type get_system_tables_configuration_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_system_tables_configuration_output() :: %{
+        "Configurations" => list(system_tables_configuration_summary())
+      }
+      
+  """
+  @type get_system_tables_configuration_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2359,6 +2403,28 @@ defmodule AWS.EMR do
 
   ## Example:
       
+      put_system_tables_configuration_input() :: %{
+        required("Platforms") => list(system_tables_configuration())
+      }
+      
+  """
+  @type put_system_tables_configuration_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      put_system_tables_configuration_output() :: %{
+        "Configurations" => list(system_tables_configuration_summary())
+      }
+      
+  """
+  @type put_system_tables_configuration_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       release_label_filter() :: %{
         "Application" => String.t() | atom(),
         "Prefix" => String.t() | atom()
@@ -3132,6 +3198,68 @@ defmodule AWS.EMR do
 
   ## Example:
       
+      system_table() :: %{
+        "Status" => list(any()),
+        "StatusReason" => String.t() | atom(),
+        "TableType" => list(any())
+      }
+      
+  """
+  @type system_table() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      system_tables_configuration() :: %{
+        "EncryptionConfiguration" => system_tables_encryption_configuration(),
+        "Platform" => list(any()),
+        "SystemTables" => system_tables_selection()
+      }
+      
+  """
+  @type system_tables_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      system_tables_configuration_summary() :: %{
+        "EncryptionConfiguration" => system_tables_encryption_configuration(),
+        "Platform" => list(any()),
+        "SystemTables" => system_tables_selection(),
+        "Tables" => list(system_table())
+      }
+      
+  """
+  @type system_tables_configuration_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      system_tables_encryption_configuration() :: %{
+        "KmsKeyArn" => String.t() | atom()
+      }
+      
+  """
+  @type system_tables_encryption_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      system_tables_selection() :: %{
+        "Mode" => list(any())
+      }
+      
+  """
+  @type system_tables_selection() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       tag() :: %{
         "Key" => String.t() | atom(),
         "Value" => String.t() | atom()
@@ -3180,6 +3308,17 @@ defmodule AWS.EMR do
 
   ## Example:
       
+      throttling_exception() :: %{
+        "Message" => String.t() | atom()
+      }
+      
+  """
+  @type throttling_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       update_studio_input() :: %{
         optional("DefaultS3Location") => String.t() | atom(),
         optional("Description") => String.t() | atom(),
@@ -3218,6 +3357,17 @@ defmodule AWS.EMR do
       
   """
   @type username_password() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      validation_exception() :: %{
+        "Message" => String.t() | atom()
+      }
+      
+  """
+  @type validation_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3301,6 +3451,12 @@ defmodule AWS.EMR do
   @type get_studio_session_mapping_errors() ::
           invalid_request_exception() | internal_server_error()
 
+  @type get_system_tables_configuration_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type list_bootstrap_actions_errors() ::
           invalid_request_exception() | internal_server_exception()
 
@@ -3340,6 +3496,13 @@ defmodule AWS.EMR do
 
   @type put_block_public_access_configuration_errors() ::
           invalid_request_exception() | internal_server_exception()
+
+  @type put_system_tables_configuration_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
 
   @type remove_tags_errors() :: invalid_request_exception() | internal_server_exception()
 
@@ -3943,6 +4106,25 @@ defmodule AWS.EMR do
   end
 
   @doc """
+  Returns the system tables configuration of your account in the current Region.
+
+  For each Amazon EMR platform, the response shows which system tables are
+  enabled, how they are encrypted, and the status of each table. You can request a
+  single platform.
+  """
+  @spec get_system_tables_configuration(map(), get_system_tables_configuration_input(), list()) ::
+          {:ok, get_system_tables_configuration_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_system_tables_configuration_errors()}
+  def get_system_tables_configuration(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetSystemTablesConfiguration", input, options)
+  end
+
+  @doc """
   Provides information about the bootstrap actions associated with a cluster.
   """
   @spec list_bootstrap_actions(map(), list_bootstrap_actions_input(), list()) ::
@@ -4337,6 +4519,34 @@ defmodule AWS.EMR do
       metadata()
 
     Request.request_post(client, meta, "PutManagedScalingPolicy", input, options)
+  end
+
+  @doc """
+  Enables or disables system tables for one or more Amazon EMR platforms in your
+  account in the current Region.
+
+  System tables store Amazon EMR operational data as Apache Iceberg tables in
+  Amazon S3 Tables in your account. For each platform in the request, the
+  operation replaces that platform's system tables configuration; platforms that
+  you don't specify are unchanged. The operation isn't atomic across platforms: if
+  it returns an error, some of the platforms in the request might already be
+  updated. Call `GetSystemTablesConfiguration` to see the current configuration of
+  each platform before you retry. Tables are set up asynchronously: a table that
+  you enable reports `PROVISIONING` until it is ready. Use
+  `GetSystemTablesConfiguration` to check its status. If the storage for your
+  system tables is still transitioning after a recent deletion, the operation
+  returns a `ConflictException`. Wait a few minutes and retry.
+  """
+  @spec put_system_tables_configuration(map(), put_system_tables_configuration_input(), list()) ::
+          {:ok, put_system_tables_configuration_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_system_tables_configuration_errors()}
+  def put_system_tables_configuration(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "PutSystemTablesConfiguration", input, options)
   end
 
   @doc """

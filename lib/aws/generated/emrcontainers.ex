@@ -1206,6 +1206,7 @@ defmodule AWS.EMRcontainers do
         "arn" => String.t() | atom(),
         "containerProvider" => container_provider(),
         "createdAt" => non_neg_integer(),
+        "failureReason" => list(any()),
         "id" => String.t() | atom(),
         "name" => String.t() | atom(),
         "schedulerConfiguration" => scheduler_configuration(),
@@ -1213,6 +1214,7 @@ defmodule AWS.EMRcontainers do
         "securityConfigurationId" => String.t() | atom(),
         "sessionEnabled" => boolean(),
         "state" => list(any()),
+        "stateDetails" => String.t() | atom(),
         "tags" => map()
       }
 

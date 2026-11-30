@@ -1112,6 +1112,19 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      auto_evaluation_participant_selection() :: %{
+        "ParticipantIdentifiers" => list(String.t() | atom()),
+        "ParticipantType" => list(any()),
+        "SelectionMode" => list(any())
+      }
+
+  """
+  @type auto_evaluation_participant_selection() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       automatic_fail_configuration() :: %{
         "TargetSection" => String.t() | atom()
       }
@@ -3467,6 +3480,7 @@ defmodule AWS.Connect do
         optional("LastModifiedRegion") => String.t() | atom(),
         optional("LastModifiedTime") => non_neg_integer(),
         optional("Status") => list(any()),
+        optional("SyntheticCustomerConfiguration") => synthetic_customer_configuration(),
         optional("Tags") => map(),
         optional("TestCaseId") => String.t() | atom(),
         required("Content") => String.t() | atom(),
@@ -6617,6 +6631,7 @@ defmodule AWS.Connect do
         "AIVersion" => String.t() | atom(),
         "ActiveVersion" => integer(),
         "AutoEvaluationEnabled" => boolean(),
+        "AutomatedParticipantRole" => list(any()),
         "ContactInteractionType" => list(any()),
         "CreatedBy" => String.t() | atom(),
         "CreatedTime" => non_neg_integer(),
@@ -6723,6 +6738,7 @@ defmodule AWS.Connect do
   ## Example:
 
       evaluation_form_target_configuration() :: %{
+        "AutomatedParticipantRole" => list(any()),
         "ContactInteractionType" => list(any())
       }
 
@@ -7107,6 +7123,7 @@ defmodule AWS.Connect do
       execution_record() :: %{
         "ObservationId" => String.t() | atom(),
         "Record" => String.t() | atom(),
+        "RecordType" => list(any()),
         "Status" => list(any()),
         "Timestamp" => non_neg_integer()
       }
@@ -12814,6 +12831,29 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      scenario_known_input() :: %{
+        "InputName" => String.t() | atom(),
+        "InputValue" => String.t() | atom()
+      }
+
+  """
+  @type scenario_known_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      scenario_stop_conditions() :: %{
+        "MaxTurns" => integer()
+      }
+
+  """
+  @type scenario_stop_conditions() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       search_agent_statuses_request() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
@@ -14213,6 +14253,7 @@ defmodule AWS.Connect do
       start_contact_evaluation_request() :: %{
         optional("AutoEvaluationConfiguration") => auto_evaluation_configuration(),
         optional("ClientToken") => String.t() | atom(),
+        optional("ContactParticipant") => evaluation_contact_participant(),
         optional("Tags") => map(),
         required("ContactId") => String.t() | atom(),
         required("EvaluationFormId") => String.t() | atom()
@@ -14741,7 +14782,8 @@ defmodule AWS.Connect do
   ## Example:
 
       submit_auto_evaluation_action_definition() :: %{
-        "EvaluationFormId" => String.t() | atom()
+        "EvaluationFormId" => String.t() | atom(),
+        "ParticipantSelection" => auto_evaluation_participant_selection()
       }
 
   """
@@ -14828,6 +14870,53 @@ defmodule AWS.Connect do
 
   """
   @type suspend_contact_recording_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      synthetic_customer_configuration() :: %{
+        "Enabled" => boolean(),
+        "Persona" => synthetic_customer_persona(),
+        "Scenario" => synthetic_customer_scenario()
+      }
+
+  """
+  @type synthetic_customer_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      synthetic_customer_persona() :: %{
+        "CommunicationStyle" => list(any()),
+        "Cooperativeness" => list(any()),
+        "DomainKnowledge" => String.t() | atom(),
+        "EmotionalState" => list(any()),
+        "Language" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "Voice" => String.t() | atom(),
+        "VoiceEngine" => list(any())
+      }
+
+  """
+  @type synthetic_customer_persona() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      synthetic_customer_scenario() :: %{
+        "ExpectedOutcome" => String.t() | atom(),
+        "Goal" => String.t() | atom(),
+        "InitialQuery" => String.t() | atom(),
+        "KnownInputs" => list(scenario_known_input()),
+        "Name" => String.t() | atom(),
+        "StopConditions" => scenario_stop_conditions()
+      }
+
+  """
+  @type synthetic_customer_scenario() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -15078,6 +15167,7 @@ defmodule AWS.Connect do
         "LastModifiedTime" => non_neg_integer(),
         "Name" => String.t() | atom(),
         "Status" => list(any()),
+        "SyntheticCustomerConfiguration" => synthetic_customer_configuration(),
         "Tags" => map(),
         "TestCaseSha256" => String.t() | atom()
       }
@@ -16395,7 +16485,8 @@ defmodule AWS.Connect do
         optional("LastModifiedRegion") => String.t() | atom(),
         optional("LastModifiedTime") => non_neg_integer(),
         optional("Name") => String.t() | atom(),
-        optional("Status") => list(any())
+        optional("Status") => list(any()),
+        optional("SyntheticCustomerConfiguration") => synthetic_customer_configuration()
       }
 
   """
@@ -17191,7 +17282,8 @@ defmodule AWS.Connect do
       voice_call_entry_point_parameters() :: %{
         "DestinationPhoneNumber" => String.t() | atom(),
         "FlowId" => String.t() | atom(),
-        "SourcePhoneNumber" => String.t() | atom()
+        "SourcePhoneNumber" => String.t() | atom(),
+        "TranscriptionLanguageCodes" => list(String.t() | atom())
       }
 
   """

@@ -4080,10 +4080,11 @@ defmodule AWS.S3Control do
   Associate your S3 Access Grants instance with an Amazon Web Services IAM
   Identity Center instance.
 
-  Use this action if you want to create access grants for users or groups from
-  your corporate identity directory. First, you must add your corporate identity
-  directory to Amazon Web Services IAM Identity Center. Then, you can associate
-  this IAM Identity Center instance with your S3 Access Grants instance.
+  IAM Identity Center instances, including new ones, use the legacy experience
+  until you turn on the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html).
+  You need this association only if your instance uses the legacy experience. If
+  your instance uses the simplified experience, or if your users sign in through
+  IAM federation, you don't need an association.
 
   ## Definitions
 
@@ -4135,9 +4136,10 @@ defmodule AWS.S3Control do
   @doc """
   Creates an access grant that gives a grantee access to your S3 data.
 
-  The grantee can be an IAM user or role or a directory user, or group. Before you
-  can create a grant, you must have an S3 Access Grants instance in the same
-  Region as the S3 data. You can create an S3 Access Grants instance using the
+  The grantee can be an IAM user or role, a directory user or group, or an
+  attribute. Before you can create a grant, you must have an S3 Access Grants
+  instance in the same Region as the S3 data. You can create an S3 Access Grants
+  instance using the
   [CreateAccessGrantsInstance](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html). You must also have registered at least one S3 data location in your S3 Access
   Grants instance using
   [CreateAccessGrantsLocation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsLocation.html).
@@ -4150,12 +4152,9 @@ defmodule AWS.S3Control do
 
   ### Additional Permissions
 
-  For any directory identity - `sso:DescribeInstance` and
-  `sso:DescribeApplication`
-
-  For directory users - `identitystore:DescribeUser`
-
-  For directory groups - `identitystore:DescribeGroup`
+  To create a grant with an `ApplicationArn`, you must also have the
+  `sso:DescribeInstance` permission. Other grants don't require additional
+  permissions.
   """
   @spec create_access_grant(map(), create_access_grant_request(), list()) ::
           {:ok, create_access_grant_result(), any()}
@@ -6100,6 +6099,13 @@ defmodule AWS.S3Control do
   Dissociates the Amazon Web Services IAM Identity Center instance from the S3
   Access Grants instance.
 
+  If your IAM Identity Center instance uses the simplified experience for trusted
+  identity propagation, you can dissociate it. Your grants that use IAM Identity
+  Center user and group IDs keep working. Grants with an application ARN stop
+  giving access. To keep access for those users, create grants without an
+  application ARN. Before you dissociate, confirm that your users can still access
+  their data.
+
   ## Definitions
 
   ### Permissions
@@ -7131,6 +7137,28 @@ defmodule AWS.S3Control do
   Amazon Web Services account ID in the request. To also search instances shared
   with the caller through Amazon Web Services Resource Access Manager (RAM), set
   the `InstanceScope` parameter to `ALL`.
+
+  S3 Access Grants considers every identity in a request when it matches grants.
+  It matches grants for the IAM role used for the session, the directory user, and
+  the user's groups. For users who sign in through IAM federation, it also matches
+  grants for the user's attributes. A user's grants can use the user's name or IAM
+  Identity Center ID, and S3 Access Grants matches both. A group's grants can use
+  the group's display name or ID, and S3 Access Grants matches both. Group grants
+  and grants that use an IAM Identity Center ID match federated users only when
+  your IAM identity provider is configured for [group-based access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html).
+
+  If more than one grant matches, S3 Access Grants returns credentials for the
+  grant whose location most closely matches the requested target. If two grants
+  match the target equally closely, a user grant takes priority over a group
+  grant. A group grant takes priority over an attribute grant, and an attribute
+  grant over an IAM grant.
+
+  In some cases, S3 Access Grants looks up the user in IAM Identity Center. This
+  happens when your IAM identity provider is configured for group-based access, or
+  when your IAM Identity Center instance uses the simplified experience. If S3
+  Access Grants can't find the user, it denies the request. No grant applies,
+  including grants for the IAM role. Each user needs an IAM Identity Center
+  username that matches their subject.
 
   ## Definitions
 
@@ -8164,19 +8192,32 @@ defmodule AWS.S3Control do
   data through S3 Access Grants.
 
   The caller (grantee) can be an Identity and Access Management (IAM) identity or
-  Amazon Web Services Identity Center corporate directory identity. You must pass
-  the Amazon Web Services account of the S3 data owner (grantor) in the request.
-  By default, S3 Access Grants returns grants from the instance of the Amazon Web
-  Services account ID in the request. To return grants from all instances shared
-  with the caller's account through Amazon Web Services Resource Access Manager
-  (RAM), set the `InstanceScope` parameter to `ALL`. You can, optionally, narrow
-  the results by `GrantScope`, using a fragment of the data's S3 path, and S3
-  Access Grants will return only the grants with a path that contains the path
-  fragment. You can also pass the `AllowedByApplication` filter in the request,
-  which returns only the grants authorized for applications, whether the
-  application is the caller's Identity Center application or any other application
-  (`ALL`). For more information, see [List the caller's access grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.html)
+  a corporate directory identity from IAM Identity Center or IAM federation. You
+  must pass the Amazon Web Services account of the S3 data owner (grantor) in the
+  request. By default, S3 Access Grants returns grants from the instance of the
+  Amazon Web Services account ID in the request. To return grants from all
+  instances shared with the caller's account through Amazon Web Services Resource
+  Access Manager (RAM), set the `InstanceScope` parameter to `ALL`. You can,
+  optionally, narrow the results by `GrantScope`, using a fragment of the data's
+  S3 path, and S3 Access Grants will return only the grants with a path that
+  contains the path fragment. You can also pass the `AllowedByApplication` filter
+  in the request, which returns only the grants authorized for applications,
+  whether the application is the caller's Identity Center application or any other
+  application (`ALL`). For more information, see [List the caller's access grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.html)
   in the *Amazon S3 User Guide*.
+
+  For a corporate user, the results include grants for the IAM role, the user, and
+  the user's groups. For users who sign in through IAM federation, they also
+  include grants for the user's attributes. S3 Access Grants denies the request if
+  it can't find the user in IAM Identity Center. This applies when your IAM
+  identity provider is configured for [group-based access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html),
+  or when your IAM Identity Center instance uses the simplified experience.
+
+  Some sessions come from IAM federation or from an IAM Identity Center instance
+  that uses the simplified experience for trusted identity propagation. The
+  results for these sessions don't include grants with an application ARN, because
+  those grants don't match them. For these sessions, the `AllowedByApplication`
+  filter doesn't change the results.
 
   ## Definitions
 

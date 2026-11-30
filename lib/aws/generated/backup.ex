@@ -196,6 +196,7 @@ defmodule AWS.Backup do
         "EnableContinuousBackup" => boolean(),
         "IndexActions" => list(index_action()),
         "Lifecycle" => lifecycle(),
+        "LocalBackupConfiguration" => local_backup_configuration(),
         "RecoveryPointTags" => map(),
         "RuleId" => String.t() | atom(),
         "RuleName" => String.t() | atom(),
@@ -220,6 +221,7 @@ defmodule AWS.Backup do
         "EnableContinuousBackup" => boolean(),
         "IndexActions" => list(index_action()),
         "Lifecycle" => lifecycle(),
+        "LocalBackupConfiguration" => local_backup_configuration(),
         "RecoveryPointTags" => map(),
         "RuleName" => String.t() | atom(),
         "ScanActions" => list(scan_action()),
@@ -270,6 +272,7 @@ defmodule AWS.Backup do
   ## Example:
 
       backup_vault_list_member() :: %{
+        "ApplianceArn" => String.t() | atom(),
         "BackupVaultArn" => String.t() | atom(),
         "BackupVaultName" => String.t() | atom(),
         "CreationDate" => non_neg_integer(),
@@ -630,6 +633,33 @@ defmodule AWS.Backup do
 
   """
   @type create_legal_hold_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_local_backup_vault_input() :: %{
+        optional("BackupVaultTags") => map(),
+        optional("CreatorRequestId") => String.t() | atom(),
+        required("ApplianceArn") => String.t() | atom(),
+        required("EncryptionKeyArn") => String.t() | atom()
+      }
+
+  """
+  @type create_local_backup_vault_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_local_backup_vault_output() :: %{
+        "BackupVaultArn" => String.t() | atom(),
+        "BackupVaultName" => String.t() | atom(),
+        "CreationDate" => non_neg_integer()
+      }
+
+  """
+  @type create_local_backup_vault_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1024,6 +1054,7 @@ defmodule AWS.Backup do
         "InitiationDate" => non_neg_integer(),
         "IsEncrypted" => boolean(),
         "IsParent" => boolean(),
+        "JobStatusCode" => String.t() | atom(),
         "MessageCategory" => String.t() | atom(),
         "NumberOfChildJobs" => float(),
         "ParentJobId" => String.t() | atom(),
@@ -1059,6 +1090,7 @@ defmodule AWS.Backup do
   ## Example:
 
       describe_backup_vault_output() :: %{
+        "ApplianceArn" => String.t() | atom(),
         "BackupVaultArn" => String.t() | atom(),
         "BackupVaultName" => String.t() | atom(),
         "CreationDate" => non_neg_integer(),
@@ -1587,6 +1619,7 @@ defmodule AWS.Backup do
         "BackupVaultArn" => String.t() | atom(),
         "BackupVaultEvents" => list(list(any())()),
         "BackupVaultName" => String.t() | atom(),
+        "ReportsInS3" => reports_in_s3_configuration(),
         "SNSTopicArn" => String.t() | atom()
       }
 
@@ -2864,6 +2897,19 @@ defmodule AWS.Backup do
 
   ## Example:
 
+      local_backup_configuration() :: %{
+        "BackupToLocalVaultOnly" => boolean(),
+        "DeleteAfterDays" => float(),
+        "DeleteAfterNextBackup" => boolean()
+      }
+
+  """
+  @type local_backup_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       missing_parameter_value_exception() :: %{
         "Code" => String.t() | atom(),
         "Context" => String.t() | atom(),
@@ -2931,6 +2977,7 @@ defmodule AWS.Backup do
   ## Example:
 
       put_backup_vault_notifications_input() :: %{
+        optional("ReportsInS3") => reports_in_s3_configuration(),
         required("BackupVaultEvents") => list(list(any())()),
         required("SNSTopicArn") => String.t() | atom()
       }
@@ -3135,6 +3182,20 @@ defmodule AWS.Backup do
 
   """
   @type report_setting() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      reports_in_s3_configuration() :: %{
+        "BucketName" => String.t() | atom(),
+        "ExpectedBucketOwner" => String.t() | atom(),
+        "KeyPrefix" => String.t() | atom(),
+        "ResourceTypes" => list(String.t() | atom())
+      }
+
+  """
+  @type reports_in_s3_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -4063,6 +4124,14 @@ defmodule AWS.Backup do
           | limit_exceeded_exception()
           | invalid_parameter_value_exception()
 
+  @type create_local_backup_vault_errors() ::
+          service_unavailable_exception()
+          | resource_not_found_exception()
+          | missing_parameter_value_exception()
+          | limit_exceeded_exception()
+          | invalid_parameter_value_exception()
+          | already_exists_exception()
+
   @type create_logically_air_gapped_backup_vault_errors() ::
           service_unavailable_exception()
           | missing_parameter_value_exception()
@@ -4137,6 +4206,7 @@ defmodule AWS.Backup do
           | missing_parameter_value_exception()
           | invalid_request_exception()
           | invalid_parameter_value_exception()
+          | conflict_exception()
 
   @type delete_backup_vault_access_policy_errors() ::
           service_unavailable_exception()
@@ -4982,6 +5052,60 @@ defmodule AWS.Backup do
       client,
       meta,
       :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates a local backup vault for a backup appliance.
+
+  A local backup vault represents,
+  in the Amazon Web Services Cloud, the backup storage on a backup appliance that
+  runs in
+  your own environment. Recovery points in a local backup vault are stored on the
+  appliance.
+
+  Resources that you register with a backup appliance always back up to the
+  appliance's local backup vault. To store those recovery points in the
+  Amazon Web Services Cloud, copy them to a backup vault or a logically air-gapped
+  backup vault.
+
+  Each backup appliance can have one local backup vault. A local backup vault must
+  be
+  encrypted with a customer managed KMS key, and you can't change the key after
+  you
+  create the vault.
+
+  Do not include sensitive data, such as passport numbers, in the name of a backup
+  vault.
+  """
+  @spec create_local_backup_vault(
+          map(),
+          String.t() | atom(),
+          create_local_backup_vault_input(),
+          list()
+        ) ::
+          {:ok, create_local_backup_vault_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_local_backup_vault_errors()}
+  def create_local_backup_vault(%Client{} = client, backup_vault_name, input, options \\ []) do
+    url_path = "/local-backup-vaults/#{AWS.Util.encode_uri(backup_vault_name)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :put,
       url_path,
       query_params,
       custom_headers ++ headers,

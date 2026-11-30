@@ -444,6 +444,18 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      access_control_configuration() :: %{
+        "AdminPrincipalArn" => String.t() | atom(),
+        "Status" => list(any())
+      }
+      
+  """
+  @type access_control_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       action_source() :: %{
         "SourceId" => String.t() | atom(),
         "SourceType" => String.t() | atom(),
@@ -494,6 +506,33 @@ defmodule AWS.SageMaker do
       
   """
   @type add_association_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      add_candidate_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("DisplayName") => String.t() | atom(),
+        optional("Labels") => map(),
+        required("CandidateConfig") => leaderboard_candidate_config(),
+        required("EvaluationResults") => list(leaderboard_evaluation_result()),
+        required("LeaderboardArn") => String.t() | atom()
+      }
+      
+  """
+  @type add_candidate_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      add_candidate_response() :: %{
+        "CandidateId" => String.t() | atom()
+      }
+      
+  """
+  @type add_candidate_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1725,6 +1764,18 @@ defmodule AWS.SageMaker do
       
   """
   @type bedrock_model_import_metadata() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      bedrock_model_source() :: %{
+        "ModelId" => String.t() | atom(),
+        "RequestMetadata" => map()
+      }
+      
+  """
+  @type bedrock_model_source() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3067,6 +3118,17 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      code_commit_config() :: %{
+        "RepositoryName" => String.t() | atom()
+      }
+      
+  """
+  @type code_commit_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       code_editor_app_image_config() :: %{
         "ContainerConfig" => container_config(),
         "FileSystemConfig" => file_system_config()
@@ -4008,6 +4070,7 @@ defmodule AWS.SageMaker do
         optional("MetricsConfig") => metrics_config(),
         optional("ShadowProductionVariants") => list(production_variant()),
         optional("Tags") => list(tag()),
+        optional("TracingConfig") => tracing_config(),
         optional("VpcConfig") => vpc_config(),
         required("EndpointConfigName") => String.t() | atom(),
         required("ProductionVariants") => list(production_variant())
@@ -4538,7 +4601,35 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      create_leaderboard_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("Description") => String.t() | atom(),
+        optional("RequiredMetrics") => list(leaderboard_required_metric()),
+        optional("Tags") => list(tag()),
+        required("Name") => String.t() | atom(),
+        required("Type") => list(any())
+      }
+      
+  """
+  @type create_leaderboard_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_leaderboard_response() :: %{
+        "Arn" => String.t() | atom()
+      }
+      
+  """
+  @type create_leaderboard_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       create_mlflow_app_request() :: %{
+        optional("AccessControlConfiguration") => access_control_configuration(),
         optional("AccountDefaultStatus") => list(any()),
         optional("DefaultDomainIdList") => list(String.t() | atom()),
         optional("KmsKeyId") => String.t() | atom(),
@@ -4725,6 +4816,34 @@ defmodule AWS.SageMaker do
       
   """
   @type create_model_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_model_monitor_config_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("EvaluationConfig") => list(),
+        optional("Tags") => list(tag()),
+        required("ModelMonitorConfigName") => String.t() | atom(),
+        required("MonitoringSource") => list(),
+        required("RoleArn") => String.t() | atom(),
+        required("ScheduleConfig") => model_monitor_schedule_config()
+      }
+      
+  """
+  @type create_model_monitor_config_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_model_monitor_config_response() :: %{
+        "ModelMonitorConfigArn" => String.t() | atom()
+      }
+      
+  """
+  @type create_model_monitor_config_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -5185,6 +5304,7 @@ defmodule AWS.SageMaker do
   ## Example:
       
       create_project_input() :: %{
+        optional("ProjectConfig") => project_config(),
         optional("ProjectDescription") => String.t() | atom(),
         optional("ServiceCatalogProvisioningDetails") => service_catalog_provisioning_details(),
         optional("Tags") => list(tag()),
@@ -6012,6 +6132,27 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      delete_candidate_request() :: %{
+        required("CandidateId") => String.t() | atom(),
+        required("LeaderboardArn") => String.t() | atom()
+      }
+      
+  """
+  @type delete_candidate_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_candidate_response() :: %{}
+      
+  """
+  @type delete_candidate_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
       delete_cluster_extension_request() :: %{
         required("ClusterArn") => String.t() | atom(),
         required("ExtensionArn") => String.t() | atom()
@@ -6475,6 +6616,26 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      delete_leaderboard_request() :: %{
+        required("Arn") => String.t() | atom()
+      }
+      
+  """
+  @type delete_leaderboard_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_leaderboard_response() :: %{}
+      
+  """
+  @type delete_leaderboard_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
       delete_mlflow_app_request() :: %{
         required("Arn") => String.t() | atom()
       }
@@ -6558,6 +6719,26 @@ defmodule AWS.SageMaker do
       
   """
   @type delete_model_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_model_monitor_config_request() :: %{
+        required("ModelMonitorConfigNameOrArn") => String.t() | atom()
+      }
+      
+  """
+  @type delete_model_monitor_config_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_model_monitor_config_response() :: %{}
+      
+  """
+  @type delete_model_monitor_config_response() :: %{}
 
   @typedoc """
 
@@ -7909,6 +8090,7 @@ defmodule AWS.SageMaker do
         "MetricsConfig" => metrics_config(),
         "ProductionVariants" => list(production_variant()),
         "ShadowProductionVariants" => list(production_variant()),
+        "TracingConfig" => tracing_config(),
         "VpcConfig" => vpc_config()
       }
       
@@ -7946,7 +8128,8 @@ defmodule AWS.SageMaker do
         "MetricsConfig" => metrics_config(),
         "PendingDeploymentSummary" => pending_deployment_summary(),
         "ProductionVariants" => list(production_variant_summary()),
-        "ShadowProductionVariants" => list(production_variant_summary())
+        "ShadowProductionVariants" => list(production_variant_summary()),
+        "TracingConfig" => tracing_config()
       }
       
   """
@@ -8606,6 +8789,7 @@ defmodule AWS.SageMaker do
   ## Example:
       
       describe_mlflow_app_response() :: %{
+        "AccessControlConfiguration" => access_control_configuration(),
         "AccountDefaultStatus" => list(any()),
         "Arn" => String.t() | atom(),
         "ArtifactStoreUri" => String.t() | atom(),
@@ -9291,10 +9475,12 @@ defmodule AWS.SageMaker do
         "LastModifiedBy" => user_context(),
         "LastModifiedTime" => non_neg_integer(),
         "ProjectArn" => String.t() | atom(),
+        "ProjectConfigDetails" => project_config_details(),
         "ProjectDescription" => String.t() | atom(),
         "ProjectId" => String.t() | atom(),
         "ProjectName" => String.t() | atom(),
         "ProjectStatus" => list(any()),
+        "ProjectType" => list(any()),
         "ServiceCatalogProvisionedProductDetails" => service_catalog_provisioned_product_details(),
         "ServiceCatalogProvisioningDetails" => service_catalog_provisioning_details(),
         "TemplateProviderDetails" => list(template_provider_detail())
@@ -10648,6 +10834,19 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      eval_criteria_config() :: %{
+        "EvalCriteriaArn" => String.t() | atom(),
+        "EvalCriteriaVersion" => String.t() | atom(),
+        "Sampling" => model_monitor_sampling()
+      }
+      
+  """
+  @type eval_criteria_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       event_details() :: %{
         "EventMetadata" => list()
       }
@@ -11123,6 +11322,36 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      get_candidate_request() :: %{
+        required("CandidateId") => String.t() | atom(),
+        required("LeaderboardArn") => String.t() | atom()
+      }
+      
+  """
+  @type get_candidate_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_candidate_response() :: %{
+        "CandidateConfig" => leaderboard_candidate_config(),
+        "CandidateId" => String.t() | atom(),
+        "CreationTime" => non_neg_integer(),
+        "DisplayName" => String.t() | atom(),
+        "EvaluationResults" => list(leaderboard_evaluation_result()),
+        "Labels" => map(),
+        "LastModifiedTime" => non_neg_integer(),
+        "LeaderboardArn" => String.t() | atom()
+      }
+      
+  """
+  @type get_candidate_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       get_capacity_reservation_usage_request() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
@@ -11205,6 +11434,34 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      get_leaderboard_request() :: %{
+        required("Arn") => String.t() | atom()
+      }
+      
+  """
+  @type get_leaderboard_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_leaderboard_response() :: %{
+        "Arn" => String.t() | atom(),
+        "CreationTime" => non_neg_integer(),
+        "Description" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "RequiredMetrics" => list(leaderboard_required_metric()),
+        "Tags" => list(tag()),
+        "Type" => list(any())
+      }
+      
+  """
+  @type get_leaderboard_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       get_lineage_group_policy_request() :: %{
         required("LineageGroupName") => String.t() | atom()
       }
@@ -11223,6 +11480,77 @@ defmodule AWS.SageMaker do
       
   """
   @type get_lineage_group_policy_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_model_monitor_config_request() :: %{
+        required("ModelMonitorConfigNameOrArn") => String.t() | atom()
+      }
+      
+  """
+  @type get_model_monitor_config_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_model_monitor_config_response() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "EvaluationConfig" => list(),
+        "ModelMonitorConfigArn" => String.t() | atom(),
+        "ModelMonitorConfigName" => String.t() | atom(),
+        "MonitoringSource" => list(),
+        "RoleArn" => String.t() | atom(),
+        "ScheduleConfig" => model_monitor_schedule_config(),
+        "Status" => list(any()),
+        "StatusReason" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer(),
+        "Version" => float()
+      }
+      
+  """
+  @type get_model_monitor_config_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_model_monitor_execution_request() :: %{
+        required("ModelMonitorConfigNameOrArn") => String.t() | atom(),
+        required("ScheduledAt") => non_neg_integer()
+      }
+      
+  """
+  @type get_model_monitor_execution_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_model_monitor_execution_response() :: %{
+        "ConfigVersion" => float(),
+        "EndedAt" => non_neg_integer(),
+        "EvalCriteriaVersion" => String.t() | atom(),
+        "FailureReason" => String.t() | atom(),
+        "ModelMonitorConfigArn" => String.t() | atom(),
+        "ModelMonitorConfigName" => String.t() | atom(),
+        "PerScorer" => list(model_monitor_scorer_stat()),
+        "ReasonCode" => list(any()),
+        "ScheduledAt" => non_neg_integer(),
+        "ScorerCount" => integer(),
+        "ScorerInvocationsFailed" => float(),
+        "ScorerInvocationsRun" => float(),
+        "ScorerInvocationsSucceeded" => float(),
+        "StartedAt" => non_neg_integer(),
+        "Status" => list(any()),
+        "TracesRead" => float(),
+        "TracesSampled" => float()
+      }
+      
+  """
+  @type get_model_monitor_execution_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -13074,6 +13402,141 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      leaderboard_candidate_config() :: %{
+        "CustomerModelConfig" => leaderboard_customer_model_config()
+      }
+      
+  """
+  @type leaderboard_candidate_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      leaderboard_candidate_dimension() :: %{
+        "Key" => String.t() | atom(),
+        "Value" => String.t() | atom()
+      }
+      
+  """
+  @type leaderboard_candidate_dimension() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      leaderboard_candidate_evaluation_result() :: %{
+        "CriterionName" => String.t() | atom(),
+        "Metrics" => map(),
+        "RecordedAt" => non_neg_integer(),
+        "SourceId" => String.t() | atom()
+      }
+      
+  """
+  @type leaderboard_candidate_evaluation_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      leaderboard_candidate_filters() :: %{
+        "DatasetArn" => String.t() | atom(),
+        "EvalCriteriaArn" => String.t() | atom()
+      }
+      
+  """
+  @type leaderboard_candidate_filters() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      leaderboard_candidate_summary() :: %{
+        "CandidateConfig" => leaderboard_candidate_config(),
+        "CandidateId" => String.t() | atom(),
+        "DisplayName" => String.t() | atom(),
+        "EvaluationResults" => list(leaderboard_candidate_evaluation_result()),
+        "Labels" => map()
+      }
+      
+  """
+  @type leaderboard_candidate_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      leaderboard_customer_model_config() :: %{
+        "DatasetArn" => String.t() | atom(),
+        "Dimensions" => list(leaderboard_candidate_dimension()),
+        "EvalCriteriaArn" => String.t() | atom(),
+        "ModelRef" => String.t() | atom(),
+        "PromptTemplateArn" => String.t() | atom()
+      }
+      
+  """
+  @type leaderboard_customer_model_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      leaderboard_evaluation_result() :: %{
+        "CriterionName" => String.t() | atom(),
+        "IngestedAt" => non_neg_integer(),
+        "Metrics" => map(),
+        "Producer" => list(any()),
+        "RecordedAt" => non_neg_integer(),
+        "References" => map(),
+        "SourceId" => String.t() | atom(),
+        "SourceUrl" => String.t() | atom()
+      }
+      
+  """
+  @type leaderboard_evaluation_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      leaderboard_required_metric() :: %{
+        "CriterionName" => String.t() | atom(),
+        "MetricNames" => list(String.t() | atom())
+      }
+      
+  """
+  @type leaderboard_required_metric() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      leaderboard_sort_metric() :: %{
+        "CriterionName" => String.t() | atom(),
+        "MetricName" => String.t() | atom()
+      }
+      
+  """
+  @type leaderboard_sort_metric() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      leaderboard_summary() :: %{
+        "Arn" => String.t() | atom(),
+        "CreationTime" => non_neg_integer(),
+        "LastModifiedTime" => non_neg_integer(),
+        "Name" => String.t() | atom()
+      }
+      
+  """
+  @type leaderboard_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       lineage_group_summary() :: %{
         "CreationTime" => non_neg_integer(),
         "DisplayName" => String.t() | atom(),
@@ -13457,6 +13920,35 @@ defmodule AWS.SageMaker do
       
   """
   @type list_candidates_for_auto_ml_job_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_candidates_request() :: %{
+        optional("Filters") => leaderboard_candidate_filters(),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("SortBy") => list(any()),
+        optional("SortMetric") => leaderboard_sort_metric(),
+        optional("SortOrder") => list(any()),
+        required("LeaderboardArn") => String.t() | atom()
+      }
+      
+  """
+  @type list_candidates_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_candidates_response() :: %{
+        "Items" => list(leaderboard_candidate_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_candidates_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -14683,6 +15175,30 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      list_leaderboards_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+      
+  """
+  @type list_leaderboards_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_leaderboards_response() :: %{
+        "Items" => list(leaderboard_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_leaderboards_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       list_lineage_groups_request() :: %{
         optional("CreatedAfter") => non_neg_integer(),
         optional("CreatedBefore") => non_neg_integer(),
@@ -14945,6 +15461,60 @@ defmodule AWS.SageMaker do
       
   """
   @type list_model_metadata_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_model_monitor_configs_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("TargetName") => String.t() | atom(),
+        required("TargetType") => list(any())
+      }
+      
+  """
+  @type list_model_monitor_configs_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_model_monitor_configs_response() :: %{
+        "ModelMonitorConfigSummaries" => list(model_monitor_config_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_model_monitor_configs_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_model_monitor_executions_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("ScheduledAfter") => non_neg_integer(),
+        optional("ScheduledBefore") => non_neg_integer(),
+        optional("StatusEquals") => list(any()),
+        required("ModelMonitorConfigNameOrArn") => String.t() | atom()
+      }
+      
+  """
+  @type list_model_monitor_executions_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_model_monitor_executions_response() :: %{
+        "ModelMonitorExecutionSummaries" => list(model_monitor_execution_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_model_monitor_executions_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -15499,6 +16069,7 @@ defmodule AWS.SageMaker do
         optional("MaxResults") => integer(),
         optional("NameContains") => String.t() | atom(),
         optional("NextToken") => String.t() | atom(),
+        optional("ProjectType") => list(any()),
         optional("SortBy") => list(any()),
         optional("SortOrder") => list(any())
       }
@@ -16687,6 +17258,87 @@ defmodule AWS.SageMaker do
       
   """
   @type model_metrics() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      model_monitor_config_summary() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "ModelMonitorConfigArn" => String.t() | atom(),
+        "ModelMonitorConfigName" => String.t() | atom(),
+        "Status" => list(any()),
+        "Target" => model_monitor_target()
+      }
+      
+  """
+  @type model_monitor_config_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      model_monitor_execution_summary() :: %{
+        "EndedAt" => non_neg_integer(),
+        "ReasonCode" => list(any()),
+        "ScheduledAt" => non_neg_integer(),
+        "StartedAt" => non_neg_integer(),
+        "Status" => list(any()),
+        "TracesSampled" => float()
+      }
+      
+  """
+  @type model_monitor_execution_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      model_monitor_sampling() :: %{
+        "MaxRecords" => integer(),
+        "SamplingPercentage" => float()
+      }
+      
+  """
+  @type model_monitor_sampling() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      model_monitor_schedule_config() :: %{
+        "ScheduleExpression" => String.t() | atom()
+      }
+      
+  """
+  @type model_monitor_schedule_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      model_monitor_scorer_stat() :: %{
+        "EvaluatorArn" => String.t() | atom(),
+        "FailureKind" => String.t() | atom(),
+        "ScorerInvocationsFailed" => float(),
+        "ScorerInvocationsRun" => float(),
+        "ScorerInvocationsSucceeded" => float()
+      }
+      
+  """
+  @type model_monitor_scorer_stat() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      model_monitor_target() :: %{
+        "TargetName" => String.t() | atom(),
+        "TargetType" => list(any())
+      }
+      
+  """
+  @type model_monitor_target() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -18741,10 +19393,12 @@ defmodule AWS.SageMaker do
         "LastModifiedBy" => user_context(),
         "LastModifiedTime" => non_neg_integer(),
         "ProjectArn" => String.t() | atom(),
+        "ProjectConfigDetails" => project_config_details(),
         "ProjectDescription" => String.t() | atom(),
         "ProjectId" => String.t() | atom(),
         "ProjectName" => String.t() | atom(),
         "ProjectStatus" => list(any()),
+        "ProjectType" => list(any()),
         "ServiceCatalogProvisionedProductDetails" => service_catalog_provisioned_product_details(),
         "ServiceCatalogProvisioningDetails" => service_catalog_provisioning_details(),
         "Tags" => list(tag()),
@@ -18758,13 +19412,40 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      project_config() :: %{
+        "LeaderboardArn" => String.t() | atom(),
+        "RepositoryConfig" => repository_config()
+      }
+      
+  """
+  @type project_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      project_config_details() :: %{
+        "LeaderboardArn" => String.t() | atom(),
+        "RepositoryConfig" => repository_config(),
+        "RepositoryUrl" => String.t() | atom(),
+        "StatusMessage" => String.t() | atom()
+      }
+      
+  """
+  @type project_config_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       project_summary() :: %{
         "CreationTime" => non_neg_integer(),
         "ProjectArn" => String.t() | atom(),
         "ProjectDescription" => String.t() | atom(),
         "ProjectId" => String.t() | atom(),
         "ProjectName" => String.t() | atom(),
-        "ProjectStatus" => list(any())
+        "ProjectStatus" => list(any()),
+        "ProjectType" => list(any())
       }
       
   """
@@ -18906,6 +19587,7 @@ defmodule AWS.SageMaker do
         optional("Direction") => list(any()),
         optional("Filters") => query_filters(),
         optional("IncludeEdges") => boolean(),
+        optional("IncludeSource") => boolean(),
         optional("MaxDepth") => integer(),
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
@@ -19304,6 +19986,17 @@ defmodule AWS.SageMaker do
       
   """
   @type repository_auth_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      repository_config() :: %{
+        "CodeCommitConfig" => code_commit_config()
+      }
+      
+  """
+  @type repository_config() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -19723,6 +20416,18 @@ defmodule AWS.SageMaker do
       
   """
   @type s3_storage_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      sage_maker_endpoint_source() :: %{
+        "EndpointName" => String.t() | atom(),
+        "VariantName" => String.t() | atom()
+      }
+      
+  """
+  @type sage_maker_endpoint_source() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -21065,6 +21770,20 @@ defmodule AWS.SageMaker do
       
   """
   @type total_hits() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      tracing_config() :: %{
+        "EnableTracing" => boolean(),
+        "InitialSamplingPercentage" => integer(),
+        "KmsKeyId" => String.t() | atom(),
+        "LargePayloadDeliveryS3Uri" => String.t() | atom()
+      }
+      
+  """
+  @type tracing_config() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -22656,6 +23375,7 @@ defmodule AWS.SageMaker do
   ## Example:
       
       update_mlflow_app_request() :: %{
+        optional("AccessControlConfiguration") => access_control_configuration(),
         optional("AccountDefaultStatus") => list(any()),
         optional("ArtifactStoreUri") => String.t() | atom(),
         optional("DefaultDomainIdList") => list(String.t() | atom()),
@@ -22730,6 +23450,35 @@ defmodule AWS.SageMaker do
       
   """
   @type update_model_card_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_model_monitor_config_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("Enabled") => boolean(),
+        optional("EvaluationConfig") => list(),
+        optional("RoleArn") => String.t() | atom(),
+        optional("ScheduleConfig") => model_monitor_schedule_config(),
+        required("ModelMonitorConfigNameOrArn") => String.t() | atom()
+      }
+      
+  """
+  @type update_model_monitor_config_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_model_monitor_config_response() :: %{
+        "ModelMonitorConfigArn" => String.t() | atom(),
+        "Status" => list(any()),
+        "Version" => float()
+      }
+      
+  """
+  @type update_model_monitor_config_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -23289,11 +24038,23 @@ defmodule AWS.SageMaker do
       vertex() :: %{
         "Arn" => String.t() | atom(),
         "LineageType" => list(any()),
+        "Source" => vertex_source(),
         "Type" => String.t() | atom()
       }
       
   """
   @type vertex() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      vertex_source() :: %{
+        "SourceUri" => String.t() | atom()
+      }
+      
+  """
+  @type vertex_source() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -23427,6 +24188,9 @@ defmodule AWS.SageMaker do
 
   @type add_association_errors() :: resource_not_found() | resource_limit_exceeded()
 
+  @type add_candidate_errors() ::
+          resource_not_found() | resource_limit_exceeded() | conflict_exception()
+
   @type add_inference_gateway_errors() ::
           resource_not_found()
           | resource_limit_exceeded()
@@ -23537,6 +24301,9 @@ defmodule AWS.SageMaker do
 
   @type create_labeling_job_errors() :: resource_limit_exceeded() | resource_in_use()
 
+  @type create_leaderboard_errors() ::
+          resource_limit_exceeded() | resource_already_exists() | conflict_exception()
+
   @type create_mlflow_app_errors() :: resource_limit_exceeded()
 
   @type create_mlflow_tracking_server_errors() :: resource_limit_exceeded()
@@ -23552,6 +24319,12 @@ defmodule AWS.SageMaker do
 
   @type create_model_explainability_job_definition_errors() ::
           resource_limit_exceeded() | resource_in_use()
+
+  @type create_model_monitor_config_errors() ::
+          resource_not_found()
+          | resource_limit_exceeded()
+          | resource_in_use()
+          | conflict_exception()
 
   @type create_model_package_errors() :: resource_limit_exceeded() | conflict_exception()
 
@@ -23628,6 +24401,8 @@ defmodule AWS.SageMaker do
 
   @type delete_association_errors() :: resource_not_found()
 
+  @type delete_candidate_errors() :: resource_not_found()
+
   @type delete_cluster_errors() :: resource_not_found() | conflict_exception()
 
   @type delete_cluster_extension_errors() ::
@@ -23679,6 +24454,8 @@ defmodule AWS.SageMaker do
 
   @type delete_job_errors() :: resource_not_found() | resource_in_use()
 
+  @type delete_leaderboard_errors() :: resource_not_found() | conflict_exception()
+
   @type delete_mlflow_app_errors() :: resource_not_found()
 
   @type delete_mlflow_tracking_server_errors() :: resource_not_found()
@@ -23688,6 +24465,8 @@ defmodule AWS.SageMaker do
   @type delete_model_card_errors() :: resource_not_found() | conflict_exception()
 
   @type delete_model_explainability_job_definition_errors() :: resource_not_found()
+
+  @type delete_model_monitor_config_errors() :: resource_not_found() | conflict_exception()
 
   @type delete_model_package_errors() :: conflict_exception()
 
@@ -23867,11 +24646,19 @@ defmodule AWS.SageMaker do
 
   @type extend_training_plan_errors() :: resource_not_found()
 
+  @type get_candidate_errors() :: resource_not_found()
+
   @type get_capacity_reservation_usage_errors() :: resource_not_found()
 
   @type get_endpoint_policy_errors() :: resource_not_found()
 
+  @type get_leaderboard_errors() :: resource_not_found()
+
   @type get_lineage_group_policy_errors() :: resource_not_found()
+
+  @type get_model_monitor_config_errors() :: resource_not_found()
+
+  @type get_model_monitor_execution_errors() :: resource_not_found()
 
   @type get_scaling_configuration_recommendation_errors() :: resource_not_found()
 
@@ -23885,6 +24672,8 @@ defmodule AWS.SageMaker do
   @type list_artifacts_errors() :: resource_not_found()
 
   @type list_associations_errors() :: resource_not_found()
+
+  @type list_candidates_errors() :: resource_not_found()
 
   @type list_candidates_for_auto_ml_job_errors() :: resource_not_found()
 
@@ -24077,6 +24866,8 @@ defmodule AWS.SageMaker do
   @type update_model_card_errors() ::
           resource_not_found() | resource_limit_exceeded() | conflict_exception()
 
+  @type update_model_monitor_config_errors() :: resource_not_found() | conflict_exception()
+
   @type update_model_package_errors() :: conflict_exception()
 
   @type update_monitoring_alert_errors() :: resource_not_found() | resource_limit_exceeded()
@@ -24146,6 +24937,39 @@ defmodule AWS.SageMaker do
       metadata()
 
     Request.request_post(client, meta, "AddAssociation", input, options)
+  end
+
+  @doc """
+  Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation
+  metrics to an existing candidate.
+
+  The candidate configuration (`CandidateConfig`) identifies the candidate.
+  SageMaker derives the `CandidateId` from the configuration, so the same
+  configuration always produces the same `CandidateId` on a leaderboard. The
+  display name and labels aren't part of the identity.
+
+  If a candidate with the same configuration already exists on the leaderboard,
+  `AddCandidate` updates it as follows:
+
+    * Adds the evaluation metrics in the request to the candidate's
+  existing metrics.
+
+    * Replaces the candidate's labels if you specify `Labels`. If you
+  don't specify `Labels`, the existing labels are kept.
+
+    * Keeps the existing display name. `DisplayName` takes effect only
+  when the candidate is created.
+  """
+  @spec add_candidate(map(), add_candidate_request(), list()) ::
+          {:ok, add_candidate_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, add_candidate_errors()}
+  def add_candidate(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AddCandidate", input, options)
   end
 
   @doc """
@@ -25518,6 +26342,18 @@ defmodule AWS.SageMaker do
   Transform datasets into the format you need, for example for model
   customization.
 
+  ### GapAnalysis
+
+  Run a gap analysis job. Analyze completed model evaluation results against your
+  evaluation criteria to find the records that fail and categorize the failures
+  behind model underperformance in your domain.
+
+  ### GenAIEvaluation
+
+  Evaluate models against evaluation criteria, such as large language model
+  (LLM)-as-a-judge evaluators, or score your own pre-generated responses. Use this
+  category to check response quality before you deploy.
+
   ### SyntheticDataGeneration
 
   Generate synthetic training and testing datasets from your context data and
@@ -25605,6 +26441,28 @@ defmodule AWS.SageMaker do
       metadata()
 
     Request.request_post(client, meta, "CreateLabelingJob", input, options)
+  end
+
+  @doc """
+  Creates a leaderboard.
+
+  A leaderboard ranks candidates, such as your models, by the evaluation metrics
+  that you add to it with `AddCandidate`.
+
+  The leaderboard name must be unique in your account in the current Region. If a
+  leaderboard with the same name already exists, `CreateLeaderboard` returns a
+  `ResourceAlreadyExists` error.
+  """
+  @spec create_leaderboard(map(), create_leaderboard_request(), list()) ::
+          {:ok, create_leaderboard_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_leaderboard_errors()}
+  def create_leaderboard(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateLeaderboard", input, options)
   end
 
   @doc """
@@ -25748,6 +26606,27 @@ defmodule AWS.SageMaker do
       metadata()
 
     Request.request_post(client, meta, "CreateModelExplainabilityJobDefinition", input, options)
+  end
+
+  @doc """
+  Creates a model monitor configuration.
+
+  The operation runs synchronously and is idempotent. If you retry the request
+  with the same `ClientToken`, you get the result of the original request.
+
+  This operation is in public preview release for Amazon SageMaker AI and is
+  subject to change. This feature is not recommended for production environments.
+  """
+  @spec create_model_monitor_config(map(), create_model_monitor_config_request(), list()) ::
+          {:ok, create_model_monitor_config_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_model_monitor_config_errors()}
+  def create_model_monitor_config(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateModelMonitorConfig", input, options)
   end
 
   @doc """
@@ -26140,8 +27019,21 @@ defmodule AWS.SageMaker do
   end
 
   @doc """
-  Creates a machine learning (ML) project that can contain one or more templates
-  that set up an ML pipeline from training to deploying an approved model.
+  Creates a machine learning (ML) project.
+
+  You can create the following types of projects:
+
+    * `CLASSIC` - A project that contains one or more templates that set
+  up an ML pipeline from training to deploying an approved model. To create a
+  `CLASSIC` project, specify `ServiceCatalogProvisioningDetails` or
+  `TemplateProviders`.
+
+    * `STANDARD` - A project that SageMaker sets up with an Amazon Web
+  Services CodeCommit repository and a leaderboard. To create a `STANDARD`
+  project, specify `ProjectConfig`.
+
+  `STANDARD` projects are available only in the US East (N. Virginia) and US West
+  (Oregon) Regions.
   """
   @spec create_project(map(), create_project_input(), list()) ::
           {:ok, create_project_output(), any()}
@@ -26674,6 +27566,21 @@ defmodule AWS.SageMaker do
       metadata()
 
     Request.request_post(client, meta, "DeleteAssociation", input, options)
+  end
+
+  @doc """
+  Deletes a candidate and all of its evaluation metrics from a leaderboard.
+  """
+  @spec delete_candidate(map(), delete_candidate_request(), list()) ::
+          {:ok, delete_candidate_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_candidate_errors()}
+  def delete_candidate(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteCandidate", input, options)
   end
 
   @doc """
@@ -27251,6 +28158,25 @@ defmodule AWS.SageMaker do
   end
 
   @doc """
+  Deletes a leaderboard and its tags.
+
+  You can't delete a leaderboard that has candidates. Delete its candidates first
+  with `DeleteCandidate`. If the leaderboard still has candidates,
+  `DeleteLeaderboard` returns a `ConflictException` error.
+  """
+  @spec delete_leaderboard(map(), delete_leaderboard_request(), list()) ::
+          {:ok, delete_leaderboard_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_leaderboard_errors()}
+  def delete_leaderboard(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteLeaderboard", input, options)
+  end
+
+  @doc """
   Deletes an MLflow App.
   """
   @spec delete_mlflow_app(map(), delete_mlflow_app_request(), list()) ::
@@ -27351,6 +28277,29 @@ defmodule AWS.SageMaker do
       metadata()
 
     Request.request_post(client, meta, "DeleteModelExplainabilityJobDefinition", input, options)
+  end
+
+  @doc """
+  Deletes a model monitor configuration.
+
+  You identify the configuration by its name or Amazon Resource Name (ARN).
+  Deletion is asynchronous: the status of the configuration changes to `Deleting`,
+  and SageMaker AI removes the configuration when deletion completes. The response
+  is empty.
+
+  This operation is in public preview release for Amazon SageMaker AI and is
+  subject to change. This feature is not recommended for production environments.
+  """
+  @spec delete_model_monitor_config(map(), delete_model_monitor_config_request(), list()) ::
+          {:ok, delete_model_monitor_config_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_model_monitor_config_errors()}
+  def delete_model_monitor_config(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteModelMonitorConfig", input, options)
   end
 
   @doc """
@@ -29323,6 +30272,22 @@ defmodule AWS.SageMaker do
   end
 
   @doc """
+  Returns information about a candidate on a leaderboard, including all of its
+  evaluation metrics.
+  """
+  @spec get_candidate(map(), get_candidate_request(), list()) ::
+          {:ok, get_candidate_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_candidate_errors()}
+  def get_candidate(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetCandidate", input, options)
+  end
+
+  @doc """
   Returns the number of instances in use from a SageMaker Capacity Reservation,
   for each account that uses them.
 
@@ -29373,6 +30338,21 @@ defmodule AWS.SageMaker do
   end
 
   @doc """
+  Returns information about a leaderboard.
+  """
+  @spec get_leaderboard(map(), get_leaderboard_request(), list()) ::
+          {:ok, get_leaderboard_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_leaderboard_errors()}
+  def get_leaderboard(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetLeaderboard", input, options)
+  end
+
+  @doc """
   The resource policy for the lineage group.
   """
   @spec get_lineage_group_policy(map(), get_lineage_group_policy_request(), list()) ::
@@ -29385,6 +30365,47 @@ defmodule AWS.SageMaker do
       metadata()
 
     Request.request_post(client, meta, "GetLineageGroupPolicy", input, options)
+  end
+
+  @doc """
+  Returns information about a model monitor configuration.
+
+  You identify the configuration by its name or Amazon Resource Name (ARN).
+
+  This operation is in public preview release for Amazon SageMaker AI and is
+  subject to change. This feature is not recommended for production environments.
+  """
+  @spec get_model_monitor_config(map(), get_model_monitor_config_request(), list()) ::
+          {:ok, get_model_monitor_config_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_model_monitor_config_errors()}
+  def get_model_monitor_config(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetModelMonitorConfig", input, options)
+  end
+
+  @doc """
+  Returns information about one execution of a model monitor configuration.
+
+  You identify the execution by the name or Amazon Resource Name (ARN) of the
+  configuration and the time that the execution was scheduled to run.
+
+  This operation is in public preview release for Amazon SageMaker AI and is
+  subject to change. This feature is not recommended for production environments.
+  """
+  @spec get_model_monitor_execution(map(), get_model_monitor_execution_request(), list()) ::
+          {:ok, get_model_monitor_execution_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_model_monitor_execution_errors()}
+  def get_model_monitor_execution(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetModelMonitorExecution", input, options)
   end
 
   @doc """
@@ -29654,6 +30675,31 @@ defmodule AWS.SageMaker do
       metadata()
 
     Request.request_post(client, meta, "ListAutoMLJobs", input, options)
+  end
+
+  @doc """
+  Lists the candidates on a leaderboard.
+
+  You can filter the candidates by dataset or by evaluation criteria, and sort
+  them by creation time or by a metric.
+
+  For each evaluation criterion, `ListCandidates` returns the metrics from the
+  candidate's most recent evaluation run. To get all of a candidate's evaluation
+  metrics, use `GetCandidate`.
+
+  Changes that you make with `AddCandidate` or `DeleteCandidate` can take a short
+  time to appear in `ListCandidates` results.
+  """
+  @spec list_candidates(map(), list_candidates_request(), list()) ::
+          {:ok, list_candidates_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_candidates_errors()}
+  def list_candidates(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListCandidates", input, options)
   end
 
   @doc """
@@ -30343,6 +31389,20 @@ defmodule AWS.SageMaker do
   end
 
   @doc """
+  Lists the leaderboards in the caller's account and Region.
+  """
+  @spec list_leaderboards(map(), list_leaderboards_request(), list()) ::
+          {:ok, list_leaderboards_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def list_leaderboards(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListLeaderboards", input, options)
+  end
+
+  @doc """
   A list of lineage groups shared with your Amazon Web Services account.
 
   For more information, see [ Cross-Account Lineage Tracking
@@ -30476,6 +31536,48 @@ defmodule AWS.SageMaker do
       metadata()
 
     Request.request_post(client, meta, "ListModelMetadata", input, options)
+  end
+
+  @doc """
+  Lists the model monitor configurations that are attached to a single target, a
+  SageMaker AI endpoint or an Amazon Bedrock model, in your account.
+
+  SageMaker AI lists the configurations newest first. Results are paginated. To
+  get the next page, use `NextToken`. A target can have more than one
+  configuration, so the response includes every configuration that is attached to
+  the target that you specify.
+
+  This operation is in public preview release for Amazon SageMaker AI and is
+  subject to change. This feature is not recommended for production environments.
+  """
+  @spec list_model_monitor_configs(map(), list_model_monitor_configs_request(), list()) ::
+          {:ok, list_model_monitor_configs_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def list_model_monitor_configs(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListModelMonitorConfigs", input, options)
+  end
+
+  @doc """
+  Lists the executions of a model monitor configuration, newest first.
+
+  Results are paginated. To get the next page, use `NextToken`.
+
+  This operation is in public preview release for Amazon SageMaker AI and is
+  subject to change. This feature is not recommended for production environments.
+  """
+  @spec list_model_monitor_executions(map(), list_model_monitor_executions_request(), list()) ::
+          {:ok, list_model_monitor_executions_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def list_model_monitor_executions(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListModelMonitorExecutions", input, options)
   end
 
   @doc """
@@ -32498,6 +33600,30 @@ defmodule AWS.SageMaker do
       metadata()
 
     Request.request_post(client, meta, "UpdateModelCard", input, options)
+  end
+
+  @doc """
+  Updates a model monitor configuration.
+
+  Parameters that you don't specify keep their current values. If another request
+  modifies the configuration at the same time, you get a `ConflictException`.
+
+  The operation runs synchronously and is idempotent. If you retry the request
+  with the same `ClientToken`, you get the result of the original request.
+
+  This operation is in public preview release for Amazon SageMaker AI and is
+  subject to change. This feature is not recommended for production environments.
+  """
+  @spec update_model_monitor_config(map(), update_model_monitor_config_request(), list()) ::
+          {:ok, update_model_monitor_config_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_model_monitor_config_errors()}
+  def update_model_monitor_config(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "UpdateModelMonitorConfig", input, options)
   end
 
   @doc """

@@ -106,11 +106,46 @@ defmodule AWS.Redshift do
   ## Example:
       
       account_attribute_list() :: %{
-        optional("AccountAttributes") => list(account_attribute())
+        optional("AccountAttributes") => list(account_attribute()),
+        optional("IdentityConfiguration") => account_identity_configuration()
       }
       
   """
   @type account_attribute_list() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      account_identity_configuration() :: %{
+        "IdentityFederation" => account_identity_federation(),
+        "SystemRolesFederation" => account_system_roles_federation()
+      }
+      
+  """
+  @type account_identity_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      account_identity_federation() :: %{
+        "Mode" => list(any())
+      }
+      
+  """
+  @type account_identity_federation() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      account_system_roles_federation() :: %{
+        "Roles" => list(String.t() | atom())
+      }
+      
+  """
+  @type account_system_roles_federation() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -498,6 +533,7 @@ defmodule AWS.Redshift do
         "ExtraComputeForAutomaticOptimization" => String.t() | atom(),
         "HsmStatus" => hsm_status(),
         "IamRoles" => list(cluster_iam_role()),
+        "IdentityConfiguration" => identity_configuration(),
         "IpAddressType" => String.t() | atom(),
         "KmsKeyId" => String.t() | atom(),
         "LakehouseRegistrationStatus" => String.t() | atom(),
@@ -1111,6 +1147,7 @@ defmodule AWS.Redshift do
         optional("HsmClientCertificateIdentifier") => String.t() | atom(),
         optional("HsmConfigurationIdentifier") => String.t() | atom(),
         optional("IamRoles") => list(String.t() | atom()),
+        optional("IdentityConfiguration") => identity_configuration(),
         optional("IpAddressType") => String.t() | atom(),
         optional("KmsKeyId") => String.t() | atom(),
         optional("LoadSampleData") => String.t() | atom(),
@@ -3370,6 +3407,30 @@ defmodule AWS.Redshift do
 
   ## Example:
       
+      identity_configuration() :: %{
+        "IdentityFederation" => identity_federation_setting(),
+        "SystemRolesFederation" => system_roles_federation_setting()
+      }
+      
+  """
+  @type identity_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      identity_federation_setting() :: %{
+        "Inherited" => boolean(),
+        "Mode" => list(any())
+      }
+      
+  """
+  @type identity_federation_setting() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       in_progress_table_restore_quota_exceeded_fault() :: %{
         "message" => String.t() | atom()
       }
@@ -4034,6 +4095,28 @@ defmodule AWS.Redshift do
 
   ## Example:
       
+      modify_account_attributes_message() :: %{
+        optional("IdentityConfiguration") => account_identity_configuration()
+      }
+      
+  """
+  @type modify_account_attributes_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      modify_account_attributes_result() :: %{
+        "IdentityConfiguration" => account_identity_configuration()
+      }
+      
+  """
+  @type modify_account_attributes_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       modify_aqua_input_message() :: %{
         optional("AquaConfigurationStatus") => list(any()),
         required("ClusterIdentifier") => String.t() | atom()
@@ -4171,6 +4254,7 @@ defmodule AWS.Redshift do
         optional("ExtraComputeForAutomaticOptimization") => boolean(),
         optional("HsmClientCertificateIdentifier") => String.t() | atom(),
         optional("HsmConfigurationIdentifier") => String.t() | atom(),
+        optional("IdentityConfiguration") => identity_configuration(),
         optional("IpAddressType") => String.t() | atom(),
         optional("KmsKeyId") => String.t() | atom(),
         optional("MaintenanceTrackName") => String.t() | atom(),
@@ -5295,6 +5379,7 @@ defmodule AWS.Redshift do
         optional("HsmClientCertificateIdentifier") => String.t() | atom(),
         optional("HsmConfigurationIdentifier") => String.t() | atom(),
         optional("IamRoles") => list(String.t() | atom()),
+        optional("IdentityConfiguration") => identity_configuration(),
         optional("IpAddressType") => String.t() | atom(),
         optional("KmsKeyId") => String.t() | atom(),
         optional("MaintenanceTrackName") => String.t() | atom(),
@@ -6031,6 +6116,18 @@ defmodule AWS.Redshift do
       
   """
   @type supported_platform() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      system_roles_federation_setting() :: %{
+        "Inherited" => boolean(),
+        "Roles" => list(String.t() | atom())
+      }
+      
+  """
+  @type system_roles_federation_setting() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -6836,6 +6933,9 @@ defmodule AWS.Redshift do
           unsupported_operation_fault() | resource_not_found_fault() | invalid_policy_fault()
 
   @type list_recommendations_errors() :: unsupported_operation_fault() | cluster_not_found_fault()
+
+  @type modify_account_attributes_errors() ::
+          unsupported_operation_fault() | unauthorized_operation()
 
   @type modify_aqua_configuration_errors() ::
           unsupported_operation_fault()
@@ -8210,7 +8310,8 @@ defmodule AWS.Redshift do
   end
 
   @doc """
-  Returns a list of attributes attached to an account
+  Returns the attributes and account-level settings of your Amazon Redshift
+  account, grouped by functional area.
   """
   @spec describe_account_attributes(map(), describe_account_attributes_message(), list()) ::
           {:ok, account_attribute_list(), any()}
@@ -9499,6 +9600,25 @@ defmodule AWS.Redshift do
       metadata()
 
     Request.request_post(client, meta, "ListRecommendations", input, options)
+  end
+
+  @doc """
+  Modifies the account-level settings for Amazon Redshift in the current Amazon
+  Web Services Region.
+
+  Account-level settings are the default for provisioned clusters and Redshift
+  Serverless namespaces in the Region that don't override them.
+  """
+  @spec modify_account_attributes(map(), modify_account_attributes_message(), list()) ::
+          {:ok, modify_account_attributes_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, modify_account_attributes_errors()}
+  def modify_account_attributes(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ModifyAccountAttributes", input, options)
   end
 
   @doc """

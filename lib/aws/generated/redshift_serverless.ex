@@ -159,6 +159,7 @@ defmodule AWS.RedshiftServerless do
         optional("dbName") => [String.t() | atom()],
         optional("defaultIamRoleArn") => [String.t() | atom()],
         optional("iamRoles") => list(String.t() | atom()),
+        optional("identityConfiguration") => identity_configuration(),
         optional("kmsKeyId") => [String.t() | atom()],
         optional("logExports") => list(String.t() | atom()),
         optional("manageAdminPassword") => [boolean()],
@@ -949,6 +950,30 @@ defmodule AWS.RedshiftServerless do
 
   ## Example:
       
+      identity_configuration() :: %{
+        "identityFederation" => identity_federation_setting(),
+        "systemRolesFederation" => system_roles_federation_setting()
+      }
+      
+  """
+  @type identity_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      identity_federation_setting() :: %{
+        "inherited" => [boolean()],
+        "mode" => String.t() | atom()
+      }
+      
+  """
+  @type identity_federation_setting() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       insufficient_capacity_exception() :: %{
         "message" => [String.t() | atom()]
       }
@@ -1397,6 +1422,7 @@ defmodule AWS.RedshiftServerless do
         "dbName" => [String.t() | atom()],
         "defaultIamRoleArn" => [String.t() | atom()],
         "iamRoles" => list(String.t() | atom()),
+        "identityConfiguration" => identity_configuration(),
         "kmsKeyId" => [String.t() | atom()],
         "lakehouseRegistrationStatus" => [String.t() | atom()],
         "logExports" => list(String.t() | atom()),
@@ -1776,6 +1802,18 @@ defmodule AWS.RedshiftServerless do
 
   ## Example:
       
+      system_roles_federation_setting() :: %{
+        "inherited" => [boolean()],
+        "roles" => list(String.t() | atom())
+      }
+      
+  """
+  @type system_roles_federation_setting() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       table_restore_status() :: %{
         "message" => [String.t() | atom()],
         "namespaceName" => [String.t() | atom()],
@@ -1966,6 +2004,7 @@ defmodule AWS.RedshiftServerless do
         optional("adminUsername") => String.t() | atom(),
         optional("defaultIamRoleArn") => [String.t() | atom()],
         optional("iamRoles") => list(String.t() | atom()),
+        optional("identityConfiguration") => identity_configuration(),
         optional("kmsKeyId") => [String.t() | atom()],
         optional("logDestinationType") => String.t() | atom(),
         optional("logExports") => list(String.t() | atom()),

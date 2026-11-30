@@ -260,6 +260,19 @@ defmodule AWS.Glue do
 
   ## Example:
       
+      assets_sync_configuration() :: %{
+        "ManagedCrawlerDetails" => managed_crawler_details(),
+        "RefreshIntervalMinutes" => integer(),
+        "Status" => list(any())
+      }
+      
+  """
+  @type assets_sync_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       associate_glossary_terms_request() :: %{
         optional("ClientToken") => String.t() | atom(),
         optional("ItemIdentifier") => String.t() | atom(),
@@ -335,6 +348,7 @@ defmodule AWS.Glue do
       
       authentication_configuration() :: %{
         "AuthenticationType" => list(any()),
+        "CredentialBrokerProperties" => credential_broker_properties(),
         "KmsKeyArn" => String.t() | atom(),
         "OAuth2Properties" => o_auth2_properties(),
         "SecretArn" => String.t() | atom()
@@ -350,6 +364,7 @@ defmodule AWS.Glue do
       authentication_configuration_input() :: %{
         "AuthenticationType" => list(any()),
         "BasicAuthenticationCredentials" => basic_authentication_credentials(),
+        "CredentialBrokerProperties" => credential_broker_properties(),
         "CustomAuthenticationCredentials" => map(),
         "KmsKeyArn" => String.t() | atom(),
         "OAuth2Properties" => o_auth2_properties_input(),
@@ -1277,6 +1292,18 @@ defmodule AWS.Glue do
       
   """
   @type catalog_delta_source() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      catalog_discovery_error() :: %{
+        "ErrorCode" => String.t() | atom(),
+        "ErrorMessage" => String.t() | atom()
+      }
+      
+  """
+  @type catalog_discovery_error() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2266,6 +2293,9 @@ defmodule AWS.Glue do
   ## Example:
       
       crawler_metrics() :: %{
+        "AssetsCreated" => integer(),
+        "AssetsDeleted" => integer(),
+        "AssetsUpdated" => integer(),
         "CrawlerName" => String.t() | atom(),
         "LastRuntimeSeconds" => float(),
         "MedianRuntimeSeconds" => float(),
@@ -2334,6 +2364,7 @@ defmodule AWS.Glue do
         "HudiTargets" => list(hudi_target()),
         "IcebergTargets" => list(iceberg_target()),
         "JdbcTargets" => list(jdbc_target()),
+        "LineageTargets" => list(lineage_target()),
         "MongoDBTargets" => list(mongo_db_target()),
         "S3Targets" => list(s3_target())
       }
@@ -3363,6 +3394,19 @@ defmodule AWS.Glue do
 
   ## Example:
       
+      credential_broker_properties() :: %{
+        "CredentialProviderArn" => String.t() | atom(),
+        "OAuth2GrantType" => list(any()),
+        "Scopes" => list(String.t() | atom())
+      }
+      
+  """
+  @type credential_broker_properties() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       csv_classifier() :: %{
         "AllowSingleColumn" => boolean(),
         "ContainsHeader" => list(any()),
@@ -3708,6 +3752,29 @@ defmodule AWS.Glue do
       
   """
   @type data_quality_evaluation_run_additional_run_options() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      data_quality_export() :: %{
+        "S3TablesExport" => list(any())
+      }
+      
+  """
+  @type data_quality_export() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      data_quality_export_result() :: %{
+        "S3TablesExport" => list(any()),
+        "S3TablesExportState" => s3_tables_export_state()
+      }
+      
+  """
+  @type data_quality_export_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -4224,6 +4291,7 @@ defmodule AWS.Glue do
       
       delete_attachment_response() :: %{
         "AssetId" => String.t() | atom(),
+        "AttachmentName" => String.t() | atom(),
         "ItemId" => String.t() | atom(),
         "IterableFormName" => String.t() | atom()
       }
@@ -5681,7 +5749,8 @@ defmodule AWS.Glue do
       federated_catalog() :: %{
         "ConnectionName" => String.t() | atom(),
         "ConnectionType" => String.t() | atom(),
-        "Identifier" => String.t() | atom()
+        "Identifier" => String.t() | atom(),
+        "SyncConfiguration" => sync_configuration()
       }
       
   """
@@ -5940,7 +6009,8 @@ defmodule AWS.Glue do
       
       form_type_item() :: %{
         "Id" => String.t() | atom(),
-        "Name" => String.t() | atom()
+        "Name" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
       }
       
   """
@@ -6068,6 +6138,27 @@ defmodule AWS.Glue do
       
   """
   @type get_blueprint_runs_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_catalog_discovery_input() :: %{}
+      
+  """
+  @type get_catalog_discovery_input() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_catalog_discovery_output() :: %{
+        "Errors" => list(catalog_discovery_error()),
+        "Mode" => list(any())
+      }
+      
+  """
+  @type get_catalog_discovery_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -6535,6 +6626,8 @@ defmodule AWS.Glue do
       get_data_catalog_export_configuration_output() :: %{
         "Assets" => assets_export_result(),
         "CreatedAt" => non_neg_integer(),
+        "DataQuality" => data_quality_export_result(),
+        "Lineage" => lineage_export_result(),
         "S3TablesConfiguration" => s3_tables_configuration_result(),
         "UpdatedAt" => non_neg_integer()
       }
@@ -6977,7 +7070,8 @@ defmodule AWS.Glue do
       get_form_type_response() :: %{
         "Id" => String.t() | atom(),
         "Name" => String.t() | atom(),
-        "Schema" => String.t() | atom()
+        "Schema" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
       }
       
   """
@@ -6997,9 +7091,11 @@ defmodule AWS.Glue do
   ## Example:
       
       get_glossary_response() :: %{
+        "CreatedAt" => non_neg_integer(),
         "Description" => String.t() | atom(),
         "Id" => String.t() | atom(),
-        "Name" => String.t() | atom()
+        "Name" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
       }
       
   """
@@ -7019,11 +7115,13 @@ defmodule AWS.Glue do
   ## Example:
       
       get_glossary_term_response() :: %{
+        "CreatedAt" => non_neg_integer(),
         "GlossaryId" => String.t() | atom(),
         "Id" => String.t() | atom(),
         "LongDescription" => String.t() | atom(),
         "Name" => String.t() | atom(),
-        "ShortDescription" => String.t() | atom()
+        "ShortDescription" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
       }
       
   """
@@ -7251,6 +7349,34 @@ defmodule AWS.Glue do
       
   """
   @type get_jobs_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_lineage_node_request() :: %{}
+      
+  """
+  @type get_lineage_node_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_lineage_node_response() :: %{
+        "Description" => String.t() | atom(),
+        "DownstreamNodes" => list(lineage_node_reference()),
+        "EventTimestamp" => non_neg_integer(),
+        "FormsOutput" => list(lineage_form()),
+        "Id" => String.t() | atom(),
+        "Name" => String.t() | atom(),
+        "SourceIdentifier" => String.t() | atom(),
+        "TypeName" => String.t() | atom(),
+        "UpstreamNodes" => list(lineage_node_reference())
+      }
+      
+  """
+  @type get_lineage_node_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -7893,6 +8019,33 @@ defmodule AWS.Glue do
 
   ## Example:
       
+      get_system_table_request() :: %{
+        required("SystemTableType") => String.t() | atom()
+      }
+      
+  """
+  @type get_system_table_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_system_table_response() :: %{
+        "AdditionalConfiguration" => map(),
+        "EncryptionConfiguration" => system_table_encryption_configuration(),
+        "Status" => String.t() | atom(),
+        "StatusDetails" => String.t() | atom(),
+        "SystemTableType" => String.t() | atom(),
+        "TableArn" => String.t() | atom()
+      }
+      
+  """
+  @type get_system_table_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       get_table_optimizer_request() :: %{
         required("CatalogId") => String.t() | atom(),
         required("DatabaseName") => String.t() | atom(),
@@ -8387,9 +8540,11 @@ defmodule AWS.Glue do
   ## Example:
       
       glossary_item() :: %{
+        "CreatedAt" => non_neg_integer(),
         "Description" => String.t() | atom(),
         "Id" => String.t() | atom(),
-        "Name" => String.t() | atom()
+        "Name" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
       }
       
   """
@@ -8400,9 +8555,11 @@ defmodule AWS.Glue do
   ## Example:
       
       glossary_term_item() :: %{
+        "CreatedAt" => non_neg_integer(),
         "Id" => String.t() | atom(),
         "Name" => String.t() | atom(),
-        "ShortDescription" => String.t() | atom()
+        "ShortDescription" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
       }
       
   """
@@ -9644,6 +9801,76 @@ defmodule AWS.Glue do
 
   ## Example:
       
+      lineage_export() :: %{
+        "S3TablesExport" => list(any())
+      }
+      
+  """
+  @type lineage_export() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      lineage_export_result() :: %{
+        "S3TablesExport" => list(any()),
+        "S3TablesExportState" => s3_tables_export_state()
+      }
+      
+  """
+  @type lineage_export_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      lineage_form() :: %{
+        "Content" => String.t() | atom(),
+        "TypeName" => String.t() | atom()
+      }
+      
+  """
+  @type lineage_form() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      lineage_node_reference() :: %{
+        "Id" => String.t() | atom()
+      }
+      
+  """
+  @type lineage_node_reference() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      lineage_sync_configuration() :: %{
+        "ManagedCrawlerDetails" => managed_crawler_details(),
+        "RefreshIntervalMinutes" => integer(),
+        "Status" => list(any())
+      }
+      
+  """
+  @type lineage_sync_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      lineage_target() :: %{
+        "ConnectionName" => String.t() | atom()
+      }
+      
+  """
+  @type lineage_target() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       list_asset_types_request() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom()
@@ -10559,6 +10786,19 @@ defmodule AWS.Glue do
 
   ## Example:
       
+      managed_crawler_details() :: %{
+        "CrawlerArn" => String.t() | atom(),
+        "Error" => error_detail(),
+        "Status" => list(any())
+      }
+      
+  """
+  @type managed_crawler_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       mapping() :: %{
         "Children" => list(mapping()),
         "Dropped" => boolean(),
@@ -11251,6 +11491,26 @@ defmodule AWS.Glue do
 
   ## Example:
       
+      post_lineage_event_request() :: %{
+        required("Event") => String.t() | atom()
+      }
+      
+  """
+  @type post_lineage_event_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      post_lineage_event_response() :: %{}
+      
+  """
+  @type post_lineage_event_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
       postgre_s_q_l_catalog_source() :: %{
         "Database" => String.t() | atom(),
         "Name" => String.t() | atom(),
@@ -11460,6 +11720,7 @@ defmodule AWS.Glue do
       put_attachment_response() :: %{
         "AssetId" => String.t() | atom(),
         "AttachmentName" => String.t() | atom(),
+        "Content" => String.t() | atom(),
         "FormTypeId" => String.t() | atom(),
         "ItemId" => String.t() | atom(),
         "IterableFormName" => String.t() | atom()
@@ -11467,6 +11728,29 @@ defmodule AWS.Glue do
       
   """
   @type put_attachment_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      put_catalog_discovery_input() :: %{
+        optional("Mode") => list(any())
+      }
+      
+  """
+  @type put_catalog_discovery_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      put_catalog_discovery_output() :: %{
+        "Errors" => list(catalog_discovery_error()),
+        "Mode" => list(any())
+      }
+      
+  """
+  @type put_catalog_discovery_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -11496,6 +11780,8 @@ defmodule AWS.Glue do
       put_data_catalog_export_configuration_input() :: %{
         optional("Assets") => assets_export(),
         optional("ClientToken") => String.t() | atom(),
+        optional("DataQuality") => data_quality_export(),
+        optional("Lineage") => lineage_export(),
         optional("S3TablesConfiguration") => s3_tables_configuration()
       }
       
@@ -11508,6 +11794,8 @@ defmodule AWS.Glue do
       
       put_data_catalog_export_configuration_output() :: %{
         "Assets" => assets_export(),
+        "DataQuality" => data_quality_export(),
+        "Lineage" => lineage_export(),
         "S3TablesConfiguration" => s3_tables_configuration()
       }
       
@@ -14033,6 +14321,31 @@ defmodule AWS.Glue do
 
   ## Example:
       
+      sync_configuration() :: %{
+        "AssetsSyncConfiguration" => assets_sync_configuration(),
+        "LineageSyncConfiguration" => lineage_sync_configuration(),
+        "RoleArn" => String.t() | atom()
+      }
+      
+  """
+  @type sync_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      system_table_encryption_configuration() :: %{
+        "EncryptionType" => String.t() | atom(),
+        "KmsKeyArn" => String.t() | atom()
+      }
+      
+  """
+  @type system_table_encryption_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       table() :: %{
         "CatalogId" => String.t() | atom(),
         "CreateTime" => non_neg_integer(),
@@ -15365,6 +15678,29 @@ defmodule AWS.Glue do
 
   ## Example:
       
+      update_system_table_request() :: %{
+        optional("AdditionalConfiguration") => map(),
+        optional("EncryptionConfiguration") => system_table_encryption_configuration(),
+        required("Action") => String.t() | atom(),
+        required("SystemTableType") => String.t() | atom()
+      }
+      
+  """
+  @type update_system_table_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_system_table_response() :: %{}
+      
+  """
+  @type update_system_table_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
       update_table_optimizer_request() :: %{
         required("CatalogId") => String.t() | atom(),
         required("DatabaseName") => String.t() | atom(),
@@ -16332,6 +16668,7 @@ defmodule AWS.Glue do
           throttling_exception()
           | invalid_input_exception()
           | internal_service_exception()
+          | conflict_exception()
           | concurrent_modification_exception()
           | access_denied_exception()
 
@@ -16566,6 +16903,9 @@ defmodule AWS.Glue do
           | federation_source_exception()
           | entity_not_found_exception()
           | access_denied_exception()
+
+  @type get_catalog_discovery_errors() ::
+          throttling_exception() | internal_service_exception() | access_denied_exception()
 
   @type get_catalog_import_status_errors() ::
           operation_timeout_exception() | internal_service_exception()
@@ -16824,6 +17164,13 @@ defmodule AWS.Glue do
           | internal_service_exception()
           | entity_not_found_exception()
 
+  @type get_lineage_node_errors() ::
+          throttling_exception()
+          | invalid_input_exception()
+          | internal_service_exception()
+          | entity_not_found_exception()
+          | access_denied_exception()
+
   @type get_mapping_errors() ::
           operation_timeout_exception()
           | invalid_input_exception()
@@ -16979,6 +17326,13 @@ defmodule AWS.Glue do
           invalid_input_exception()
           | internal_service_exception()
           | entity_not_found_exception()
+          | access_denied_exception()
+
+  @type get_system_table_errors() ::
+          operation_timeout_exception()
+          | operation_not_supported_exception()
+          | invalid_input_exception()
+          | internal_service_exception()
           | access_denied_exception()
 
   @type get_table_errors() ::
@@ -17306,6 +17660,14 @@ defmodule AWS.Glue do
           | conflict_exception()
           | access_denied_exception()
 
+  @type post_lineage_event_errors() ::
+          throttling_exception()
+          | resource_number_limit_exceeded_exception()
+          | invalid_input_exception()
+          | internal_service_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type publish_data_quality_result_v2_errors() ::
           resource_number_limit_exceeded_exception()
           | operation_timeout_exception()
@@ -17327,6 +17689,13 @@ defmodule AWS.Glue do
           | internal_service_exception()
           | entity_not_found_exception()
           | concurrent_modification_exception()
+          | access_denied_exception()
+
+  @type put_catalog_discovery_errors() ::
+          throttling_exception()
+          | invalid_input_exception()
+          | internal_service_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type put_data_catalog_encryption_settings_errors() ::
@@ -17829,6 +18198,16 @@ defmodule AWS.Glue do
           | internal_service_exception()
           | entity_not_found_exception()
           | already_exists_exception()
+          | access_denied_exception()
+
+  @type update_system_table_errors() ::
+          throttling_exception()
+          | resource_number_limit_exceeded_exception()
+          | operation_timeout_exception()
+          | operation_not_supported_exception()
+          | invalid_input_exception()
+          | internal_service_exception()
+          | concurrent_modification_exception()
           | access_denied_exception()
 
   @type update_table_errors() ::
@@ -19478,6 +19857,13 @@ defmodule AWS.Glue do
 
   @doc """
   Deletes a specified policy.
+
+  To restrict who can delete the Data Catalog resource policy, use a `Deny`
+  statement for `glue:DeleteResourcePolicy` in an identity-based policy or a
+  service
+  control policy (SCP), not in the Data Catalog resource policy. This prevents a
+  resource policy
+  from blocking its own removal.
   """
   @spec delete_resource_policy(map(), delete_resource_policy_request(), list()) ::
           {:ok, delete_resource_policy_response(), any()}
@@ -19875,6 +20261,22 @@ defmodule AWS.Glue do
       metadata()
 
     Request.request_post(client, meta, "GetCatalog", input, options)
+  end
+
+  @doc """
+  Retrieves the catalog discovery mode for the Glue Data Catalog in your account,
+  and any problems with the last change to it.
+  """
+  @spec get_catalog_discovery(map(), get_catalog_discovery_input(), list()) ::
+          {:ok, get_catalog_discovery_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_catalog_discovery_errors()}
+  def get_catalog_discovery(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetCatalogDiscovery", input, options)
   end
 
   @doc """
@@ -20639,6 +21041,24 @@ defmodule AWS.Glue do
   end
 
   @doc """
+  Retrieves a lineage node from the Glue Data Catalog, with the nodes immediately
+  upstream and downstream of it.
+
+  A node represents one dataset or one run in the lineage graph.
+  """
+  @spec get_lineage_node(map(), get_lineage_node_request(), list()) ::
+          {:ok, get_lineage_node_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_lineage_node_errors()}
+  def get_lineage_node(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetLineageNode", input, options)
+  end
+
+  @doc """
   Creates mappings.
   """
   @spec get_mapping(map(), get_mapping_request(), list()) ::
@@ -21058,6 +21478,22 @@ defmodule AWS.Glue do
       metadata()
 
     Request.request_post(client, meta, "GetSystemLogsForSession", input, options)
+  end
+
+  @doc """
+  Retrieves the status and configuration of a single Glue system table for the
+  account in the current Region.
+  """
+  @spec get_system_table(map(), get_system_table_request(), list()) ::
+          {:ok, get_system_table_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_system_table_errors()}
+  def get_system_table(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetSystemTable", input, options)
   end
 
   @doc """
@@ -22042,6 +22478,24 @@ defmodule AWS.Glue do
   end
 
   @doc """
+  Publishes a lineage event to the Glue Data Catalog.
+
+  The event describes a run and the datasets that it reads and writes. Glue uses
+  the event to build the lineage graph that you retrieve with `GetLineageNode`.
+  """
+  @spec post_lineage_event(map(), post_lineage_event_request(), list()) ::
+          {:ok, post_lineage_event_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, post_lineage_event_errors()}
+  def post_lineage_event(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "PostLineageEvent", input, options)
+  end
+
+  @doc """
 
   This operation is intended for internal use.
 
@@ -22094,6 +22548,28 @@ defmodule AWS.Glue do
       metadata()
 
     Request.request_post(client, meta, "PutAttachment", input, options)
+  end
+
+  @doc """
+  Turns business context and search on or off for the Glue Data Catalog in your
+  account.
+
+  Set `Mode` to `OPTED_IN` to turn it on, or to `OPTED_OUT` to turn it off.
+
+  A call with the mode that is already set has no effect, unless the last change
+  failed. In that case the call runs the change again. If an earlier change is
+  still in progress, the call fails with a `ConflictException`.
+  """
+  @spec put_catalog_discovery(map(), put_catalog_discovery_input(), list()) ::
+          {:ok, put_catalog_discovery_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_catalog_discovery_errors()}
+  def put_catalog_discovery(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "PutCatalogDiscovery", input, options)
   end
 
   @doc """
@@ -23468,6 +23944,25 @@ defmodule AWS.Glue do
       metadata()
 
     Request.request_post(client, meta, "UpdateSourceControlFromJob", input, options)
+  end
+
+  @doc """
+  Updates the status of a single Glue system table for the account in the current
+  Region.
+
+  Provisioning happens asynchronously; use `GetSystemTable` to retrieve the
+  resulting state of the table.
+  """
+  @spec update_system_table(map(), update_system_table_request(), list()) ::
+          {:ok, update_system_table_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_system_table_errors()}
+  def update_system_table(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "UpdateSystemTable", input, options)
   end
 
   @doc """

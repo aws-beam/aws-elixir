@@ -59,7 +59,8 @@ defmodule AWS.AgentRegistryControl do
         "authorizerConfiguration" => list(),
         "authorizerType" => [String.t() | atom()],
         "protocolType" => list(any()),
-        "workloadIdentityDetails" => workload_identity_details()
+        "workloadIdentityDetails" => workload_identity_details(),
+        "workloadIdentityTemplateArn" => String.t() | atom()
       }
 
   """
@@ -83,7 +84,8 @@ defmodule AWS.AgentRegistryControl do
       agent_core_runtime_source_details() :: %{
         "authorizerConfiguration" => list(),
         "protocolConfiguration" => agent_core_runtime_protocol_configuration(),
-        "workloadIdentityDetails" => workload_identity_details()
+        "workloadIdentityDetails" => workload_identity_details(),
+        "workloadIdentityTemplateArn" => String.t() | atom()
       }
 
   """
@@ -270,11 +272,11 @@ defmodule AWS.AgentRegistryControl do
         optional("clientToken") => String.t() | atom(),
         optional("customMetadata") => any(),
         optional("description") => String.t() | atom(),
+        optional("descriptors") => descriptors(),
         optional("displayName") => String.t() | atom(),
         optional("provenance") => list(provenance()),
         optional("recordVersion") => String.t() | atom(),
         optional("tags") => map(),
-        required("descriptors") => descriptors(),
         required("name") => String.t() | atom(),
         required("recordType") => list(any())
       }
@@ -307,6 +309,7 @@ defmodule AWS.AgentRegistryControl do
         optional("description") => String.t() | atom(),
         optional("discoveryConfiguration") => discovery_configuration(),
         optional("encryptionConfiguration") => encryption_configuration(),
+        optional("recordVisibilityConfiguration") => String.t() | atom(),
         optional("tags") => map(),
         required("name") => String.t() | atom()
       }
@@ -324,6 +327,18 @@ defmodule AWS.AgentRegistryControl do
 
   """
   @type create_registry_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      current_record_visibility_configuration() :: %{
+        "document" => String.t() | atom(),
+        "revision" => String.t() | atom()
+      }
+
+  """
+  @type current_record_visibility_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -480,6 +495,18 @@ defmodule AWS.AgentRegistryControl do
 
   ## Example:
 
+      dev_ops_agent_agent_space_source_details() :: %{
+        "createdAt" => non_neg_integer(),
+        "updatedAt" => non_neg_integer()
+      }
+
+  """
+  @type dev_ops_agent_agent_space_source_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       disassociate_publisher_request() :: %{}
 
   """
@@ -508,6 +535,22 @@ defmodule AWS.AgentRegistryControl do
 
   """
   @type domain_challenge() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      eks_deployment_source_details() :: %{
+        "clusterArn" => String.t() | atom(),
+        "deploymentName" => String.t() | atom(),
+        "namespace" => String.t() | atom(),
+        "serviceAccountName" => String.t() | atom(),
+        "workloadIdentityTemplateArn" => String.t() | atom(),
+        "workloadType" => String.t() | atom()
+      }
+
+  """
+  @type eks_deployment_source_details() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -554,6 +597,11 @@ defmodule AWS.AgentRegistryControl do
         "displayName" => String.t() | atom(),
         "name" => String.t() | atom(),
         "provenance" => list(provenance()),
+        "publisherAssociation" => registry_record_publisher_association(),
+        "quarantineReason" => String.t() | atom(),
+        "quarantineStatus" => list(any()),
+        "quarantinedAt" => non_neg_integer(),
+        "quarantinedBy" => String.t() | atom(),
         "recordArn" => String.t() | atom(),
         "recordId" => String.t() | atom(),
         "recordType" => list(any()),
@@ -590,6 +638,7 @@ defmodule AWS.AgentRegistryControl do
         "discoveryConfiguration" => discovery_configuration(),
         "encryptionConfiguration" => encryption_configuration(),
         "name" => String.t() | atom(),
+        "recordVisibilityConfigurationState" => record_visibility_configuration_state(),
         "registryArn" => String.t() | atom(),
         "registryId" => String.t() | atom(),
         "status" => list(any()),
@@ -825,6 +874,18 @@ defmodule AWS.AgentRegistryControl do
 
   ## Example:
 
+      pending_record_visibility_configuration() :: %{
+        "change" => list(any()),
+        "document" => String.t() | atom()
+      }
+
+  """
+  @type pending_record_visibility_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       private_endpoint_override() :: %{
         "domain" => String.t() | atom(),
         "privateEndpoint" => list()
@@ -915,6 +976,45 @@ defmodule AWS.AgentRegistryControl do
 
   ## Example:
 
+      quarantine_registered_workload_request() :: %{
+        required("reason") => String.t() | atom()
+      }
+
+  """
+  @type quarantine_registered_workload_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      quarantine_registered_workload_response() :: %{
+        "quarantineRequestedAt" => non_neg_integer(),
+        "quarantineStatus" => list(any()),
+        "reason" => String.t() | atom(),
+        "recordArn" => String.t() | atom(),
+        "recordId" => String.t() | atom(),
+        "registryArn" => String.t() | atom()
+      }
+
+  """
+  @type quarantine_registered_workload_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      quick_agent_source_details() :: %{
+        "createdAt" => non_neg_integer(),
+        "updatedAt" => non_neg_integer()
+      }
+
+  """
+  @type quick_agent_source_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       record_type_schema_override() :: %{
         "recordType" => list(any()),
         "schema" => String.t() | atom()
@@ -922,6 +1022,41 @@ defmodule AWS.AgentRegistryControl do
 
   """
   @type record_type_schema_override() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      record_visibility_configuration_delete() :: %{
+        "revision" => String.t() | atom()
+      }
+
+  """
+  @type record_visibility_configuration_delete() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      record_visibility_configuration_put() :: %{
+        "document" => String.t() | atom(),
+        "revision" => String.t() | atom()
+      }
+
+  """
+  @type record_visibility_configuration_put() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      record_visibility_configuration_state() :: %{
+        "current" => current_record_visibility_configuration(),
+        "pending" => pending_record_visibility_configuration()
+      }
+
+  """
+  @type record_visibility_configuration_state() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1015,6 +1150,20 @@ defmodule AWS.AgentRegistryControl do
 
   ## Example:
 
+      registry_record_publisher_association() :: %{
+        "publicIdentifier" => String.t() | atom(),
+        "publisherArn" => String.t() | atom(),
+        "status" => list(any()),
+        "statusReason" => String.t() | atom()
+      }
+
+  """
+  @type registry_record_publisher_association() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       registry_record_summary() :: %{
         "createdAt" => non_neg_integer(),
         "createdBy" => String.t() | atom(),
@@ -1024,6 +1173,8 @@ defmodule AWS.AgentRegistryControl do
         "displayName" => String.t() | atom(),
         "name" => String.t() | atom(),
         "provenanceSummaryList" => list(provenance_summary()),
+        "publisherAssociation" => registry_record_publisher_association(),
+        "quarantineStatus" => list(any()),
         "recordArn" => String.t() | atom(),
         "recordId" => String.t() | atom(),
         "recordType" => list(any()),
@@ -1187,6 +1338,29 @@ defmodule AWS.AgentRegistryControl do
 
   ## Example:
 
+      unquarantine_registered_workload_request() :: %{}
+
+  """
+  @type unquarantine_registered_workload_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      unquarantine_registered_workload_response() :: %{
+        "quarantineStatus" => list(any()),
+        "recordArn" => String.t() | atom(),
+        "recordId" => String.t() | atom(),
+        "registryArn" => String.t() | atom()
+      }
+
+  """
+  @type unquarantine_registered_workload_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       untag_resource_request() :: %{
         required("tagKeys") => list(String.t() | atom())
       }
@@ -1263,6 +1437,10 @@ defmodule AWS.AgentRegistryControl do
         "displayName" => String.t() | atom(),
         "name" => String.t() | atom(),
         "provenance" => list(provenance()),
+        "quarantineReason" => String.t() | atom(),
+        "quarantineStatus" => list(any()),
+        "quarantinedAt" => non_neg_integer(),
+        "quarantinedBy" => String.t() | atom(),
         "recordArn" => String.t() | atom(),
         "recordId" => String.t() | atom(),
         "recordType" => list(any()),
@@ -1314,7 +1492,8 @@ defmodule AWS.AgentRegistryControl do
         optional("customMetadataSchemaConfiguration") => updated_custom_metadata_schema_configuration(),
         optional("description") => updated_description(),
         optional("discoveryConfiguration") => updated_discovery_configuration(),
-        optional("name") => String.t() | atom()
+        optional("name") => String.t() | atom(),
+        optional("recordVisibilityConfiguration") => list()
       }
 
   """
@@ -1333,6 +1512,7 @@ defmodule AWS.AgentRegistryControl do
         "discoveryConfiguration" => discovery_configuration(),
         "encryptionConfiguration" => encryption_configuration(),
         "name" => String.t() | atom(),
+        "recordVisibilityConfigurationState" => record_visibility_configuration_state(),
         "registryArn" => String.t() | atom(),
         "registryId" => String.t() | atom(),
         "status" => list(any()),
@@ -2010,6 +2190,14 @@ defmodule AWS.AgentRegistryControl do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type quarantine_registered_workload_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type submit_registry_record_for_approval_errors() ::
           validation_exception()
           | throttling_exception()
@@ -2024,6 +2212,14 @@ defmodule AWS.AgentRegistryControl do
           | service_quota_exceeded_exception()
           | resource_not_found_exception()
           | internal_server_exception()
+          | access_denied_exception()
+
+  @type unquarantine_registered_workload_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type untag_resource_errors() ::
@@ -2089,23 +2285,39 @@ defmodule AWS.AgentRegistryControl do
   end
 
   @doc """
-  Associate a registry record with a publisher and assign the record a public
-  identifier under the
-  publisher's domain.
+  Associates a registry record in Amazon Web Services Agent Registry with a
+  publisher and assigns the record a public identifier under the publisher's
+  verified domain.
 
-  The registry record must be APPROVED and the publisher must be ACTIVE. A
-  registry record can have only one publisher association. The new association
-  starts in
-  PENDING_APPROVAL until a curator approves or rejects it.
-  A ConflictException (HTTP 409) means the publisher is not ACTIVE yet, the
-  registry record already
-  has an association, or another registry record already holds the public
-  identifier. To retry
-  safely, repeat the request with the same clientToken; a retry returns the
-  original association.
+  The registry record must be `APPROVED`, and the publisher must be `ACTIVE`. A
+  registry record supports only one publisher association. The new association
+  starts in `PENDING_APPROVAL`. A curator approves or rejects it by calling
+  `UpdatePublisherAssociationApprovalStatus`.
+
+  The request fails with `ConflictException` in these cases:
+
+    * The publisher isn't `ACTIVE`. Call `GetPublisher` to check its
+  status.
+
+    * The registry record already has an association. To change it, call
+  `DisassociatePublisher` first.
+
+    * Another registry record already uses the same public identifier.
+  Specify a different `subdomain` or different `categories`.
+
+  To retry safely, repeat the request with the same `clientToken`. A retry returns
+  the original association instead of failing.
+
   If the publisher has reached its association quota, the request fails with
-  ServiceQuotaExceededException (HTTP 402). Remove an unused association or
-  request a quota increase.
+  `ServiceQuotaExceededException`. You can remove an unused association or request
+  a quota increase.
+
+  If your account doesn't own the registry record, the request fails with
+  `AccessDeniedException`. Call the operation from the account that owns the
+  registry record.
+
+  If a service that the request depends on is temporarily unavailable, the request
+  fails with `DependencyException`. Retry the request.
   """
   @spec associate_publisher(map(), associate_publisher_request(), list()) ::
           {:ok, associate_publisher_response(), any()}
@@ -2134,24 +2346,19 @@ defmodule AWS.AgentRegistryControl do
   end
 
   @doc """
-  Create a publisher for a domain you control.
+  Creates a publisher for a domain that you control.
 
-  The publisher starts in ACTION_REQUIRED, and the
-  response includes a domainChallenge. To verify the domain, create a DNS TXT
-  record with the
-  challenge's recordName and recordValue. When the registry finds the record, the
-  publisher becomes
-  ACTIVE and you can associate registry records with it.
-  Your account can have one publisher per domain. Creating a second publisher for
-  the same domain
-  fails with ConflictException unless the request repeats the original
-  clientToken, which returns the
-  existing publisher. The request also fails with ConflictException when another
-  account has already
-  verified the domain.
-  If your account has reached its Publisher quota, the request fails with
-  ServiceQuotaExceededException (HTTP 402). Delete an unused Publisher or request
-  a quota increase.
+  With a publisher, you can assign public identifiers under your domain to
+  registry records. The publisher starts in `ACTION_REQUIRED` and becomes `ACTIVE`
+  after you complete the `domainChallenge` in the response.
+
+  Your account can have one publisher for each domain. Creating a second publisher
+  for the same domain fails with `ConflictException`, unless the request repeats
+  the original `clientToken`, which returns the existing publisher. The request
+  also fails with `ConflictException` if another account has already verified the
+  domain. If your account has reached its publisher quota, the request fails with
+  `ServiceQuotaExceededException`. You can delete an unused publisher or request a
+  quota increase.
   """
   @spec create_publisher(map(), create_publisher_request(), list()) ::
           {:ok, create_publisher_response(), any()}
@@ -2255,19 +2462,16 @@ defmodule AWS.AgentRegistryControl do
   end
 
   @doc """
-  Delete a publisher.
+  Deletes a publisher.
 
-  A successful call returns an empty response. You can't delete a publisher
-  that has registry record associations; disassociate every registry record from
-  it first. The
-  request fails with ConflictException while the publisher has associations or
-  another delete is in
-  progress. Association removals can take a few seconds to be reflected, so a
-  delete that follows a
-  disassociation can briefly fail with ConflictException; retry after a short
-  wait. If the publisher
-  ARN names your account and the publisher doesn't exist, the request fails with
-  ResourceNotFoundException.
+  You can't delete a publisher that has registry record associations. Call
+  `DisassociatePublisher` for each associated registry record first. The request
+  fails with `ConflictException` while the publisher has associations or while
+  another delete of the publisher is in progress. Association removals can take a
+  few seconds to take effect, so a delete that follows a disassociation can
+  briefly fail with `ConflictException`. Retry after a short wait. If the
+  publisher ARN is in your account and the publisher doesn't exist, the request
+  fails with `ResourceNotFoundException`.
   """
   @spec delete_publisher(map(), String.t() | atom(), delete_publisher_request(), list()) ::
           {:ok, nil, any()}
@@ -2365,14 +2569,11 @@ defmodule AWS.AgentRegistryControl do
   end
 
   @doc """
-  Remove a registry record's publisher association and release its public
-  identifier.
+  Removes the publisher association from a registry record and releases the
+  record's public identifier.
 
-  A successful
-  call returns an empty response. Disassociating a registry record that has no
-  association succeeds.
-  If another account created the association, the request fails with
-  AccessDeniedException.
+  Disassociating a registry record that has no association succeeds. If another
+  account created the association, the request fails with `AccessDeniedException`.
   """
   @spec disassociate_publisher(
           map(),
@@ -2406,13 +2607,11 @@ defmodule AWS.AgentRegistryControl do
   end
 
   @doc """
-  Get a publisher, including its verification status and the DNS challenge for its
-  domain.
+  Gets a publisher, including its domain verification status and the Domain Name
+  System (DNS) challenge for its domain.
 
-  If the
-  publisher ARN names your account and the publisher doesn't exist, the request
-  fails with
-  ResourceNotFoundException.
+  If the publisher ARN is in your account and the publisher doesn't exist, the
+  request fails with `ResourceNotFoundException`.
   """
   @spec get_publisher(map(), String.t() | atom(), list()) ::
           {:ok, publisher(), any()}
@@ -2473,14 +2672,12 @@ defmodule AWS.AgentRegistryControl do
   end
 
   @doc """
-  List the registry record associations your account created.
+  Lists the registry record associations that your account created.
 
-  Pass publisherArn to list only the
-  associations for that publisher; omit it to list associations across all
-  publishers. Results are
-  eventually consistent, so an association you just created or removed can take a
-  few seconds to
-  appear in or disappear from the list.
+  Specify `publisherArn` to list only the associations for that publisher, or omit
+  it to list associations across all of your publishers. Results are eventually
+  consistent, so an association that you just created or removed can take a few
+  seconds to appear in or disappear from the list.
   """
   @spec list_publisher_associations(
           map(),
@@ -2531,8 +2728,8 @@ defmodule AWS.AgentRegistryControl do
   end
 
   @doc """
-  List the publishers your account owns, followed by the ACTIVE publishers shared
-  with your account.
+  Lists the publishers that your account owns, followed by the `ACTIVE` publishers
+  that are shared with your account.
   """
   @spec list_publishers(map(), String.t() | atom() | nil, String.t() | atom() | nil, list()) ::
           {:ok, list_publishers_response(), any()}
@@ -2645,6 +2842,53 @@ defmodule AWS.AgentRegistryControl do
   end
 
   @doc """
+  Quarantines the workload that a registry record describes.
+
+  The service denies invocations of the workload and stops its active sessions.
+  The operation is asynchronous, so call `GetRegistryRecord` to check the
+  quarantine status.
+  """
+  @spec quarantine_registered_workload(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          quarantine_registered_workload_request(),
+          list()
+        ) ::
+          {:ok, quarantine_registered_workload_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, quarantine_registered_workload_errors()}
+  def quarantine_registered_workload(
+        %Client{} = client,
+        record_id,
+        registry_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/registries/#{AWS.Util.encode_uri(registry_id)}/records/#{AWS.Util.encode_uri(record_id)}/quarantine"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      202
+    )
+  end
+
+  @doc """
   Submits a DRAFT registry record for approval, moving it into the registry's
   approval workflow.
 
@@ -2726,6 +2970,54 @@ defmodule AWS.AgentRegistryControl do
   end
 
   @doc """
+  Lifts the quarantine on the workload that a registry record describes.
+
+  You can call this operation from any registry that has auto-detection enabled
+  and whose auto-detected record comes from the quarantined workload. This
+  operation is asynchronous. Call `GetRegistryRecord` to confirm that the record
+  no longer has a quarantine status.
+  """
+  @spec unquarantine_registered_workload(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          unquarantine_registered_workload_request(),
+          list()
+        ) ::
+          {:ok, unquarantine_registered_workload_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, unquarantine_registered_workload_errors()}
+  def unquarantine_registered_workload(
+        %Client{} = client,
+        record_id,
+        registry_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/registries/#{AWS.Util.encode_uri(registry_id)}/records/#{AWS.Util.encode_uri(record_id)}/unquarantine"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      202
+    )
+  end
+
+  @doc """
   Removes one or more tags from the specified Amazon Web Services Agent Registry
   resource.
 
@@ -2764,20 +3056,16 @@ defmodule AWS.AgentRegistryControl do
   end
 
   @doc """
-  Record the curator's decision (APPROVED or REJECTED) on a registry record's
-  publisher association.
+  Records a curator's decision, `APPROVED` or `REJECTED`, on the publisher
+  association of a registry record.
 
-  A successful call returns an empty response. Repeating the decision the
-  association already holds
-  changes nothing; the same approvalStatus with a different approvalStatusReason
-  updates the reason.
-  If the caller has no publisher association for the registry record, the request
-  fails with
-  AccessDeniedException. A ConflictException (HTTP 409) means the association is
-  not in a state
-  that accepts the decision (e.g. not PENDING_APPROVAL/APPROVED/REJECTED) or it
-  changed while the
-  request was being applied; read it again before deciding whether to resubmit.
+  Repeating the decision that the association already has changes nothing. The
+  same `approvalStatus` with a different `approvalStatusReason` updates the
+  reason. If you have no access to a publisher association for the registry
+  record, the request fails with `AccessDeniedException`. The request fails with
+  `ConflictException` if the association isn't in a status that accepts the
+  decision, such as `SUSPENDED`, or if it changed while the request was being
+  applied. Get the association again before you decide whether to resubmit.
   """
   @spec update_publisher_association_approval_status(
           map(),
@@ -2937,16 +3225,13 @@ defmodule AWS.AgentRegistryControl do
   end
 
   @doc """
-  Restart domain verification for a publisher in FAILED or SUSPENDED.
+  Restarts domain verification for a publisher that is `FAILED` or `SUSPENDED`.
 
-  The publisher returns to
-  ACTION_REQUIRED with a new domainChallenge, which the response includes. Update
-  the DNS TXT record
-  with the new recordValue; the previous value no longer verifies the domain. The
-  request fails with
-  ConflictException when the publisher is ACTIVE, verification is already in
-  progress
-  (ACTION_REQUIRED), or the publisher is being deleted.
+  The publisher returns to `ACTION_REQUIRED` with a new `domainChallenge`, which
+  the response includes. Update the Domain Name System (DNS) TXT record with the
+  new `recordValue`. The previous value no longer verifies the domain. The request
+  fails with `ConflictException` if the publisher is `ACTIVE`, verification is
+  already in progress (`ACTION_REQUIRED`), or the publisher is being deleted.
   """
   @spec validate_publisher(map(), String.t() | atom(), validate_publisher_request(), list()) ::
           {:ok, validate_publisher_response(), any()}

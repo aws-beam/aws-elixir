@@ -166,6 +166,19 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      condition() :: %{
+        "operator" => list(any()),
+        "signal" => list(any()),
+        "value" => list()
+      }
+
+  """
+  @type condition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       conflict_exception() :: %{
         "message" => [String.t() | atom()]
       }
@@ -305,6 +318,8 @@ defmodule AWS.Continuum do
 
       create_integration_input() :: %{
         optional("clientToken") => String.t() | atom(),
+        optional("kmsKeyId") => String.t() | atom(),
+        optional("tags") => map(),
         required("name") => String.t() | atom(),
         required("providerConfiguration") => list()
       }
@@ -319,11 +334,100 @@ defmodule AWS.Continuum do
       create_integration_output() :: %{
         "createdAt" => [non_neg_integer()],
         "integrationArn" => String.t() | atom(),
-        "integrationId" => String.t() | atom()
+        "integrationId" => String.t() | atom(),
+        "kmsKeyId" => String.t() | atom(),
+        "tags" => map()
       }
 
   """
   @type create_integration_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_package_decision_request() :: %{
+        optional("clientToken") => String.t() | atom(),
+        required("purl") => String.t() | atom()
+      }
+
+  """
+  @type create_package_decision_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_package_decision_response() :: %{
+        "canonicalPurl" => String.t() | atom(),
+        "decisionId" => String.t() | atom(),
+        "enforcementAction" => list(any()),
+        "enforcementMode" => list(any()),
+        "evaluatedAction" => list(any()),
+        "reason" => list(any())
+      }
+
+  """
+  @type create_package_decision_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_supply_chain_policy_exception_request() :: %{
+        optional("clientToken") => String.t() | atom(),
+        optional("tags") => map(),
+        required("exception") => supply_chain_policy_exception()
+      }
+
+  """
+  @type create_supply_chain_policy_exception_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_supply_chain_policy_exception_response() :: %{
+        "arn" => String.t() | atom(),
+        "createdAt" => [non_neg_integer()],
+        "exception" => supply_chain_policy_exception(),
+        "id" => String.t() | atom(),
+        "status" => list(any()),
+        "tags" => map(),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type create_supply_chain_policy_exception_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_supply_chain_policy_request() :: %{
+        optional("clientToken") => String.t() | atom(),
+        optional("tags") => map(),
+        required("policy") => supply_chain_policy()
+      }
+
+  """
+  @type create_supply_chain_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_supply_chain_policy_response() :: %{
+        "arn" => String.t() | atom(),
+        "createdAt" => [non_neg_integer()],
+        "id" => String.t() | atom(),
+        "policy" => supply_chain_policy(),
+        "tags" => map(),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type create_supply_chain_policy_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -356,6 +460,49 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      delete_supply_chain_policy_exception_request() :: %{}
+
+  """
+  @type delete_supply_chain_policy_exception_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_supply_chain_policy_request() :: %{}
+
+  """
+  @type delete_supply_chain_policy_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delivered_change_request() :: %{
+        "checkedAt" => [non_neg_integer()],
+        "closedAt" => [non_neg_integer()],
+        "mergedAt" => [non_neg_integer()],
+        "state" => list(any())
+      }
+
+  """
+  @type delivered_change_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      deny_when() :: %{
+        "allOf" => list(condition())
+      }
+
+  """
+  @type deny_when() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       disassociate_collector_input() :: %{
         required("collectorArn") => String.t() | atom()
       }
@@ -368,6 +515,8 @@ defmodule AWS.Continuum do
   ## Example:
 
       environment_configuration() :: %{
+        "focusMode" => list(any()),
+        "issueBudget" => issue_budget(),
         "network" => environment_network_configuration(),
         "patchCreationPolicy" => list(any()),
         "scanFrequency" => String.t() | atom()
@@ -542,6 +691,7 @@ defmodule AWS.Continuum do
         "filePath" => String.t() | atom(),
         "findingArn" => String.t() | atom(),
         "findingId" => String.t() | atom(),
+        "notPursuedReason" => list(any()),
         "reportedAt" => [non_neg_integer()],
         "scanRunId" => String.t() | atom(),
         "severity" => list(any()),
@@ -650,6 +800,7 @@ defmodule AWS.Continuum do
         "lineNumber" => [integer()],
         "mitigation" => String.t() | atom(),
         "mitreTechniques" => list(String.t() | atom()),
+        "notPursuedReason" => list(any()),
         "ocsfClass" => list(any()),
         "ocsfSchemaVersion" => String.t() | atom(),
         "owaspCategory" => String.t() | atom(),
@@ -860,13 +1011,42 @@ defmodule AWS.Continuum do
         "integrationArn" => String.t() | atom(),
         "integrationId" => String.t() | atom(),
         "integrationType" => list(any()),
+        "kmsKeyId" => String.t() | atom(),
         "name" => String.t() | atom(),
         "providerDetails" => list(),
+        "tags" => map(),
         "updatedAt" => [non_neg_integer()]
       }
 
   """
   @type get_integration_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_package_decision_request() :: %{}
+
+  """
+  @type get_package_decision_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_package_decision_response() :: %{
+        "canonicalPurl" => String.t() | atom(),
+        "completedAt" => [non_neg_integer()],
+        "decisionId" => String.t() | atom(),
+        "enforcementAction" => list(any()),
+        "enforcementMode" => list(any()),
+        "evaluatedAction" => list(any()),
+        "evaluatedAt" => [non_neg_integer()],
+        "reason" => list(any())
+      }
+
+  """
+  @type get_package_decision_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -891,6 +1071,106 @@ defmodule AWS.Continuum do
 
   """
   @type get_resource_policy_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_supply_chain_managed_policy_request() :: %{}
+
+  """
+  @type get_supply_chain_managed_policy_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_supply_chain_managed_policy_response() :: %{
+        "arn" => String.t() | atom(),
+        "id" => String.t() | atom(),
+        "managedBy" => String.t() | atom(),
+        "policy" => supply_chain_policy()
+      }
+
+  """
+  @type get_supply_chain_managed_policy_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_supply_chain_policy_exception_request() :: %{}
+
+  """
+  @type get_supply_chain_policy_exception_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_supply_chain_policy_exception_response() :: %{
+        "arn" => String.t() | atom(),
+        "createdAt" => [non_neg_integer()],
+        "exception" => supply_chain_policy_exception(),
+        "id" => String.t() | atom(),
+        "status" => list(any()),
+        "tags" => map(),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type get_supply_chain_policy_exception_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_supply_chain_policy_request() :: %{}
+
+  """
+  @type get_supply_chain_policy_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_supply_chain_policy_response() :: %{
+        "arn" => String.t() | atom(),
+        "createdAt" => [non_neg_integer()],
+        "id" => String.t() | atom(),
+        "policy" => supply_chain_policy(),
+        "tags" => map(),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type get_supply_chain_policy_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_vulnerability_request() :: %{}
+
+  """
+  @type get_vulnerability_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_vulnerability_response() :: %{
+        "advisoryUrls" => list(String.t() | atom()),
+        "analysisState" => list(any()),
+        "cwes" => list(integer()),
+        "description" => String.t() | atom(),
+        "id" => String.t() | atom(),
+        "malicious" => [boolean()],
+        "severity" => list(any())
+      }
+
+  """
+  @type get_vulnerability_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -975,11 +1255,26 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      git_lab_target() :: %{
+        "headSha" => String.t() | atom(),
+        "mergeRequestNumber" => float(),
+        "mergeRequestUri" => String.t() | atom(),
+        "projectPath" => String.t() | atom()
+      }
+
+  """
+  @type git_lab_target() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       integration_summary() :: %{
         "createdAt" => [non_neg_integer()],
         "integrationArn" => String.t() | atom(),
         "integrationId" => String.t() | atom(),
         "integrationType" => list(any()),
+        "kmsKeyId" => String.t() | atom(),
         "name" => String.t() | atom(),
         "providerDetails" => list(),
         "updatedAt" => [non_neg_integer()]
@@ -1030,10 +1325,22 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      issue_budget() :: %{
+        "maxIssuesPerScan" => integer()
+      }
+
+  """
+  @type issue_budget() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       issue_patch_delivery() :: %{
         "failedCount" => integer(),
         "failureReasons" => list(list(any())()),
         "patchCount" => integer(),
+        "skippedReasons" => list(list(any())()),
         "status" => list(any()),
         "succeededCount" => integer()
       }
@@ -1244,6 +1551,30 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      list_decision_evidence_request() :: %{
+        optional("maxResults") => [integer()],
+        optional("nextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_decision_evidence_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_decision_evidence_response() :: %{
+        "evidence" => list(list()),
+        "nextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_decision_evidence_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       list_environments_input() :: %{
         optional("maxResults") => integer(),
         optional("nextToken") => String.t() | atom()
@@ -1292,6 +1623,160 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      list_package_decisions_request() :: %{
+        optional("completedAfter") => [non_neg_integer()],
+        optional("completedBefore") => [non_neg_integer()],
+        optional("maxResults") => [integer()],
+        optional("nextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_package_decisions_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_package_decisions_response() :: %{
+        "decisions" => list(package_decision_summary()),
+        "nextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_package_decisions_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_supply_chain_policies_request() :: %{
+        optional("maxResults") => [integer()],
+        optional("nextToken") => String.t() | atom(),
+        optional("policyType") => list(any())
+      }
+
+  """
+  @type list_supply_chain_policies_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_supply_chain_policies_response() :: %{
+        "nextToken" => String.t() | atom(),
+        "policies" => list(list())
+      }
+
+  """
+  @type list_supply_chain_policies_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_supply_chain_policy_exceptions_request() :: %{
+        optional("maxResults") => [integer()],
+        optional("nextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_supply_chain_policy_exceptions_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_supply_chain_policy_exceptions_response() :: %{
+        "exceptions" => list(policy_exception_summary()),
+        "nextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_supply_chain_policy_exceptions_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_tags_for_resource_input() :: %{}
+
+  """
+  @type list_tags_for_resource_input() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      list_tags_for_resource_output() :: %{
+        "tags" => map()
+      }
+
+  """
+  @type list_tags_for_resource_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      managed_policy_summary() :: %{
+        "arn" => String.t() | atom(),
+        "id" => String.t() | atom(),
+        "managedBy" => String.t() | atom(),
+        "name" => String.t() | atom(),
+        "policyType" => list(any())
+      }
+
+  """
+  @type managed_policy_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      mandatory_baseline_evidence() :: %{
+        "baselineArn" => String.t() | atom(),
+        "vulnerabilityIds" => list(String.t() | atom())
+      }
+
+  """
+  @type mandatory_baseline_evidence() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      package_decision_summary() :: %{
+        "canonicalPurl" => String.t() | atom(),
+        "completedAt" => [non_neg_integer()],
+        "decisionId" => String.t() | atom(),
+        "enforcementAction" => list(any()),
+        "enforcementMode" => list(any()),
+        "evaluatedAction" => list(any()),
+        "evaluatedAt" => [non_neg_integer()],
+        "reason" => list(any())
+      }
+
+  """
+  @type package_decision_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      package_identity() :: %{
+        "ecosystem" => String.t() | atom(),
+        "name" => String.t() | atom(),
+        "version" => String.t() | atom(),
+        "versionRange" => String.t() | atom()
+      }
+
+  """
+  @type package_identity() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       patch_body() :: %{
         "delivery" => patch_delivery(),
         "format" => list(any()),
@@ -1309,6 +1794,7 @@ defmodule AWS.Continuum do
   ## Example:
 
       patch_delivery() :: %{
+        "changeRequest" => delivered_change_request(),
         "status" => list(any()),
         "target" => list(),
         "updatedAt" => [non_neg_integer()]
@@ -1332,6 +1818,67 @@ defmodule AWS.Continuum do
 
   """
   @type per_finding_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      policy_exception_evidence() :: %{
+        "exceptionArn" => String.t() | atom(),
+        "policyArn" => String.t() | atom(),
+        "ruleIds" => list(String.t() | atom())
+      }
+
+  """
+  @type policy_exception_evidence() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      policy_exception_summary() :: %{
+        "arn" => String.t() | atom(),
+        "createdAt" => [non_neg_integer()],
+        "expiresAt" => [non_neg_integer()],
+        "id" => String.t() | atom(),
+        "name" => String.t() | atom(),
+        "policyArn" => String.t() | atom(),
+        "ruleIds" => list(String.t() | atom()),
+        "status" => list(any()),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type policy_exception_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      policy_rule_match_evidence() :: %{
+        "enforcementMode" => list(any()),
+        "policyArn" => String.t() | atom(),
+        "ruleId" => String.t() | atom()
+      }
+
+  """
+  @type policy_rule_match_evidence() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      policy_summary() :: %{
+        "arn" => String.t() | atom(),
+        "createdAt" => [non_neg_integer()],
+        "id" => String.t() | atom(),
+        "name" => String.t() | atom(),
+        "policyType" => list(any()),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type policy_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1440,6 +1987,19 @@ defmodule AWS.Continuum do
 
   """
   @type resource_not_found_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      rule() :: %{
+        "denyWhen" => deny_when(),
+        "enforcementMode" => list(any()),
+        "ruleId" => String.t() | atom()
+      }
+
+  """
+  @type rule() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1660,12 +2220,81 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      supply_chain_policy() :: %{
+        "description" => String.t() | atom(),
+        "name" => String.t() | atom(),
+        "rules" => list(rule())
+      }
+
+  """
+  @type supply_chain_policy() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      supply_chain_policy_exception() :: %{
+        "expiresAt" => [non_neg_integer()],
+        "justification" => String.t() | atom(),
+        "name" => String.t() | atom(),
+        "package" => package_identity(),
+        "policyArn" => String.t() | atom(),
+        "ruleIds" => list(String.t() | atom())
+      }
+
+  """
+  @type supply_chain_policy_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      tag_resource_input() :: %{
+        required("tags") => map()
+      }
+
+  """
+  @type tag_resource_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      tag_resource_output() :: %{}
+
+  """
+  @type tag_resource_output() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
       throttling_exception() :: %{
         "message" => [String.t() | atom()]
       }
 
   """
   @type throttling_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      untag_resource_input() :: %{
+        required("tagKeys") => list(String.t() | atom())
+      }
+
+  """
+  @type untag_resource_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      untag_resource_output() :: %{}
+
+  """
+  @type untag_resource_output() :: %{}
 
   @typedoc """
 
@@ -1794,6 +2423,59 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      update_supply_chain_policy_exception_request() :: %{
+        required("exception") => supply_chain_policy_exception()
+      }
+
+  """
+  @type update_supply_chain_policy_exception_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_supply_chain_policy_exception_response() :: %{
+        "arn" => String.t() | atom(),
+        "createdAt" => [non_neg_integer()],
+        "exception" => supply_chain_policy_exception(),
+        "id" => String.t() | atom(),
+        "status" => list(any()),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type update_supply_chain_policy_exception_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_supply_chain_policy_request() :: %{
+        required("policy") => supply_chain_policy()
+      }
+
+  """
+  @type update_supply_chain_policy_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_supply_chain_policy_response() :: %{
+        "arn" => String.t() | atom(),
+        "createdAt" => [non_neg_integer()],
+        "id" => String.t() | atom(),
+        "policy" => supply_chain_policy(),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type update_supply_chain_policy_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       validation_evidence_body() :: %{
         "attackFlowsConfirmed" => list(String.t() | atom()),
         "executedProof" => validation_executed_proof(),
@@ -1825,8 +2507,8 @@ defmodule AWS.Continuum do
   ## Example:
 
       validation_exception_field() :: %{
-        required("message") => [String.t() | atom()],
-        required("path") => [String.t() | atom()]
+        "message" => [String.t() | atom()],
+        "path" => [String.t() | atom()]
       }
 
   """
@@ -1839,7 +2521,9 @@ defmodule AWS.Continuum do
       validation_executed_proof() :: %{
         "code" => validation_proof_code(),
         "observedEffect" => list(any()),
-        "output" => validation_proof_output()
+        "output" => validation_proof_output(),
+        "resultMaterials" => list(validation_proof_result_material()),
+        "setting" => validation_proof_setting()
       }
 
   """
@@ -1867,7 +2551,9 @@ defmodule AWS.Continuum do
   ## Example:
 
       validation_proof_code() :: %{
-        "proofCode" => list(validation_proof_material())
+        "command" => String.t() | atom(),
+        "proofCode" => list(validation_proof_material()),
+        "workingDirectory" => String.t() | atom()
       }
 
   """
@@ -1878,7 +2564,8 @@ defmodule AWS.Continuum do
   ## Example:
 
       validation_proof_material() :: %{
-        "content" => String.t() | atom()
+        "content" => String.t() | atom(),
+        "path" => String.t() | atom()
       }
 
   """
@@ -1899,13 +2586,57 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      validation_proof_result_material() :: %{
+        "after" => String.t() | atom(),
+        "before" => String.t() | atom(),
+        "change" => list(any()),
+        "path" => String.t() | atom()
+      }
+
+  """
+  @type validation_proof_result_material() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      validation_proof_setting() :: %{
+        "conditions" => list(String.t() | atom()),
+        "substitutions" => list(String.t() | atom()),
+        "testBoundary" => String.t() | atom()
+      }
+
+  """
+  @type validation_proof_setting() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       validation_source_analysis() :: %{
+        "diagram" => String.t() | atom(),
         "inferredEffect" => list(any()),
+        "references" => list(validation_source_reference()),
         "summary" => String.t() | atom()
       }
 
   """
   @type validation_source_analysis() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      validation_source_reference() :: %{
+        "endLine" => integer(),
+        "excerpt" => String.t() | atom(),
+        "nodeId" => String.t() | atom(),
+        "path" => String.t() | atom(),
+        "startLine" => integer()
+      }
+
+  """
+  @type validation_source_reference() :: %{(String.t() | atom()) => any()}
 
   @type associate_collector_errors() ::
           validation_exception()
@@ -1957,6 +2688,27 @@ defmodule AWS.Continuum do
           | conflict_exception()
           | access_denied_exception()
 
+  @type create_package_decision_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type create_supply_chain_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_supply_chain_policy_exception_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type delete_collector_errors() ::
           validation_exception()
           | throttling_exception()
@@ -1977,6 +2729,20 @@ defmodule AWS.Continuum do
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type delete_supply_chain_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type delete_supply_chain_policy_exception_errors() ::
+          validation_exception()
+          | throttling_exception()
           | internal_server_exception()
           | conflict_exception()
           | access_denied_exception()
@@ -2043,7 +2809,42 @@ defmodule AWS.Continuum do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type get_package_decision_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type get_resource_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_supply_chain_managed_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_supply_chain_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_supply_chain_policy_exception_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_vulnerability_errors() ::
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
@@ -2098,6 +2899,13 @@ defmodule AWS.Continuum do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type list_decision_evidence_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type list_environments_errors() ::
           validation_exception()
           | throttling_exception()
@@ -2107,6 +2915,31 @@ defmodule AWS.Continuum do
   @type list_integrations_errors() ::
           validation_exception()
           | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_package_decisions_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_supply_chain_policies_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_supply_chain_policy_exceptions_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_tags_for_resource_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
           | internal_server_exception()
           | access_denied_exception()
 
@@ -2123,6 +2956,20 @@ defmodule AWS.Continuum do
           | throttling_exception()
           | internal_server_exception()
           | conflict_exception()
+          | access_denied_exception()
+
+  @type tag_resource_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type untag_resource_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
           | access_denied_exception()
 
   @type update_collector_errors() ::
@@ -2142,6 +2989,22 @@ defmodule AWS.Continuum do
           | access_denied_exception()
 
   @type update_integration_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type update_supply_chain_policy_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type update_supply_chain_policy_exception_errors() ::
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
@@ -2358,37 +3221,10 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Creates a new integration with an external source provider.
+  Creates a Continuum Integration.
 
-  Repeating an identical
-  request with the same clientToken returns the original integrationId,
-  integrationArn,
-  and createdAt. Token records are retained for eight hours after success or
-  terminal failure,
-  including after the integration is deleted; replaying a deleted integration's
-  token
-  does not recreate it. An identical request with a retained terminal failure
-  returns
-  the recorded error.
-
-  Reusing a token with different parameters returns ValidationException. A fresh
-  token
-  starts a new create attempt; if the name is already owned by another
-  integration,
-  ConflictException includes that integration's identifier. An attempt still in
-  progress
-  may return ThrottlingException with retryAfterSeconds set to 1; retry with the
-  same token
-  and identical parameters.
-
-  GitHub authorization codes are single use. Retry an unresolved attempt with its
-  original token and unchanged parameters first. If the service reports a terminal
-  failure, an expired attempt, or a successful token exchange whose integration
-  could
-  not be saved, restart GitHub authorization with a fresh token and authorization
-  code.
-  The service does not checkpoint provider results for recovery by another
-  request.
+  The ContinuumControlPlane adapter Lambda forwards the API
+  Gateway event (customer identity + FAS) to HoFES, which executes this operation.
   """
   @spec create_integration(map(), create_integration_input(), list()) ::
           {:ok, create_integration_output(), any()}
@@ -2413,6 +3249,107 @@ defmodule AWS.Continuum do
       input,
       options,
       201
+    )
+  end
+
+  @doc """
+  Evaluates one package against the service-managed malicious-package baseline and
+  the calling account's policies, and records an immutable decision.
+
+  Call it before installing a package to learn whether to allow or deny it.
+  """
+  @spec create_package_decision(map(), create_package_decision_request(), list()) ::
+          {:ok, create_package_decision_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_package_decision_errors()}
+  def create_package_decision(%Client{} = client, input, options \\ []) do
+    url_path = "/supplychain/package-decisions"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata() |> Map.put_new(:host_prefix, "data-")
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates a Supply Chain policy in the calling account and Region.
+
+  A policy holds up to five deny rules, which CreatePackageDecision evaluates for
+  every package.
+  """
+  @spec create_supply_chain_policy(map(), create_supply_chain_policy_request(), list()) ::
+          {:ok, create_supply_chain_policy_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_supply_chain_policy_errors()}
+  def create_supply_chain_policy(%Client{} = client, input, options \\ []) do
+    url_path = "/supplychain/policies"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates a policy exception that suppresses specific rules of one policy,
+  customer-managed or service-managed, for packages that match a package identity,
+  until the exception expires.
+
+  An exception never produces an allow decision on its own.
+  """
+  @spec create_supply_chain_policy_exception(
+          map(),
+          create_supply_chain_policy_exception_request(),
+          list()
+        ) ::
+          {:ok, create_supply_chain_policy_exception_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_supply_chain_policy_exception_errors()}
+  def create_supply_chain_policy_exception(%Client{} = client, input, options \\ []) do
+    url_path = "/supplychain/policy-exceptions"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
     )
   end
 
@@ -2479,14 +3416,7 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Deletes an integration and releases its name and account quota.
-
-  Its retained
-  CreateIntegration token receipt can still replay the original result without
-  recreating the integration. Shared provider registrations are retained: deleting
-  one integration does not remove provider access used by another integration.
-  A fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization
-  code and a new clientToken.
+  Deletes a Continuum integration owned by the forwarded customer account.
   """
   @spec delete_integration(map(), String.t() | atom(), delete_integration_input(), list()) ::
           {:ok, nil, any()}
@@ -2495,6 +3425,76 @@ defmodule AWS.Continuum do
           | {:error, delete_integration_errors()}
   def delete_integration(%Client{} = client, integration_id, input, options \\ []) do
     url_path = "/integrations/#{AWS.Util.encode_uri(integration_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      204
+    )
+  end
+
+  @doc """
+  Deletes a policy and every policy exception that references it.
+  """
+  @spec delete_supply_chain_policy(
+          map(),
+          String.t() | atom(),
+          delete_supply_chain_policy_request(),
+          list()
+        ) ::
+          {:ok, nil, any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_supply_chain_policy_errors()}
+  def delete_supply_chain_policy(%Client{} = client, id, input, options \\ []) do
+    url_path = "/supplychain/policies/#{AWS.Util.encode_uri(id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      204
+    )
+  end
+
+  @doc """
+  Deletes a policy exception.
+
+  Subsequent decisions no longer consider this exception.
+  """
+  @spec delete_supply_chain_policy_exception(
+          map(),
+          String.t() | atom(),
+          delete_supply_chain_policy_exception_request(),
+          list()
+        ) ::
+          {:ok, nil, any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_supply_chain_policy_exception_errors()}
+  def delete_supply_chain_policy_exception(%Client{} = client, id, input, options \\ []) do
+    url_path = "/supplychain/policy-exceptions/#{AWS.Util.encode_uri(id)}"
     headers = []
     custom_headers = []
     query_params = []
@@ -2734,7 +3734,7 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Retrieves information about an integration.
+  Reads a Continuum integration owned by the forwarded customer account.
   """
   @spec get_integration(map(), String.t() | atom(), list()) ::
           {:ok, get_integration_output(), any()}
@@ -2747,6 +3747,27 @@ defmodule AWS.Continuum do
     query_params = []
 
     meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns one package decision owned by the calling account.
+
+  Never re-evaluates. Use ListDecisionEvidence to read the evidence recorded for
+  the decision.
+  """
+  @spec get_package_decision(map(), String.t() | atom(), list()) ::
+          {:ok, get_package_decision_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_package_decision_errors()}
+  def get_package_decision(%Client{} = client, decision_id, options \\ []) do
+    url_path = "/supplychain/package-decisions/#{AWS.Util.encode_uri(decision_id)}"
+    headers = []
+    query_params = []
+
+    meta = metadata() |> Map.put_new(:host_prefix, "data-")
 
     Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
@@ -2772,6 +3793,89 @@ defmodule AWS.Continuum do
       end
 
     meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns one read-only policy created and managed by an AWS service, such as the
+  malicious-package baseline.
+
+  You can read a service-managed policy and create policy exceptions for it, but
+  you can't change or delete it.
+  """
+  @spec get_supply_chain_managed_policy(map(), String.t() | atom(), list()) ::
+          {:ok, get_supply_chain_managed_policy_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_supply_chain_managed_policy_errors()}
+  def get_supply_chain_managed_policy(%Client{} = client, id, options \\ []) do
+    url_path = "/supplychain/managed-policies/#{AWS.Util.encode_uri(id)}"
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns one policy owned by the calling account.
+
+  The path identifier is the opaque ID returned by CreateSupplyChainPolicy.
+  """
+  @spec get_supply_chain_policy(map(), String.t() | atom(), list()) ::
+          {:ok, get_supply_chain_policy_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_supply_chain_policy_errors()}
+  def get_supply_chain_policy(%Client{} = client, id, options \\ []) do
+    url_path = "/supplychain/policies/#{AWS.Util.encode_uri(id)}"
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns one policy exception owned by the calling account, with its status
+  computed from expiresAt.
+
+  The path identifier is the opaque ID returned by
+  CreateSupplyChainPolicyException.
+  """
+  @spec get_supply_chain_policy_exception(map(), String.t() | atom(), list()) ::
+          {:ok, get_supply_chain_policy_exception_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_supply_chain_policy_exception_errors()}
+  def get_supply_chain_policy_exception(%Client{} = client, id, options \\ []) do
+    url_path = "/supplychain/policy-exceptions/#{AWS.Util.encode_uri(id)}"
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns metadata for one vulnerability ID, such as an ID from
+  MandatoryBaselineEvidence.vulnerabilityIds.
+  """
+  @spec get_vulnerability(map(), String.t() | atom(), list()) ::
+          {:ok, get_vulnerability_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_vulnerability_errors()}
+  def get_vulnerability(%Client{} = client, vulnerability_id, options \\ []) do
+    url_path = "/supplychain/vulnerabilities/#{AWS.Util.encode_uri(vulnerability_id)}"
+    headers = []
+    query_params = []
+
+    meta = metadata() |> Map.put_new(:host_prefix, "data-")
 
     Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
@@ -3088,6 +4192,53 @@ defmodule AWS.Continuum do
   end
 
   @doc """
+  Returns the immutable evidence recorded for one decision: which baseline, rules,
+  and policy exceptions applied to the package.
+
+  Never re-evaluates.
+  """
+  @spec list_decision_evidence(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_decision_evidence_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_decision_evidence_errors()}
+  def list_decision_evidence(
+        %Client{} = client,
+        decision_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/supplychain/package-decisions/#{AWS.Util.encode_uri(decision_id)}/evidence"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata() |> Map.put_new(:host_prefix, "data-")
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Lists all environments in your account in descending environmentId order.
 
   This complete-inventory operation intentionally has no response filters; see the
@@ -3123,7 +4274,7 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Lists the integrations in your account in descending integrationId order.
+  Lists Continuum integrations owned by the forwarded customer account.
   """
   @spec list_integrations(map(), String.t() | atom() | nil, String.t() | atom() | nil, list()) ::
           {:ok, list_integrations_output(), any()}
@@ -3148,6 +4299,181 @@ defmodule AWS.Continuum do
       else
         query_params
       end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists the package decisions made for the calling account, newest first by
+  completedAt.
+
+  Decisions are retained for 45 days.
+  """
+  @spec list_package_decisions(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_package_decisions_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_package_decisions_errors()}
+  def list_package_decisions(
+        %Client{} = client,
+        completed_after \\ nil,
+        completed_before \\ nil,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/supplychain/package-decisions"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(completed_after) do
+        [{"completedAfter", completed_after} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(completed_before) do
+        [{"completedBefore", completed_before} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata() |> Map.put_new(:host_prefix, "data-")
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists customer-managed and service-managed policies visible to the calling
+  account in the current Region.
+  """
+  @spec list_supply_chain_policies(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_supply_chain_policies_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_supply_chain_policies_errors()}
+  def list_supply_chain_policies(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        policy_type \\ nil,
+        options \\ []
+      ) do
+    url_path = "/supplychain/policies"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(policy_type) do
+        [{"policyType", policy_type} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists policy exceptions owned by the calling account in the current Region.
+  """
+  @spec list_supply_chain_policy_exceptions(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_supply_chain_policy_exceptions_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_supply_chain_policy_exceptions_errors()}
+  def list_supply_chain_policy_exceptions(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/supplychain/policy-exceptions"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns the tags on a Continuum resource.
+  """
+  @spec list_tags_for_resource(map(), String.t() | atom(), list()) ::
+          {:ok, list_tags_for_resource_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_tags_for_resource_errors()}
+  def list_tags_for_resource(%Client{} = client, resource_arn, options \\ []) do
+    url_path = "/tags/#{AWS.Util.encode_uri(resource_arn)}"
+    headers = []
+    query_params = []
 
     meta = metadata()
 
@@ -3184,11 +4510,14 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Starts an OAuth authorization for a new integration and returns the values the
-  caller sends to the provider's authorization endpoint.
+  Starts an OAuth authorization for a new Continuum integration.
 
-  The authorization belongs to the calling AWS account, can be redeemed once by
-  CreateIntegration from that same account, and expires after ten minutes.
+  Returns a server-stored OAuth
+  `state` nonce and the PKCE code challenge for the matching code verifier HoFES
+  retains. The
+  caller sends the state and code challenge to the provider's authorize endpoint;
+  CreateIntegration
+  redeems the authorization code with the matching state.
   """
   @spec start_integration_authorization(map(), start_integration_authorization_input(), list()) ::
           {:ok, start_integration_authorization_output(), any()}
@@ -3213,6 +4542,74 @@ defmodule AWS.Continuum do
       input,
       options,
       201
+    )
+  end
+
+  @doc """
+  Adds tags to a Continuum resource, or changes the values of tags that it already
+  has.
+
+  Tags that the request doesn't name stay as they are.
+  """
+  @spec tag_resource(map(), String.t() | atom(), tag_resource_input(), list()) ::
+          {:ok, tag_resource_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, tag_resource_errors()}
+  def tag_resource(%Client{} = client, resource_arn, input, options \\ []) do
+    url_path = "/tags/#{AWS.Util.encode_uri(resource_arn)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      204
+    )
+  end
+
+  @doc """
+  Removes tags from a Continuum resource.
+
+  A key that the resource doesn't have is ignored.
+  """
+  @spec untag_resource(map(), String.t() | atom(), untag_resource_input(), list()) ::
+          {:ok, untag_resource_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, untag_resource_errors()}
+  def untag_resource(%Client{} = client, resource_arn, input, options \\ []) do
+    url_path = "/tags/#{AWS.Util.encode_uri(resource_arn)}"
+    headers = []
+    custom_headers = []
+
+    {query_params, input} =
+      [
+        {"tagKeys", "tagKeys"}
+      ]
+      |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      204
     )
   end
 
@@ -3251,8 +4648,8 @@ defmodule AWS.Continuum do
   Updates the customer-controlled mutable properties of an environment.
 
   Only the name, the environment's S3 integration source and repository
-  selections, its scan frequency, its network policy, and its patch creation
-  policy can be changed.
+  selections, its scan frequency, its network policy, its patch creation policy,
+  its focus mode, and its pentest configuration can be changed.
   """
   @spec update_environment(map(), String.t() | atom(), update_environment_input(), list()) ::
           {:ok, update_environment_output(), any()}
@@ -3281,18 +4678,11 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Rotates the credentials used by an Amazon S3 integration.
+  Updates a Continuum integration.
 
-  Only S3 integrations can
-  be updated; GitHub integrations cannot be modified. The integration's name,
-  provider type, and bucket remain fixed.
-
-  The caller must have iam:PassRole permission for the supplied role, including
-  when only the external ID changes. Continuum verifies that the role can be
-  assumed with the requested external ID and can access the existing bucket before
-  saving both credentials atomically. Omitting externalId preserves its current
-  value. Repeating both current credentials leaves updatedAt unchanged, but still
-  requires authorization and access validation.
+  Only S3 integrations can be updated today; GitHub integrations
+  cannot be modified. The integration's name, provider type, and bucket remain
+  fixed.
   """
   @spec update_integration(map(), String.t() | atom(), update_integration_input(), list()) ::
           {:ok, update_integration_output(), any()}
@@ -3301,6 +4691,83 @@ defmodule AWS.Continuum do
           | {:error, update_integration_errors()}
   def update_integration(%Client{} = client, integration_id, input, options \\ []) do
     url_path = "/integrations/#{AWS.Util.encode_uri(integration_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates an existing policy.
+
+  You can change the description, add rules, and change rules that have no active
+  policy exception. The name can't be changed, existing rules can't be removed,
+  and rules with an active policy exception can't be changed until the exception
+  expires or is deleted. The policy's ID, ARN, and tags don't change.
+  """
+  @spec update_supply_chain_policy(
+          map(),
+          String.t() | atom(),
+          update_supply_chain_policy_request(),
+          list()
+        ) ::
+          {:ok, update_supply_chain_policy_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_supply_chain_policy_errors()}
+  def update_supply_chain_policy(%Client{} = client, id, input, options \\ []) do
+    url_path = "/supplychain/policies/#{AWS.Util.encode_uri(id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Replaces the mutable fields of an active policy exception: the rules it
+  suppresses, the package it applies to, the justification, and the expiry time.
+
+  The name and the referenced policy can't be changed, and an expired exception
+  can't be updated. The exception's ID, ARN, and tags don't change.
+  """
+  @spec update_supply_chain_policy_exception(
+          map(),
+          String.t() | atom(),
+          update_supply_chain_policy_exception_request(),
+          list()
+        ) ::
+          {:ok, update_supply_chain_policy_exception_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_supply_chain_policy_exception_errors()}
+  def update_supply_chain_policy_exception(%Client{} = client, id, input, options \\ []) do
+    url_path = "/supplychain/policy-exceptions/#{AWS.Util.encode_uri(id)}"
     headers = []
     custom_headers = []
     query_params = []

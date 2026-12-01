@@ -28,235 +28,232 @@ defmodule AWS.Athena do
   @typedoc """
 
   ## Example:
-      
+
       acl_configuration() :: %{
         "S3AclOption" => list(any())
       }
-      
+
   """
   @type acl_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       application_d_p_u_sizes() :: %{
         "ApplicationRuntimeId" => String.t() | atom(),
         "SupportedDPUSizes" => list(integer())
       }
-      
+
   """
   @type application_d_p_u_sizes() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       athena_error() :: %{
         "ErrorCategory" => integer(),
         "ErrorMessage" => String.t() | atom(),
         "ErrorType" => integer(),
         "Retryable" => boolean()
       }
-      
+
   """
   @type athena_error() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       batch_get_named_query_input() :: %{
         required("NamedQueryIds") => list(String.t() | atom())
       }
-      
+
   """
   @type batch_get_named_query_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       batch_get_named_query_output() :: %{
         "NamedQueries" => list(named_query()),
         "UnprocessedNamedQueryIds" => list(unprocessed_named_query_id())
       }
-      
+
   """
   @type batch_get_named_query_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       batch_get_prepared_statement_input() :: %{
-        required("PreparedStatementNames") => list(String.t() | atom()),
-        required("WorkGroup") => String.t() | atom()
+        required("PreparedStatementNames") => list(String.t() | atom())
       }
-      
+
   """
   @type batch_get_prepared_statement_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       batch_get_prepared_statement_output() :: %{
         "PreparedStatements" => list(prepared_statement()),
         "UnprocessedPreparedStatementNames" => list(unprocessed_prepared_statement_name())
       }
-      
+
   """
   @type batch_get_prepared_statement_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       batch_get_query_execution_input() :: %{
         required("QueryExecutionIds") => list(String.t() | atom())
       }
-      
+
   """
   @type batch_get_query_execution_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       batch_get_query_execution_output() :: %{
         "QueryExecutions" => list(query_execution()),
         "UnprocessedQueryExecutionIds" => list(unprocessed_query_execution_id())
       }
-      
+
   """
   @type batch_get_query_execution_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       calculation_configuration() :: %{
         "CodeBlock" => String.t() | atom()
       }
-      
+
   """
   @type calculation_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       calculation_result() :: %{
         "ResultS3Uri" => String.t() | atom(),
         "ResultType" => String.t() | atom(),
         "StdErrorS3Uri" => String.t() | atom(),
         "StdOutS3Uri" => String.t() | atom()
       }
-      
+
   """
   @type calculation_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       calculation_statistics() :: %{
         "DpuExecutionInMillis" => float(),
         "Progress" => String.t() | atom()
       }
-      
+
   """
   @type calculation_statistics() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       calculation_status() :: %{
         "CompletionDateTime" => non_neg_integer(),
         "State" => list(any()),
         "StateChangeReason" => String.t() | atom(),
         "SubmissionDateTime" => non_neg_integer()
       }
-      
+
   """
   @type calculation_status() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       calculation_summary() :: %{
         "CalculationExecutionId" => String.t() | atom(),
         "Description" => String.t() | atom(),
         "Status" => calculation_status()
       }
-      
+
   """
   @type calculation_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      cancel_capacity_reservation_input() :: %{
-        required("Name") => String.t() | atom()
-      }
-      
+
+      cancel_capacity_reservation_input() :: %{}
+
   """
-  @type cancel_capacity_reservation_input() :: %{(String.t() | atom()) => any()}
+  @type cancel_capacity_reservation_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       cancel_capacity_reservation_output() :: %{}
-      
+
   """
   @type cancel_capacity_reservation_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       capacity_allocation() :: %{
         "RequestCompletionTime" => non_neg_integer(),
         "RequestTime" => non_neg_integer(),
         "Status" => list(any()),
         "StatusMessage" => String.t() | atom()
       }
-      
+
   """
   @type capacity_allocation() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       capacity_assignment() :: %{
         "WorkGroupNames" => list(String.t() | atom())
       }
-      
+
   """
   @type capacity_assignment() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       capacity_assignment_configuration() :: %{
         "CapacityAssignments" => list(capacity_assignment()),
         "CapacityReservationName" => String.t() | atom()
       }
-      
+
   """
   @type capacity_assignment_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       capacity_reservation() :: %{
         "AllocatedDpus" => integer(),
         "CreationTime" => non_neg_integer(),
@@ -266,53 +263,53 @@ defmodule AWS.Athena do
         "Status" => list(any()),
         "TargetDpus" => integer()
       }
-      
+
   """
   @type capacity_reservation() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       classification() :: %{
         "Name" => String.t() | atom(),
         "Properties" => map()
       }
-      
+
   """
   @type classification() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       cloud_watch_logging_configuration() :: %{
         "Enabled" => boolean(),
         "LogGroup" => String.t() | atom(),
         "LogStreamNamePrefix" => String.t() | atom(),
         "LogTypes" => map()
       }
-      
+
   """
   @type cloud_watch_logging_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       column() :: %{
         "Comment" => String.t() | atom(),
         "Name" => String.t() | atom(),
         "Type" => String.t() | atom()
       }
-      
+
   """
   @type column() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       column_info() :: %{
         "CaseSensitive" => boolean(),
         "CatalogName" => String.t() | atom(),
@@ -325,36 +322,67 @@ defmodule AWS.Athena do
         "TableName" => String.t() | atom(),
         "Type" => String.t() | atom()
       }
-      
+
   """
   @type column_info() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
+      compatibility_context() :: %{
+        "Id" => String.t() | atom(),
+        "SourceQueryExecutionId" => String.t() | atom(),
+        "SourceWorkGroup" => String.t() | atom()
+      }
+
+  """
+  @type compatibility_context() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      compatibility_result() :: %{
+        "Confidence" => list(any()),
+        "Id" => String.t() | atom(),
+        "ResultSummary" => String.t() | atom(),
+        "SourceQueryExecutionId" => String.t() | atom(),
+        "Status" => list(any()),
+        "TargetQuery" => String.t() | atom(),
+        "TargetQueryExecutionAttempts" => list(String.t() | atom()),
+        "TargetQueryExecutionId" => String.t() | atom()
+      }
+
+  """
+  @type compatibility_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       create_capacity_reservation_input() :: %{
         optional("Tags") => list(tag()),
         required("Name") => String.t() | atom(),
         required("TargetDpus") => integer()
       }
-      
+
   """
   @type create_capacity_reservation_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_capacity_reservation_output() :: %{}
-      
+
   """
   @type create_capacity_reservation_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       create_data_catalog_input() :: %{
         optional("Description") => String.t() | atom(),
         optional("Parameters") => map(),
@@ -362,25 +390,25 @@ defmodule AWS.Athena do
         required("Name") => String.t() | atom(),
         required("Type") => list(any())
       }
-      
+
   """
   @type create_data_catalog_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_data_catalog_output() :: %{
         "DataCatalog" => data_catalog()
       }
-      
+
   """
   @type create_data_catalog_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_named_query_input() :: %{
         optional("ClientRequestToken") => String.t() | atom(),
         optional("Description") => String.t() | atom(),
@@ -389,158 +417,154 @@ defmodule AWS.Athena do
         required("Name") => String.t() | atom(),
         required("QueryString") => String.t() | atom()
       }
-      
+
   """
   @type create_named_query_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_named_query_output() :: %{
         "NamedQueryId" => String.t() | atom()
       }
-      
+
   """
   @type create_named_query_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_notebook_input() :: %{
         optional("ClientRequestToken") => String.t() | atom(),
-        required("Name") => String.t() | atom(),
-        required("WorkGroup") => String.t() | atom()
+        required("Name") => String.t() | atom()
       }
-      
+
   """
   @type create_notebook_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_notebook_output() :: %{
         "NotebookId" => String.t() | atom()
       }
-      
+
   """
   @type create_notebook_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_prepared_statement_input() :: %{
         optional("Description") => String.t() | atom(),
         required("QueryStatement") => String.t() | atom(),
-        required("StatementName") => String.t() | atom(),
-        required("WorkGroup") => String.t() | atom()
+        required("StatementName") => String.t() | atom()
       }
-      
+
   """
   @type create_prepared_statement_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_prepared_statement_output() :: %{}
-      
+
   """
   @type create_prepared_statement_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
-      create_presigned_notebook_url_request() :: %{
-        required("SessionId") => String.t() | atom()
-      }
-      
+
+      create_presigned_notebook_url_request() :: %{}
+
   """
-  @type create_presigned_notebook_url_request() :: %{(String.t() | atom()) => any()}
+  @type create_presigned_notebook_url_request() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       create_presigned_notebook_url_response() :: %{
         "AuthToken" => String.t() | atom(),
         "AuthTokenExpirationTime" => float(),
         "NotebookUrl" => String.t() | atom()
       }
-      
+
   """
   @type create_presigned_notebook_url_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_system_table_configuration_input() :: %{
         optional("ClientRequestToken") => String.t() | atom(),
         optional("KmsKeyArn") => String.t() | atom(),
         optional("Tags") => list(tag()),
         required("TableName") => list(any())
       }
-      
+
   """
   @type create_system_table_configuration_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_system_table_configuration_output() :: %{
         "CreatedAt" => non_neg_integer(),
         "KmsKeyArn" => String.t() | atom(),
         "LastModifiedAt" => non_neg_integer(),
         "TableName" => list(any())
       }
-      
+
   """
   @type create_system_table_configuration_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_work_group_input() :: %{
         optional("Configuration") => work_group_configuration(),
         optional("Description") => String.t() | atom(),
         optional("Tags") => list(tag()),
         required("Name") => String.t() | atom()
       }
-      
+
   """
   @type create_work_group_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       create_work_group_output() :: %{}
-      
+
   """
   @type create_work_group_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       customer_content_encryption_configuration() :: %{
         "KmsKey" => String.t() | atom()
       }
-      
+
   """
   @type customer_content_encryption_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       data_catalog() :: %{
         "ConnectionType" => list(any()),
         "Description" => String.t() | atom(),
@@ -550,14 +574,14 @@ defmodule AWS.Athena do
         "Status" => list(any()),
         "Type" => list(any())
       }
-      
+
   """
   @type data_catalog() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       data_catalog_summary() :: %{
         "CatalogName" => String.t() | atom(),
         "ConnectionType" => list(any()),
@@ -565,195 +589,182 @@ defmodule AWS.Athena do
         "Status" => list(any()),
         "Type" => list(any())
       }
-      
+
   """
   @type data_catalog_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       database() :: %{
         "Description" => String.t() | atom(),
         "Name" => String.t() | atom(),
         "Parameters" => map()
       }
-      
+
   """
   @type database() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       datum() :: %{
         "VarCharValue" => String.t() | atom()
       }
-      
+
   """
   @type datum() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      delete_capacity_reservation_input() :: %{
-        required("Name") => String.t() | atom()
-      }
-      
+
+      delete_capacity_reservation_input() :: %{}
+
   """
-  @type delete_capacity_reservation_input() :: %{(String.t() | atom()) => any()}
+  @type delete_capacity_reservation_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       delete_capacity_reservation_output() :: %{}
-      
+
   """
   @type delete_capacity_reservation_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       delete_data_catalog_input() :: %{
-        optional("DeleteCatalogOnly") => boolean(),
-        required("Name") => String.t() | atom()
+        optional("DeleteCatalogOnly") => boolean()
       }
-      
+
   """
   @type delete_data_catalog_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       delete_data_catalog_output() :: %{
         "DataCatalog" => data_catalog()
       }
-      
+
   """
   @type delete_data_catalog_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      delete_named_query_input() :: %{
-        required("NamedQueryId") => String.t() | atom()
-      }
-      
+
+      delete_named_query_input() :: %{}
+
   """
-  @type delete_named_query_input() :: %{(String.t() | atom()) => any()}
+  @type delete_named_query_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       delete_named_query_output() :: %{}
-      
+
   """
   @type delete_named_query_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
-      delete_notebook_input() :: %{
-        required("NotebookId") => String.t() | atom()
-      }
-      
+
+      delete_notebook_input() :: %{}
+
   """
-  @type delete_notebook_input() :: %{(String.t() | atom()) => any()}
+  @type delete_notebook_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       delete_notebook_output() :: %{}
-      
+
   """
   @type delete_notebook_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
-      delete_prepared_statement_input() :: %{
-        required("StatementName") => String.t() | atom(),
-        required("WorkGroup") => String.t() | atom()
-      }
-      
+
+      delete_prepared_statement_input() :: %{}
+
   """
-  @type delete_prepared_statement_input() :: %{(String.t() | atom()) => any()}
+  @type delete_prepared_statement_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       delete_prepared_statement_output() :: %{}
-      
+
   """
   @type delete_prepared_statement_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
-      delete_system_table_configuration_input() :: %{
-        required("TableName") => list(any())
-      }
-      
+
+      delete_system_table_configuration_input() :: %{}
+
   """
-  @type delete_system_table_configuration_input() :: %{(String.t() | atom()) => any()}
+  @type delete_system_table_configuration_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       delete_system_table_configuration_output() :: %{}
-      
+
   """
   @type delete_system_table_configuration_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       delete_work_group_input() :: %{
-        optional("RecursiveDeleteOption") => boolean(),
-        required("WorkGroup") => String.t() | atom()
+        optional("RecursiveDeleteOption") => boolean()
       }
-      
+
   """
   @type delete_work_group_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       delete_work_group_output() :: %{}
-      
+
   """
   @type delete_work_group_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       encryption_configuration() :: %{
         "EncryptionOption" => list(any()),
         "KmsKey" => String.t() | atom()
       }
-      
+
   """
   @type encryption_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       engine_configuration() :: %{
         "AdditionalConfigs" => map(),
         "Classifications" => list(classification()),
@@ -762,26 +773,26 @@ defmodule AWS.Athena do
         "MaxConcurrentDpus" => integer(),
         "SparkProperties" => map()
       }
-      
+
   """
   @type engine_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       engine_version() :: %{
         "EffectiveEngineVersion" => String.t() | atom(),
         "SelectedEngineVersion" => String.t() | atom()
       }
-      
+
   """
   @type engine_version() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       executors_summary() :: %{
         "ExecutorId" => String.t() | atom(),
         "ExecutorSize" => float(),
@@ -790,81 +801,75 @@ defmodule AWS.Athena do
         "StartDateTime" => float(),
         "TerminationDateTime" => float()
       }
-      
+
   """
   @type executors_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      export_notebook_input() :: %{
-        required("NotebookId") => String.t() | atom()
-      }
-      
+
+      export_notebook_input() :: %{}
+
   """
-  @type export_notebook_input() :: %{(String.t() | atom()) => any()}
+  @type export_notebook_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       export_notebook_output() :: %{
         "NotebookMetadata" => notebook_metadata(),
         "Payload" => String.t() | atom()
       }
-      
+
   """
   @type export_notebook_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       filter_definition() :: %{
         "Name" => String.t() | atom()
       }
-      
+
   """
   @type filter_definition() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_calculation_execution_code_request() :: %{
-        required("CalculationExecutionId") => String.t() | atom()
-      }
-      
+
+      get_calculation_execution_code_request() :: %{}
+
   """
-  @type get_calculation_execution_code_request() :: %{(String.t() | atom()) => any()}
+  @type get_calculation_execution_code_request() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_calculation_execution_code_response() :: %{
         "CodeBlock" => String.t() | atom()
       }
-      
+
   """
   @type get_calculation_execution_code_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_calculation_execution_request() :: %{
-        required("CalculationExecutionId") => String.t() | atom()
-      }
-      
+
+      get_calculation_execution_request() :: %{}
+
   """
-  @type get_calculation_execution_request() :: %{(String.t() | atom()) => any()}
+  @type get_calculation_execution_request() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_calculation_execution_response() :: %{
         "CalculationExecutionId" => String.t() | atom(),
         "Description" => String.t() | atom(),
@@ -874,323 +879,321 @@ defmodule AWS.Athena do
         "Status" => calculation_status(),
         "WorkingDirectory" => String.t() | atom()
       }
-      
+
   """
   @type get_calculation_execution_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_calculation_execution_status_request() :: %{
-        required("CalculationExecutionId") => String.t() | atom()
-      }
-      
+
+      get_calculation_execution_status_request() :: %{}
+
   """
-  @type get_calculation_execution_status_request() :: %{(String.t() | atom()) => any()}
+  @type get_calculation_execution_status_request() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_calculation_execution_status_response() :: %{
         "Statistics" => calculation_statistics(),
         "Status" => calculation_status()
       }
-      
+
   """
   @type get_calculation_execution_status_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_capacity_assignment_configuration_input() :: %{
-        required("CapacityReservationName") => String.t() | atom()
-      }
-      
+
+      get_capacity_assignment_configuration_input() :: %{}
+
   """
-  @type get_capacity_assignment_configuration_input() :: %{(String.t() | atom()) => any()}
+  @type get_capacity_assignment_configuration_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_capacity_assignment_configuration_output() :: %{
         "CapacityAssignmentConfiguration" => capacity_assignment_configuration()
       }
-      
+
   """
   @type get_capacity_assignment_configuration_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_capacity_reservation_input() :: %{
-        required("Name") => String.t() | atom()
-      }
-      
+
+      get_capacity_reservation_input() :: %{}
+
   """
-  @type get_capacity_reservation_input() :: %{(String.t() | atom()) => any()}
+  @type get_capacity_reservation_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_capacity_reservation_output() :: %{
         "CapacityReservation" => capacity_reservation()
       }
-      
+
   """
   @type get_capacity_reservation_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       get_data_catalog_input() :: %{
-        optional("WorkGroup") => String.t() | atom(),
-        required("Name") => String.t() | atom()
+        optional("WorkGroup") => String.t() | atom()
       }
-      
+
   """
   @type get_data_catalog_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       get_data_catalog_output() :: %{
         "DataCatalog" => data_catalog()
       }
-      
+
   """
   @type get_data_catalog_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       get_database_input() :: %{
-        optional("WorkGroup") => String.t() | atom(),
-        required("CatalogName") => String.t() | atom(),
-        required("DatabaseName") => String.t() | atom()
+        optional("WorkGroup") => String.t() | atom()
       }
-      
+
   """
   @type get_database_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       get_database_output() :: %{
         "Database" => database()
       }
-      
+
   """
   @type get_database_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_named_query_input() :: %{
-        required("NamedQueryId") => String.t() | atom()
-      }
-      
+
+      get_named_query_input() :: %{}
+
   """
-  @type get_named_query_input() :: %{(String.t() | atom()) => any()}
+  @type get_named_query_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_named_query_output() :: %{
         "NamedQuery" => named_query()
       }
-      
+
   """
   @type get_named_query_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_notebook_metadata_input() :: %{
-        required("NotebookId") => String.t() | atom()
-      }
-      
+
+      get_notebook_metadata_input() :: %{}
+
   """
-  @type get_notebook_metadata_input() :: %{(String.t() | atom()) => any()}
+  @type get_notebook_metadata_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_notebook_metadata_output() :: %{
         "NotebookMetadata" => notebook_metadata()
       }
-      
+
   """
   @type get_notebook_metadata_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_prepared_statement_input() :: %{
-        required("StatementName") => String.t() | atom(),
-        required("WorkGroup") => String.t() | atom()
-      }
-      
+
+      get_prepared_statement_input() :: %{}
+
   """
-  @type get_prepared_statement_input() :: %{(String.t() | atom()) => any()}
+  @type get_prepared_statement_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_prepared_statement_output() :: %{
         "PreparedStatement" => prepared_statement()
       }
-      
+
   """
   @type get_prepared_statement_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_query_execution_input() :: %{
-        required("QueryExecutionId") => String.t() | atom()
-      }
-      
+
+      get_query_execution_input() :: %{}
+
   """
-  @type get_query_execution_input() :: %{(String.t() | atom()) => any()}
+  @type get_query_execution_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_query_execution_output() :: %{
         "QueryExecution" => query_execution()
       }
-      
+
   """
   @type get_query_execution_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
+      get_query_result_stream_input() :: %{
+        optional("Range") => String.t() | atom()
+      }
+
+  """
+  @type get_query_result_stream_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_query_result_stream_output() :: %{
+        "AcceptRanges" => String.t() | atom(),
+        "Body" => binary(),
+        "ContentRange" => String.t() | atom(),
+        "ContentType" => String.t() | atom()
+      }
+
+  """
+  @type get_query_result_stream_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_query_results_input() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
-        optional("QueryResultType") => list(any()),
-        required("QueryExecutionId") => String.t() | atom()
+        optional("QueryResultType") => list(any())
       }
-      
+
   """
   @type get_query_results_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       get_query_results_output() :: %{
         "NextToken" => String.t() | atom(),
         "ResultSet" => result_set(),
         "UpdateCount" => float()
       }
-      
+
   """
   @type get_query_results_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_query_runtime_statistics_input() :: %{
-        required("QueryExecutionId") => String.t() | atom()
-      }
-      
+
+      get_query_runtime_statistics_input() :: %{}
+
   """
-  @type get_query_runtime_statistics_input() :: %{(String.t() | atom()) => any()}
+  @type get_query_runtime_statistics_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_query_runtime_statistics_output() :: %{
         "QueryRuntimeStatistics" => query_runtime_statistics()
       }
-      
+
   """
   @type get_query_runtime_statistics_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_resource_dashboard_request() :: %{
-        required("ResourceARN") => String.t() | atom()
-      }
-      
+
+      get_resource_dashboard_request() :: %{}
+
   """
-  @type get_resource_dashboard_request() :: %{(String.t() | atom()) => any()}
+  @type get_resource_dashboard_request() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_resource_dashboard_response() :: %{
         "Url" => String.t() | atom()
       }
-      
+
   """
   @type get_resource_dashboard_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_session_endpoint_request() :: %{
-        required("SessionId") => String.t() | atom()
-      }
-      
+
+      get_session_endpoint_request() :: %{}
+
   """
-  @type get_session_endpoint_request() :: %{(String.t() | atom()) => any()}
+  @type get_session_endpoint_request() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_session_endpoint_response() :: %{
         "AuthToken" => String.t() | atom(),
         "AuthTokenExpirationTime" => non_neg_integer(),
         "EndpointUrl" => String.t() | atom()
       }
-      
+
   """
   @type get_session_endpoint_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_session_request() :: %{
-        required("SessionId") => String.t() | atom()
-      }
-      
+
+      get_session_request() :: %{}
+
   """
-  @type get_session_request() :: %{(String.t() | atom()) => any()}
+  @type get_session_request() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_session_response() :: %{
         "Description" => String.t() | atom(),
         "EngineConfiguration" => engine_configuration(),
@@ -1203,675 +1206,656 @@ defmodule AWS.Athena do
         "Status" => session_status(),
         "WorkGroup" => String.t() | atom()
       }
-      
+
   """
   @type get_session_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_session_status_request() :: %{
-        required("SessionId") => String.t() | atom()
-      }
-      
+
+      get_session_status_request() :: %{}
+
   """
-  @type get_session_status_request() :: %{(String.t() | atom()) => any()}
+  @type get_session_status_request() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_session_status_response() :: %{
         "SessionId" => String.t() | atom(),
         "Status" => session_status()
       }
-      
+
   """
   @type get_session_status_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_system_table_configuration_input() :: %{
-        required("TableName") => list(any())
-      }
-      
+
+      get_system_table_configuration_input() :: %{}
+
   """
-  @type get_system_table_configuration_input() :: %{(String.t() | atom()) => any()}
+  @type get_system_table_configuration_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_system_table_configuration_output() :: %{
         "CreatedAt" => non_neg_integer(),
         "KmsKeyArn" => String.t() | atom(),
         "LastModifiedAt" => non_neg_integer(),
         "TableName" => list(any())
       }
-      
+
   """
   @type get_system_table_configuration_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       get_table_metadata_input() :: %{
-        optional("WorkGroup") => String.t() | atom(),
-        required("CatalogName") => String.t() | atom(),
-        required("DatabaseName") => String.t() | atom(),
-        required("TableName") => String.t() | atom()
+        optional("WorkGroup") => String.t() | atom()
       }
-      
+
   """
   @type get_table_metadata_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       get_table_metadata_output() :: %{
         "TableMetadata" => table_metadata()
       }
-      
+
   """
   @type get_table_metadata_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      get_work_group_input() :: %{
-        required("WorkGroup") => String.t() | atom()
-      }
-      
+
+      get_work_group_input() :: %{}
+
   """
-  @type get_work_group_input() :: %{(String.t() | atom()) => any()}
+  @type get_work_group_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       get_work_group_output() :: %{
         "WorkGroup" => work_group()
       }
-      
+
   """
   @type get_work_group_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       identity_center_configuration() :: %{
         "EnableIdentityCenter" => boolean(),
         "IdentityCenterInstanceArn" => String.t() | atom()
       }
-      
+
   """
   @type identity_center_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       import_notebook_input() :: %{
         optional("ClientRequestToken") => String.t() | atom(),
         optional("NotebookS3LocationUri") => String.t() | atom(),
         optional("Payload") => String.t() | atom(),
         required("Name") => String.t() | atom(),
-        required("Type") => list(any()),
-        required("WorkGroup") => String.t() | atom()
+        required("Type") => list(any())
       }
-      
+
   """
   @type import_notebook_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       import_notebook_output() :: %{
         "NotebookId" => String.t() | atom()
       }
-      
+
   """
   @type import_notebook_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       internal_server_exception() :: %{
         "Message" => String.t() | atom()
       }
-      
+
   """
   @type internal_server_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       invalid_request_exception() :: %{
         "AthenaErrorCode" => String.t() | atom(),
         "Message" => String.t() | atom()
       }
-      
+
   """
   @type invalid_request_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_application_d_p_u_sizes_input() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom()
       }
-      
+
   """
   @type list_application_d_p_u_sizes_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_application_d_p_u_sizes_output() :: %{
         "ApplicationDPUSizes" => list(application_d_p_u_sizes()),
         "NextToken" => String.t() | atom()
       }
-      
+
   """
   @type list_application_d_p_u_sizes_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_calculation_executions_request() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
-        optional("StateFilter") => list(any()),
-        required("SessionId") => String.t() | atom()
+        optional("StateFilter") => list(any())
       }
-      
+
   """
   @type list_calculation_executions_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_calculation_executions_response() :: %{
         "Calculations" => list(calculation_summary()),
         "NextToken" => String.t() | atom()
       }
-      
+
   """
   @type list_calculation_executions_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_capacity_reservations_input() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom()
       }
-      
+
   """
   @type list_capacity_reservations_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_capacity_reservations_output() :: %{
         "CapacityReservations" => list(capacity_reservation()),
         "NextToken" => String.t() | atom()
       }
-      
+
   """
   @type list_capacity_reservations_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_data_catalogs_input() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
         optional("WorkGroup") => String.t() | atom()
       }
-      
+
   """
   @type list_data_catalogs_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_data_catalogs_output() :: %{
         "DataCatalogsSummary" => list(data_catalog_summary()),
         "NextToken" => String.t() | atom()
       }
-      
+
   """
   @type list_data_catalogs_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_databases_input() :: %{
         optional("AttributesToGet") => list(list(any())()),
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
-        optional("WorkGroup") => String.t() | atom(),
-        required("CatalogName") => String.t() | atom()
+        optional("WorkGroup") => String.t() | atom()
       }
-      
+
   """
   @type list_databases_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_databases_output() :: %{
         "DatabaseList" => list(database()),
         "NextToken" => String.t() | atom()
       }
-      
+
   """
   @type list_databases_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_engine_versions_input() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom()
       }
-      
+
   """
   @type list_engine_versions_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_engine_versions_output() :: %{
         "EngineVersions" => list(engine_version()),
         "NextToken" => String.t() | atom()
       }
-      
+
   """
   @type list_engine_versions_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_executors_request() :: %{
         optional("ExecutorStateFilter") => list(any()),
         optional("MaxResults") => integer(),
-        optional("NextToken") => String.t() | atom(),
-        required("SessionId") => String.t() | atom()
+        optional("NextToken") => String.t() | atom()
       }
-      
+
   """
   @type list_executors_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_executors_response() :: %{
         "ExecutorsSummary" => list(executors_summary()),
         "NextToken" => String.t() | atom(),
         "SessionId" => String.t() | atom()
       }
-      
+
   """
   @type list_executors_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_named_queries_input() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
         optional("WorkGroup") => String.t() | atom()
       }
-      
+
   """
   @type list_named_queries_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_named_queries_output() :: %{
         "NamedQueryIds" => list(String.t() | atom()),
         "NextToken" => String.t() | atom()
       }
-      
+
   """
   @type list_named_queries_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_notebook_metadata_input() :: %{
         optional("Filters") => filter_definition(),
         optional("MaxResults") => integer(),
-        optional("NextToken") => String.t() | atom(),
-        required("WorkGroup") => String.t() | atom()
+        optional("NextToken") => String.t() | atom()
       }
-      
+
   """
   @type list_notebook_metadata_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_notebook_metadata_output() :: %{
         "NextToken" => String.t() | atom(),
         "NotebookMetadataList" => list(notebook_metadata())
       }
-      
+
   """
   @type list_notebook_metadata_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_notebook_sessions_request() :: %{
         optional("MaxResults") => integer(),
-        optional("NextToken") => String.t() | atom(),
-        required("NotebookId") => String.t() | atom()
+        optional("NextToken") => String.t() | atom()
       }
-      
+
   """
   @type list_notebook_sessions_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_notebook_sessions_response() :: %{
         "NextToken" => String.t() | atom(),
         "NotebookSessionsList" => list(notebook_session_summary())
       }
-      
+
   """
   @type list_notebook_sessions_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_prepared_statements_input() :: %{
         optional("MaxResults") => integer(),
-        optional("NextToken") => String.t() | atom(),
-        required("WorkGroup") => String.t() | atom()
+        optional("NextToken") => String.t() | atom()
       }
-      
+
   """
   @type list_prepared_statements_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_prepared_statements_output() :: %{
         "NextToken" => String.t() | atom(),
         "PreparedStatements" => list(prepared_statement_summary())
       }
-      
+
   """
   @type list_prepared_statements_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_query_executions_input() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
         optional("WorkGroup") => String.t() | atom()
       }
-      
+
   """
   @type list_query_executions_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_query_executions_output() :: %{
         "NextToken" => String.t() | atom(),
         "QueryExecutionIds" => list(String.t() | atom())
       }
-      
+
   """
   @type list_query_executions_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_sessions_request() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
-        optional("StateFilter") => list(any()),
-        required("WorkGroup") => String.t() | atom()
+        optional("StateFilter") => list(any())
       }
-      
+
   """
   @type list_sessions_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_sessions_response() :: %{
         "NextToken" => String.t() | atom(),
         "Sessions" => list(session_summary())
       }
-      
+
   """
   @type list_sessions_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_system_table_statuses_input() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom()
       }
-      
+
   """
   @type list_system_table_statuses_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_system_table_statuses_output() :: %{
         "Items" => list(system_table_status()),
         "NextToken" => String.t() | atom()
       }
-      
+
   """
   @type list_system_table_statuses_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_table_metadata_input() :: %{
         optional("AttributesToGet") => list(list(any())()),
         optional("Expression") => String.t() | atom(),
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
-        optional("WorkGroup") => String.t() | atom(),
-        required("CatalogName") => String.t() | atom(),
-        required("DatabaseName") => String.t() | atom()
+        optional("WorkGroup") => String.t() | atom()
       }
-      
+
   """
   @type list_table_metadata_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_table_metadata_output() :: %{
         "NextToken" => String.t() | atom(),
         "TableMetadataList" => list(table_metadata())
       }
-      
+
   """
   @type list_table_metadata_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_tags_for_resource_input() :: %{
         optional("MaxResults") => integer(),
-        optional("NextToken") => String.t() | atom(),
-        required("ResourceARN") => String.t() | atom()
+        optional("NextToken") => String.t() | atom()
       }
-      
+
   """
   @type list_tags_for_resource_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_tags_for_resource_output() :: %{
         "NextToken" => String.t() | atom(),
         "Tags" => list(tag())
       }
-      
+
   """
   @type list_tags_for_resource_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_work_groups_input() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom()
       }
-      
+
   """
   @type list_work_groups_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       list_work_groups_output() :: %{
         "NextToken" => String.t() | atom(),
         "WorkGroups" => list(work_group_summary())
       }
-      
+
   """
   @type list_work_groups_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       managed_logging_configuration() :: %{
         "Enabled" => boolean(),
         "KmsKey" => String.t() | atom()
       }
-      
+
   """
   @type managed_logging_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       managed_query_results_configuration() :: %{
         "Enabled" => boolean(),
         "EncryptionConfiguration" => managed_query_results_encryption_configuration()
       }
-      
+
   """
   @type managed_query_results_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       managed_query_results_configuration_updates() :: %{
         "Enabled" => boolean(),
         "EncryptionConfiguration" => managed_query_results_encryption_configuration(),
         "RemoveEncryptionConfiguration" => boolean()
       }
-      
+
   """
   @type managed_query_results_configuration_updates() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       managed_query_results_encryption_configuration() :: %{
         "KmsKey" => String.t() | atom()
       }
-      
+
   """
   @type managed_query_results_encryption_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       metadata_exception() :: %{
         "Message" => String.t() | atom()
       }
-      
+
   """
   @type metadata_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       monitoring_configuration() :: %{
         "CloudWatchLoggingConfiguration" => cloud_watch_logging_configuration(),
         "ManagedLoggingConfiguration" => managed_logging_configuration(),
         "S3LoggingConfiguration" => s3_logging_configuration()
       }
-      
+
   """
   @type monitoring_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       named_query() :: %{
+        "CompatibilityResult" => named_query_compatibility_result(),
         "Database" => String.t() | atom(),
         "Description" => String.t() | atom(),
         "Name" => String.t() | atom(),
@@ -1879,14 +1863,29 @@ defmodule AWS.Athena do
         "QueryString" => String.t() | atom(),
         "WorkGroup" => String.t() | atom()
       }
-      
+
   """
   @type named_query() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
+      named_query_compatibility_result() :: %{
+        "Confidence" => list(any()),
+        "Id" => String.t() | atom(),
+        "ResultSummary" => String.t() | atom(),
+        "Status" => list(any()),
+        "TargetQuery" => String.t() | atom()
+      }
+
+  """
+  @type named_query_compatibility_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       notebook_metadata() :: %{
         "CreationTime" => non_neg_integer(),
         "LastModifiedTime" => non_neg_integer(),
@@ -1895,26 +1894,26 @@ defmodule AWS.Athena do
         "Type" => list(any()),
         "WorkGroup" => String.t() | atom()
       }
-      
+
   """
   @type notebook_metadata() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       notebook_session_summary() :: %{
         "CreationTime" => non_neg_integer(),
         "SessionId" => String.t() | atom()
       }
-      
+
   """
   @type notebook_session_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       prepared_statement() :: %{
         "Description" => String.t() | atom(),
         "LastModifiedTime" => non_neg_integer(),
@@ -1922,48 +1921,50 @@ defmodule AWS.Athena do
         "StatementName" => String.t() | atom(),
         "WorkGroupName" => String.t() | atom()
       }
-      
+
   """
   @type prepared_statement() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       prepared_statement_summary() :: %{
         "LastModifiedTime" => non_neg_integer(),
         "StatementName" => String.t() | atom()
       }
-      
+
   """
   @type prepared_statement_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       put_capacity_assignment_configuration_input() :: %{
-        required("CapacityAssignments") => list(capacity_assignment()),
-        required("CapacityReservationName") => String.t() | atom()
+        required("CapacityAssignments") => list(capacity_assignment())
       }
-      
+
   """
   @type put_capacity_assignment_configuration_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       put_capacity_assignment_configuration_output() :: %{}
-      
+
   """
   @type put_capacity_assignment_configuration_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       query_execution() :: %{
+        "CompatibilityContext" => compatibility_context(),
+        "CompatibilityResult" => compatibility_result(),
+        "EngineConfiguration" => engine_configuration(),
         "EngineVersion" => engine_version(),
         "ExecutionParameters" => list(String.t() | atom()),
         "ManagedQueryResultsConfiguration" => managed_query_results_configuration(),
@@ -1979,29 +1980,30 @@ defmodule AWS.Athena do
         "SubstatementType" => String.t() | atom(),
         "WorkGroup" => String.t() | atom()
       }
-      
+
   """
   @type query_execution() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       query_execution_context() :: %{
         "Catalog" => String.t() | atom(),
         "Database" => String.t() | atom()
       }
-      
+
   """
   @type query_execution_context() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       query_execution_statistics() :: %{
         "DataManifestLocation" => String.t() | atom(),
         "DataScannedInBytes" => float(),
+        "DpuConsumedInMillis" => float(),
         "DpuCount" => float(),
         "EngineExecutionTimeInMillis" => float(),
         "QueryPlanningTimeInMillis" => float(),
@@ -2011,14 +2013,14 @@ defmodule AWS.Athena do
         "ServiceProcessingTimeInMillis" => float(),
         "TotalExecutionTimeInMillis" => float()
       }
-      
+
   """
   @type query_execution_statistics() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       query_execution_status() :: %{
         "AthenaError" => athena_error(),
         "CompletionDateTime" => non_neg_integer(),
@@ -2026,54 +2028,54 @@ defmodule AWS.Athena do
         "StateChangeReason" => String.t() | atom(),
         "SubmissionDateTime" => non_neg_integer()
       }
-      
+
   """
   @type query_execution_status() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       query_results_s3_access_grants_configuration() :: %{
         "AuthenticationType" => list(any()),
         "CreateUserLevelPrefix" => boolean(),
         "EnableS3AccessGrants" => boolean()
       }
-      
+
   """
   @type query_results_s3_access_grants_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       query_runtime_statistics() :: %{
         "OutputStage" => query_stage(),
         "Rows" => query_runtime_statistics_rows(),
         "Timeline" => query_runtime_statistics_timeline()
       }
-      
+
   """
   @type query_runtime_statistics() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       query_runtime_statistics_rows() :: %{
         "InputBytes" => float(),
         "InputRows" => float(),
         "OutputBytes" => float(),
         "OutputRows" => float()
       }
-      
+
   """
   @type query_runtime_statistics_rows() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       query_runtime_statistics_timeline() :: %{
         "EngineExecutionTimeInMillis" => float(),
         "QueryPlanningTimeInMillis" => float(),
@@ -2082,14 +2084,14 @@ defmodule AWS.Athena do
         "ServiceProcessingTimeInMillis" => float(),
         "TotalExecutionTimeInMillis" => float()
       }
-      
+
   """
   @type query_runtime_statistics_timeline() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       query_stage() :: %{
         "ExecutionTime" => float(),
         "InputBytes" => float(),
@@ -2101,54 +2103,65 @@ defmodule AWS.Athena do
         "State" => String.t() | atom(),
         "SubStages" => list(query_stage())
       }
-      
+
   """
   @type query_stage() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       query_stage_plan_node() :: %{
         "Children" => list(query_stage_plan_node()),
         "Identifier" => String.t() | atom(),
         "Name" => String.t() | atom(),
         "RemoteSources" => list(String.t() | atom())
       }
-      
+
   """
   @type query_stage_plan_node() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
+      range_not_satisfiable_exception() :: %{
+        "Message" => String.t() | atom()
+      }
+
+  """
+  @type range_not_satisfiable_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       resource_not_found_exception() :: %{
         "Message" => String.t() | atom(),
         "ResourceName" => String.t() | atom()
       }
-      
+
   """
   @type resource_not_found_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       result_configuration() :: %{
         "AclConfiguration" => acl_configuration(),
         "EncryptionConfiguration" => encryption_configuration(),
         "ExpectedBucketOwner" => String.t() | atom(),
         "OutputLocation" => String.t() | atom()
       }
-      
+
   """
   @type result_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       result_configuration_updates() :: %{
         "AclConfiguration" => acl_configuration(),
         "EncryptionConfiguration" => encryption_configuration(),
@@ -2159,106 +2172,106 @@ defmodule AWS.Athena do
         "RemoveExpectedBucketOwner" => boolean(),
         "RemoveOutputLocation" => boolean()
       }
-      
+
   """
   @type result_configuration_updates() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       result_reuse_by_age_configuration() :: %{
         "Enabled" => boolean(),
         "MaxAgeInMinutes" => integer()
       }
-      
+
   """
   @type result_reuse_by_age_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       result_reuse_configuration() :: %{
         "ResultReuseByAgeConfiguration" => result_reuse_by_age_configuration()
       }
-      
+
   """
   @type result_reuse_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       result_reuse_information() :: %{
         "ReusedPreviousResult" => boolean()
       }
-      
+
   """
   @type result_reuse_information() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       result_set() :: %{
         "ResultSetMetadata" => result_set_metadata(),
         "Rows" => list(row())
       }
-      
+
   """
   @type result_set() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       result_set_metadata() :: %{
         "ColumnInfo" => list(column_info())
       }
-      
+
   """
   @type result_set_metadata() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       row() :: %{
         "Data" => list(datum())
       }
-      
+
   """
   @type row() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       s3_logging_configuration() :: %{
         "Enabled" => boolean(),
         "KmsKey" => String.t() | atom(),
         "LogLocation" => String.t() | atom()
       }
-      
+
   """
   @type s3_logging_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       session_already_exists_exception() :: %{
         "Message" => String.t() | atom()
       }
-      
+
   """
   @type session_already_exists_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       session_configuration() :: %{
         "EncryptionConfiguration" => encryption_configuration(),
         "ExecutionRole" => String.t() | atom(),
@@ -2266,25 +2279,25 @@ defmodule AWS.Athena do
         "SessionIdleTimeoutInMinutes" => integer(),
         "WorkingDirectory" => String.t() | atom()
       }
-      
+
   """
   @type session_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       session_statistics() :: %{
         "DpuExecutionInMillis" => float()
       }
-      
+
   """
   @type session_statistics() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       session_status() :: %{
         "EndDateTime" => non_neg_integer(),
         "IdleSinceDateTime" => non_neg_integer(),
@@ -2293,14 +2306,14 @@ defmodule AWS.Athena do
         "State" => list(any()),
         "StateChangeReason" => String.t() | atom()
       }
-      
+
   """
   @type session_status() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       session_summary() :: %{
         "Description" => String.t() | atom(),
         "EngineVersion" => engine_version(),
@@ -2308,44 +2321,44 @@ defmodule AWS.Athena do
         "SessionId" => String.t() | atom(),
         "Status" => session_status()
       }
-      
+
   """
   @type session_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       start_calculation_execution_request() :: %{
         optional("CalculationConfiguration") => calculation_configuration(),
         optional("ClientRequestToken") => String.t() | atom(),
         optional("CodeBlock") => String.t() | atom(),
-        optional("Description") => String.t() | atom(),
-        required("SessionId") => String.t() | atom()
+        optional("Description") => String.t() | atom()
       }
-      
+
   """
   @type start_calculation_execution_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       start_calculation_execution_response() :: %{
         "CalculationExecutionId" => String.t() | atom(),
         "State" => list(any())
       }
-      
+
   """
   @type start_calculation_execution_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       start_query_execution_input() :: %{
         optional("ClientRequestToken") => String.t() | atom(),
         optional("EngineConfiguration") => engine_configuration(),
+        optional("EngineVersion") => String.t() | atom(),
         optional("ExecutionParameters") => list(String.t() | atom()),
         optional("QueryExecutionContext") => query_execution_context(),
         optional("ResultConfiguration") => result_configuration(),
@@ -2353,25 +2366,25 @@ defmodule AWS.Athena do
         optional("WorkGroup") => String.t() | atom(),
         required("QueryString") => String.t() | atom()
       }
-      
+
   """
   @type start_query_execution_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       start_query_execution_output() :: %{
         "QueryExecutionId" => String.t() | atom()
       }
-      
+
   """
   @type start_query_execution_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       start_session_request() :: %{
         optional("ClientRequestToken") => String.t() | atom(),
         optional("CopyWorkGroupTags") => boolean(),
@@ -2381,83 +2394,78 @@ defmodule AWS.Athena do
         optional("NotebookVersion") => String.t() | atom(),
         optional("SessionIdleTimeoutInMinutes") => integer(),
         optional("Tags") => list(tag()),
-        required("EngineConfiguration") => engine_configuration(),
-        required("WorkGroup") => String.t() | atom()
+        required("EngineConfiguration") => engine_configuration()
       }
-      
+
   """
   @type start_session_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       start_session_response() :: %{
         "SessionId" => String.t() | atom(),
         "State" => list(any())
       }
-      
+
   """
   @type start_session_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      stop_calculation_execution_request() :: %{
-        required("CalculationExecutionId") => String.t() | atom()
-      }
-      
+
+      stop_calculation_execution_request() :: %{}
+
   """
-  @type stop_calculation_execution_request() :: %{(String.t() | atom()) => any()}
+  @type stop_calculation_execution_request() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       stop_calculation_execution_response() :: %{
         "State" => list(any())
       }
-      
+
   """
   @type stop_calculation_execution_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
-      stop_query_execution_input() :: %{
-        required("QueryExecutionId") => String.t() | atom()
-      }
-      
+
+      stop_query_execution_input() :: %{}
+
   """
-  @type stop_query_execution_input() :: %{(String.t() | atom()) => any()}
+  @type stop_query_execution_input() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       stop_query_execution_output() :: %{}
-      
+
   """
   @type stop_query_execution_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       system_table_status() :: %{
         "Enabled" => boolean(),
         "TableName" => list(any())
       }
-      
+
   """
   @type system_table_status() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       table_metadata() :: %{
         "Columns" => list(column()),
         "CreateTime" => non_neg_integer(),
@@ -2467,326 +2475,313 @@ defmodule AWS.Athena do
         "PartitionKeys" => list(column()),
         "TableType" => String.t() | atom()
       }
-      
+
   """
   @type table_metadata() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       tag() :: %{
         "Key" => String.t() | atom(),
         "Value" => String.t() | atom()
       }
-      
+
   """
   @type tag() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       tag_resource_input() :: %{
-        required("ResourceARN") => String.t() | atom(),
         required("Tags") => list(tag())
       }
-      
+
   """
   @type tag_resource_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       tag_resource_output() :: %{}
-      
+
   """
   @type tag_resource_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
-      terminate_session_request() :: %{
-        required("SessionId") => String.t() | atom()
-      }
-      
+
+      terminate_session_request() :: %{}
+
   """
-  @type terminate_session_request() :: %{(String.t() | atom()) => any()}
+  @type terminate_session_request() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       terminate_session_response() :: %{
         "State" => list(any())
       }
-      
+
   """
   @type terminate_session_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       too_many_requests_exception() :: %{
         "Message" => String.t() | atom(),
         "Reason" => list(any())
       }
-      
+
   """
   @type too_many_requests_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       unprocessed_named_query_id() :: %{
         "ErrorCode" => String.t() | atom(),
         "ErrorMessage" => String.t() | atom(),
         "NamedQueryId" => String.t() | atom()
       }
-      
+
   """
   @type unprocessed_named_query_id() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       unprocessed_prepared_statement_name() :: %{
         "ErrorCode" => String.t() | atom(),
         "ErrorMessage" => String.t() | atom(),
         "StatementName" => String.t() | atom()
       }
-      
+
   """
   @type unprocessed_prepared_statement_name() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       unprocessed_query_execution_id() :: %{
         "ErrorCode" => String.t() | atom(),
         "ErrorMessage" => String.t() | atom(),
         "QueryExecutionId" => String.t() | atom()
       }
-      
+
   """
   @type unprocessed_query_execution_id() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       untag_resource_input() :: %{
-        required("ResourceARN") => String.t() | atom(),
         required("TagKeys") => list(String.t() | atom())
       }
-      
+
   """
   @type untag_resource_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       untag_resource_output() :: %{}
-      
+
   """
   @type untag_resource_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       update_capacity_reservation_input() :: %{
-        required("Name") => String.t() | atom(),
         required("TargetDpus") => integer()
       }
-      
+
   """
   @type update_capacity_reservation_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       update_capacity_reservation_output() :: %{}
-      
+
   """
   @type update_capacity_reservation_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       update_data_catalog_input() :: %{
         optional("Description") => String.t() | atom(),
         optional("Parameters") => map(),
-        required("Name") => String.t() | atom(),
         required("Type") => list(any())
       }
-      
+
   """
   @type update_data_catalog_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       update_data_catalog_output() :: %{}
-      
+
   """
   @type update_data_catalog_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       update_named_query_input() :: %{
         optional("Description") => String.t() | atom(),
         required("Name") => String.t() | atom(),
-        required("NamedQueryId") => String.t() | atom(),
         required("QueryString") => String.t() | atom()
       }
-      
+
   """
   @type update_named_query_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       update_named_query_output() :: %{}
-      
+
   """
   @type update_named_query_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       update_notebook_input() :: %{
         optional("ClientRequestToken") => String.t() | atom(),
         optional("SessionId") => String.t() | atom(),
-        required("NotebookId") => String.t() | atom(),
         required("Payload") => String.t() | atom(),
         required("Type") => list(any())
       }
-      
+
   """
   @type update_notebook_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       update_notebook_metadata_input() :: %{
         optional("ClientRequestToken") => String.t() | atom(),
-        required("Name") => String.t() | atom(),
-        required("NotebookId") => String.t() | atom()
+        required("Name") => String.t() | atom()
       }
-      
+
   """
   @type update_notebook_metadata_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       update_notebook_metadata_output() :: %{}
-      
+
   """
   @type update_notebook_metadata_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       update_notebook_output() :: %{}
-      
+
   """
   @type update_notebook_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       update_prepared_statement_input() :: %{
         optional("Description") => String.t() | atom(),
-        required("QueryStatement") => String.t() | atom(),
-        required("StatementName") => String.t() | atom(),
-        required("WorkGroup") => String.t() | atom()
+        required("QueryStatement") => String.t() | atom()
       }
-      
+
   """
   @type update_prepared_statement_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       update_prepared_statement_output() :: %{}
-      
+
   """
   @type update_prepared_statement_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       update_system_table_configuration_input() :: %{
-        optional("KmsKeyArn") => String.t() | atom(),
-        required("TableName") => list(any())
+        optional("KmsKeyArn") => String.t() | atom()
       }
-      
+
   """
   @type update_system_table_configuration_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       update_system_table_configuration_output() :: %{
         "CreatedAt" => non_neg_integer(),
         "KmsKeyArn" => String.t() | atom(),
         "LastModifiedAt" => non_neg_integer(),
         "TableName" => list(any())
       }
-      
+
   """
   @type update_system_table_configuration_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       update_work_group_input() :: %{
         optional("ConfigurationUpdates") => work_group_configuration_updates(),
         optional("Description") => String.t() | atom(),
-        optional("State") => list(any()),
-        required("WorkGroup") => String.t() | atom()
+        optional("State") => list(any())
       }
-      
+
   """
   @type update_work_group_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       update_work_group_output() :: %{}
-      
+
   """
   @type update_work_group_output() :: %{}
 
   @typedoc """
 
   ## Example:
-      
+
       work_group() :: %{
         "Configuration" => work_group_configuration(),
         "CreationTime" => non_neg_integer(),
@@ -2795,14 +2790,14 @@ defmodule AWS.Athena do
         "Name" => String.t() | atom(),
         "State" => list(any())
       }
-      
+
   """
   @type work_group() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       work_group_configuration() :: %{
         "AdditionalConfiguration" => String.t() | atom(),
         "BytesScannedCutoffPerQuery" => float(),
@@ -2821,14 +2816,14 @@ defmodule AWS.Athena do
         "ResultConfiguration" => result_configuration(),
         "SystemTableStatuses" => list(system_table_status())
       }
-      
+
   """
   @type work_group_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       work_group_configuration_updates() :: %{
         "AdditionalConfiguration" => String.t() | atom(),
         "BytesScannedCutoffPerQuery" => float(),
@@ -2847,14 +2842,14 @@ defmodule AWS.Athena do
         "RequesterPaysEnabled" => boolean(),
         "ResultConfigurationUpdates" => result_configuration_updates()
       }
-      
+
   """
   @type work_group_configuration_updates() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
   ## Example:
-      
+
       work_group_summary() :: %{
         "CreationTime" => non_neg_integer(),
         "Description" => String.t() | atom(),
@@ -2863,7 +2858,7 @@ defmodule AWS.Athena do
         "Name" => String.t() | atom(),
         "State" => list(any())
       }
-      
+
   """
   @type work_group_summary() :: %{(String.t() | atom()) => any()}
 
@@ -2974,6 +2969,12 @@ defmodule AWS.Athena do
           | internal_server_exception()
 
   @type get_query_execution_errors() :: invalid_request_exception() | internal_server_exception()
+
+  @type get_query_result_stream_errors() ::
+          too_many_requests_exception()
+          | range_not_satisfiable_exception()
+          | invalid_request_exception()
+          | internal_server_exception()
 
   @type get_query_results_errors() ::
           too_many_requests_exception()
@@ -3162,11 +3163,11 @@ defmodule AWS.Athena do
       endpoint_prefix: "athena",
       global?: false,
       hostname: nil,
-      protocol: "json",
+      protocol: "rest-json",
       service_id: "Athena",
       signature_version: "v4",
       signing_name: "athena",
-      target_prefix: "AmazonAthena"
+      target_prefix: nil
     }
   end
 
@@ -3191,10 +3192,24 @@ defmodule AWS.Athena do
           | {:error, term()}
           | {:error, batch_get_named_query_errors()}
   def batch_get_named_query(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+    url_path = "/batch-get-named-queries"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "BatchGetNamedQuery", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3208,16 +3223,35 @@ defmodule AWS.Athena do
   statement cannot be retrieved for the name specified, the statement is listed in
   `UnprocessedPreparedStatementNames`.
   """
-  @spec batch_get_prepared_statement(map(), batch_get_prepared_statement_input(), list()) ::
+  @spec batch_get_prepared_statement(
+          map(),
+          String.t() | atom(),
+          batch_get_prepared_statement_input(),
+          list()
+        ) ::
           {:ok, batch_get_prepared_statement_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, batch_get_prepared_statement_errors()}
-  def batch_get_prepared_statement(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def batch_get_prepared_statement(%Client{} = client, work_group, input, options \\ []) do
+    url_path = "/workgroups/#{AWS.Util.encode_uri(work_group)}/batch-get-prepared-statements"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "BatchGetPreparedStatement", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3237,10 +3271,24 @@ defmodule AWS.Athena do
           | {:error, term()}
           | {:error, batch_get_query_execution_errors()}
   def batch_get_query_execution(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+    url_path = "/batch-get-query-executions"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "BatchGetQueryExecution", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3253,16 +3301,35 @@ defmodule AWS.Athena do
   you can
   refer to its tags and view it for historical reference.
   """
-  @spec cancel_capacity_reservation(map(), cancel_capacity_reservation_input(), list()) ::
+  @spec cancel_capacity_reservation(
+          map(),
+          String.t() | atom(),
+          cancel_capacity_reservation_input(),
+          list()
+        ) ::
           {:ok, cancel_capacity_reservation_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, cancel_capacity_reservation_errors()}
-  def cancel_capacity_reservation(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def cancel_capacity_reservation(%Client{} = client, name, input, options \\ []) do
+    url_path = "/capacity-reservations/#{AWS.Util.encode_uri(name)}/cancel"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "CancelCapacityReservation", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3276,10 +3343,24 @@ defmodule AWS.Athena do
           | {:error, term()}
           | {:error, create_capacity_reservation_errors()}
   def create_capacity_reservation(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+    url_path = "/capacity-reservations"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "CreateCapacityReservation", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3312,10 +3393,24 @@ defmodule AWS.Athena do
           | {:error, term()}
           | {:error, create_data_catalog_errors()}
   def create_data_catalog(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+    url_path = "/data-catalogs"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "CreateDataCatalog", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3330,10 +3425,24 @@ defmodule AWS.Athena do
           | {:error, term()}
           | {:error, create_named_query_errors()}
   def create_named_query(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+    url_path = "/named-queries"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "CreateNamedQuery", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3343,31 +3452,64 @@ defmodule AWS.Athena do
   Throws an error if a file in the workgroup with the same name already
   exists.
   """
-  @spec create_notebook(map(), create_notebook_input(), list()) ::
+  @spec create_notebook(map(), String.t() | atom(), create_notebook_input(), list()) ::
           {:ok, create_notebook_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, create_notebook_errors()}
-  def create_notebook(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def create_notebook(%Client{} = client, work_group, input, options \\ []) do
+    url_path = "/workgroups/#{AWS.Util.encode_uri(work_group)}/notebooks"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "CreateNotebook", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
   Creates a prepared statement for use with SQL queries in Athena.
   """
-  @spec create_prepared_statement(map(), create_prepared_statement_input(), list()) ::
+  @spec create_prepared_statement(
+          map(),
+          String.t() | atom(),
+          create_prepared_statement_input(),
+          list()
+        ) ::
           {:ok, create_prepared_statement_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, create_prepared_statement_errors()}
-  def create_prepared_statement(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def create_prepared_statement(%Client{} = client, work_group, input, options \\ []) do
+    url_path = "/workgroups/#{AWS.Util.encode_uri(work_group)}/prepared-statements"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "CreatePreparedStatement", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3380,16 +3522,35 @@ defmodule AWS.Athena do
   access, see [Grant programmatic
   access](https://docs.aws.amazon.com/athena/latest/ug/setting-up.html#setting-up-grant-programmatic-access).
   """
-  @spec create_presigned_notebook_url(map(), create_presigned_notebook_url_request(), list()) ::
+  @spec create_presigned_notebook_url(
+          map(),
+          String.t() | atom(),
+          create_presigned_notebook_url_request(),
+          list()
+        ) ::
           {:ok, create_presigned_notebook_url_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, create_presigned_notebook_url_errors()}
-  def create_presigned_notebook_url(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def create_presigned_notebook_url(%Client{} = client, session_id, input, options \\ []) do
+    url_path = "/sessions/#{AWS.Util.encode_uri(session_id)}/presigned-notebook-url"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "CreatePresignedNotebookUrl", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3409,10 +3570,24 @@ defmodule AWS.Athena do
           | {:error, term()}
           | {:error, create_system_table_configuration_errors()}
   def create_system_table_configuration(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+    url_path = "/system-tables/configurations"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "CreateSystemTableConfiguration", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3427,10 +3602,24 @@ defmodule AWS.Athena do
           | {:error, term()}
           | {:error, create_work_group_errors()}
   def create_work_group(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+    url_path = "/workgroups"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "CreateWorkGroup", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3444,31 +3633,69 @@ defmodule AWS.Athena do
   `GetCapacityReservation`, and deleted reservations do not appear in the
   output of `ListCapacityReservations`.
   """
-  @spec delete_capacity_reservation(map(), delete_capacity_reservation_input(), list()) ::
+  @spec delete_capacity_reservation(
+          map(),
+          String.t() | atom(),
+          delete_capacity_reservation_input(),
+          list()
+        ) ::
           {:ok, delete_capacity_reservation_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, delete_capacity_reservation_errors()}
-  def delete_capacity_reservation(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def delete_capacity_reservation(%Client{} = client, name, input, options \\ []) do
+    url_path = "/capacity-reservations/#{AWS.Util.encode_uri(name)}"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "DeleteCapacityReservation", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
   Deletes a data catalog.
   """
-  @spec delete_data_catalog(map(), delete_data_catalog_input(), list()) ::
+  @spec delete_data_catalog(map(), String.t() | atom(), delete_data_catalog_input(), list()) ::
           {:ok, delete_data_catalog_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, delete_data_catalog_errors()}
-  def delete_data_catalog(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def delete_data_catalog(%Client{} = client, name, input, options \\ []) do
+    url_path = "/data-catalogs/#{AWS.Util.encode_uri(name)}"
+    headers = []
+    custom_headers = []
 
-    Request.request_post(client, meta, "DeleteDataCatalog", input, options)
+    {query_params, input} =
+      [
+        {"DeleteCatalogOnly", "DeleteCatalogOnly"}
+      ]
+      |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3476,47 +3703,103 @@ defmodule AWS.Athena do
   was
   saved.
   """
-  @spec delete_named_query(map(), delete_named_query_input(), list()) ::
+  @spec delete_named_query(map(), String.t() | atom(), delete_named_query_input(), list()) ::
           {:ok, delete_named_query_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, delete_named_query_errors()}
-  def delete_named_query(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def delete_named_query(%Client{} = client, named_query_id, input, options \\ []) do
+    url_path = "/named-queries/#{AWS.Util.encode_uri(named_query_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "DeleteNamedQuery", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
   Deletes the specified notebook.
   """
-  @spec delete_notebook(map(), delete_notebook_input(), list()) ::
+  @spec delete_notebook(map(), String.t() | atom(), delete_notebook_input(), list()) ::
           {:ok, delete_notebook_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, delete_notebook_errors()}
-  def delete_notebook(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def delete_notebook(%Client{} = client, notebook_id, input, options \\ []) do
+    url_path = "/notebooks/#{AWS.Util.encode_uri(notebook_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "DeleteNotebook", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
   Deletes the prepared statement with the specified name from the specified
   workgroup.
   """
-  @spec delete_prepared_statement(map(), delete_prepared_statement_input(), list()) ::
+  @spec delete_prepared_statement(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          delete_prepared_statement_input(),
+          list()
+        ) ::
           {:ok, delete_prepared_statement_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, delete_prepared_statement_errors()}
-  def delete_prepared_statement(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def delete_prepared_statement(
+        %Client{} = client,
+        statement_name,
+        work_group,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/workgroups/#{AWS.Util.encode_uri(work_group)}/prepared-statements/#{AWS.Util.encode_uri(statement_name)}"
 
-    Request.request_post(client, meta, "DeletePreparedStatement", input, options)
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3528,6 +3811,7 @@ defmodule AWS.Athena do
   """
   @spec delete_system_table_configuration(
           map(),
+          String.t() | atom(),
           delete_system_table_configuration_input(),
           list()
         ) ::
@@ -3535,11 +3819,25 @@ defmodule AWS.Athena do
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, delete_system_table_configuration_errors()}
-  def delete_system_table_configuration(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def delete_system_table_configuration(%Client{} = client, table_name, input, options \\ []) do
+    url_path = "/system-tables/configurations/#{AWS.Util.encode_uri(table_name)}"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "DeleteSystemTableConfiguration", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3548,145 +3846,218 @@ defmodule AWS.Athena do
   The primary workgroup cannot be
   deleted.
   """
-  @spec delete_work_group(map(), delete_work_group_input(), list()) ::
+  @spec delete_work_group(map(), String.t() | atom(), delete_work_group_input(), list()) ::
           {:ok, delete_work_group_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, delete_work_group_errors()}
-  def delete_work_group(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def delete_work_group(%Client{} = client, work_group, input, options \\ []) do
+    url_path = "/workgroups/#{AWS.Util.encode_uri(work_group)}"
+    headers = []
+    custom_headers = []
 
-    Request.request_post(client, meta, "DeleteWorkGroup", input, options)
+    {query_params, input} =
+      [
+        {"RecursiveDeleteOption", "RecursiveDeleteOption"}
+      ]
+      |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
   Exports the specified notebook and its metadata.
   """
-  @spec export_notebook(map(), export_notebook_input(), list()) ::
+  @spec export_notebook(map(), String.t() | atom(), list()) ::
           {:ok, export_notebook_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, export_notebook_errors()}
-  def export_notebook(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def export_notebook(%Client{} = client, notebook_id, options \\ []) do
+    url_path = "/notebooks/#{AWS.Util.encode_uri(notebook_id)}/export"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ExportNotebook", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Describes a previously submitted calculation execution.
   """
-  @spec get_calculation_execution(map(), get_calculation_execution_request(), list()) ::
+  @spec get_calculation_execution(map(), String.t() | atom(), list()) ::
           {:ok, get_calculation_execution_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_calculation_execution_errors()}
-  def get_calculation_execution(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_calculation_execution(%Client{} = client, calculation_execution_id, options \\ []) do
+    url_path = "/calculations/#{AWS.Util.encode_uri(calculation_execution_id)}"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetCalculationExecution", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Retrieves the unencrypted code that was executed for the calculation.
   """
-  @spec get_calculation_execution_code(map(), get_calculation_execution_code_request(), list()) ::
+  @spec get_calculation_execution_code(map(), String.t() | atom(), list()) ::
           {:ok, get_calculation_execution_code_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_calculation_execution_code_errors()}
-  def get_calculation_execution_code(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_calculation_execution_code(%Client{} = client, calculation_execution_id, options \\ []) do
+    url_path = "/calculations/#{AWS.Util.encode_uri(calculation_execution_id)}/code"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetCalculationExecutionCode", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Gets the status of a current calculation.
   """
-  @spec get_calculation_execution_status(
-          map(),
-          get_calculation_execution_status_request(),
-          list()
-        ) ::
+  @spec get_calculation_execution_status(map(), String.t() | atom(), list()) ::
           {:ok, get_calculation_execution_status_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_calculation_execution_status_errors()}
-  def get_calculation_execution_status(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_calculation_execution_status(
+        %Client{} = client,
+        calculation_execution_id,
+        options \\ []
+      ) do
+    url_path = "/calculations/#{AWS.Util.encode_uri(calculation_execution_id)}/status"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetCalculationExecutionStatus", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Gets the capacity assignment configuration for a capacity reservation, if one
   exists.
   """
-  @spec get_capacity_assignment_configuration(
-          map(),
-          get_capacity_assignment_configuration_input(),
-          list()
-        ) ::
+  @spec get_capacity_assignment_configuration(map(), String.t() | atom(), list()) ::
           {:ok, get_capacity_assignment_configuration_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_capacity_assignment_configuration_errors()}
-  def get_capacity_assignment_configuration(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_capacity_assignment_configuration(
+        %Client{} = client,
+        capacity_reservation_name,
+        options \\ []
+      ) do
+    url_path =
+      "/capacity-reservations/#{AWS.Util.encode_uri(capacity_reservation_name)}/assignment-configuration"
 
-    Request.request_post(client, meta, "GetCapacityAssignmentConfiguration", input, options)
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Returns information about the capacity reservation with the specified name.
   """
-  @spec get_capacity_reservation(map(), get_capacity_reservation_input(), list()) ::
+  @spec get_capacity_reservation(map(), String.t() | atom(), list()) ::
           {:ok, get_capacity_reservation_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_capacity_reservation_errors()}
-  def get_capacity_reservation(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_capacity_reservation(%Client{} = client, name, options \\ []) do
+    url_path = "/capacity-reservations/#{AWS.Util.encode_uri(name)}"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetCapacityReservation", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Returns the specified data catalog.
   """
-  @spec get_data_catalog(map(), get_data_catalog_input(), list()) ::
+  @spec get_data_catalog(map(), String.t() | atom(), String.t() | atom() | nil, list()) ::
           {:ok, get_data_catalog_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_data_catalog_errors()}
-  def get_data_catalog(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_data_catalog(%Client{} = client, name, work_group \\ nil, options \\ []) do
+    url_path = "/data-catalogs/#{AWS.Util.encode_uri(name)}"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetDataCatalog", input, options)
+    query_params =
+      if !is_nil(work_group) do
+        [{"WorkGroup", work_group} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Returns a database object for the specified database and data catalog.
   """
-  @spec get_database(map(), get_database_input(), list()) ::
+  @spec get_database(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, get_database_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_database_errors()}
-  def get_database(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_database(
+        %Client{} = client,
+        catalog_name,
+        database_name,
+        work_group \\ nil,
+        options \\ []
+      ) do
+    url_path =
+      "/data-catalogs/#{AWS.Util.encode_uri(catalog_name)}/databases/#{AWS.Util.encode_uri(database_name)}"
 
-    Request.request_post(client, meta, "GetDatabase", input, options)
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(work_group) do
+        [{"WorkGroup", work_group} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -3695,47 +4066,58 @@ defmodule AWS.Athena do
   Requires that you have access to the
   workgroup in which the query was saved.
   """
-  @spec get_named_query(map(), get_named_query_input(), list()) ::
+  @spec get_named_query(map(), String.t() | atom(), list()) ::
           {:ok, get_named_query_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_named_query_errors()}
-  def get_named_query(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_named_query(%Client{} = client, named_query_id, options \\ []) do
+    url_path = "/named-queries/#{AWS.Util.encode_uri(named_query_id)}"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetNamedQuery", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Retrieves notebook metadata for the specified notebook ID.
   """
-  @spec get_notebook_metadata(map(), get_notebook_metadata_input(), list()) ::
+  @spec get_notebook_metadata(map(), String.t() | atom(), list()) ::
           {:ok, get_notebook_metadata_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_notebook_metadata_errors()}
-  def get_notebook_metadata(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_notebook_metadata(%Client{} = client, notebook_id, options \\ []) do
+    url_path = "/notebooks/#{AWS.Util.encode_uri(notebook_id)}/metadata"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetNotebookMetadata", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Retrieves the prepared statement with the specified name from the specified
   workgroup.
   """
-  @spec get_prepared_statement(map(), get_prepared_statement_input(), list()) ::
+  @spec get_prepared_statement(map(), String.t() | atom(), String.t() | atom(), list()) ::
           {:ok, get_prepared_statement_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_prepared_statement_errors()}
-  def get_prepared_statement(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_prepared_statement(%Client{} = client, statement_name, work_group, options \\ []) do
+    url_path =
+      "/workgroups/#{AWS.Util.encode_uri(work_group)}/prepared-statements/#{AWS.Util.encode_uri(statement_name)}"
 
-    Request.request_post(client, meta, "GetPreparedStatement", input, options)
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -3746,16 +4128,69 @@ defmodule AWS.Athena do
   Each time a query executes, information about the
   query execution is saved with a unique ID.
   """
-  @spec get_query_execution(map(), get_query_execution_input(), list()) ::
+  @spec get_query_execution(map(), String.t() | atom(), list()) ::
           {:ok, get_query_execution_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_query_execution_errors()}
-  def get_query_execution(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_query_execution(%Client{} = client, query_execution_id, options \\ []) do
+    url_path = "/query-executions/#{AWS.Util.encode_uri(query_execution_id)}"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetQueryExecution", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns query results as a raw binary stream for a single query execution
+  specified by
+  `QueryExecutionId`.
+
+  Streams the raw result data in Apache Arrow
+  Inter-Process Communication (IPC) Stream format without transformation.
+  Use `StartQueryExecution` to run a query.
+  """
+  @spec get_query_result_stream(map(), String.t() | atom(), String.t() | atom() | nil, list()) ::
+          {:ok, get_query_result_stream_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_query_result_stream_errors()}
+  def get_query_result_stream(%Client{} = client, query_execution_id, range \\ nil, options \\ []) do
+    url_path = "/query-executions/#{AWS.Util.encode_uri(query_execution_id)}/result-stream"
+    headers = []
+
+    headers =
+      if !is_nil(range) do
+        [{"Range", range} | headers]
+      else
+        headers
+      end
+
+    query_params = []
+
+    options =
+      Keyword.put(
+        options,
+        :response_header_parameters,
+        [
+          {"Accept-Ranges", "AcceptRanges"},
+          {"Content-Range", "ContentRange"},
+          {"Content-Type", "ContentType"}
+        ]
+      )
+
+    options =
+      Keyword.put(
+        options,
+        :receive_body_as_binary?,
+        true
+      )
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -3779,16 +4214,54 @@ defmodule AWS.Athena do
   ensure that Amazon S3 permissions to the Athena query location
   are denied.
   """
-  @spec get_query_results(map(), get_query_results_input(), list()) ::
+  @spec get_query_results(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, get_query_results_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_query_results_errors()}
-  def get_query_results(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_query_results(
+        %Client{} = client,
+        query_execution_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        query_result_type \\ nil,
+        options \\ []
+      ) do
+    url_path = "/query-executions/#{AWS.Util.encode_uri(query_execution_id)}/results"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetQueryResults", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(query_result_type) do
+        [{"QueryResultType", query_result_type} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -3807,31 +4280,37 @@ defmodule AWS.Athena do
   statistics are also not included when a query has row-level filters defined in
   Lake Formation.
   """
-  @spec get_query_runtime_statistics(map(), get_query_runtime_statistics_input(), list()) ::
+  @spec get_query_runtime_statistics(map(), String.t() | atom(), list()) ::
           {:ok, get_query_runtime_statistics_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_query_runtime_statistics_errors()}
-  def get_query_runtime_statistics(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_query_runtime_statistics(%Client{} = client, query_execution_id, options \\ []) do
+    url_path = "/query-executions/#{AWS.Util.encode_uri(query_execution_id)}/runtime-statistics"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetQueryRuntimeStatistics", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Gets the Live UI/Persistence UI for a session.
   """
-  @spec get_resource_dashboard(map(), get_resource_dashboard_request(), list()) ::
+  @spec get_resource_dashboard(map(), String.t() | atom(), list()) ::
           {:ok, get_resource_dashboard_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_resource_dashboard_errors()}
-  def get_resource_dashboard(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_resource_dashboard(%Client{} = client, resource_arn, options \\ []) do
+    url_path = "/resource-dashboard/#{AWS.Util.encode_uri(resource_arn)}"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetResourceDashboard", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -3839,46 +4318,55 @@ defmodule AWS.Athena do
   status
   and configuration.
   """
-  @spec get_session(map(), get_session_request(), list()) ::
+  @spec get_session(map(), String.t() | atom(), list()) ::
           {:ok, get_session_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_session_errors()}
-  def get_session(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_session(%Client{} = client, session_id, options \\ []) do
+    url_path = "/sessions/#{AWS.Util.encode_uri(session_id)}"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetSession", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Gets a connection endpoint and authentication token for a given session Id.
   """
-  @spec get_session_endpoint(map(), get_session_endpoint_request(), list()) ::
+  @spec get_session_endpoint(map(), String.t() | atom(), list()) ::
           {:ok, get_session_endpoint_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_session_endpoint_errors()}
-  def get_session_endpoint(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_session_endpoint(%Client{} = client, session_id, options \\ []) do
+    url_path = "/sessions/#{AWS.Util.encode_uri(session_id)}/endpoint"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetSessionEndpoint", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Gets the current status of a session.
   """
-  @spec get_session_status(map(), get_session_status_request(), list()) ::
+  @spec get_session_status(map(), String.t() | atom(), list()) ::
           {:ok, get_session_status_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_session_status_errors()}
-  def get_session_status(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_session_status(%Client{} = client, session_id, options \\ []) do
+    url_path = "/sessions/#{AWS.Util.encode_uri(session_id)}/status"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetSessionStatus", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -3888,46 +4376,78 @@ defmodule AWS.Athena do
   `ResourceNotFoundException` if system tables are not enabled for the
   account.
   """
-  @spec get_system_table_configuration(map(), get_system_table_configuration_input(), list()) ::
+  @spec get_system_table_configuration(map(), String.t() | atom(), list()) ::
           {:ok, get_system_table_configuration_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_system_table_configuration_errors()}
-  def get_system_table_configuration(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_system_table_configuration(%Client{} = client, table_name, options \\ []) do
+    url_path = "/system-tables/configurations/#{AWS.Util.encode_uri(table_name)}"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetSystemTableConfiguration", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Returns table metadata for the specified catalog, database, and table.
   """
-  @spec get_table_metadata(map(), get_table_metadata_input(), list()) ::
+  @spec get_table_metadata(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, get_table_metadata_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_table_metadata_errors()}
-  def get_table_metadata(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_table_metadata(
+        %Client{} = client,
+        catalog_name,
+        database_name,
+        table_name,
+        work_group \\ nil,
+        options \\ []
+      ) do
+    url_path =
+      "/data-catalogs/#{AWS.Util.encode_uri(catalog_name)}/databases/#{AWS.Util.encode_uri(database_name)}/tables/#{AWS.Util.encode_uri(table_name)}"
 
-    Request.request_post(client, meta, "GetTableMetadata", input, options)
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(work_group) do
+        [{"WorkGroup", work_group} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Returns information about the workgroup with the specified name.
   """
-  @spec get_work_group(map(), get_work_group_input(), list()) ::
+  @spec get_work_group(map(), String.t() | atom(), list()) ::
           {:ok, get_work_group_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_work_group_errors()}
-  def get_work_group(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def get_work_group(%Client{} = client, work_group, options \\ []) do
+    url_path = "/workgroups/#{AWS.Util.encode_uri(work_group)}"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "GetWorkGroup", input, options)
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -3940,16 +4460,30 @@ defmodule AWS.Athena do
   imported is 10 megabytes. If an `ipynb` file with the same name already
   exists in the workgroup, throws an error.
   """
-  @spec import_notebook(map(), import_notebook_input(), list()) ::
+  @spec import_notebook(map(), String.t() | atom(), import_notebook_input(), list()) ::
           {:ok, import_notebook_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, import_notebook_errors()}
-  def import_notebook(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def import_notebook(%Client{} = client, work_group, input, options \\ []) do
+    url_path = "/workgroups/#{AWS.Util.encode_uri(work_group)}/notebooks/import"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ImportNotebook", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -3957,16 +4491,43 @@ defmodule AWS.Athena do
   example,
   `Athena notebook version 1`).
   """
-  @spec list_application_d_p_u_sizes(map(), list_application_d_p_u_sizes_input(), list()) ::
+  @spec list_application_d_p_u_sizes(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_application_d_p_u_sizes_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_application_d_p_u_sizes_errors()}
-  def list_application_d_p_u_sizes(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_application_d_p_u_sizes(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/application-dpu-sizes"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListApplicationDPUSizes", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -3975,31 +4536,96 @@ defmodule AWS.Athena do
 
   Newer calculations are listed first; older calculations are listed later.
   """
-  @spec list_calculation_executions(map(), list_calculation_executions_request(), list()) ::
+  @spec list_calculation_executions(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_calculation_executions_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_calculation_executions_errors()}
-  def list_calculation_executions(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_calculation_executions(
+        %Client{} = client,
+        session_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        state_filter \\ nil,
+        options \\ []
+      ) do
+    url_path = "/sessions/#{AWS.Util.encode_uri(session_id)}/calculations"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListCalculationExecutions", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(state_filter) do
+        [{"StateFilter", state_filter} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Lists the capacity reservations for the current account.
   """
-  @spec list_capacity_reservations(map(), list_capacity_reservations_input(), list()) ::
+  @spec list_capacity_reservations(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_capacity_reservations_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_capacity_reservations_errors()}
-  def list_capacity_reservations(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_capacity_reservations(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/capacity-reservations"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListCapacityReservations", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -4008,31 +4634,114 @@ defmodule AWS.Athena do
   In the Athena console, data catalogs are listed as "data sources" on
   the **Data sources** page under the **Data source name** column.
   """
-  @spec list_data_catalogs(map(), list_data_catalogs_input(), list()) ::
+  @spec list_data_catalogs(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_data_catalogs_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_data_catalogs_errors()}
-  def list_data_catalogs(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_data_catalogs(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        work_group \\ nil,
+        options \\ []
+      ) do
+    url_path = "/data-catalogs"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListDataCatalogs", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(work_group) do
+        [{"WorkGroup", work_group} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Lists the databases in the specified data catalog.
   """
-  @spec list_databases(map(), list_databases_input(), list()) ::
+  @spec list_databases(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_databases_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_databases_errors()}
-  def list_databases(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_databases(
+        %Client{} = client,
+        catalog_name,
+        attributes_to_get \\ nil,
+        max_results \\ nil,
+        next_token \\ nil,
+        work_group \\ nil,
+        options \\ []
+      ) do
+    url_path = "/data-catalogs/#{AWS.Util.encode_uri(catalog_name)}/databases"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListDatabases", input, options)
+    query_params =
+      if !is_nil(attributes_to_get) do
+        [{"AttributesToGet", attributes_to_get} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(work_group) do
+        [{"WorkGroup", work_group} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -4040,16 +4749,38 @@ defmodule AWS.Athena do
   the
   Auto option.
   """
-  @spec list_engine_versions(map(), list_engine_versions_input(), list()) ::
+  @spec list_engine_versions(map(), String.t() | atom() | nil, String.t() | atom() | nil, list()) ::
           {:ok, list_engine_versions_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_engine_versions_errors()}
-  def list_engine_versions(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_engine_versions(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/engine-versions"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListEngineVersions", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -4060,16 +4791,54 @@ defmodule AWS.Athena do
   filtered by
   state.
   """
-  @spec list_executors(map(), list_executors_request(), list()) ::
+  @spec list_executors(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_executors_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_executors_errors()}
-  def list_executors(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_executors(
+        %Client{} = client,
+        session_id,
+        executor_state_filter \\ nil,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/sessions/#{AWS.Util.encode_uri(session_id)}/executors"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListExecutors", input, options)
+    query_params =
+      if !is_nil(executor_state_filter) do
+        [{"ExecutorStateFilter", executor_state_filter} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -4079,31 +4848,81 @@ defmodule AWS.Athena do
   Requires that you have access to the specified workgroup. If a workgroup is
   not specified, lists the saved queries for the primary workgroup.
   """
-  @spec list_named_queries(map(), list_named_queries_input(), list()) ::
+  @spec list_named_queries(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_named_queries_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_named_queries_errors()}
-  def list_named_queries(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_named_queries(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        work_group \\ nil,
+        options \\ []
+      ) do
+    url_path = "/named-queries"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListNamedQueries", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(work_group) do
+        [{"WorkGroup", work_group} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Displays the notebook files for the specified workgroup in paginated format.
   """
-  @spec list_notebook_metadata(map(), list_notebook_metadata_input(), list()) ::
+  @spec list_notebook_metadata(map(), String.t() | atom(), list_notebook_metadata_input(), list()) ::
           {:ok, list_notebook_metadata_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_notebook_metadata_errors()}
-  def list_notebook_metadata(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_notebook_metadata(%Client{} = client, work_group, input, options \\ []) do
+    url_path = "/workgroups/#{AWS.Util.encode_uri(work_group)}/notebooks/list"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListNotebookMetadata", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4115,31 +4934,89 @@ defmodule AWS.Athena do
   Newer sessions are listed first; older sessions are listed
   later.
   """
-  @spec list_notebook_sessions(map(), list_notebook_sessions_request(), list()) ::
+  @spec list_notebook_sessions(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_notebook_sessions_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_notebook_sessions_errors()}
-  def list_notebook_sessions(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_notebook_sessions(
+        %Client{} = client,
+        notebook_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/notebooks/#{AWS.Util.encode_uri(notebook_id)}/sessions"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListNotebookSessions", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Lists the prepared statements in the specified workgroup.
   """
-  @spec list_prepared_statements(map(), list_prepared_statements_input(), list()) ::
+  @spec list_prepared_statements(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_prepared_statements_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_prepared_statements_errors()}
-  def list_prepared_statements(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_prepared_statements(
+        %Client{} = client,
+        work_group,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/workgroups/#{AWS.Util.encode_uri(work_group)}/prepared-statements"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListPreparedStatements", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -4152,16 +5029,52 @@ defmodule AWS.Athena do
   Requires you
   to have access to the workgroup in which the queries ran.
   """
-  @spec list_query_executions(map(), list_query_executions_input(), list()) ::
+  @spec list_query_executions(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_query_executions_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_query_executions_errors()}
-  def list_query_executions(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_query_executions(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        work_group \\ nil,
+        options \\ []
+      ) do
+    url_path = "/query-executions"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListQueryExecutions", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(work_group) do
+        [{"WorkGroup", work_group} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -4172,16 +5085,54 @@ defmodule AWS.Athena do
   Newer sessions are listed first; older sessions are listed
   later.
   """
-  @spec list_sessions(map(), list_sessions_request(), list()) ::
+  @spec list_sessions(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_sessions_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_sessions_errors()}
-  def list_sessions(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_sessions(
+        %Client{} = client,
+        work_group,
+        max_results \\ nil,
+        next_token \\ nil,
+        state_filter \\ nil,
+        options \\ []
+      ) do
+    url_path = "/workgroups/#{AWS.Util.encode_uri(work_group)}/sessions"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListSessions", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(state_filter) do
+        [{"StateFilter", state_filter} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -4192,61 +5143,194 @@ defmodule AWS.Athena do
   Because system tables are enabled at the account
   level, every entry reflects the same account-wide state.
   """
-  @spec list_system_table_statuses(map(), list_system_table_statuses_input(), list()) ::
+  @spec list_system_table_statuses(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_system_table_statuses_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_system_table_statuses_errors()}
-  def list_system_table_statuses(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_system_table_statuses(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/system-tables/statuses"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListSystemTableStatuses", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Lists the metadata for the tables in the specified data catalog database.
   """
-  @spec list_table_metadata(map(), list_table_metadata_input(), list()) ::
+  @spec list_table_metadata(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_table_metadata_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_table_metadata_errors()}
-  def list_table_metadata(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_table_metadata(
+        %Client{} = client,
+        catalog_name,
+        database_name,
+        attributes_to_get \\ nil,
+        expression \\ nil,
+        max_results \\ nil,
+        next_token \\ nil,
+        work_group \\ nil,
+        options \\ []
+      ) do
+    url_path =
+      "/data-catalogs/#{AWS.Util.encode_uri(catalog_name)}/databases/#{AWS.Util.encode_uri(database_name)}/tables"
 
-    Request.request_post(client, meta, "ListTableMetadata", input, options)
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(attributes_to_get) do
+        [{"AttributesToGet", attributes_to_get} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(expression) do
+        [{"Expression", expression} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(work_group) do
+        [{"WorkGroup", work_group} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Lists the tags associated with an Athena resource.
   """
-  @spec list_tags_for_resource(map(), list_tags_for_resource_input(), list()) ::
+  @spec list_tags_for_resource(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_tags_for_resource_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_tags_for_resource_errors()}
-  def list_tags_for_resource(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_tags_for_resource(
+        %Client{} = client,
+        resource_arn,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/tags/#{AWS.Util.encode_uri(resource_arn)}"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListTagsForResource", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
   Lists available workgroups for the account.
   """
-  @spec list_work_groups(map(), list_work_groups_input(), list()) ::
+  @spec list_work_groups(map(), String.t() | atom() | nil, String.t() | atom() | nil, list()) ::
           {:ok, list_work_groups_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_work_groups_errors()}
-  def list_work_groups(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def list_work_groups(%Client{} = client, max_results \\ nil, next_token \\ nil, options \\ []) do
+    url_path = "/workgroups"
+    headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "ListWorkGroups", input, options)
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
 
   @doc """
@@ -4259,6 +5343,7 @@ defmodule AWS.Athena do
   """
   @spec put_capacity_assignment_configuration(
           map(),
+          String.t() | atom(),
           put_capacity_assignment_configuration_input(),
           list()
         ) ::
@@ -4266,11 +5351,32 @@ defmodule AWS.Athena do
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, put_capacity_assignment_configuration_errors()}
-  def put_capacity_assignment_configuration(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def put_capacity_assignment_configuration(
+        %Client{} = client,
+        capacity_reservation_name,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/capacity-reservations/#{AWS.Util.encode_uri(capacity_reservation_name)}/assignment-configuration"
 
-    Request.request_post(client, meta, "PutCapacityAssignmentConfiguration", input, options)
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :put,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4286,16 +5392,35 @@ defmodule AWS.Athena do
   `StartCalculationExecutionRequest$CodeBlock` parameter
   instead.
   """
-  @spec start_calculation_execution(map(), start_calculation_execution_request(), list()) ::
+  @spec start_calculation_execution(
+          map(),
+          String.t() | atom(),
+          start_calculation_execution_request(),
+          list()
+        ) ::
           {:ok, start_calculation_execution_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, start_calculation_execution_errors()}
-  def start_calculation_execution(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def start_calculation_execution(%Client{} = client, session_id, input, options \\ []) do
+    url_path = "/sessions/#{AWS.Util.encode_uri(session_id)}/calculations"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "StartCalculationExecution", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4315,10 +5440,24 @@ defmodule AWS.Athena do
           | {:error, term()}
           | {:error, start_query_execution_errors()}
   def start_query_execution(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+    url_path = "/query-executions"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "StartQueryExecution", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4327,16 +5466,30 @@ defmodule AWS.Athena do
   The session is ready
   when it reaches an `IDLE` state.
   """
-  @spec start_session(map(), start_session_request(), list()) ::
+  @spec start_session(map(), String.t() | atom(), start_session_request(), list()) ::
           {:ok, start_session_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, start_session_errors()}
-  def start_session(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def start_session(%Client{} = client, work_group, input, options \\ []) do
+    url_path = "/workgroups/#{AWS.Util.encode_uri(work_group)}/sessions"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "StartSession", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4353,16 +5506,40 @@ defmodule AWS.Athena do
   the
   session in which the calculation is running.
   """
-  @spec stop_calculation_execution(map(), stop_calculation_execution_request(), list()) ::
+  @spec stop_calculation_execution(
+          map(),
+          String.t() | atom(),
+          stop_calculation_execution_request(),
+          list()
+        ) ::
           {:ok, stop_calculation_execution_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, stop_calculation_execution_errors()}
-  def stop_calculation_execution(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def stop_calculation_execution(
+        %Client{} = client,
+        calculation_execution_id,
+        input,
+        options \\ []
+      ) do
+    url_path = "/calculations/#{AWS.Util.encode_uri(calculation_execution_id)}/stop"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "StopCalculationExecution", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4371,16 +5548,30 @@ defmodule AWS.Athena do
   Requires you to have access to the workgroup in which the
   query ran.
   """
-  @spec stop_query_execution(map(), stop_query_execution_input(), list()) ::
+  @spec stop_query_execution(map(), String.t() | atom(), stop_query_execution_input(), list()) ::
           {:ok, stop_query_execution_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, stop_query_execution_errors()}
-  def stop_query_execution(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def stop_query_execution(%Client{} = client, query_execution_id, input, options \\ []) do
+    url_path = "/query-executions/#{AWS.Util.encode_uri(query_execution_id)}/stop"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "StopQueryExecution", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4404,16 +5595,30 @@ defmodule AWS.Athena do
   specify more
   than one tag, separate them by commas.
   """
-  @spec tag_resource(map(), tag_resource_input(), list()) ::
+  @spec tag_resource(map(), String.t() | atom(), tag_resource_input(), list()) ::
           {:ok, tag_resource_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, tag_resource_errors()}
-  def tag_resource(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def tag_resource(%Client{} = client, resource_arn, input, options \\ []) do
+    url_path = "/tags/#{AWS.Util.encode_uri(resource_arn)}"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "TagResource", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4425,31 +5630,64 @@ defmodule AWS.Athena do
   the session when `TerminateSession` is called are forcefully stopped, but may
   display as `FAILED` instead of `STOPPED`.
   """
-  @spec terminate_session(map(), terminate_session_request(), list()) ::
+  @spec terminate_session(map(), String.t() | atom(), terminate_session_request(), list()) ::
           {:ok, terminate_session_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, terminate_session_errors()}
-  def terminate_session(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def terminate_session(%Client{} = client, session_id, input, options \\ []) do
+    url_path = "/sessions/#{AWS.Util.encode_uri(session_id)}/terminate"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "TerminateSession", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
   Removes one or more tags from an Athena resource.
   """
-  @spec untag_resource(map(), untag_resource_input(), list()) ::
+  @spec untag_resource(map(), String.t() | atom(), untag_resource_input(), list()) ::
           {:ok, untag_resource_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, untag_resource_errors()}
-  def untag_resource(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def untag_resource(%Client{} = client, resource_arn, input, options \\ []) do
+    url_path = "/tags/#{AWS.Util.encode_uri(resource_arn)}"
+    headers = []
+    custom_headers = []
 
-    Request.request_post(client, meta, "UntagResource", input, options)
+    {query_params, input} =
+      [
+        {"TagKeys", "TagKeys"}
+      ]
+      |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4457,31 +5695,64 @@ defmodule AWS.Athena do
   reservation
   with the specified name.
   """
-  @spec update_capacity_reservation(map(), update_capacity_reservation_input(), list()) ::
+  @spec update_capacity_reservation(
+          map(),
+          String.t() | atom(),
+          update_capacity_reservation_input(),
+          list()
+        ) ::
           {:ok, update_capacity_reservation_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, update_capacity_reservation_errors()}
-  def update_capacity_reservation(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def update_capacity_reservation(%Client{} = client, name, input, options \\ []) do
+    url_path = "/capacity-reservations/#{AWS.Util.encode_uri(name)}"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "UpdateCapacityReservation", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
   Updates the data catalog that has the specified name.
   """
-  @spec update_data_catalog(map(), update_data_catalog_input(), list()) ::
+  @spec update_data_catalog(map(), String.t() | atom(), update_data_catalog_input(), list()) ::
           {:ok, update_data_catalog_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, update_data_catalog_errors()}
-  def update_data_catalog(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def update_data_catalog(%Client{} = client, name, input, options \\ []) do
+    url_path = "/data-catalogs/#{AWS.Util.encode_uri(name)}"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "UpdateDataCatalog", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4490,61 +5761,136 @@ defmodule AWS.Athena do
   The database or workgroup cannot be
   updated.
   """
-  @spec update_named_query(map(), update_named_query_input(), list()) ::
+  @spec update_named_query(map(), String.t() | atom(), update_named_query_input(), list()) ::
           {:ok, update_named_query_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, update_named_query_errors()}
-  def update_named_query(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def update_named_query(%Client{} = client, named_query_id, input, options \\ []) do
+    url_path = "/named-queries/#{AWS.Util.encode_uri(named_query_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "UpdateNamedQuery", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
   Updates the contents of a Spark notebook.
   """
-  @spec update_notebook(map(), update_notebook_input(), list()) ::
+  @spec update_notebook(map(), String.t() | atom(), update_notebook_input(), list()) ::
           {:ok, update_notebook_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, update_notebook_errors()}
-  def update_notebook(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def update_notebook(%Client{} = client, notebook_id, input, options \\ []) do
+    url_path = "/notebooks/#{AWS.Util.encode_uri(notebook_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "UpdateNotebook", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
   Updates the metadata for a notebook.
   """
-  @spec update_notebook_metadata(map(), update_notebook_metadata_input(), list()) ::
+  @spec update_notebook_metadata(
+          map(),
+          String.t() | atom(),
+          update_notebook_metadata_input(),
+          list()
+        ) ::
           {:ok, update_notebook_metadata_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, update_notebook_metadata_errors()}
-  def update_notebook_metadata(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def update_notebook_metadata(%Client{} = client, notebook_id, input, options \\ []) do
+    url_path = "/notebooks/#{AWS.Util.encode_uri(notebook_id)}/metadata"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "UpdateNotebookMetadata", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
   Updates a prepared statement.
   """
-  @spec update_prepared_statement(map(), update_prepared_statement_input(), list()) ::
+  @spec update_prepared_statement(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          update_prepared_statement_input(),
+          list()
+        ) ::
           {:ok, update_prepared_statement_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, update_prepared_statement_errors()}
-  def update_prepared_statement(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def update_prepared_statement(
+        %Client{} = client,
+        statement_name,
+        work_group,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/workgroups/#{AWS.Util.encode_uri(work_group)}/prepared-statements/#{AWS.Util.encode_uri(statement_name)}"
 
-    Request.request_post(client, meta, "UpdatePreparedStatement", input, options)
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4556,6 +5902,7 @@ defmodule AWS.Athena do
   """
   @spec update_system_table_configuration(
           map(),
+          String.t() | atom(),
           update_system_table_configuration_input(),
           list()
         ) ::
@@ -4563,11 +5910,25 @@ defmodule AWS.Athena do
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, update_system_table_configuration_errors()}
-  def update_system_table_configuration(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def update_system_table_configuration(%Client{} = client, table_name, input, options \\ []) do
+    url_path = "/system-tables/configurations/#{AWS.Util.encode_uri(table_name)}"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "UpdateSystemTableConfiguration", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -4576,15 +5937,29 @@ defmodule AWS.Athena do
   The workgroup's name cannot be changed.
   Only `ConfigurationUpdates` can be specified.
   """
-  @spec update_work_group(map(), update_work_group_input(), list()) ::
+  @spec update_work_group(map(), String.t() | atom(), update_work_group_input(), list()) ::
           {:ok, update_work_group_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, update_work_group_errors()}
-  def update_work_group(%Client{} = client, input, options \\ []) do
-    meta =
-      metadata()
+  def update_work_group(%Client{} = client, work_group, input, options \\ []) do
+    url_path = "/workgroups/#{AWS.Util.encode_uri(work_group)}"
+    headers = []
+    custom_headers = []
+    query_params = []
 
-    Request.request_post(client, meta, "UpdateWorkGroup", input, options)
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 end

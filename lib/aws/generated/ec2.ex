@@ -7513,12 +7513,14 @@ defmodule AWS.EC2 do
         optional("Iops") => integer(),
         optional("KmsKeyId") => String.t() | atom(),
         optional("MultiAttachEnabled") => boolean(),
+        optional("MultiAvailabilityZoneConfiguration") => multi_availability_zone_volume_configuration_request(),
         optional("Operator") => operator_request(),
         optional("OutpostArn") => String.t() | atom(),
         optional("Size") => integer(),
         optional("SnapshotId") => String.t() | atom(),
         optional("TagSpecifications") => list(tag_specification()),
         optional("Throughput") => integer(),
+        optional("TrimOnAttach") => list(any()),
         optional("VolumeInitializationRate") => integer(),
         optional("VolumeType") => list(any())
       }
@@ -17958,6 +17960,7 @@ defmodule AWS.EC2 do
         "Encrypted" => boolean(),
         "Iops" => integer(),
         "KmsKeyId" => String.t() | atom(),
+        "MultiAvailabilityZoneConfiguration" => multi_availability_zone_volume_configuration(),
         "OutpostArn" => String.t() | atom(),
         "SnapshotId" => String.t() | atom(),
         "Throughput" => integer(),
@@ -17978,6 +17981,7 @@ defmodule AWS.EC2 do
         "Encrypted" => boolean(),
         "Iops" => integer(),
         "KmsKeyId" => String.t() | atom(),
+        "MultiAvailabilityZoneConfiguration" => multi_availability_zone_volume_configuration(),
         "SnapshotId" => String.t() | atom(),
         "Throughput" => integer(),
         "VolumeSize" => integer(),
@@ -18031,8 +18035,10 @@ defmodule AWS.EC2 do
         "AttachTime" => non_neg_integer(),
         "DeleteOnTermination" => boolean(),
         "EbsCardIndex" => integer(),
+        "MultiAvailabilityZoneConfiguration" => multi_availability_zone_volume_configuration(),
         "Operator" => operator_response(),
         "Status" => list(any()),
+        "TrimState" => list(any()),
         "VolumeId" => String.t() | atom(),
         "VolumeOwnerId" => String.t() | atom()
       }
@@ -19327,6 +19333,44 @@ defmodule AWS.EC2 do
 
   ## Example:
       
+      failover_availability_zone() :: %{
+        "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom()
+      }
+      
+  """
+  @type failover_availability_zone() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      failover_volumes_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("InstanceId") => String.t() | atom(),
+        optional("SourceActiveAvailabilityZone") => String.t() | atom(),
+        optional("SourceActiveAvailabilityZoneId") => String.t() | atom(),
+        optional("VolumeId") => String.t() | atom()
+      }
+      
+  """
+  @type failover_volumes_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      failover_volumes_result() :: %{
+        "VolumeFailovers" => list(volume_failover_info())
+      }
+      
+  """
+  @type failover_volumes_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       fast_launch_launch_template_specification_request() :: %{
         "LaunchTemplateId" => String.t() | atom(),
         "LaunchTemplateName" => String.t() | atom(),
@@ -19543,6 +19587,7 @@ defmodule AWS.EC2 do
         "Encrypted" => boolean(),
         "Iops" => integer(),
         "KmsKeyId" => String.t() | atom(),
+        "MultiAvailabilityZoneConfiguration" => multi_availability_zone_volume_configuration_request(),
         "SnapshotId" => String.t() | atom(),
         "Throughput" => integer(),
         "VolumeSize" => integer(),
@@ -25618,6 +25663,7 @@ defmodule AWS.EC2 do
         "Encrypted" => boolean(),
         "Iops" => integer(),
         "KmsKeyId" => String.t() | atom(),
+        "MultiAvailabilityZoneConfiguration" => multi_availability_zone_volume_configuration(),
         "SnapshotId" => String.t() | atom(),
         "Throughput" => integer(),
         "VolumeInitializationRate" => integer(),
@@ -25638,6 +25684,7 @@ defmodule AWS.EC2 do
         "Encrypted" => boolean(),
         "Iops" => integer(),
         "KmsKeyId" => String.t() | atom(),
+        "MultiAvailabilityZoneConfiguration" => multi_availability_zone_volume_configuration_request(),
         "SnapshotId" => String.t() | atom(),
         "Throughput" => integer(),
         "VolumeInitializationRate" => integer(),
@@ -28983,8 +29030,10 @@ defmodule AWS.EC2 do
         optional("DryRun") => boolean(),
         optional("Iops") => integer(),
         optional("MultiAttachEnabled") => boolean(),
+        optional("MultiAvailabilityZoneConfiguration") => multi_availability_zone_volume_configuration_modify_request(),
         optional("Size") => integer(),
         optional("Throughput") => integer(),
+        optional("TrimOnAttach") => list(any()),
         optional("VolumeType") => list(any()),
         required("VolumeId") => String.t() | atom()
       }
@@ -29585,6 +29634,61 @@ defmodule AWS.EC2 do
       
   """
   @type moving_address_status() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      multi_availability_zone_status_details() :: %{
+        "CatchupProgress" => integer(),
+        "CatchupTotalBytes" => float(),
+        "FailoverReadiness" => list(any()),
+        "ReplicationDataState" => list(any())
+      }
+      
+  """
+  @type multi_availability_zone_status_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      multi_availability_zone_volume_configuration() :: %{
+        "ConfigurationType" => list(any()),
+        "StandbyAvailabilityZones" => list(standby_volume_availability_zone())
+      }
+      
+  """
+  @type multi_availability_zone_volume_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      multi_availability_zone_volume_configuration_modify_request() :: %{
+        "ConfigurationType" => list(any()),
+        "ForceDetachStandby" => boolean(),
+        "StandbyAvailabilityZones" => list(standby_volume_availability_zone_request())
+      }
+      
+  """
+  @type multi_availability_zone_volume_configuration_modify_request() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      multi_availability_zone_volume_configuration_request() :: %{
+        "ConfigurationType" => list(any()),
+        "StandbyAvailabilityZones" => list(standby_volume_availability_zone_request())
+      }
+      
+  """
+  @type multi_availability_zone_volume_configuration_request() :: %{
+          (String.t() | atom()) => any()
+        }
 
   @typedoc """
 
@@ -34765,6 +34869,30 @@ defmodule AWS.EC2 do
 
   ## Example:
       
+      standby_volume_availability_zone() :: %{
+        "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom()
+      }
+      
+  """
+  @type standby_volume_availability_zone() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      standby_volume_availability_zone_request() :: %{
+        "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom()
+      }
+      
+  """
+  @type standby_volume_availability_zone_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       start_declarative_policies_report_request() :: %{
         optional("DryRun") => boolean(),
         optional("S3Prefix") => String.t() | atom(),
@@ -37657,6 +37785,7 @@ defmodule AWS.EC2 do
         "Iops" => integer(),
         "KmsKeyId" => String.t() | atom(),
         "MultiAttachEnabled" => boolean(),
+        "MultiAvailabilityZoneConfiguration" => multi_availability_zone_volume_configuration(),
         "Operator" => operator_response(),
         "OutpostArn" => String.t() | atom(),
         "OwnerId" => String.t() | atom(),
@@ -37667,6 +37796,7 @@ defmodule AWS.EC2 do
         "State" => list(any()),
         "Tags" => list(tag()),
         "Throughput" => integer(),
+        "TrimOnAttach" => list(any()),
         "VolumeArn" => String.t() | atom(),
         "VolumeId" => String.t() | atom(),
         "VolumeInitializationRate" => integer(),
@@ -37683,12 +37813,15 @@ defmodule AWS.EC2 do
       volume_attachment() :: %{
         "AssociatedResource" => String.t() | atom(),
         "AttachTime" => non_neg_integer(),
+        "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom(),
         "DeleteOnTermination" => boolean(),
         "Device" => String.t() | atom(),
         "EbsCardIndex" => integer(),
         "InstanceId" => String.t() | atom(),
         "InstanceOwningService" => String.t() | atom(),
         "State" => list(any()),
+        "TrimState" => list(any()),
         "VolumeId" => String.t() | atom()
       }
       
@@ -37710,22 +37843,43 @@ defmodule AWS.EC2 do
 
   ## Example:
       
+      volume_failover_info() :: %{
+        "SourceActiveAvailabilityZone" => String.t() | atom(),
+        "SourceActiveAvailabilityZoneId" => String.t() | atom(),
+        "SourceStandbyAvailabilityZones" => list(failover_availability_zone()),
+        "TargetActiveAvailabilityZone" => String.t() | atom(),
+        "TargetActiveAvailabilityZoneId" => String.t() | atom(),
+        "TargetStandbyAvailabilityZones" => list(failover_availability_zone()),
+        "VolumeId" => String.t() | atom()
+      }
+      
+  """
+  @type volume_failover_info() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       volume_modification() :: %{
         "EndTime" => non_neg_integer(),
         "ModificationState" => list(any()),
         "Operator" => operator_response(),
         "OriginalIops" => integer(),
         "OriginalMultiAttachEnabled" => boolean(),
+        "OriginalMultiAvailabilityZoneConfiguration" => multi_availability_zone_volume_configuration(),
         "OriginalSize" => integer(),
         "OriginalThroughput" => integer(),
+        "OriginalTrimOnAttach" => list(any()),
         "OriginalVolumeType" => list(any()),
         "Progress" => float(),
         "StartTime" => non_neg_integer(),
         "StatusMessage" => String.t() | atom(),
         "TargetIops" => integer(),
         "TargetMultiAttachEnabled" => boolean(),
+        "TargetMultiAvailabilityZoneConfiguration" => multi_availability_zone_volume_configuration(),
         "TargetSize" => integer(),
         "TargetThroughput" => integer(),
+        "TargetTrimOnAttach" => list(any()),
         "TargetVolumeType" => list(any()),
         "VolumeId" => String.t() | atom()
       }
@@ -37742,6 +37896,7 @@ defmodule AWS.EC2 do
         "AvailabilityZoneId" => String.t() | atom(),
         "CreateTime" => non_neg_integer(),
         "Iops" => integer(),
+        "MultiAvailabilityZoneConfiguration" => multi_availability_zone_volume_configuration(),
         "Operator" => operator_response(),
         "OutpostArn" => String.t() | atom(),
         "RecycleBinEnterTime" => non_neg_integer(),
@@ -37835,6 +37990,7 @@ defmodule AWS.EC2 do
         "AvailabilityZoneId" => String.t() | atom(),
         "Events" => list(volume_status_event()),
         "InitializationStatusDetails" => initialization_status_details(),
+        "MultiAvailabilityZoneStatusDetails" => multi_availability_zone_status_details(),
         "Operator" => operator_response(),
         "OutpostArn" => String.t() | atom(),
         "VolumeId" => String.t() | atom(),
@@ -53015,6 +53171,52 @@ defmodule AWS.EC2 do
       input,
       options
     )
+  end
+
+  @doc """
+  Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume,
+  or fails
+  over all Multi-AZ volumes that are attached to an instance and have their active
+  replica in the
+  instance's Availability Zone.
+
+  During a failover, EBS promotes the standby replica to the active
+  replica. After the failover, the volume's active and standby Availability Zones
+  are swapped.
+
+  Specify either a `VolumeId` or an `InstanceId`:
+
+    *
+
+  `VolumeId`: Fails over the specified volume.
+
+    *
+
+  `InstanceId`: Fails over all Multi-AZ volumes that are attached to the
+  instance and have their active replica in the instance's Availability Zone. The
+  following
+  attached volumes are not failed over:
+
+      *
+  Volumes that are not Multi-AZ volumes.
+
+      *
+  Multi-AZ volumes whose standby replica is in the instance's Availability Zone.
+
+  When you specify `InstanceId`, all of the volumes fail over together, and the
+  failover is crash-consistent across all of the volumes. The failover is atomic:
+  either all
+  of the volumes fail over, or none of them do.
+  """
+  @spec failover_volumes(map(), failover_volumes_request(), list()) ::
+          {:ok, failover_volumes_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def failover_volumes(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "FailoverVolumes", input, options)
   end
 
   @doc """

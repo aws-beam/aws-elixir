@@ -61,13 +61,27 @@ defmodule AWS.DLM do
 
   ## Example:
 
+      copy_interval() :: %{
+        "Interval" => integer(),
+        "IntervalUnit" => list(any())
+      }
+
+  """
+  @type copy_interval() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       create_lifecycle_policy_request() :: %{
         optional("CopyTags") => boolean(),
         optional("CreateInterval") => integer(),
+        optional("CrossRegionCopyConfiguration") => cross_region_copy_configuration(),
         optional("CrossRegionCopyTargets") => list(cross_region_copy_target()),
         optional("DefaultPolicy") => list(any()),
         optional("Exclusions") => exclusions(),
         optional("ExtendDeletion") => boolean(),
+        optional("PolicyClass") => list(any()),
         optional("PolicyDetails") => policy_details(),
         optional("RetainInterval") => integer(),
         optional("Tags") => map(),
@@ -118,6 +132,18 @@ defmodule AWS.DLM do
 
   """
   @type cross_region_copy_action() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      cross_region_copy_configuration() :: %{
+        "CopyInterval" => copy_interval(),
+        "Destinations" => list(cross_region_copy_target())
+      }
+
+  """
+  @type cross_region_copy_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -273,6 +299,7 @@ defmodule AWS.DLM do
 
       get_lifecycle_policies_request() :: %{
         optional("DefaultPolicyType") => list(any()),
+        optional("PolicyClass") => list(any()),
         optional("PolicyIds") => list(String.t() | atom()),
         optional("ResourceTypes") => list(list(any())()),
         optional("State") => list(any()),
@@ -351,6 +378,7 @@ defmodule AWS.DLM do
         "Description" => String.t() | atom(),
         "ExecutionRoleArn" => String.t() | atom(),
         "PolicyArn" => String.t() | atom(),
+        "PolicyClass" => list(any()),
         "PolicyDetails" => policy_details(),
         "PolicyId" => String.t() | atom(),
         "State" => list(any()),
@@ -368,6 +396,7 @@ defmodule AWS.DLM do
       lifecycle_policy_summary() :: %{
         "DefaultPolicy" => boolean(),
         "Description" => String.t() | atom(),
+        "PolicyClass" => list(any()),
         "PolicyId" => String.t() | atom(),
         "PolicyType" => list(any()),
         "State" => list(any()),
@@ -431,6 +460,7 @@ defmodule AWS.DLM do
         "Actions" => list(action()),
         "CopyTags" => boolean(),
         "CreateInterval" => integer(),
+        "CrossRegionCopyConfiguration" => cross_region_copy_configuration(),
         "CrossRegionCopyTargets" => list(cross_region_copy_target()),
         "EventSource" => event_source(),
         "Exclusions" => exclusions(),
@@ -598,6 +628,7 @@ defmodule AWS.DLM do
       update_lifecycle_policy_request() :: %{
         optional("CopyTags") => boolean(),
         optional("CreateInterval") => integer(),
+        optional("CrossRegionCopyConfiguration") => cross_region_copy_configuration(),
         optional("CrossRegionCopyTargets") => list(cross_region_copy_target()),
         optional("Description") => String.t() | atom(),
         optional("Exclusions") => exclusions(),
@@ -641,16 +672,19 @@ defmodule AWS.DLM do
 
   @type list_tags_for_resource_errors() ::
           resource_not_found_exception()
+          | limit_exceeded_exception()
           | invalid_request_exception()
           | internal_server_exception()
 
   @type tag_resource_errors() ::
           resource_not_found_exception()
+          | limit_exceeded_exception()
           | invalid_request_exception()
           | internal_server_exception()
 
   @type untag_resource_errors() ::
           resource_not_found_exception()
+          | limit_exceeded_exception()
           | invalid_request_exception()
           | internal_server_exception()
 
@@ -696,12 +730,18 @@ defmodule AWS.DLM do
     *
   Default policy for EBS-backed AMIs
 
+    *
+  MultiAvailabilityZone policy for EBS snapshots
+
   For more information, see [
   Default policies vs custom
   policies](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html).
 
   If you create a default policy, you can specify the request parameters either in
   the request body, or in the PolicyDetails request structure, but not both.
+
+  If you create a MultiAvailabilityZone policy, specify the request parameters in
+  the request body. You can't use the PolicyDetails request structure.
   """
   @spec create_lifecycle_policy(map(), create_lifecycle_policy_request(), list()) ::
           {:ok, create_lifecycle_policy_response(), any()}
@@ -781,6 +821,7 @@ defmodule AWS.DLM do
           String.t() | atom() | nil,
           String.t() | atom() | nil,
           String.t() | atom() | nil,
+          String.t() | atom() | nil,
           list()
         ) ::
           {:ok, get_lifecycle_policies_response(), any()}
@@ -790,6 +831,7 @@ defmodule AWS.DLM do
   def get_lifecycle_policies(
         %Client{} = client,
         default_policy_type \\ nil,
+        policy_class \\ nil,
         policy_ids \\ nil,
         resource_types \\ nil,
         state \\ nil,
@@ -804,6 +846,13 @@ defmodule AWS.DLM do
     query_params =
       if !is_nil(default_policy_type) do
         [{"defaultPolicyType", default_policy_type} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(policy_class) do
+        [{"policyClass", policy_class} | query_params]
       else
         query_params
       end

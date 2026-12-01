@@ -210,6 +210,32 @@ defmodule AWS.RedshiftServerless do
 
   ## Example:
       
+      create_role_association_request() :: %{
+        required("principal") => list(),
+        required("roleType") => String.t() | atom(),
+        required("targetArn") => String.t() | atom()
+      }
+      
+  """
+  @type create_role_association_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_role_association_response() :: %{
+        "principal" => list(),
+        "roleType" => String.t() | atom(),
+        "targetArn" => String.t() | atom()
+      }
+      
+  """
+  @type create_role_association_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       create_scheduled_action_request() :: %{
         optional("enabled") => [boolean()],
         optional("endTime") => [non_neg_integer()],
@@ -453,6 +479,32 @@ defmodule AWS.RedshiftServerless do
 
   ## Example:
       
+      delete_role_association_request() :: %{
+        required("principal") => list(),
+        required("roleType") => String.t() | atom(),
+        required("targetArn") => String.t() | atom()
+      }
+      
+  """
+  @type delete_role_association_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_role_association_response() :: %{
+        "principal" => list(),
+        "roleType" => String.t() | atom(),
+        "targetArn" => String.t() | atom()
+      }
+      
+  """
+  @type delete_role_association_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       delete_scheduled_action_request() :: %{
         required("scheduledActionName") => String.t() | atom()
       }
@@ -607,6 +659,38 @@ defmodule AWS.RedshiftServerless do
 
   ## Example:
       
+      express_configuration() :: %{
+        "configParameters" => list(config_parameter()),
+        "dbName" => [String.t() | atom()],
+        "endpoint" => endpoint(),
+        "loggingConfiguration" => logging_configuration_status(),
+        "maxCapacity" => [integer()],
+        "workgroupArn" => [String.t() | atom()],
+        "workgroupName" => String.t() | atom()
+      }
+      
+  """
+  @type express_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      express_s3_table_publish_status() :: %{
+        "enabledAll" => [boolean()],
+        "lastIngestionTimes" => map(),
+        "s3TableGranularity" => String.t() | atom(),
+        "s3TableNamespace" => [String.t() | atom()],
+        "s3Tables" => list(String.t() | atom())
+      }
+      
+  """
+  @type express_s3_table_publish_status() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       get_credentials_request() :: %{
         optional("customDomainName") => String.t() | atom(),
         optional("dbName") => String.t() | atom(),
@@ -678,6 +762,26 @@ defmodule AWS.RedshiftServerless do
       
   """
   @type get_endpoint_access_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_express_configuration_request() :: %{}
+      
+  """
+  @type get_express_configuration_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_express_configuration_response() :: %{
+        "expressConfiguration" => express_configuration()
+      }
+      
+  """
+  @type get_express_configuration_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -950,6 +1054,29 @@ defmodule AWS.RedshiftServerless do
 
   ## Example:
       
+      iam_principal_input() :: %{
+        "arn" => String.t() | atom()
+      }
+      
+  """
+  @type iam_principal_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      iam_principal_output() :: %{
+        "arn" => String.t() | atom(),
+        "resolvedUniqueId" => String.t() | atom()
+      }
+      
+  """
+  @type iam_principal_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       identity_configuration() :: %{
         "identityFederation" => identity_federation_setting(),
         "systemRolesFederation" => system_roles_federation_setting()
@@ -1196,6 +1323,30 @@ defmodule AWS.RedshiftServerless do
 
   ## Example:
       
+      list_role_associations_request() :: %{
+        optional("roleType") => String.t() | atom(),
+        required("targetArn") => String.t() | atom()
+      }
+      
+  """
+  @type list_role_associations_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_role_associations_response() :: %{
+        "roleAssociations" => list(role_association_entry()),
+        "targetArn" => String.t() | atom()
+      }
+      
+  """
+  @type list_role_associations_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       list_scheduled_actions_request() :: %{
         optional("maxResults") => [integer()],
         optional("namespaceName") => String.t() | atom(),
@@ -1393,6 +1544,34 @@ defmodule AWS.RedshiftServerless do
       
   """
   @type list_workgroups_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      logging_configuration() :: %{
+        "logDestinationType" => String.t() | atom(),
+        "logExports" => list(String.t() | atom()),
+        "s3TableAction" => String.t() | atom(),
+        "s3TableGranularity" => String.t() | atom(),
+        "s3TableKmsKeyId" => String.t() | atom(),
+        "s3TableNames" => list(String.t() | atom())
+      }
+      
+  """
+  @type logging_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      logging_configuration_status() :: %{
+        "logExports" => list(String.t() | atom()),
+        "s3TablePublishStatus" => express_s3_table_publish_status()
+      }
+      
+  """
+  @type logging_configuration_status() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1682,6 +1861,18 @@ defmodule AWS.RedshiftServerless do
 
   ## Example:
       
+      role_association_entry() :: %{
+        "principals" => list(list()),
+        "roleType" => String.t() | atom()
+      }
+      
+  """
+  @type role_association_entry() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       s3_table_publish_status() :: %{
         "enabledAll" => [boolean()],
         "lastIngestionTimes" => map(),
@@ -1963,6 +2154,30 @@ defmodule AWS.RedshiftServerless do
       
   """
   @type update_endpoint_access_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_express_configuration_request() :: %{
+        optional("configParameters") => list(config_parameter()),
+        optional("loggingConfiguration") => logging_configuration(),
+        optional("maxCapacity") => [integer()]
+      }
+      
+  """
+  @type update_express_configuration_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_express_configuration_response() :: %{
+        "expressConfiguration" => express_configuration()
+      }
+      
+  """
+  @type update_express_configuration_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2303,6 +2518,14 @@ defmodule AWS.RedshiftServerless do
           | internal_server_exception()
           | conflict_exception()
 
+  @type create_role_association_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type create_scheduled_action_errors() ::
           validation_exception()
           | resource_not_found_exception()
@@ -2364,6 +2587,13 @@ defmodule AWS.RedshiftServerless do
   @type delete_resource_policy_errors() ::
           validation_exception() | resource_not_found_exception() | internal_server_exception()
 
+  @type delete_role_association_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type delete_scheduled_action_errors() ::
           validation_exception() | resource_not_found_exception() | internal_server_exception()
 
@@ -2408,6 +2638,13 @@ defmodule AWS.RedshiftServerless do
           | resource_not_found_exception()
           | internal_server_exception()
           | conflict_exception()
+
+  @type get_express_configuration_errors() ::
+          validation_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
 
   @type get_identity_center_auth_token_errors() ::
           validation_exception()
@@ -2494,6 +2731,13 @@ defmodule AWS.RedshiftServerless do
 
   @type list_reservations_errors() ::
           validation_exception() | throttling_exception() | internal_server_exception()
+
+  @type list_role_associations_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
 
   @type list_scheduled_actions_errors() ::
           validation_exception()
@@ -2590,6 +2834,13 @@ defmodule AWS.RedshiftServerless do
           | access_denied_exception()
 
   @type update_endpoint_access_errors() ::
+          validation_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type update_express_configuration_errors() ::
           validation_exception()
           | resource_not_found_exception()
           | internal_server_exception()
@@ -2744,6 +2995,29 @@ defmodule AWS.RedshiftServerless do
       metadata()
 
     Request.request_post(client, meta, "CreateReservation", input, options)
+  end
+
+  @doc """
+  Associates an IAM principal with an Amazon Redshift system-defined role on
+  Amazon Redshift Serverless with express configuration.
+
+  When the principal connects to the regional endpoint, its database user gets the
+  associated system-defined role for monitoring, operational, or administrative
+  tasks. A role association doesn't give access to your data. You must also have
+  separate permissions to obtain credentials and connect to the regional endpoint.
+  To associate multiple principals or role types, submit a separate request for
+  each association. You can associate up to 10 principals with each role type.
+  """
+  @spec create_role_association(map(), create_role_association_request(), list()) ::
+          {:ok, create_role_association_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_role_association_errors()}
+  def create_role_association(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateRoleAssociation", input, options)
   end
 
   @doc """
@@ -2917,6 +3191,26 @@ defmodule AWS.RedshiftServerless do
   end
 
   @doc """
+  Removes the association, if it exists, between an IAM principal and an Amazon
+  Redshift system-defined role on Amazon Redshift Serverless with express
+  configuration.
+
+  This operation is idempotent. If the association doesn't exist, the request
+  still succeeds.
+  """
+  @spec delete_role_association(map(), delete_role_association_request(), list()) ::
+          {:ok, delete_role_association_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_role_association_errors()}
+  def delete_role_association(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteRoleAssociation", input, options)
+  end
+
+  @doc """
   Deletes a scheduled action.
   """
   @spec delete_scheduled_action(map(), delete_scheduled_action_request(), list()) ::
@@ -3050,6 +3344,29 @@ defmodule AWS.RedshiftServerless do
       metadata()
 
     Request.request_post(client, meta, "GetEndpointAccess", input, options)
+  end
+
+  @doc """
+  Returns the configuration of Amazon Redshift Serverless with express
+  configuration.
+
+  The first call in an Amazon Web Services account and Amazon Web Services Region
+  activates Amazon Redshift Serverless with express configuration in that Region.
+  To use this operation, you must have the
+  `redshift-serverless:GetExpressConfiguration` permission, and the
+  `iam:CreateServiceLinkedRole` permission if the account doesn't already have the
+  Amazon Redshift service-linked role.
+  """
+  @spec get_express_configuration(map(), get_express_configuration_request(), list()) ::
+          {:ok, get_express_configuration_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_express_configuration_errors()}
+  def get_express_configuration(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetExpressConfiguration", input, options)
   end
 
   @doc """
@@ -3355,6 +3672,25 @@ defmodule AWS.RedshiftServerless do
   end
 
   @doc """
+  Returns the role associations on Amazon Redshift Serverless with express
+  configuration, grouped by role type.
+
+  The response isn't paginated: it contains at most five role types with up to 10
+  principals each.
+  """
+  @spec list_role_associations(map(), list_role_associations_request(), list()) ::
+          {:ok, list_role_associations_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_role_associations_errors()}
+  def list_role_associations(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListRoleAssociations", input, options)
+  end
+
+  @doc """
   Returns a list of scheduled actions.
 
   You can use the flags to filter the list of returned scheduled actions.
@@ -3630,6 +3966,25 @@ defmodule AWS.RedshiftServerless do
       metadata()
 
     Request.request_post(client, meta, "UpdateEndpointAccess", input, options)
+  end
+
+  @doc """
+  Updates the configuration of Amazon Redshift Serverless with express
+  configuration.
+
+  Each request can update only one of `configParameters`, `maxCapacity`, or
+  `loggingConfiguration`.
+  """
+  @spec update_express_configuration(map(), update_express_configuration_request(), list()) ::
+          {:ok, update_express_configuration_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_express_configuration_errors()}
+  def update_express_configuration(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "UpdateExpressConfiguration", input, options)
   end
 
   @doc """

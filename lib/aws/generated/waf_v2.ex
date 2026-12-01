@@ -29,8 +29,8 @@ defmodule AWS.WAFV2 do
   include Amazon CloudFront distribution, Amazon API Gateway REST API, Application
   Load Balancer, Elastic Load Balancing for Envoy proxy, AppSync
   GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application,
-  and Amazon Web Services Verified Access instance. WAF also lets you control
-  access to your content,
+  Amazon Web Services Amplify Gen 3 application, and Amazon Web Services Verified
+  Access instance. WAF also lets you control access to your content,
   to protect the Amazon Web Services resource that WAF is monitoring. Based on
   conditions that
   you specify, such as the IP addresses that requests originate from or the values
@@ -4910,8 +4910,8 @@ defmodule AWS.WAFV2 do
   The resource types include Amazon CloudFront distribution, Amazon API Gateway
   REST API, Application Load Balancer, Elastic Load Balancing for Envoy proxy,
   AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
-  application, Amazon Web Services Verified Access instance, and Amazon Bedrock
-  AgentCore Gateway.
+  application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services
+  Verified Access instance, and Amazon Bedrock AgentCore Gateway.
   """
   @spec create_web_acl(map(), create_web_acl_request(), list()) ::
           {:ok, create_web_acl_response(), any()}
@@ -6371,8 +6371,8 @@ defmodule AWS.WAFV2 do
   The resource types include Amazon CloudFront distribution, Amazon API Gateway
   REST API, Application Load Balancer, Elastic Load Balancing for Envoy proxy,
   AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify
-  application, Amazon Web Services Verified Access instance, and Amazon Bedrock
-  AgentCore Gateway.
+  application, Amazon Web Services Amplify Gen 3 application, Amazon Web Services
+  Verified Access instance, and Amazon Bedrock AgentCore Gateway.
 
   ## Temporary inconsistencies during updates
 

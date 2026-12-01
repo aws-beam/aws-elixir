@@ -97,6 +97,58 @@ defmodule AWS.ACMPCA do
 
   ## Example:
       
+      association() :: %{
+        "AssociatedResourceArn" => String.t() | atom(),
+        "CertificateAuthorityArn" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type association() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_create_certificate_authority_replica_request() :: %{
+        required("CertificateAuthorityArn") => String.t() | atom(),
+        required("Replicas") => list(batch_create_certificate_authority_replica_request_entry())
+      }
+      
+  """
+  @type batch_create_certificate_authority_replica_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_create_certificate_authority_replica_request_entry() :: %{
+        "IdempotencyToken" => String.t() | atom(),
+        "ReplicaRegion" => String.t() | atom(),
+        "Tags" => list(tag())
+      }
+      
+  """
+  @type batch_create_certificate_authority_replica_request_entry() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      batch_create_certificate_authority_replica_response() :: %{
+        "Failed" => list(failed_replica()),
+        "Successful" => list(replica())
+      }
+      
+  """
+  @type batch_create_certificate_authority_replica_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       certificate_authority() :: %{
         "Arn" => String.t() | atom(),
         "CertificateAuthorityConfiguration" => certificate_authority_configuration(),
@@ -104,12 +156,14 @@ defmodule AWS.ACMPCA do
         "FailureReason" => list(any()),
         "KeyStorageSecurityStandard" => list(any()),
         "LastStateChangeAt" => non_neg_integer(),
+        "MultiRegionConfiguration" => multi_region_configuration(),
         "NotAfter" => non_neg_integer(),
         "NotBefore" => non_neg_integer(),
         "OwnerAccount" => String.t() | atom(),
         "RestorableUntil" => non_neg_integer(),
         "RevocationConfiguration" => revocation_configuration(),
         "Serial" => String.t() | atom(),
+        "ServiceAffiliation" => service_affiliation(),
         "Status" => list(any()),
         "Type" => list(any()),
         "UsageMode" => list(any())
@@ -158,6 +212,30 @@ defmodule AWS.ACMPCA do
 
   ## Example:
       
+      conflict_exception() :: %{
+        "message" => String.t() | atom(),
+        "resourceId" => String.t() | atom()
+      }
+      
+  """
+  @type conflict_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_certificate_authority_association_request() :: %{
+        required("AssociatedResourceArn") => String.t() | atom(),
+        required("CertificateAuthorityArn") => String.t() | atom()
+      }
+      
+  """
+  @type create_certificate_authority_association_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       create_certificate_authority_audit_report_request() :: %{
         required("AuditReportResponseFormat") => list(any()),
         required("CertificateAuthorityArn") => String.t() | atom(),
@@ -183,10 +261,36 @@ defmodule AWS.ACMPCA do
 
   ## Example:
       
+      create_certificate_authority_replica_request() :: %{
+        optional("IdempotencyToken") => String.t() | atom(),
+        optional("Tags") => list(tag()),
+        required("CertificateAuthorityArn") => String.t() | atom(),
+        required("ReplicaRegion") => String.t() | atom()
+      }
+      
+  """
+  @type create_certificate_authority_replica_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_certificate_authority_replica_response() :: %{
+        "Replica" => replica()
+      }
+      
+  """
+  @type create_certificate_authority_replica_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       create_certificate_authority_request() :: %{
         optional("IdempotencyToken") => String.t() | atom(),
         optional("KeyStorageSecurityStandard") => list(any()),
         optional("RevocationConfiguration") => revocation_configuration(),
+        optional("ServiceAffiliation") => service_affiliation(),
         optional("Tags") => list(tag()),
         optional("UsageMode") => list(any()),
         required("CertificateAuthorityConfiguration") => certificate_authority_configuration(),
@@ -286,6 +390,18 @@ defmodule AWS.ACMPCA do
       
   """
   @type custom_extension() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_certificate_authority_association_request() :: %{
+        required("AssociatedResourceArn") => String.t() | atom(),
+        required("CertificateAuthorityArn") => String.t() | atom()
+      }
+      
+  """
+  @type delete_certificate_authority_association_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -411,6 +527,19 @@ defmodule AWS.ACMPCA do
       
   """
   @type extensions() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      failed_replica() :: %{
+        "FailureReason" => list(any()),
+        "Message" => String.t() | atom(),
+        "Region" => String.t() | atom()
+      }
+      
+  """
+  @type failed_replica() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -618,6 +747,7 @@ defmodule AWS.ACMPCA do
       issue_certificate_request() :: %{
         optional("ApiPassthrough") => api_passthrough(),
         optional("IdempotencyToken") => String.t() | atom(),
+        optional("ReturnValues") => list(any()),
         optional("TemplateArn") => String.t() | atom(),
         optional("ValidityNotBefore") => validity(),
         required("CertificateAuthorityArn") => String.t() | atom(),
@@ -634,7 +764,9 @@ defmodule AWS.ACMPCA do
   ## Example:
       
       issue_certificate_response() :: %{
-        "CertificateArn" => String.t() | atom()
+        "Certificate" => String.t() | atom(),
+        "CertificateArn" => String.t() | atom(),
+        "CertificateChain" => String.t() | atom()
       }
       
   """
@@ -694,6 +826,57 @@ defmodule AWS.ACMPCA do
       
   """
   @type list_certificate_authorities_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_certificate_authority_associations_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("CertificateAuthorityArn") => String.t() | atom()
+      }
+      
+  """
+  @type list_certificate_authority_associations_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_certificate_authority_associations_response() :: %{
+        "Associations" => list(association()),
+        "NextToken" => String.t() | atom(),
+        "ServiceAffiliation" => service_affiliation()
+      }
+      
+  """
+  @type list_certificate_authority_associations_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_certificate_authority_replicas_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("CertificateAuthorityArn") => String.t() | atom()
+      }
+      
+  """
+  @type list_certificate_authority_replicas_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_certificate_authority_replicas_response() :: %{
+        "NextToken" => String.t() | atom(),
+        "Replicas" => list(replica())
+      }
+      
+  """
+  @type list_certificate_authority_replicas_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -777,6 +960,17 @@ defmodule AWS.ACMPCA do
       
   """
   @type malformed_certificate_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      multi_region_configuration() :: %{
+        "MultiRegionType" => list(any())
+      }
+      
+  """
+  @type multi_region_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -880,6 +1074,20 @@ defmodule AWS.ACMPCA do
 
   ## Example:
       
+      replica() :: %{
+        "Arn" => String.t() | atom(),
+        "FailureReason" => list(any()),
+        "Region" => String.t() | atom(),
+        "Status" => list(any())
+      }
+      
+  """
+  @type replica() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       request_already_processed_exception() :: %{
         "message" => String.t() | atom()
       }
@@ -908,6 +1116,17 @@ defmodule AWS.ACMPCA do
       
   """
   @type request_in_progress_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      resource_in_use_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type resource_in_use_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -955,6 +1174,17 @@ defmodule AWS.ACMPCA do
       
   """
   @type revoke_certificate_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      service_affiliation() :: %{
+        "ServiceAffiliationCode" => String.t() | atom()
+      }
+      
+  """
+  @type service_affiliation() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1028,19 +1258,43 @@ defmodule AWS.ACMPCA do
   """
   @type validity() :: %{(String.t() | atom()) => any()}
 
+  @type batch_create_certificate_authority_replica_errors() ::
+          resource_not_found_exception()
+          | invalid_state_exception()
+          | invalid_arn_exception()
+          | invalid_args_exception()
+
   @type create_certificate_authority_errors() ::
           limit_exceeded_exception()
           | invalid_tag_exception()
           | invalid_policy_exception()
           | invalid_args_exception()
 
+  @type create_certificate_authority_association_errors() ::
+          resource_not_found_exception()
+          | invalid_state_exception()
+          | invalid_arn_exception()
+          | invalid_args_exception()
+          | conflict_exception()
+
   @type create_certificate_authority_audit_report_errors() ::
           resource_not_found_exception()
           | request_in_progress_exception()
           | request_failed_exception()
           | invalid_state_exception()
+          | invalid_request_exception()
           | invalid_arn_exception()
           | invalid_args_exception()
+
+  @type create_certificate_authority_replica_errors() ::
+          resource_not_found_exception()
+          | request_in_progress_exception()
+          | limit_exceeded_exception()
+          | invalid_tag_exception()
+          | invalid_state_exception()
+          | invalid_arn_exception()
+          | invalid_args_exception()
+          | conflict_exception()
 
   @type create_permission_errors() ::
           resource_not_found_exception()
@@ -1048,13 +1302,18 @@ defmodule AWS.ACMPCA do
           | permission_already_exists_exception()
           | limit_exceeded_exception()
           | invalid_state_exception()
+          | invalid_request_exception()
           | invalid_arn_exception()
 
   @type delete_certificate_authority_errors() ::
           resource_not_found_exception()
+          | resource_in_use_exception()
           | invalid_state_exception()
           | invalid_arn_exception()
           | concurrent_modification_exception()
+
+  @type delete_certificate_authority_association_errors() ::
+          resource_not_found_exception() | invalid_state_exception() | invalid_arn_exception()
 
   @type delete_permission_errors() ::
           resource_not_found_exception()
@@ -1067,6 +1326,7 @@ defmodule AWS.ACMPCA do
           | request_failed_exception()
           | lockout_prevented_exception()
           | invalid_state_exception()
+          | invalid_request_exception()
           | invalid_arn_exception()
           | concurrent_modification_exception()
 
@@ -1112,13 +1372,27 @@ defmodule AWS.ACMPCA do
 
   @type issue_certificate_errors() ::
           resource_not_found_exception()
+          | request_in_progress_exception()
+          | request_failed_exception()
           | malformed_c_s_r_exception()
           | limit_exceeded_exception()
           | invalid_state_exception()
           | invalid_arn_exception()
           | invalid_args_exception()
+          | conflict_exception()
 
   @type list_certificate_authorities_errors() :: invalid_next_token_exception()
+
+  @type list_certificate_authority_associations_errors() ::
+          resource_not_found_exception()
+          | invalid_next_token_exception()
+          | invalid_arn_exception()
+
+  @type list_certificate_authority_replicas_errors() ::
+          resource_not_found_exception()
+          | invalid_next_token_exception()
+          | invalid_arn_exception()
+          | invalid_args_exception()
 
   @type list_permissions_errors() ::
           resource_not_found_exception()
@@ -1138,6 +1412,7 @@ defmodule AWS.ACMPCA do
           | request_failed_exception()
           | lockout_prevented_exception()
           | invalid_state_exception()
+          | invalid_request_exception()
           | invalid_policy_exception()
           | invalid_arn_exception()
           | concurrent_modification_exception()
@@ -1194,6 +1469,49 @@ defmodule AWS.ACMPCA do
   end
 
   @doc """
+  Creates replicas of an `ACTIVE` multi-Region private certificate authority (CA)
+  in up to 20 Amazon Web Services Regions.
+
+  Call this operation in the Region of the primary CA. Each replica has the same
+  Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts
+  against the CA quota of its Region.
+
+  If the request is not valid, for example because the primary CA is not `ACTIVE`,
+  the operation returns an error and creates no replicas.
+
+  Amazon Web Services Private CA processes each Region independently and lists the
+  results under `Successful` or `Failed`. For more information about failure
+  reasons, see `FailedReplica`.
+
+  To use this operation, you must have the
+  `acm-pca:CreateCertificateAuthorityReplica` permission on the primary CA, and
+  the `acm-pca:CreateCertificateAuthority` permission in each replica Region. If
+  you tag the replicas, you must also have the `acm-pca:TagCertificateAuthority`
+  permission in each replica Region. Amazon Web Services Private CA checks
+  `acm-pca:CreateCertificateAuthorityReplica` once for each replica. If any
+  replica is denied, the whole request is denied and Amazon Web Services Private
+  CA creates no replicas.
+
+  Amazon Web Services Private CA creates replicas asynchronously. To check the
+  status of each replica, use the `ListCertificateAuthorityReplicas` operation.
+  """
+  @spec batch_create_certificate_authority_replica(
+          map(),
+          batch_create_certificate_authority_replica_request(),
+          list()
+        ) ::
+          {:ok, batch_create_certificate_authority_replica_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_create_certificate_authority_replica_errors()}
+  def batch_create_certificate_authority_replica(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "BatchCreateCertificateAuthorityReplica", input, options)
+  end
+
+  @doc """
   Creates a root or subordinate private certificate authority (CA).
 
   You must specify the CA configuration, an optional configuration for Online
@@ -1229,6 +1547,31 @@ defmodule AWS.ACMPCA do
   end
 
   @doc """
+  Associates an Amazon Web Services resource with a service-affiliated private
+  certificate authority (CA), authorizing the affiliated Amazon Web Services
+  service to use the CA to issue certificates for that resource.
+
+  The association is identified by the private CA and the Amazon Resource Name
+  (ARN) of the associated resource. This operation is idempotent; associating a
+  resource that is already associated with the private CA succeeds.
+  """
+  @spec create_certificate_authority_association(
+          map(),
+          create_certificate_authority_association_request(),
+          list()
+        ) ::
+          {:ok, nil, any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_certificate_authority_association_errors()}
+  def create_certificate_authority_association(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateCertificateAuthorityAssociation", input, options)
+  end
+
+  @doc """
   Creates an audit report that lists every time that your CA private key is used
   to issue a certificate.
 
@@ -1261,6 +1604,39 @@ defmodule AWS.ACMPCA do
       metadata()
 
     Request.request_post(client, meta, "CreateCertificateAuthorityAuditReport", input, options)
+  end
+
+  @doc """
+  Creates a replica of an `ACTIVE` multi-Region private certificate authority (CA)
+  in the Amazon Web Services Region that you specify.
+
+  Call this operation in the Region of the primary CA. The replica has the same
+  Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts
+  against the CA quota of its Region. If the Region already has a replica, the
+  operation returns a `ConflictException`.
+
+  Amazon Web Services Private CA creates the replica in its Region with your
+  credentials. To use this operation, you must also have the
+  `acm-pca:CreateCertificateAuthority` permission in the replica Region, and the
+  `acm-pca:TagCertificateAuthority` permission there if you tag the replica.
+
+  Amazon Web Services Private CA creates replicas asynchronously. To check the
+  status of the replica, use the `ListCertificateAuthorityReplicas` operation.
+  """
+  @spec create_certificate_authority_replica(
+          map(),
+          create_certificate_authority_replica_request(),
+          list()
+        ) ::
+          {:ok, create_certificate_authority_replica_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_certificate_authority_replica_errors()}
+  def create_certificate_authority_replica(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateCertificateAuthorityReplica", input, options)
   end
 
   @doc """
@@ -1352,6 +1728,30 @@ defmodule AWS.ACMPCA do
       metadata()
 
     Request.request_post(client, meta, "DeleteCertificateAuthority", input, options)
+  end
+
+  @doc """
+  Removes the association between an Amazon Web Services resource and a
+  service-affiliated private certificate authority (CA).
+
+  After the association is removed, the affiliated Amazon Web Services service can
+  no longer use the CA to issue certificates for that resource. This operation is
+  idempotent; removing an association that does not exist succeeds.
+  """
+  @spec delete_certificate_authority_association(
+          map(),
+          delete_certificate_authority_association_request(),
+          list()
+        ) ::
+          {:ok, nil, any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_certificate_authority_association_errors()}
+  def delete_certificate_authority_association(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteCertificateAuthorityAssociation", input, options)
   end
 
   @doc """
@@ -1782,6 +2182,54 @@ defmodule AWS.ACMPCA do
       metadata()
 
     Request.request_post(client, meta, "ListCertificateAuthorities", input, options)
+  end
+
+  @doc """
+  Lists the resource associations for a service-affiliated private certificate
+  authority (CA).
+
+  Each entry pairs the private CA with an associated Amazon Web Services resource.
+  The results can be paginated.
+  """
+  @spec list_certificate_authority_associations(
+          map(),
+          list_certificate_authority_associations_request(),
+          list()
+        ) ::
+          {:ok, list_certificate_authority_associations_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_certificate_authority_associations_errors()}
+  def list_certificate_authority_associations(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListCertificateAuthorityAssociations", input, options)
+  end
+
+  @doc """
+  Lists the replicas of a multi-Region private certificate authority (CA).
+
+  Call this operation in the Region of the primary CA, and specify the ARN of the
+  primary CA. The response does not include deleted replicas. We recommend using
+  pagination to ensure that the operation returns quickly and successfully. To
+  retrieve additional replicas, use the `NextToken` value from the response in a
+  subsequent request.
+  """
+  @spec list_certificate_authority_replicas(
+          map(),
+          list_certificate_authority_replicas_request(),
+          list()
+        ) ::
+          {:ok, list_certificate_authority_replicas_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_certificate_authority_replicas_errors()}
+  def list_certificate_authority_replicas(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListCertificateAuthorityReplicas", input, options)
   end
 
   @doc """

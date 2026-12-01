@@ -321,6 +321,33 @@ defmodule AWS.STS do
 
   ## Example:
       
+      get_certificate_request() :: %{
+        optional("MaxDurationSeconds") => integer(),
+        required("CertificateSigningRequest") => String.t() | atom()
+      }
+      
+  """
+  @type get_certificate_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_certificate_response() :: %{
+        "Certificate" => String.t() | atom(),
+        "CertificateChain" => String.t() | atom(),
+        "NotAfter" => non_neg_integer(),
+        "NotBefore" => non_neg_integer(),
+        "Subject" => String.t() | atom()
+      }
+      
+  """
+  @type get_certificate_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       get_delegated_access_token_request() :: %{
         required("TradeInToken") => String.t() | atom()
       }
@@ -433,11 +460,34 @@ defmodule AWS.STS do
 
   ## Example:
       
+      get_trust_bundles_request() :: %{
+        required("ProviderArn") => String.t() | atom()
+      }
+      
+  """
+  @type get_trust_bundles_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_trust_bundles_response() :: %{
+        "TrustBundles" => list(trust_bundle_entry())
+      }
+      
+  """
+  @type get_trust_bundles_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       get_web_identity_token_request() :: %{
         optional("DurationSeconds") => integer(),
         optional("Scope") => String.t() | atom(),
         optional("SubjectMode") => list(any()),
         optional("Tags") => list(tag()),
+        optional("TokenType") => list(any()),
         required("Audience") => list(String.t() | atom()),
         required("SigningAlgorithm") => String.t() | atom()
       }
@@ -494,6 +544,18 @@ defmodule AWS.STS do
 
   ## Example:
       
+      invalid_attestation_document_exception() :: %{
+        "message" => String.t() | atom(),
+        "reason" => list(any())
+      }
+      
+  """
+  @type invalid_attestation_document_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       invalid_authorization_message_exception() :: %{
         "message" => String.t() | atom()
       }
@@ -538,12 +600,65 @@ defmodule AWS.STS do
 
   ## Example:
       
+      invalid_workload_identity_configuration_exception() :: %{
+        "message" => String.t() | atom(),
+        "reason" => list(any())
+      }
+      
+  """
+  @type invalid_workload_identity_configuration_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      issue_workload_identity_context_request() :: %{
+        optional("DurationSeconds") => integer(),
+        optional("SessionDurationSeconds") => integer(),
+        optional("TargetRoleArn") => String.t() | atom(),
+        optional("WorkloadIdentityTemplateArn") => String.t() | atom(),
+        required("AttestationDocument") => String.t() | atom()
+      }
+      
+  """
+  @type issue_workload_identity_context_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      issue_workload_identity_context_response() :: %{
+        "Audience" => String.t() | atom(),
+        "Expiration" => non_neg_integer(),
+        "ProvidedContext" => provided_context(),
+        "SessionExpiration" => non_neg_integer(),
+        "Subject" => String.t() | atom()
+      }
+      
+  """
+  @type issue_workload_identity_context_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       j_w_t_payload_size_exceeded_exception() :: %{
         "message" => String.t() | atom()
       }
       
   """
   @type j_w_t_payload_size_exceeded_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      malformed_certificate_signing_request_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type malformed_certificate_signing_request_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -630,6 +745,30 @@ defmodule AWS.STS do
 
   ## Example:
       
+      regional_signer_unavailable_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type regional_signer_unavailable_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      resource_not_found_exception() :: %{
+        "ResourceId" => String.t() | atom(),
+        "ResourceType" => String.t() | atom(),
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type resource_not_found_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       scoped_session() :: %{
         "Arn" => String.t() | atom(),
         "ScopedSessionId" => String.t() | atom()
@@ -653,6 +792,17 @@ defmodule AWS.STS do
 
   ## Example:
       
+      signer_not_configured_exception() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type signer_not_configured_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       tag() :: %{
         "Key" => String.t() | atom(),
         "Value" => String.t() | atom()
@@ -671,6 +821,18 @@ defmodule AWS.STS do
       
   """
   @type transaction_context() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      trust_bundle_entry() :: %{
+        "Bundle" => String.t() | atom(),
+        "TrustDomain" => String.t() | atom()
+      }
+      
+  """
+  @type trust_bundle_entry() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -712,6 +874,11 @@ defmodule AWS.STS do
 
   @type decode_authorization_message_errors() :: invalid_authorization_message_exception()
 
+  @type get_certificate_errors() ::
+          signer_not_configured_exception()
+          | regional_signer_unavailable_exception()
+          | malformed_certificate_signing_request_exception()
+
   @type get_delegated_access_token_errors() ::
           region_disabled_exception()
           | packed_policy_too_large_exception()
@@ -730,10 +897,18 @@ defmodule AWS.STS do
 
   @type get_session_token_errors() :: region_disabled_exception()
 
+  @type get_trust_bundles_errors() :: resource_not_found_exception()
+
   @type get_web_identity_token_errors() ::
-          session_duration_escalation_exception()
+          signer_not_configured_exception()
+          | session_duration_escalation_exception()
+          | regional_signer_unavailable_exception()
           | outbound_web_identity_federation_disabled_exception()
           | j_w_t_payload_size_exceeded_exception()
+
+  @type issue_workload_identity_context_errors() ::
+          invalid_workload_identity_configuration_exception()
+          | invalid_attestation_document_exception()
 
   def metadata do
     %{
@@ -1437,6 +1612,72 @@ defmodule AWS.STS do
   end
 
   @doc """
+  Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for the
+  workload identity
+  of the calling session.
+
+  Your workload can use the certificate to prove its identity to peers,
+  for example in mutual TLS (mTLS). The X.509 signer of the workload identity
+  provider that issued
+  the workload identity of the session signs the certificate in the Amazon Web
+  Services Region that you send
+  the request to.
+
+  You can call `GetCertificate` only with temporary credentials for a role session
+  that has a workload identity, and the workload identity provider must use the
+  SPIFFE naming
+  scheme. You can't call it with long-term IAM user credentials or with federated
+  user
+  credentials from `GetFederationToken`. Amazon Web Services STS denies the
+  request if the
+  calling session doesn't have a workload identity. Amazon Web Services STS also
+  denies the request if the
+  workload identity template or provider of the session no longer exists.
+
+  Amazon Web Services STS takes the identity in the certificate from the calling
+  session, not from the
+  request. Amazon Web Services STS uses only the public key from the certificate
+  signing request (CSR) that
+  you provide. The certificate chain in the response can include the root
+  certificate authority
+  (CA) certificate, so don't use it as a source of trust anchors. To verify
+  certificates that
+  Amazon Web Services STS issues, get trust anchors only from `GetTrustBundles`.
+
+  To call `GetCertificate`, you must have permission for the
+  `sts:GetCertificate` action. Because Amazon Web Services STS issues the
+  certificate on your behalf,
+  you must also have permission for the `acm-pca:IssueCertificate` and
+  `acm-pca:GetCertificate` actions on the certificate authority (CA) that the
+  signer
+  of the workload identity provider uses.
+
+  Amazon Web Services STS returns some errors from Amazon Web Services Private CA
+  to you. If Amazon Web Services Private CA denies the
+  request, the request fails with an access denied error. Check your permissions
+  on the CA. If
+  the account that owns the CA has exceeded its Amazon Web Services Private CA
+  quota for issuing certificates,
+  the request fails with a throttling error. Check the quotas for Amazon Web
+  Services Private CA in that
+  account.
+
+  The `GetCertificate` API is not available on the STS global endpoint. Send
+  requests to an STS endpoint in an Amazon Web Services Region.
+  """
+  @spec get_certificate(map(), get_certificate_request(), list()) ::
+          {:ok, get_certificate_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_certificate_errors()}
+  def get_certificate(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetCertificate", input, options)
+  end
+
+  @doc """
   Exchanges a trade-in token for temporary Amazon Web Services credentials with
   the permissions
   associated with the assumed principal.
@@ -1736,6 +1977,53 @@ defmodule AWS.STS do
   end
 
   @doc """
+  Returns the trust bundles for a workload identity provider.
+
+  Relying parties use a trust
+  bundle to verify the X509-SVIDs and JWT-SVIDs of the workloads of that provider.
+  For more
+  information, see `GetCertificate` and
+  `GetWebIdentityToken`.
+
+  A trust bundle contains the public keys that the provider currently publishes.
+  Amazon Web Services STS
+  publishes the key of a new signer before the signer starts signing. After a
+  signer stops
+  signing, Amazon Web Services STS continues to publish its key for at least as
+  long as any certificate or
+  token that it signed is valid. Get the trust bundle again at the interval in its
+  `spiffe_refresh_hint` value, and trust every key that it contains. If the
+  provider
+  has no signers, the trust bundle contains no keys.
+
+  You can get the trust bundles for a provider that your account owns. For a
+  provider that
+  an organization owns, you can get its trust bundles from any account in that
+  organization.
+  If you specify a provider that doesn't exist or that is outside that scope, the
+  request fails
+  with `ResourceNotFoundException`.
+
+  You can call `GetTrustBundles` with long-term or temporary credentials. You
+  must have permission for the `sts:GetTrustBundles` action. The action doesn't
+  support resource-level permissions.
+
+  The `GetTrustBundles` API is not available on the STS global endpoint.
+  Send requests to an STS endpoint in an Amazon Web Services Region.
+  """
+  @spec get_trust_bundles(map(), get_trust_bundles_request(), list()) ::
+          {:ok, get_trust_bundles_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_trust_bundles_errors()}
+  def get_trust_bundles(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetTrustBundles", input, options)
+  end
+
+  @doc """
   Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web
   Services identity or, if you set
   `SubjectMode` to `OriginIdentity`, the human user or workload on whose behalf
@@ -1747,13 +2035,44 @@ defmodule AWS.STS do
   The token is signed by Amazon Web Services STS and can be publicly verified
   using the verification keys published at the issuer's JWKS endpoint.
 
-  The `sub` (subject) claim contains the identity that `SubjectMode` selects.
-  Whichever
+  For a token of type `AWSIdentity` (the default), the `sub` (subject) claim
+  contains the
+  identity that `SubjectMode` selects. Whichever
   subject mode you use, the `principal_id` claim under the
   `https://sts.amazonaws.com/`
   namespace contains the ARN of the principal that requested the token, when that
   principal has an ARN. For a
   role session, this is the ARN of the role.
+
+  If you set `TokenType` to `JWT_SVID`, Amazon Web Services STS instead returns a
+  JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of
+  the calling session. You can request a
+  JWT-SVID only with temporary credentials for a role session that has a workload
+  identity, and the workload
+  identity provider must use the SPIFFE naming scheme. Amazon Web Services STS
+  sets the
+  `sub` claim to the SPIFFE ID of the workload and the `iss` claim from the
+  workload
+  identity provider, and signs the token with the JWT signer of the provider.
+
+  A JWT-SVID contains only the
+  `sub`, `aud`, `iss`, `iat`, `exp`, and
+  `jti` claims. You must specify exactly one audience for a JWT-SVID, and you
+  can't specify
+  `Tags`.
+
+  The `iss` claim of a JWT-SVID identifies a public issuer endpoint that publishes
+  OpenID
+  Connect (OIDC) discovery metadata and a JSON Web Key Set (JWKS) for the
+  provider. Services that verify
+  the token (relying parties) can verify a JWT-SVID through standard OIDC
+  discovery from the `iss` value, in the same way as a
+  token of type `AWSIdentity`. They can also verify it with the trust bundle that
+  `GetTrustBundles` returns.
+
+  `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If you
+  specify `TokenType`, with either value, you can't also specify `SubjectMode` or
+  `Scope`.
 
   The `GetWebIdentityToken` API is not available on the STS Global endpoint.
   """
@@ -1767,5 +2086,65 @@ defmodule AWS.STS do
       metadata()
 
     Request.request_post(client, meta, "GetWebIdentityToken", input, options)
+  end
+
+  @doc """
+  Issues a workload identity context for a workload that an Amazon Web Services
+  service runs for you.
+
+  The service passes the context to `AssumeRole` in
+  `ProvidedContexts` to get temporary security credentials for the workload. The
+  resulting role session has the workload identity. If the workload identity
+  provider uses the
+  SPIFFE naming scheme, your workload can then call `GetCertificate`, or
+  `GetWebIdentityToken` with a `TokenType` of
+  `JWT_SVID`.
+
+  Amazon Web Services services that run workloads call this operation with their
+  own service
+  credentials. You don't call it yourself. The service describes the workload in
+  an
+  attestation document, and names a workload identity template in
+  `WorkloadIdentityTemplateArn`. Amazon Web Services STS builds the identity of
+  the workload
+  from the template and the attested values.
+
+  The service must also name the account and the resource that it acts for, which
+  Amazon Web Services STS makes available as the `aws:SourceAccount` and
+  `aws:SourceArn` condition keys. For a template that an account owns, the
+  source account must be that account. For one that an organization owns, the
+  source account
+  must be a member of that organization.
+
+  Amazon Web Services STS issues the context only if the template has an
+  attestation policy, and that
+  policy allows the calling service to issue it for the attested values. The
+  attestation
+  policy sees each attested value as a condition key whose name begins with
+  `aws:WorkloadAttestation/aws/`. If the policy doesn't allow the request, or the
+  template doesn't exist, the request fails with `AccessDenied`.
+
+  A context can be redeemed only by the service that requested it, with the same
+  source
+  account and source ARN, only for the role in `TargetRoleArn`, and only until
+  `Expiration`. The role session that `AssumeRole` returns ends no later
+  than `SessionExpiration`. The trust policy of the role must allow the
+  `sts:AssumeRole` action for the calling service.
+
+  The `IssueWorkloadIdentityContext` API is not available on the STS global
+  endpoint or in every partition. Send requests to an STS endpoint in an Amazon
+  Web Services Region
+  where the API is available.
+  """
+  @spec issue_workload_identity_context(map(), issue_workload_identity_context_request(), list()) ::
+          {:ok, issue_workload_identity_context_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, issue_workload_identity_context_errors()}
+  def issue_workload_identity_context(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "IssueWorkloadIdentityContext", input, options)
   end
 end

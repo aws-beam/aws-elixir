@@ -981,6 +981,7 @@ defmodule AWS.BedrockAgentCoreControl do
         optional("requestHeaderConfiguration") => list(),
         optional("resourceConfigurations") => list(resource_configuration()),
         optional("tags") => map(),
+        optional("workloadIdentityTemplateArn") => String.t() | atom(),
         required("agentRuntimeArtifact") => list(),
         required("agentRuntimeName") => String.t() | atom(),
         required("roleArn") => String.t() | atom()
@@ -999,7 +1000,8 @@ defmodule AWS.BedrockAgentCoreControl do
         "agentRuntimeVersion" => String.t() | atom(),
         "createdAt" => non_neg_integer(),
         "status" => list(any()),
-        "workloadIdentityDetails" => workload_identity_details()
+        "workloadIdentityDetails" => workload_identity_details(),
+        "workloadIdentityTemplateArn" => String.t() | atom()
       }
 
   """
@@ -1368,6 +1370,7 @@ defmodule AWS.BedrockAgentCoreControl do
         optional("protocolConfiguration") => list(),
         optional("protocolType") => list(any()),
         optional("tags") => map(),
+        optional("workloadIdentityTemplateArn") => String.t() | atom(),
         required("authorizerType") => list(any()),
         required("name") => String.t() | atom(),
         required("roleArn") => String.t() | atom()
@@ -1403,7 +1406,8 @@ defmodule AWS.BedrockAgentCoreControl do
         "updatedAt" => non_neg_integer(),
         "wafConfiguration" => waf_configuration(),
         "webAclArn" => String.t() | atom(),
-        "workloadIdentityDetails" => workload_identity_details()
+        "workloadIdentityDetails" => workload_identity_details(),
+        "workloadIdentityTemplateArn" => String.t() | atom()
       }
 
   """
@@ -1766,6 +1770,7 @@ defmodule AWS.BedrockAgentCoreControl do
         optional("clientToken") => String.t() | atom(),
         optional("description") => String.t() | atom(),
         optional("encryptionKeyArn") => String.t() | atom(),
+        optional("policyInformationProviderConfiguration") => map(),
         optional("tags") => map(),
         required("name") => String.t() | atom()
       }
@@ -1784,6 +1789,7 @@ defmodule AWS.BedrockAgentCoreControl do
         "name" => String.t() | atom(),
         "policyEngineArn" => String.t() | atom(),
         "policyEngineId" => String.t() | atom(),
+        "policyInformationProviderConfiguration" => map(),
         "status" => list(any()),
         "statusReasons" => list(String.t() | atom()),
         "updatedAt" => non_neg_integer()
@@ -1791,6 +1797,18 @@ defmodule AWS.BedrockAgentCoreControl do
 
   """
   @type create_policy_engine_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_policy_information_provider_configuration() :: %{
+        "credentialProvider" => list(),
+        "url" => String.t() | atom()
+      }
+
+  """
+  @type create_policy_information_provider_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2658,6 +2676,7 @@ defmodule AWS.BedrockAgentCoreControl do
         "name" => String.t() | atom(),
         "policyEngineArn" => String.t() | atom(),
         "policyEngineId" => String.t() | atom(),
+        "policyInformationProviderConfiguration" => map(),
         "status" => list(any()),
         "statusReasons" => list(String.t() | atom()),
         "updatedAt" => non_neg_integer()
@@ -3285,7 +3304,8 @@ defmodule AWS.BedrockAgentCoreControl do
         "name" => String.t() | atom(),
         "protocolType" => list(any()),
         "status" => list(any()),
-        "updatedAt" => non_neg_integer()
+        "updatedAt" => non_neg_integer(),
+        "workloadIdentityTemplateArn" => String.t() | atom()
       }
 
   """
@@ -3368,6 +3388,7 @@ defmodule AWS.BedrockAgentCoreControl do
         "lastUpdatedAt" => non_neg_integer(),
         "liveVersion" => String.t() | atom(),
         "name" => String.t() | atom(),
+        "quarantineStatus" => list(any()),
         "status" => list(any()),
         "targetVersion" => String.t() | atom()
       }
@@ -3412,11 +3433,13 @@ defmodule AWS.BedrockAgentCoreControl do
         "networkConfiguration" => network_configuration(),
         "platformVersion" => String.t() | atom(),
         "protocolConfiguration" => protocol_configuration(),
+        "quarantineStatus" => list(any()),
         "requestHeaderConfiguration" => list(),
         "resourceConfigurations" => list(resource_configuration()),
         "roleArn" => String.t() | atom(),
         "status" => list(any()),
-        "workloadIdentityDetails" => workload_identity_details()
+        "workloadIdentityDetails" => workload_identity_details(),
+        "workloadIdentityTemplateArn" => String.t() | atom()
       }
 
   """
@@ -3802,7 +3825,8 @@ defmodule AWS.BedrockAgentCoreControl do
         "updatedAt" => non_neg_integer(),
         "wafConfiguration" => waf_configuration(),
         "webAclArn" => String.t() | atom(),
-        "workloadIdentityDetails" => workload_identity_details()
+        "workloadIdentityDetails" => workload_identity_details(),
+        "workloadIdentityTemplateArn" => String.t() | atom()
       }
 
   """
@@ -4115,6 +4139,7 @@ defmodule AWS.BedrockAgentCoreControl do
         "name" => String.t() | atom(),
         "policyEngineArn" => String.t() | atom(),
         "policyEngineId" => String.t() | atom(),
+        "policyInformationProviderConfiguration" => map(),
         "status" => list(any()),
         "statusReasons" => list(String.t() | atom()),
         "updatedAt" => non_neg_integer()
@@ -7156,6 +7181,7 @@ defmodule AWS.BedrockAgentCoreControl do
         "name" => String.t() | atom(),
         "policyEngineArn" => String.t() | atom(),
         "policyEngineId" => String.t() | atom(),
+        "policyInformationProviderConfiguration" => map(),
         "status" => list(any()),
         "statusReasons" => list(String.t() | atom()),
         "updatedAt" => non_neg_integer()
@@ -7245,6 +7271,82 @@ defmodule AWS.BedrockAgentCoreControl do
 
   """
   @type policy_generation_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      policy_information_provider_api_key_credential_provider() :: %{
+        "arn" => String.t() | atom()
+      }
+
+  """
+  @type policy_information_provider_api_key_credential_provider() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+
+      policy_information_provider_capability() :: %{
+        "argumentTypes" => list(policy_information_provider_parameter_type()),
+        "availableMethods" => map(),
+        "outputType" => policy_information_provider_parameter_type()
+      }
+
+  """
+  @type policy_information_provider_capability() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      policy_information_provider_configuration() :: %{
+        "credentialProvider" => list(),
+        "providerCapabilities" => map(),
+        "settings" => map(),
+        "url" => String.t() | atom()
+      }
+
+  """
+  @type policy_information_provider_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      policy_information_provider_iam_credentials() :: %{}
+
+  """
+  @type policy_information_provider_iam_credentials() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      policy_information_provider_method() :: %{
+        "argumentTypes" => list(policy_information_provider_parameter_type()),
+        "inputType" => policy_information_provider_parameter_type(),
+        "outputType" => policy_information_provider_parameter_type()
+      }
+
+  """
+  @type policy_information_provider_method() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      policy_information_provider_parameter_type() :: %{
+        "fields" => map(),
+        "items" => policy_information_provider_parameter_type(),
+        "parameterType" => list(any()),
+        "required" => list(String.t() | atom())
+      }
+
+  """
+  @type policy_information_provider_parameter_type() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -8359,6 +8461,18 @@ defmodule AWS.BedrockAgentCoreControl do
 
   ## Example:
 
+      svid_credential_provider() :: %{
+        "audiences" => list(String.t() | atom()),
+        "signingAlgorithm" => list(any())
+      }
+
+  """
+  @type svid_credential_provider() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       synchronization_configuration() :: %{
         "fromUrl" => from_url_synchronization_configuration()
       }
@@ -8687,6 +8801,7 @@ defmodule AWS.BedrockAgentCoreControl do
         optional("protocolConfiguration") => protocol_configuration(),
         optional("requestHeaderConfiguration") => list(),
         optional("resourceConfigurations") => list(resource_configuration()),
+        optional("workloadIdentityTemplateArn") => String.t() | atom(),
         required("agentRuntimeArtifact") => list(),
         required("roleArn") => String.t() | atom()
       }
@@ -8705,7 +8820,8 @@ defmodule AWS.BedrockAgentCoreControl do
         "createdAt" => non_neg_integer(),
         "lastUpdatedAt" => non_neg_integer(),
         "status" => list(any()),
-        "workloadIdentityDetails" => workload_identity_details()
+        "workloadIdentityDetails" => workload_identity_details(),
+        "workloadIdentityTemplateArn" => String.t() | atom()
       }
 
   """
@@ -8966,6 +9082,7 @@ defmodule AWS.BedrockAgentCoreControl do
         optional("protocolConfiguration") => list(),
         optional("protocolType") => list(any()),
         optional("wafConfiguration") => waf_configuration(),
+        optional("workloadIdentityTemplateArn") => String.t() | atom(),
         required("authorizerType") => list(any()),
         required("name") => String.t() | atom(),
         required("roleArn") => String.t() | atom()
@@ -9001,7 +9118,8 @@ defmodule AWS.BedrockAgentCoreControl do
         "updatedAt" => non_neg_integer(),
         "wafConfiguration" => waf_configuration(),
         "webAclArn" => String.t() | atom(),
-        "workloadIdentityDetails" => workload_identity_details()
+        "workloadIdentityDetails" => workload_identity_details(),
+        "workloadIdentityTemplateArn" => String.t() | atom()
       }
 
   """
@@ -9347,7 +9465,8 @@ defmodule AWS.BedrockAgentCoreControl do
   ## Example:
 
       update_policy_engine_request() :: %{
-        optional("description") => updated_description()
+        optional("description") => updated_description(),
+        optional("policyInformationProviderConfiguration") => map()
       }
 
   """
@@ -9364,6 +9483,7 @@ defmodule AWS.BedrockAgentCoreControl do
         "name" => String.t() | atom(),
         "policyEngineArn" => String.t() | atom(),
         "policyEngineId" => String.t() | atom(),
+        "policyInformationProviderConfiguration" => map(),
         "status" => list(any()),
         "statusReasons" => list(String.t() | atom()),
         "updatedAt" => non_neg_integer()
@@ -9371,6 +9491,18 @@ defmodule AWS.BedrockAgentCoreControl do
 
   """
   @type update_policy_engine_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_policy_information_provider_configuration() :: %{
+        "credentialProvider" => list(),
+        "url" => updated_policy_information_provider_url()
+      }
+
+  """
+  @type update_policy_information_provider_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -9686,6 +9818,28 @@ defmodule AWS.BedrockAgentCoreControl do
 
   """
   @type updated_mcp_descriptor_fields() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      updated_policy_information_provider_configuration() :: %{
+        "providerConfiguration" => update_policy_information_provider_configuration()
+      }
+
+  """
+  @type updated_policy_information_provider_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      updated_policy_information_provider_url() :: %{
+        "optionalValue" => String.t() | atom()
+      }
+
+  """
+  @type updated_policy_information_provider_url() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -10229,6 +10383,7 @@ defmodule AWS.BedrockAgentCoreControl do
           validation_exception()
           | throttling_exception()
           | service_quota_exceeded_exception()
+          | resource_not_found_exception()
           | internal_server_exception()
           | conflict_exception()
           | access_denied_exception()
@@ -11327,6 +11482,7 @@ defmodule AWS.BedrockAgentCoreControl do
   @type update_policy_engine_errors() ::
           validation_exception()
           | throttling_exception()
+          | service_quota_exceeded_exception()
           | resource_not_found_exception()
           | internal_server_exception()
           | conflict_exception()

@@ -3578,13 +3578,13 @@ defmodule AWS.CostExplorer do
   ElastiCache,
   Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, or Amazon
   OpenSearch Service
-  usage is covered by a reservation.
+  usage a reservation covers.
 
   An organization's management account can see the coverage
-  of the associated member accounts. This supports dimensions, cost categories,
-  and nested
-  expressions. For any time period, you can filter data about reservation usage by
-  the following
+  of the associated member accounts. The filter supports dimensions, tags, and
+  cost
+  categories, combined with one level of `And` or `Not`. For any time period, you
+  can filter data about reservation usage by the following
   dimensions:
 
     *
@@ -3627,7 +3627,11 @@ defmodule AWS.CostExplorer do
   For details, see `Filter`.
 
   To determine valid values for a dimension, use the `GetDimensionValues`
-  operation.
+  operation with `Context` set to `COST_AND_USAGE`. Coverage filters
+  apply to cost and usage data, so `RESERVATIONS` values such as `Windows`
+  or `Aurora` don't match any coverage data. Use the `COST_AND_USAGE` spelling,
+  such as
+  `Windows (Amazon VPC)` or `Aurora MySQL`.
   """
   @spec get_reservation_coverage(map(), get_reservation_coverage_request(), list()) ::
           {:ok, get_reservation_coverage_response(), any()}
@@ -3770,11 +3774,11 @@ defmodule AWS.CostExplorer do
   This enables you to see how much of
   your cost is covered by a Savings Plan. An organization’s management account can
   see the
-  coverage of the associated member accounts. This supports dimensions, cost
-  categories, and
-  nested expressions. For any time period, you can filter data for Savings Plans
-  usage with the
-  following dimensions:
+  coverage of the associated member accounts. The filter supports dimensions and
+  cost
+  categories, combined with one level of `And` or `Not`. For details, see
+  `Filter`. For any time period, you can filter data for Savings Plans usage with
+  the following dimensions:
 
     *
 
@@ -3790,7 +3794,7 @@ defmodule AWS.CostExplorer do
 
     *
 
-  `INSTANCE_FAMILY`
+  `INSTANCE_TYPE_FAMILY`
 
   To determine valid values for a dimension, use the `GetDimensionValues`
   operation.
@@ -4009,8 +4013,14 @@ defmodule AWS.CostExplorer do
   Returns resource associations of all cost categories defined in the account.
 
   You have the option to use `CostCategoryArn` to get the association for a
-  specific cost category. `ListCostCategoryResourceAssociations` supports
-  pagination. The request can have a `MaxResults` range up to 100.
+  specific cost category. For benefit level sharing, the resource ARN is
+  `arn:aws:billing:::benefitlevelsharing///` or
+  `arn:aws:billing:::benefitlevelsharing/credit/`. For a Reserved Instance, `` is
+  the management account. For a Savings Plan, it's the account that owns the
+  Savings Plan. For benefit group sharing, the resource ARN is
+  `arn:aws:billing:::benefitgroupsharing//`.
+  `ListCostCategoryResourceAssociations` supports pagination. The request can have
+  a `MaxResults` range up to 100.
   """
   @spec list_cost_category_resource_associations(
           map(),

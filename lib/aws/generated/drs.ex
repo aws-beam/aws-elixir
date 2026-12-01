@@ -2224,6 +2224,7 @@ defmodule AWS.Drs do
         "dataReplicationInfo" => data_replication_info(),
         "lastLaunchResult" => String.t() | atom(),
         "lifeCycle" => life_cycle(),
+        "multiAzEnabledType" => String.t() | atom(),
         "recoveryInstanceId" => String.t() | atom(),
         "replicationDirection" => String.t() | atom(),
         "reversedDirectionSourceServerArn" => String.t() | atom(),

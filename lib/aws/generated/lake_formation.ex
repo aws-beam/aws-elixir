@@ -15,6 +15,36 @@ defmodule AWS.LakeFormation do
 
   ## Example:
 
+      access_contribution() :: %{
+        "Actions" => list(list(any())()),
+        "Condition" => condition(),
+        "IssuingSource" => String.t() | atom(),
+        "Principal" => data_lake_principal(),
+        "Resource" => resource()
+      }
+
+  """
+  @type access_contribution() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      access_decision() :: %{
+        "AuthorizedActions" => list(list(any())()),
+        "ContributingGrants" => list(access_contribution()),
+        "ContributingRLSPolicies" => list(r_l_s_contribution()),
+        "Principal" => data_lake_principal(),
+        "SelectActionDetails" => select_action_details()
+      }
+
+  """
+  @type access_decision() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       access_denied_exception() :: %{
         "Message" => String.t() | atom()
       }
@@ -79,6 +109,31 @@ defmodule AWS.LakeFormation do
 
   """
   @type already_exists_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analyze_access_request() :: %{
+        optional("ContextAttributes") => list(context_attribute()),
+        optional("Groups") => list(String.t() | atom()),
+        required("Principal") => data_lake_principal(),
+        required("Resource") => resource()
+      }
+
+  """
+  @type analyze_access_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analyze_access_response() :: %{
+        "AccessDecision" => access_decision()
+      }
+
+  """
+  @type analyze_access_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -264,6 +319,18 @@ defmodule AWS.LakeFormation do
 
   ## Example:
 
+      cell_filter() :: %{
+        "ColumnName" => String.t() | atom(),
+        "RowFilterExpression" => String.t() | atom()
+      }
+
+  """
+  @type cell_filter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       column() :: %{
         "Name" => String.t() | atom(),
         "Type" => String.t() | atom()
@@ -349,6 +416,19 @@ defmodule AWS.LakeFormation do
 
   """
   @type conflict_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      context_attribute() :: %{
+        "Key" => String.t() | atom(),
+        "ProviderType" => list(any()),
+        "Value" => String.t() | atom()
+      }
+
+  """
+  @type context_attribute() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -544,6 +624,7 @@ defmodule AWS.LakeFormation do
         "CreateTableDefaultPermissions" => list(principal_permissions()),
         "DataLakeAdmins" => list(data_lake_principal()),
         "ExternalDataFilteringAllowList" => list(data_lake_principal()),
+        "IdpSettings" => idp_settings(),
         "Parameters" => map(),
         "ReadOnlyAdmins" => list(data_lake_principal()),
         "TrustedResourceOwners" => list(String.t() | atom())
@@ -951,6 +1032,29 @@ defmodule AWS.LakeFormation do
 
   """
   @type external_filtering_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      federation_source_exception() :: %{
+        "FederationSourceErrorCode" => list(any()),
+        "Message" => String.t() | atom()
+      }
+
+  """
+  @type federation_source_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      federation_source_retryable_exception() :: %{
+        "Message" => String.t() | atom()
+      }
+
+  """
+  @type federation_source_retryable_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1458,6 +1562,18 @@ defmodule AWS.LakeFormation do
 
   """
   @type grant_permissions_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      idp_settings() :: %{
+        "Scope" => list(data_lake_principal()),
+        "UseIAMRoleGrants" => boolean()
+      }
+
+  """
+  @type idp_settings() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1991,6 +2107,21 @@ defmodule AWS.LakeFormation do
 
   ## Example:
 
+      r_l_s_contribution() :: %{
+        "Condition" => condition(),
+        "IssuingSource" => String.t() | atom(),
+        "PolicyName" => String.t() | atom(),
+        "Principal" => data_lake_principal(),
+        "Resource" => resource()
+      }
+
+  """
+  @type r_l_s_contribution() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       r_l_s_policy() :: %{
         "AttachmentColumns" => list(column()),
         "CatalogId" => String.t() | atom(),
@@ -2242,6 +2373,19 @@ defmodule AWS.LakeFormation do
 
   """
   @type search_tables_by_l_f_tags_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      select_action_details() :: %{
+        "AuthorizedColumns" => list(String.t() | atom()),
+        "CellFilters" => list(cell_filter()),
+        "RowFilter" => row_filter()
+      }
+
+  """
+  @type select_action_details() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2726,6 +2870,16 @@ defmodule AWS.LakeFormation do
           | internal_service_exception()
           | entity_not_found_exception()
           | concurrent_modification_exception()
+          | access_denied_exception()
+
+  @type analyze_access_errors() ::
+          operation_timeout_exception()
+          | invalid_input_exception()
+          | internal_service_exception()
+          | glue_encryption_exception()
+          | federation_source_retryable_exception()
+          | federation_source_exception()
+          | entity_not_found_exception()
           | access_denied_exception()
 
   @type assume_decorated_role_with_saml_errors() ::
@@ -3238,6 +3392,36 @@ defmodule AWS.LakeFormation do
           | {:error, add_l_f_tags_to_resource_errors()}
   def add_l_f_tags_to_resource(%Client{} = client, input, options \\ []) do
     url_path = "/AddLFTagsToResource"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Returns the effective access of a principal on a resource, and the Lake
+  Formation permissions and row-level security policies that contributed to it.
+  """
+  @spec analyze_access(map(), analyze_access_request(), list()) ::
+          {:ok, analyze_access_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, analyze_access_errors()}
+  def analyze_access(%Client{} = client, input, options \\ []) do
+    url_path = "/AnalyzeAccess"
     headers = []
     custom_headers = []
     query_params = []

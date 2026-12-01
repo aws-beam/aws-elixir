@@ -1233,6 +1233,7 @@ defmodule AWS.EKS do
         optional("policy") => String.t() | atom(),
         optional("tags") => map(),
         optional("targetRoleArn") => String.t() | atom(),
+        optional("workloadIdentityConfig") => workload_identity_config_request(),
         required("namespace") => String.t() | atom(),
         required("roleArn") => String.t() | atom(),
         required("serviceAccount") => String.t() | atom()
@@ -3139,7 +3140,8 @@ defmodule AWS.EKS do
         "roleArn" => String.t() | atom(),
         "serviceAccount" => String.t() | atom(),
         "tags" => map(),
-        "targetRoleArn" => String.t() | atom()
+        "targetRoleArn" => String.t() | atom(),
+        "workloadIdentityConfig" => workload_identity_config_response()
       }
 
   """
@@ -3888,7 +3890,8 @@ defmodule AWS.EKS do
         optional("disableSessionTags") => boolean(),
         optional("policy") => String.t() | atom(),
         optional("roleArn") => String.t() | atom(),
-        optional("targetRoleArn") => String.t() | atom()
+        optional("targetRoleArn") => String.t() | atom(),
+        optional("workloadIdentityConfig") => workload_identity_config_request()
       }
 
   """
@@ -3999,6 +4002,32 @@ defmodule AWS.EKS do
 
   """
   @type warm_pool_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      workload_identity_config_request() :: %{
+        "enabled" => boolean(),
+        "providerArn" => String.t() | atom(),
+        "templateArn" => String.t() | atom()
+      }
+
+  """
+  @type workload_identity_config_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      workload_identity_config_response() :: %{
+        "enabled" => boolean(),
+        "providerArn" => String.t() | atom(),
+        "templateArn" => String.t() | atom()
+      }
+
+  """
+  @type workload_identity_config_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -7708,8 +7737,8 @@ defmodule AWS.EKS do
   @doc """
   Updates a EKS Pod Identity association.
 
-  In an update, you can change the IAM role, the target IAM role, or
-  `disableSessionTags`.
+  In an update, you can change the IAM role, the target IAM role,
+  `disableSessionTags`, or `workloadIdentityConfig`.
   You must change at least one of these in an update. An association can't be
   moved
   between clusters, namespaces, or service accounts. If you need to edit the

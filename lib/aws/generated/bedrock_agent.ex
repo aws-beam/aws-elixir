@@ -865,6 +865,8 @@ defmodule AWS.BedrockAgent do
         optional("description") => String.t() | atom(),
         optional("storageConfiguration") => storage_configuration(),
         optional("tags") => map(),
+        optional("trustedIdentitySources") => list(list()),
+        optional("userContextModeForRetrieval") => list(any()),
         required("knowledgeBaseConfiguration") => knowledge_base_configuration(),
         required("name") => String.t() | atom(),
         required("roleArn") => String.t() | atom()
@@ -2556,7 +2558,9 @@ defmodule AWS.BedrockAgent do
         "roleArn" => String.t() | atom(),
         "status" => list(any()),
         "storageConfiguration" => storage_configuration(),
-        "updatedAt" => non_neg_integer()
+        "trustedIdentitySources" => list(list()),
+        "updatedAt" => non_neg_integer(),
+        "userContextModeForRetrieval" => list(any())
       }
 
   """
@@ -5071,6 +5075,8 @@ defmodule AWS.BedrockAgent do
         optional("description") => String.t() | atom(),
         optional("metadataConfigurations") => list(metadata_configuration()),
         optional("storageConfiguration") => storage_configuration(),
+        optional("trustedIdentitySources") => list(list()),
+        optional("userContextModeForRetrieval") => list(any()),
         required("knowledgeBaseConfiguration") => knowledge_base_configuration(),
         required("name") => String.t() | atom(),
         required("roleArn") => String.t() | atom()

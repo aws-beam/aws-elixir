@@ -161,10 +161,22 @@ defmodule AWS.Budgets do
 
   ## Example:
       
+      block_service_action_definition() :: %{
+        "Service" => list(any())
+      }
+      
+  """
+  @type block_service_action_definition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       budget() :: %{
         "AutoAdjustData" => auto_adjust_data(),
         "BillingViewArn" => String.t() | atom(),
         "BudgetLimit" => spend(),
+        "BudgetLimitDimensions" => list(budget_limit_dimension()),
         "BudgetName" => String.t() | atom(),
         "BudgetType" => list(any()),
         "CalculatedSpend" => calculated_spend(),
@@ -175,12 +187,26 @@ defmodule AWS.Budgets do
         "LastUpdatedTime" => non_neg_integer(),
         "Metrics" => list(list(any())()),
         "PlannedBudgetLimits" => map(),
+        "SpendAttributions" => list(list(any())()),
+        "SpendSummary" => spend_summary(),
         "TimePeriod" => time_period(),
         "TimeUnit" => list(any())
       }
       
   """
   @type budget() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      budget_limit_dimension() :: %{
+        "Key" => String.t() | atom(),
+        "Type" => list(any())
+      }
+      
+  """
+  @type budget_limit_dimension() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -390,6 +416,7 @@ defmodule AWS.Budgets do
   ## Example:
       
       definition() :: %{
+        "BlockServiceActionDefinition" => block_service_action_definition(),
         "IamActionDefinition" => iam_action_definition(),
         "ScpActionDefinition" => scp_action_definition(),
         "SsmActionDefinition" => ssm_action_definition()
@@ -550,6 +577,7 @@ defmodule AWS.Budgets do
       
       describe_budget_actions_for_account_request() :: %{
         optional("MaxResults") => integer(),
+        optional("Metrics") => list(list(any())()),
         optional("NextToken") => String.t() | atom(),
         required("AccountId") => String.t() | atom()
       }
@@ -601,6 +629,7 @@ defmodule AWS.Budgets do
       
       describe_budget_notifications_for_account_request() :: %{
         optional("MaxResults") => integer(),
+        optional("Metrics") => list(list(any())()),
         optional("NextToken") => String.t() | atom(),
         required("AccountId") => String.t() | atom()
       }
@@ -675,8 +704,68 @@ defmodule AWS.Budgets do
 
   ## Example:
       
+      describe_budget_spend_for_principal_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("AccountId") => String.t() | atom(),
+        required("Principal") => spend_principal()
+      }
+      
+  """
+  @type describe_budget_spend_for_principal_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_budget_spend_for_principal_response() :: %{
+        "NextToken" => String.t() | atom(),
+        "SpendByBudget" => list(per_budget_spend_item())
+      }
+      
+  """
+  @type describe_budget_spend_for_principal_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_budget_spend_request() :: %{
+        optional("FilterExpression") => expression(),
+        optional("GroupBy") => list(group_definition()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("AccountId") => String.t() | atom(),
+        required("BudgetName") => String.t() | atom()
+      }
+      
+  """
+  @type describe_budget_spend_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_budget_spend_response() :: %{
+        "BudgetLimit" => spend(),
+        "BudgetLimitDimensions" => list(budget_limit_dimension()),
+        "GroupDefinitions" => list(group_definition()),
+        "LastUpdatedTime" => non_neg_integer(),
+        "NextToken" => String.t() | atom(),
+        "SpendByGroup" => list(spend_group()),
+        "TimePeriod" => time_period()
+      }
+      
+  """
+  @type describe_budget_spend_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       describe_budgets_request() :: %{
         optional("MaxResults") => integer(),
+        optional("Metrics") => list(list(any())()),
         optional("NextToken") => String.t() | atom(),
         optional("ShowFilterExpression") => boolean(),
         required("AccountId") => String.t() | atom()
@@ -808,6 +897,7 @@ defmodule AWS.Budgets do
         "And" => list(expression()),
         "CostCategories" => cost_category_values(),
         "Dimensions" => expression_dimension_values(),
+        "IdentityCenterAttributes" => identity_center_attribute_values(),
         "Not" => expression(),
         "Or" => list(expression()),
         "ProductAttributes" => product_attribute_values(),
@@ -829,6 +919,18 @@ defmodule AWS.Budgets do
       
   """
   @type expression_dimension_values() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      group_definition() :: %{
+        "Key" => String.t() | atom(),
+        "Type" => list(any())
+      }
+      
+  """
+  @type group_definition() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -868,6 +970,19 @@ defmodule AWS.Budgets do
       
   """
   @type iam_action_definition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      identity_center_attribute_values() :: %{
+        "Key" => list(any()),
+        "MatchOptions" => list(list(any())()),
+        "Values" => list(String.t() | atom())
+      }
+      
+  """
+  @type identity_center_attribute_values() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -941,6 +1056,7 @@ defmodule AWS.Budgets do
       
       notification() :: %{
         "ComparisonOperator" => list(any()),
+        "InAlarmCount" => integer(),
         "NotificationState" => list(any()),
         "NotificationType" => list(any()),
         "Threshold" => float(),
@@ -961,6 +1077,25 @@ defmodule AWS.Budgets do
       
   """
   @type notification_with_subscribers() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      per_budget_spend_item() :: %{
+        "BudgetLimit" => spend(),
+        "BudgetLimitDimensions" => list(budget_limit_dimension()),
+        "BudgetName" => String.t() | atom(),
+        "Keys" => list(String.t() | atom()),
+        "LastUpdatedTime" => non_neg_integer(),
+        "LastUsageTime" => non_neg_integer(),
+        "LimitStatus" => list(any()),
+        "Spend" => spend(),
+        "TimePeriod" => time_period()
+      }
+      
+  """
+  @type per_budget_spend_item() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1032,6 +1167,46 @@ defmodule AWS.Budgets do
       
   """
   @type spend() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      spend_group() :: %{
+        "Keys" => list(String.t() | atom()),
+        "LastUsageTime" => non_neg_integer(),
+        "LimitStatus" => list(any()),
+        "Spend" => spend()
+      }
+      
+  """
+  @type spend_group() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      spend_principal() :: %{
+        "Id" => String.t() | atom(),
+        "Type" => list(any())
+      }
+      
+  """
+  @type spend_principal() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      spend_summary() :: %{
+        "LastUpdatedTime" => non_neg_integer(),
+        "LimitsReached" => integer(),
+        "PrincipalsWithSpend" => integer(),
+        "TotalSpend" => spend()
+      }
+      
+  """
+  @type spend_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1359,6 +1534,23 @@ defmodule AWS.Budgets do
           | internal_error_exception()
           | expired_next_token_exception()
           | billing_view_health_status_exception()
+          | access_denied_exception()
+
+  @type describe_budget_spend_errors() ::
+          throttling_exception()
+          | not_found_exception()
+          | invalid_parameter_exception()
+          | invalid_next_token_exception()
+          | internal_error_exception()
+          | expired_next_token_exception()
+          | access_denied_exception()
+
+  @type describe_budget_spend_for_principal_errors() ::
+          throttling_exception()
+          | invalid_parameter_exception()
+          | invalid_next_token_exception()
+          | internal_error_exception()
+          | expired_next_token_exception()
           | access_denied_exception()
 
   @type describe_budgets_errors() ::
@@ -1755,6 +1947,61 @@ defmodule AWS.Budgets do
       metadata()
 
     Request.request_post(client, meta, "DescribeBudgetPerformanceHistory", input, options)
+  end
+
+  @doc """
+  Describes the spend of a budget for the budget's current period.
+
+  Use this operation
+  with a budget that uses the `PublicOnDemandCost` or
+  `EstimatedContractedCost` metric.
+
+  By default, the response has one row for each budget limit. If the budget has
+  `BudgetLimitDimensions`, set `GroupBy` to the budget's
+  `SpendAttributions` key to get one row for each principal instead. Use
+  `FilterExpression` to return only some principals. Rows are sorted by
+  spend, from highest to lowest.
+
+  Results are paginated. Use the `NextToken` parameter to retrieve additional
+  results.
+  """
+  @spec describe_budget_spend(map(), describe_budget_spend_request(), list()) ::
+          {:ok, describe_budget_spend_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_budget_spend_errors()}
+  def describe_budget_spend(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeBudgetSpend", input, options)
+  end
+
+  @doc """
+  Describes one principal's spend in each user-based budget in the account, for
+  each
+  budget's current period.
+
+  A user-based budget uses the `PublicOnDemandCost` or
+  `EstimatedContractedCost` metric.
+
+  Results are paginated. Use the `NextToken` parameter to retrieve additional
+  results.
+  """
+  @spec describe_budget_spend_for_principal(
+          map(),
+          describe_budget_spend_for_principal_request(),
+          list()
+        ) ::
+          {:ok, describe_budget_spend_for_principal_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_budget_spend_for_principal_errors()}
+  def describe_budget_spend_for_principal(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeBudgetSpendForPrincipal", input, options)
   end
 
   @doc """

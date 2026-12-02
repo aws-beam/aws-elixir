@@ -36,7 +36,8 @@ defmodule AWS.NetworkManager do
   ## Example:
 
       access_denied_exception() :: %{
-        "Message" => String.t() | atom()
+        "Message" => String.t() | atom(),
+        "ReasonCode" => list(any())
       }
 
   """
@@ -146,6 +147,32 @@ defmodule AWS.NetworkManager do
 
   """
   @type associate_link_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      associate_network_scope_principal_request() :: %{
+        required("Principal") => String.t() | atom()
+      }
+
+  """
+  @type associate_network_scope_principal_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      associate_network_scope_principal_response() :: %{
+        "NetworkScopeId" => String.t() | atom(),
+        "Principal" => String.t() | atom(),
+        "PrincipalRegions" => list(String.t() | atom()),
+        "State" => list(any()),
+        "StateReason" => network_scope_principal_state_reason()
+      }
+
+  """
+  @type associate_network_scope_principal_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -652,6 +679,9 @@ defmodule AWS.NetworkManager do
         "CoreNetworkId" => String.t() | atom(),
         "CreatedAt" => non_neg_integer(),
         "Description" => String.t() | atom(),
+        "DryRunFailureReason" => String.t() | atom(),
+        "DryRunState" => list(any()),
+        "DryRunUpdatedAt" => non_neg_integer(),
         "PolicyDocument" => String.t() | atom(),
         "PolicyErrors" => list(core_network_policy_error()),
         "PolicyVersionId" => integer()
@@ -1034,6 +1064,32 @@ defmodule AWS.NetworkManager do
 
   """
   @type create_link_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_network_scope_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("Tags") => list(tag()),
+        required("AccessMode") => list(any()),
+        required("Name") => String.t() | atom(),
+        required("NetworkScopeRegions") => list(String.t() | atom())
+      }
+
+  """
+  @type create_network_scope_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_network_scope_response() :: %{
+        "NetworkScope" => network_scope()
+      }
+
+  """
+  @type create_network_scope_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1478,6 +1534,26 @@ defmodule AWS.NetworkManager do
 
   ## Example:
 
+      delete_network_scope_request() :: %{}
+
+  """
+  @type delete_network_scope_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_network_scope_response() :: %{
+        "NetworkScope" => network_scope()
+      }
+
+  """
+  @type delete_network_scope_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       delete_peering_request() :: %{}
 
   """
@@ -1743,6 +1819,29 @@ defmodule AWS.NetworkManager do
 
   """
   @type disassociate_link_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      disassociate_network_scope_principal_request() :: %{}
+
+  """
+  @type disassociate_network_scope_principal_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      disassociate_network_scope_principal_response() :: %{
+        "NetworkScopeId" => String.t() | atom(),
+        "Principal" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => network_scope_principal_state_reason()
+      }
+
+  """
+  @type disassociate_network_scope_principal_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2294,6 +2393,26 @@ defmodule AWS.NetworkManager do
 
   """
   @type get_network_routes_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_network_scope_request() :: %{}
+
+  """
+  @type get_network_scope_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_network_scope_response() :: %{
+        "NetworkScope" => network_scope()
+      }
+
+  """
+  @type get_network_scope_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2887,6 +3006,44 @@ defmodule AWS.NetworkManager do
 
   ## Example:
 
+      list_core_network_dry_run_routes_request() :: %{
+        optional("DestinationFilters") => map(),
+        optional("DryRunChangeStates") => list(list(any())()),
+        optional("ExactCidrMatches") => list(String.t() | atom()),
+        optional("IsOverlappingRoute") => boolean(),
+        optional("LongestPrefixMatches") => list(String.t() | atom()),
+        optional("MaxResults") => integer(),
+        optional("NetworkFunctionGroupName") => String.t() | atom(),
+        optional("NextToken") => String.t() | atom(),
+        optional("PrefixListIds") => list(String.t() | atom()),
+        optional("SegmentName") => String.t() | atom(),
+        optional("States") => list(list(any())()),
+        optional("SubnetOfMatches") => list(String.t() | atom()),
+        optional("SupernetOfMatches") => list(String.t() | atom()),
+        optional("Types") => list(list(any())()),
+        required("EdgeLocation") => String.t() | atom(),
+        required("PolicyVersionId") => integer()
+      }
+
+  """
+  @type list_core_network_dry_run_routes_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_core_network_dry_run_routes_response() :: %{
+        "NetworkRoutes" => list(network_route()),
+        "NextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_core_network_dry_run_routes_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       list_core_network_policy_versions_request() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom()
@@ -2990,6 +3147,55 @@ defmodule AWS.NetworkManager do
 
   """
   @type list_core_networks_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_network_scope_principals_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("Principals") => list(String.t() | atom())
+      }
+
+  """
+  @type list_network_scope_principals_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_network_scope_principals_response() :: %{
+        "NetworkScopePrincipals" => list(network_scope_principal()),
+        "NextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_network_scope_principals_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_network_scopes_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_network_scopes_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_network_scopes_response() :: %{
+        "NetworkScopes" => list(network_scope_summary()),
+        "NextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_network_scopes_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3260,6 +3466,8 @@ defmodule AWS.NetworkManager do
       network_route() :: %{
         "DestinationCidrBlock" => String.t() | atom(),
         "Destinations" => list(network_route_destination()),
+        "DryRunChangeState" => list(any()),
+        "IsOverlappingRoute" => boolean(),
         "PrefixListId" => String.t() | atom(),
         "State" => list(any()),
         "Type" => list(any())
@@ -3284,6 +3492,80 @@ defmodule AWS.NetworkManager do
 
   """
   @type network_route_destination() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      network_scope() :: %{
+        "AccessMode" => list(any()),
+        "CreatedAt" => non_neg_integer(),
+        "Name" => String.t() | atom(),
+        "NetworkScopeArn" => String.t() | atom(),
+        "NetworkScopeId" => String.t() | atom(),
+        "NetworkScopeRegions" => list(String.t() | atom()),
+        "State" => list(any()),
+        "StateReason" => network_scope_state_reason()
+      }
+
+  """
+  @type network_scope() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      network_scope_principal() :: %{
+        "NetworkScopeId" => String.t() | atom(),
+        "Principal" => String.t() | atom(),
+        "PrincipalRegions" => list(String.t() | atom()),
+        "State" => list(any()),
+        "StateReason" => network_scope_principal_state_reason()
+      }
+
+  """
+  @type network_scope_principal() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      network_scope_principal_state_reason() :: %{
+        "Code" => list(any()),
+        "Message" => String.t() | atom()
+      }
+
+  """
+  @type network_scope_principal_state_reason() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      network_scope_state_reason() :: %{
+        "Code" => list(any()),
+        "Message" => String.t() | atom()
+      }
+
+  """
+  @type network_scope_state_reason() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      network_scope_summary() :: %{
+        "AccessMode" => list(any()),
+        "CreatedAt" => non_neg_integer(),
+        "Name" => String.t() | atom(),
+        "NetworkScopeArn" => String.t() | atom(),
+        "NetworkScopeId" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => network_scope_state_reason()
+      }
+
+  """
+  @type network_scope_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3936,6 +4218,30 @@ defmodule AWS.NetworkManager do
 
   ## Example:
 
+      start_core_network_policy_dry_run_request() :: %{
+        optional("ClientToken") => String.t() | atom()
+      }
+
+  """
+  @type start_core_network_policy_dry_run_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      start_core_network_policy_dry_run_response() :: %{
+        "CoreNetworkId" => String.t() | atom(),
+        "DryRunState" => list(any()),
+        "PolicyVersionId" => integer()
+      }
+
+  """
+  @type start_core_network_policy_dry_run_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       start_organization_service_access_update_request() :: %{
         required("Action") => String.t() | atom()
       }
@@ -4330,6 +4636,29 @@ defmodule AWS.NetworkManager do
 
   ## Example:
 
+      update_network_scope_request() :: %{
+        optional("Name") => String.t() | atom(),
+        optional("NetworkScopeRegions") => list(String.t() | atom())
+      }
+
+  """
+  @type update_network_scope_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_network_scope_response() :: %{
+        "NetworkScope" => network_scope()
+      }
+
+  """
+  @type update_network_scope_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       update_site_request() :: %{
         optional("Description") => String.t() | atom(),
         optional("Location") => location()
@@ -4404,7 +4733,8 @@ defmodule AWS.NetworkManager do
       validation_exception() :: %{
         "Fields" => list(validation_exception_field()),
         "Message" => String.t() | atom(),
-        "Reason" => list(any())
+        "Reason" => list(any()),
+        "ReasonCode" => list(any())
       }
 
   """
@@ -4515,6 +4845,15 @@ defmodule AWS.NetworkManager do
           | conflict_exception()
           | access_denied_exception()
 
+  @type associate_network_scope_principal_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type associate_transit_gateway_connect_peer_errors() ::
           validation_exception()
           | throttling_exception()
@@ -4605,6 +4944,14 @@ defmodule AWS.NetworkManager do
           | throttling_exception()
           | service_quota_exceeded_exception()
           | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_network_scope_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
           | internal_server_exception()
           | conflict_exception()
           | access_denied_exception()
@@ -4758,6 +5105,14 @@ defmodule AWS.NetworkManager do
           | conflict_exception()
           | access_denied_exception()
 
+  @type delete_network_scope_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type delete_peering_errors() ::
           validation_exception()
           | throttling_exception()
@@ -4839,6 +5194,14 @@ defmodule AWS.NetworkManager do
           | access_denied_exception()
 
   @type disassociate_link_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type disassociate_network_scope_principal_errors() ::
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
@@ -5003,6 +5366,13 @@ defmodule AWS.NetworkManager do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type get_network_scope_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type get_network_telemetry_errors() ::
           validation_exception()
           | throttling_exception()
@@ -5155,6 +5525,13 @@ defmodule AWS.NetworkManager do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type list_core_network_dry_run_routes_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type list_core_network_policy_versions_errors() ::
           validation_exception()
           | throttling_exception()
@@ -5177,6 +5554,19 @@ defmodule AWS.NetworkManager do
           | access_denied_exception()
 
   @type list_core_networks_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_network_scope_principals_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_network_scopes_errors() ::
           validation_exception()
           | throttling_exception()
           | internal_server_exception()
@@ -5266,6 +5656,14 @@ defmodule AWS.NetworkManager do
           | access_denied_exception()
 
   @type restore_core_network_policy_version_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type start_core_network_policy_dry_run_errors() ::
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
@@ -5373,6 +5771,14 @@ defmodule AWS.NetworkManager do
           | access_denied_exception()
 
   @type update_network_resource_metadata_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type update_network_scope_errors() ::
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
@@ -5606,6 +6012,52 @@ defmodule AWS.NetworkManager do
           | {:error, associate_link_errors()}
   def associate_link(%Client{} = client, global_network_id, input, options \\ []) do
     url_path = "/global-networks/#{AWS.Util.encode_uri(global_network_id)}/link-associations"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Associates an AWS account with a network scope as a principal.
+
+  The network scope must be in the `AVAILABLE` state, and the account can't
+  already be a principal of the network scope in any state. To associate a
+  principal again, disassociate it and wait until `ListNetworkScopePrincipals` no
+  longer returns it. The principal is returned in a transitional state. To track
+  it, call `ListNetworkScopePrincipals`. An association becomes `ASSOCIATED` or
+  `FAILED`. A disassociated principal is removed and is no longer returned.
+  """
+  @spec associate_network_scope_principal(
+          map(),
+          String.t() | atom(),
+          associate_network_scope_principal_request(),
+          list()
+        ) ::
+          {:ok, associate_network_scope_principal_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, associate_network_scope_principal_errors()}
+  def associate_network_scope_principal(
+        %Client{} = client,
+        network_scope_id,
+        input,
+        options \\ []
+      ) do
+    url_path = "/network-scopes/#{AWS.Util.encode_uri(network_scope_id)}/principals"
     headers = []
     custom_headers = []
     query_params = []
@@ -5984,6 +6436,42 @@ defmodule AWS.NetworkManager do
           | {:error, create_link_errors()}
   def create_link(%Client{} = client, global_network_id, input, options \\ []) do
     url_path = "/global-networks/#{AWS.Util.encode_uri(global_network_id)}/links"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates a network scope for AWS Ops Agent for networking.
+
+  A network scope defines the AWS accounts and Regions that AWS Ops Agent for
+  networking analyzes.
+
+  The network scope starts in the `PENDING` state and moves to `AVAILABLE` when
+  it's ready, or to `FAILED` if a prerequisite is missing. To associate accounts
+  with it, call `AssociateNetworkScopePrincipal`.
+  """
+  @spec create_network_scope(map(), create_network_scope_request(), list()) ::
+          {:ok, create_network_scope_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_network_scope_errors()}
+  def create_network_scope(%Client{} = client, input, options \\ []) do
+    url_path = "/network-scopes"
     headers = []
     custom_headers = []
     query_params = []
@@ -6641,6 +7129,43 @@ defmodule AWS.NetworkManager do
   end
 
   @doc """
+  Deletes a network scope.
+
+  You can delete a network scope that is in the `AVAILABLE`, `UPDATING`, or
+  `FAILED` state. The response returns the network scope in the `DELETING` state.
+  `GetNetworkScope` and `ListNetworkScopes` return the network scope while it's
+  being deleted and for 2 hours after it's deleted. This operation is idempotent:
+  if the network scope is already `DELETING`, or it became `DELETED` less than 2
+  hours ago, the operation returns it unchanged. After that, the operation returns
+  `ResourceNotFoundException`.
+  """
+  @spec delete_network_scope(map(), String.t() | atom(), delete_network_scope_request(), list()) ::
+          {:ok, delete_network_scope_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_network_scope_errors()}
+  def delete_network_scope(%Client{} = client, network_scope_id, input, options \\ []) do
+    url_path = "/network-scopes/#{AWS.Util.encode_uri(network_scope_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Deletes an existing peering connection.
   """
   @spec delete_peering(map(), String.t() | atom(), delete_peering_request(), list()) ::
@@ -7088,6 +7613,57 @@ defmodule AWS.NetworkManager do
         {"LinkId", "linkId"}
       ]
       |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Disassociates a principal from a network scope.
+
+  The network scope must be in the `AVAILABLE` state. This operation is
+  idempotent: if the principal is already `DISASSOCIATING`, the operation returns
+  it unchanged. When the removal is complete, the principal is deleted, and later
+  requests return `ResourceNotFoundException`. The principal is returned in a
+  transitional state. To track it, call `ListNetworkScopePrincipals`. An
+  association becomes `ASSOCIATED` or `FAILED`. A disassociated principal is
+  removed and is no longer returned.
+  """
+  @spec disassociate_network_scope_principal(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          disassociate_network_scope_principal_request(),
+          list()
+        ) ::
+          {:ok, disassociate_network_scope_principal_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, disassociate_network_scope_principal_errors()}
+  def disassociate_network_scope_principal(
+        %Client{} = client,
+        network_scope_id,
+        principal,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/network-scopes/#{AWS.Util.encode_uri(network_scope_id)}/principals/#{AWS.Util.encode_uri(principal)}"
+
+    headers = []
+    custom_headers = []
+    query_params = []
 
     meta = metadata()
 
@@ -8141,6 +8717,24 @@ defmodule AWS.NetworkManager do
   end
 
   @doc """
+  Returns information about a network scope.
+  """
+  @spec get_network_scope(map(), String.t() | atom(), list()) ::
+          {:ok, get_network_scope_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_network_scope_errors()}
+  def get_network_scope(%Client{} = client, network_scope_id, options \\ []) do
+    url_path = "/network-scopes/#{AWS.Util.encode_uri(network_scope_id)}"
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Gets the network telemetry of the specified global network.
   """
   @spec get_network_telemetry(
@@ -9044,6 +9638,56 @@ defmodule AWS.NetworkManager do
   end
 
   @doc """
+  Returns the routes that a core network policy version produces in a segment or
+  network function group at an edge location.
+
+  Each route shows how it changes compared to the current routes of the core
+  network.
+
+  Before you call this operation, use `StartCoreNetworkPolicyDryRun` to start a
+  dry run of the policy version, and wait for the dry run to reach the `AVAILABLE`
+  state.
+  """
+  @spec list_core_network_dry_run_routes(
+          map(),
+          String.t() | atom(),
+          list_core_network_dry_run_routes_request(),
+          list()
+        ) ::
+          {:ok, list_core_network_dry_run_routes_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_core_network_dry_run_routes_errors()}
+  def list_core_network_dry_run_routes(%Client{} = client, core_network_id, input, options \\ []) do
+    url_path =
+      "/core-networks/#{AWS.Util.encode_uri(core_network_id)}/core-network-dry-run-routes"
+
+    headers = []
+    custom_headers = []
+
+    {query_params, input} =
+      [
+        {"MaxResults", "maxResults"},
+        {"NextToken", "nextToken"}
+      ]
+      |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Returns a list of core network policy versions.
   """
   @spec list_core_network_policy_versions(
@@ -9200,6 +9844,100 @@ defmodule AWS.NetworkManager do
           | {:error, list_core_networks_errors()}
   def list_core_networks(%Client{} = client, max_results \\ nil, next_token \\ nil, options \\ []) do
     url_path = "/core-networks"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists the principals associated with a network scope.
+
+  Results are paginated. To get the next page of results, use `NextToken`.
+  """
+  @spec list_network_scope_principals(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_network_scope_principals_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_network_scope_principals_errors()}
+  def list_network_scope_principals(
+        %Client{} = client,
+        network_scope_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        principals \\ nil,
+        options \\ []
+      ) do
+    url_path = "/network-scopes/#{AWS.Util.encode_uri(network_scope_id)}/principals"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(principals) do
+        [{"principals", principals} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists the network scopes owned by your AWS account in the current Region.
+
+  Results are paginated. To get the next page of results, use `NextToken`.
+  """
+  @spec list_network_scopes(map(), String.t() | atom() | nil, String.t() | atom() | nil, list()) ::
+          {:ok, list_network_scopes_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_network_scopes_errors()}
+  def list_network_scopes(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/network-scopes"
     headers = []
     query_params = []
 
@@ -9766,6 +10504,58 @@ defmodule AWS.NetworkManager do
   end
 
   @doc """
+  Starts a dry run of a core network policy version.
+
+  A dry run calculates the routes that the policy version produces, without
+  applying the policy version to your core network. Use
+  `ListCoreNetworkDryRunRoutes` to compare these routes to the current routes of
+  your core network.
+
+  The dry run is in the `PENDING` state when it starts, and changes to `AVAILABLE`
+  when its results are ready. To check the state of a dry run, call
+  `GetCoreNetworkPolicy` and check the `DryRunState` of the policy version.
+  """
+  @spec start_core_network_policy_dry_run(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          start_core_network_policy_dry_run_request(),
+          list()
+        ) ::
+          {:ok, start_core_network_policy_dry_run_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, start_core_network_policy_dry_run_errors()}
+  def start_core_network_policy_dry_run(
+        %Client{} = client,
+        core_network_id,
+        policy_version_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/core-networks/#{AWS.Util.encode_uri(core_network_id)}/core-network-policy-versions/#{AWS.Util.encode_uri(policy_version_id)}/dry-run"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Enables the Network Manager service for an Amazon Web Services Organization.
 
   This can only be called by a management account within the organization.
@@ -10223,6 +11013,43 @@ defmodule AWS.NetworkManager do
     url_path =
       "/global-networks/#{AWS.Util.encode_uri(global_network_id)}/network-resources/#{AWS.Util.encode_uri(resource_arn)}/metadata"
 
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates the name or the Regions of a network scope.
+
+  You must specify at least one of `Name` or `NetworkScopeRegions`. The network
+  scope must be in the `AVAILABLE` state. You can't change the access mode of a
+  network scope.
+
+  A change to the Regions takes effect asynchronously, and the network scope is in
+  the `UPDATING` state until the change is complete. A change to the name only
+  takes effect immediately.
+  """
+  @spec update_network_scope(map(), String.t() | atom(), update_network_scope_request(), list()) ::
+          {:ok, update_network_scope_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_network_scope_errors()}
+  def update_network_scope(%Client{} = client, network_scope_id, input, options \\ []) do
+    url_path = "/network-scopes/#{AWS.Util.encode_uri(network_scope_id)}"
     headers = []
     custom_headers = []
     query_params = []

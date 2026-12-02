@@ -80,6 +80,19 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      add_db_cluster_to_db_cluster_group_message() :: %{
+        optional("DBClusterGroupUpgradeWave") => integer(),
+        required("DBClusterGroupIdentifier") => String.t() | atom(),
+        required("DBClusterIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type add_db_cluster_to_db_cluster_group_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       add_role_to_db_cluster_message() :: %{
         optional("FeatureName") => String.t() | atom(),
         required("DBClusterIdentifier") => String.t() | atom(),
@@ -392,6 +405,82 @@ defmodule AWS.RDS do
       
   """
   @type blue_green_deployment_task() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      branch() :: %{
+        "BranchArn" => String.t() | atom(),
+        "BranchCreateTime" => non_neg_integer(),
+        "BranchExpiryTime" => non_neg_integer(),
+        "BranchName" => String.t() | atom(),
+        "BranchResourceId" => String.t() | atom(),
+        "DBClusterParameterGroup" => String.t() | atom(),
+        "DBSubnetGroup" => String.t() | atom(),
+        "Endpoint" => String.t() | atom(),
+        "Engine" => String.t() | atom(),
+        "EngineVersion" => String.t() | atom(),
+        "HttpEndpointEnabled" => boolean(),
+        "IAMDatabaseAuthenticationEnabled" => boolean(),
+        "InternetAccessGatewayEnabled" => boolean(),
+        "Port" => integer(),
+        "RootArn" => String.t() | atom(),
+        "ScalingConfiguration" => branch_scaling_configuration(),
+        "SourceArn" => String.t() | atom(),
+        "Status" => list(any()),
+        "TagList" => list(tag()),
+        "TtlSeconds" => float(),
+        "VpcSecurityGroups" => list(vpc_security_group_membership())
+      }
+      
+  """
+  @type branch() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      branch_already_exists_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type branch_already_exists_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      branch_not_found_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type branch_not_found_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      branch_quota_exceeded_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type branch_quota_exceeded_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      branch_scaling_configuration() :: %{
+        "MaxCapacity" => float(),
+        "SecondsUntilAutoPause" => integer()
+      }
+      
+  """
+  @type branch_scaling_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -742,6 +831,33 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      create_branch_message() :: %{
+        optional("ScalingConfiguration") => branch_scaling_configuration(),
+        optional("SourceBranchName") => String.t() | atom(),
+        optional("Tags") => list(tag()),
+        optional("TtlSeconds") => float(),
+        required("BranchName") => String.t() | atom(),
+        required("SourceDBClusterIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type create_branch_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_branch_result() :: %{
+        optional("Branch") => branch()
+      }
+      
+  """
+  @type create_branch_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       create_custom_db_engine_version_fault() :: %{
         "message" => String.t() | atom()
       }
@@ -770,6 +886,34 @@ defmodule AWS.RDS do
       
   """
   @type create_custom_db_engine_version_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_data_group_message() :: %{
+        optional("AdditionalEncryptionContext") => map(),
+        optional("DataGroupEndpointName") => String.t() | atom(),
+        optional("EnableEndpoint") => boolean(),
+        optional("KmsKeyId") => String.t() | atom(),
+        optional("Tags") => list(tag()),
+        required("DBClusterIdentifier") => String.t() | atom(),
+        required("DataGroupName") => String.t() | atom()
+      }
+      
+  """
+  @type create_data_group_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_data_group_result() :: %{
+        optional("DataGroup") => data_group()
+      }
+      
+  """
+  @type create_data_group_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -817,6 +961,64 @@ defmodule AWS.RDS do
       
   """
   @type create_db_cluster_endpoint_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_db_cluster_group_message() :: %{
+        optional("AdminUserPassword") => String.t() | atom(),
+        optional("AdminUsername") => String.t() | atom(),
+        optional("BackupRetentionPeriod") => integer(),
+        optional("CopyTagsToSnapshot") => boolean(),
+        optional("DeletionProtection") => boolean(),
+        optional("EnableRouting") => boolean(),
+        optional("PreferredBackupWindow") => String.t() | atom(),
+        optional("PreferredMaintenanceWindow") => String.t() | atom(),
+        optional("RoutingEndpointConfiguration") => routing_endpoint_configuration(),
+        optional("TagSpecifications") => list(tag_specification()),
+        optional("Tags") => list(tag()),
+        required("DBClusterGroupIdentifier") => String.t() | atom(),
+        required("Engine") => String.t() | atom()
+      }
+      
+  """
+  @type create_db_cluster_group_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_db_cluster_group_result() :: %{
+        optional("DBClusterGroup") => db_cluster_group()
+      }
+      
+  """
+  @type create_db_cluster_group_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_db_cluster_group_snapshot_message() :: %{
+        optional("Tags") => list(tag()),
+        required("DBClusterGroupIdentifier") => String.t() | atom(),
+        required("DBClusterGroupSnapshotIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type create_db_cluster_group_snapshot_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_db_cluster_group_snapshot_result() :: %{
+        "DBClusterGroupSnapshot" => db_cluster_group_snapshot()
+      }
+      
+  """
+  @type create_db_cluster_group_snapshot_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1352,6 +1554,7 @@ defmodule AWS.RDS do
       create_integration_message() :: %{
         optional("AdditionalEncryptionContext") => map(),
         optional("DataFilter") => String.t() | atom(),
+        optional("DataRules") => String.t() | atom(),
         optional("Description") => String.t() | atom(),
         optional("KMSKeyId") => String.t() | atom(),
         optional("Tags") => list(tag()),
@@ -1479,6 +1682,136 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      data_group() :: %{
+        "AdditionalEncryptionContext" => map(),
+        "DBClusterIdentifier" => String.t() | atom(),
+        "DataGroupArn" => String.t() | atom(),
+        "DataGroupCreateTime" => non_neg_integer(),
+        "DataGroupIdentifier" => String.t() | atom(),
+        "DataGroupName" => String.t() | atom(),
+        "Endpoint" => String.t() | atom(),
+        "HostedZoneId" => String.t() | atom(),
+        "KmsKeyId" => String.t() | atom(),
+        "ReaderEndpoint" => String.t() | atom(),
+        "Status" => list(any()),
+        "StorageEncryptionType" => list(any()),
+        "TagList" => list(tag()),
+        "TargetDBClusterIdentifier" => String.t() | atom()
+      }
+      
+  """
+  @type data_group() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      data_group_endpoint_already_exists_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type data_group_endpoint_already_exists_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      data_group_endpoint_name_required_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type data_group_endpoint_name_required_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      data_group_endpoint_quota_exceeded_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type data_group_endpoint_quota_exceeded_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      data_group_name_in_use_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type data_group_name_in_use_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      data_group_not_found_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type data_group_not_found_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      data_group_quota_exceeded_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type data_group_quota_exceeded_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      data_group_restore_configuration() :: %{
+        "AdditionalEncryptionContext" => map(),
+        "DataGroupIdentifier" => String.t() | atom(),
+        "KmsKeyId" => String.t() | atom()
+      }
+      
+  """
+  @type data_group_restore_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      data_group_restore_window() :: %{
+        "AdditionalEncryptionContext" => map(),
+        "DBClusterAutomatedBackupsArn" => String.t() | atom(),
+        "DataGroupIdentifier" => String.t() | atom(),
+        "KmsKeyId" => String.t() | atom(),
+        "RestoreWindow" => restore_window(),
+        "StorageEncryptionType" => list(any())
+      }
+      
+  """
+  @type data_group_restore_window() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      data_group_restore_window_not_found_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type data_group_restore_window_not_found_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       db_capacity_reservation() :: %{
         "AvailableCapacityPerAvailabilityZoneList" => list(available_capacity_per_availability_zone()),
         "CommitmentInfo" => db_capacity_reservation_commitment_info(),
@@ -1570,8 +1903,11 @@ defmodule AWS.RDS do
         "ClusterScalabilityType" => list(any()),
         "CopyTagsToSnapshot" => boolean(),
         "CrossAccountClone" => boolean(),
+        "CustomDataGroupPresent" => boolean(),
         "CustomEndpoints" => list(String.t() | atom()),
         "DBClusterArn" => String.t() | atom(),
+        "DBClusterGroupIdentifier" => String.t() | atom(),
+        "DBClusterGroupUpgradeWave" => integer(),
         "DBClusterIdentifier" => String.t() | atom(),
         "DBClusterInstanceClass" => String.t() | atom(),
         "DBClusterMembers" => list(db_cluster_member()),
@@ -1579,6 +1915,7 @@ defmodule AWS.RDS do
         "DBClusterParameterGroup" => String.t() | atom(),
         "DBSubnetGroup" => String.t() | atom(),
         "DBSystemId" => String.t() | atom(),
+        "DataGroupDomainIdentifier" => String.t() | atom(),
         "DatabaseInsightsMode" => list(any()),
         "DatabaseName" => String.t() | atom(),
         "DbClusterResourceId" => String.t() | atom(),
@@ -1675,6 +2012,7 @@ defmodule AWS.RDS do
         "AwsBackupRecoveryPointArn" => String.t() | atom(),
         "BackupRetentionPeriod" => integer(),
         "ClusterCreateTime" => non_neg_integer(),
+        "CustomDataGroupPresent" => boolean(),
         "DBClusterArn" => String.t() | atom(),
         "DBClusterAutomatedBackupsArn" => String.t() | atom(),
         "DBClusterIdentifier" => String.t() | atom(),
@@ -1860,6 +2198,225 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      db_cluster_group() :: %{
+        "AdminUsername" => String.t() | atom(),
+        "BackupRetentionPeriod" => integer(),
+        "CopyTagsToSnapshot" => boolean(),
+        "DBClusterGroupArn" => String.t() | atom(),
+        "DBClusterGroupCreateTime" => non_neg_integer(),
+        "DBClusterGroupIdentifier" => String.t() | atom(),
+        "DBClusterGroupMembers" => list(db_cluster_group_member()),
+        "DBClusterGroupResourceId" => String.t() | atom(),
+        "DeletionProtection" => boolean(),
+        "EarliestRestorableTime" => non_neg_integer(),
+        "Engine" => String.t() | atom(),
+        "LatestRestorableTime" => non_neg_integer(),
+        "MaxEngineVersion" => String.t() | atom(),
+        "MinEngineVersion" => String.t() | atom(),
+        "PendingModifiedValues" => db_cluster_group_pending_modified_values(),
+        "PreferredBackupWindow" => String.t() | atom(),
+        "PreferredMaintenanceWindow" => String.t() | atom(),
+        "RoutingEnabled" => boolean(),
+        "RoutingEndpointConfigurationInfo" => routing_endpoint_configuration_info(),
+        "Status" => list(any()),
+        "TagList" => list(tag())
+      }
+      
+  """
+  @type db_cluster_group() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_already_exists_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type db_cluster_group_already_exists_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_automated_backup() :: %{
+        "BackupRetentionPeriod" => integer(),
+        "DBClusterGroupArn" => String.t() | atom(),
+        "DBClusterGroupAutomatedBackupArn" => String.t() | atom(),
+        "DBClusterGroupCreateTime" => non_neg_integer(),
+        "DBClusterGroupIdentifier" => String.t() | atom(),
+        "DBClusterGroupResourceId" => String.t() | atom(),
+        "Engine" => list(any()),
+        "PreferredBackupWindow" => String.t() | atom(),
+        "Region" => String.t() | atom(),
+        "RestoreWindow" => restore_window(),
+        "Status" => list(any()),
+        "TagList" => list(tag())
+      }
+      
+  """
+  @type db_cluster_group_automated_backup() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_automated_backup_member() :: %{
+        "DBClusterIdentifier" => String.t() | atom(),
+        "DBClusterResourceId" => String.t() | atom(),
+        "EnableIAMDatabaseAuthentication" => boolean(),
+        "EngineVersion" => String.t() | atom(),
+        "KmsKeyId" => String.t() | atom(),
+        "MembershipInterval" => membership_interval(),
+        "StorageEncryptionType" => list(any())
+      }
+      
+  """
+  @type db_cluster_group_automated_backup_member() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_automated_backup_not_found_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type db_cluster_group_automated_backup_not_found_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_member() :: %{
+        "DBClusterArn" => String.t() | atom()
+      }
+      
+  """
+  @type db_cluster_group_member() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_member_quota_exceeded_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type db_cluster_group_member_quota_exceeded_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_member_snapshot() :: %{
+        "DBClusterIdentifier" => String.t() | atom(),
+        "DBClusterResourceId" => String.t() | atom(),
+        "EngineVersion" => String.t() | atom(),
+        "KmsKeyId" => String.t() | atom(),
+        "StorageEncryptionType" => list(any())
+      }
+      
+  """
+  @type db_cluster_group_member_snapshot() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_not_found_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type db_cluster_group_not_found_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_pending_modified_values() :: %{
+        "EngineVersion" => String.t() | atom()
+      }
+      
+  """
+  @type db_cluster_group_pending_modified_values() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_quota_exceeded_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type db_cluster_group_quota_exceeded_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_snapshot() :: %{
+        "AdminUsername" => String.t() | atom(),
+        "BackupRetentionPeriod" => integer(),
+        "DBClusterGroupIdentifier" => String.t() | atom(),
+        "DBClusterGroupMemberSnapshots" => list(db_cluster_group_member_snapshot()),
+        "DBClusterGroupResourceId" => String.t() | atom(),
+        "DBClusterGroupSnapshotArn" => String.t() | atom(),
+        "DBClusterGroupSnapshotIdentifier" => String.t() | atom(),
+        "Engine" => list(any()),
+        "PreferredBackupWindow" => String.t() | atom(),
+        "SnapshotCreateTime" => non_neg_integer(),
+        "SnapshotDatabaseTime" => non_neg_integer(),
+        "SnapshotType" => list(any()),
+        "Status" => list(any()),
+        "TagList" => list(tag())
+      }
+      
+  """
+  @type db_cluster_group_snapshot() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_snapshot_already_exists_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type db_cluster_group_snapshot_already_exists_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_snapshot_not_found_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type db_cluster_group_snapshot_not_found_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_group_snapshot_quota_exceeded_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type db_cluster_group_snapshot_quota_exceeded_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       db_cluster_member() :: %{
         "DBClusterParameterGroupStatus" => String.t() | atom(),
         "DBInstanceIdentifier" => String.t() | atom(),
@@ -2031,6 +2588,7 @@ defmodule AWS.RDS do
         "AvailabilityZones" => list(String.t() | atom()),
         "BackupRetentionPeriod" => integer(),
         "ClusterCreateTime" => non_neg_integer(),
+        "CustomDataGroupPresent" => boolean(),
         "DBClusterIdentifier" => String.t() | atom(),
         "DBClusterSnapshotArn" => String.t() | atom(),
         "DBClusterSnapshotIdentifier" => String.t() | atom(),
@@ -2095,6 +2653,35 @@ defmodule AWS.RDS do
       
   """
   @type db_cluster_snapshot_attributes_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_snapshot_data_group() :: %{
+        "AdditionalEncryptionContext" => map(),
+        "DBClusterIdentifier" => String.t() | atom(),
+        "DBClusterSnapshotCreateTime" => non_neg_integer(),
+        "DBClusterSnapshotIdentifier" => String.t() | atom(),
+        "DataGroupIdentifier" => String.t() | atom(),
+        "DataGroupName" => String.t() | atom(),
+        "KmsKeyId" => String.t() | atom(),
+        "StorageEncryptionType" => list(any())
+      }
+      
+  """
+  @type db_cluster_snapshot_data_group() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      db_cluster_snapshot_data_group_not_found_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type db_cluster_snapshot_data_group_not_found_fault() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2166,6 +2753,8 @@ defmodule AWS.RDS do
         "SupportedTimezones" => list(timezone()),
         "SupportsBabelfish" => boolean(),
         "SupportsCertificateRotationWithoutRestart" => boolean(),
+        "SupportsDBClusterGroup" => boolean(),
+        "SupportsDataGroups" => boolean(),
         "SupportsGlobalDatabases" => boolean(),
         "SupportsIntegrations" => boolean(),
         "SupportsLimitlessDatabase" => boolean(),
@@ -3266,6 +3855,29 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      delete_branch_message() :: %{
+        required("BranchName") => String.t() | atom(),
+        required("DBClusterIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type delete_branch_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_branch_result() :: %{
+        optional("Branch") => branch()
+      }
+      
+  """
+  @type delete_branch_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       delete_custom_db_engine_version_message() :: %{
         required("Engine") => String.t() | atom(),
         required("EngineVersion") => String.t() | atom()
@@ -3273,6 +3885,28 @@ defmodule AWS.RDS do
       
   """
   @type delete_custom_db_engine_version_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_data_group_message() :: %{
+        required("DataGroupIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type delete_data_group_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_data_group_result() :: %{
+        optional("DataGroup") => data_group()
+      }
+      
+  """
+  @type delete_data_group_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3306,6 +3940,73 @@ defmodule AWS.RDS do
       
   """
   @type delete_db_cluster_endpoint_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_db_cluster_group_automated_backup_message() :: %{
+        required("DBClusterGroupResourceId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_db_cluster_group_automated_backup_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_db_cluster_group_automated_backup_result() :: %{
+        "DBClusterGroupAutomatedBackup" => db_cluster_group_automated_backup()
+      }
+      
+  """
+  @type delete_db_cluster_group_automated_backup_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_db_cluster_group_message() :: %{
+        optional("DeleteAutomatedBackups") => boolean(),
+        required("DBClusterGroupIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type delete_db_cluster_group_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_db_cluster_group_result() :: %{
+        optional("DBClusterGroup") => db_cluster_group()
+      }
+      
+  """
+  @type delete_db_cluster_group_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_db_cluster_group_snapshot_message() :: %{
+        required("DBClusterGroupSnapshotIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type delete_db_cluster_group_snapshot_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_db_cluster_group_snapshot_result() :: %{
+        "DBClusterGroupSnapshot" => db_cluster_group_snapshot()
+      }
+      
+  """
+  @type delete_db_cluster_group_snapshot_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3677,6 +4378,33 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      describe_branches_message() :: %{
+        optional("BranchName") => String.t() | atom(),
+        optional("DBClusterIdentifier") => String.t() | atom(),
+        optional("Filters") => list(filter()),
+        optional("Marker") => String.t() | atom(),
+        optional("MaxRecords") => integer()
+      }
+      
+  """
+  @type describe_branches_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_branches_response() :: %{
+        "Branches" => list(branch()),
+        "Marker" => String.t() | atom()
+      }
+      
+  """
+  @type describe_branches_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       describe_certificates_message() :: %{
         optional("CertificateIdentifier") => String.t() | atom(),
         optional("Filters") => list(filter()),
@@ -3686,6 +4414,60 @@ defmodule AWS.RDS do
       
   """
   @type describe_certificates_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_data_group_restore_windows_message() :: %{
+        optional("DBClusterAutomatedBackupsArn") => String.t() | atom(),
+        optional("DataGroupIdentifier") => String.t() | atom(),
+        optional("Marker") => String.t() | atom(),
+        optional("MaxRecords") => integer(),
+        optional("RestoreToTime") => non_neg_integer()
+      }
+      
+  """
+  @type describe_data_group_restore_windows_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_data_group_restore_windows_response() :: %{
+        "DataGroupRestoreWindows" => list(data_group_restore_window()),
+        "Marker" => String.t() | atom()
+      }
+      
+  """
+  @type describe_data_group_restore_windows_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_data_groups_message() :: %{
+        optional("DBClusterIdentifier") => String.t() | atom(),
+        optional("DataGroupIdentifier") => String.t() | atom(),
+        optional("Filters") => list(filter()),
+        optional("Marker") => String.t() | atom(),
+        optional("MaxRecords") => integer()
+      }
+      
+  """
+  @type describe_data_groups_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_data_groups_response() :: %{
+        "DataGroups" => list(data_group()),
+        "Marker" => String.t() | atom()
+      }
+      
+  """
+  @type describe_data_groups_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3762,6 +4544,121 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      describe_db_cluster_group_automated_backup_members_message() :: %{
+        optional("DBClusterGroupIdentifier") => String.t() | atom(),
+        optional("DBClusterGroupResourceId") => String.t() | atom(),
+        optional("DBClusterResourceId") => String.t() | atom(),
+        optional("Marker") => String.t() | atom(),
+        optional("MaxRecords") => integer(),
+        optional("RestoreToTime") => non_neg_integer()
+      }
+      
+  """
+  @type describe_db_cluster_group_automated_backup_members_message() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_db_cluster_group_automated_backup_members_response() :: %{
+        "DBClusterGroupAutomatedBackupMembers" => list(db_cluster_group_automated_backup_member()),
+        "Marker" => String.t() | atom()
+      }
+      
+  """
+  @type describe_db_cluster_group_automated_backup_members_response() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_db_cluster_group_automated_backups_message() :: %{
+        optional("DBClusterGroupIdentifier") => String.t() | atom(),
+        optional("DBClusterGroupResourceId") => String.t() | atom(),
+        optional("Filters") => list(filter()),
+        optional("Marker") => String.t() | atom(),
+        optional("MaxRecords") => integer()
+      }
+      
+  """
+  @type describe_db_cluster_group_automated_backups_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_db_cluster_group_automated_backups_response() :: %{
+        "DBClusterGroupAutomatedBackups" => list(db_cluster_group_automated_backup()),
+        "Marker" => String.t() | atom()
+      }
+      
+  """
+  @type describe_db_cluster_group_automated_backups_response() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_db_cluster_group_snapshots_message() :: %{
+        optional("DBClusterGroupIdentifier") => String.t() | atom(),
+        optional("DBClusterGroupSnapshotIdentifier") => String.t() | atom(),
+        optional("Filters") => list(filter()),
+        optional("Marker") => String.t() | atom(),
+        optional("MaxRecords") => integer(),
+        optional("SnapshotType") => list(any())
+      }
+      
+  """
+  @type describe_db_cluster_group_snapshots_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_db_cluster_group_snapshots_response() :: %{
+        "DBClusterGroupSnapshots" => list(db_cluster_group_snapshot()),
+        "Marker" => String.t() | atom()
+      }
+      
+  """
+  @type describe_db_cluster_group_snapshots_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_db_cluster_groups_message() :: %{
+        optional("DBClusterGroupIdentifier") => String.t() | atom(),
+        optional("Filters") => list(filter()),
+        optional("Marker") => String.t() | atom(),
+        optional("MaxRecords") => integer()
+      }
+      
+  """
+  @type describe_db_cluster_groups_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_db_cluster_groups_response() :: %{
+        "DBClusterGroups" => list(db_cluster_group()),
+        "Marker" => String.t() | atom()
+      }
+      
+  """
+  @type describe_db_cluster_groups_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       describe_db_cluster_parameter_groups_message() :: %{
         optional("DBClusterParameterGroupName") => String.t() | atom(),
         optional("Filters") => list(filter()),
@@ -3808,6 +4705,32 @@ defmodule AWS.RDS do
       
   """
   @type describe_db_cluster_snapshot_attributes_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_db_cluster_snapshot_data_groups_message() :: %{
+        optional("DBClusterSnapshotIdentifier") => String.t() | atom(),
+        optional("DataGroupIdentifier") => String.t() | atom(),
+        optional("Marker") => String.t() | atom(),
+        optional("MaxRecords") => integer()
+      }
+      
+  """
+  @type describe_db_cluster_snapshot_data_groups_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      describe_db_cluster_snapshot_data_groups_response() :: %{
+        "DBClusterSnapshotDataGroups" => list(db_cluster_snapshot_data_group()),
+        "Marker" => String.t() | atom()
+      }
+      
+  """
+  @type describe_db_cluster_snapshot_data_groups_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -5085,6 +6008,17 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      insufficient_capacity_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type insufficient_capacity_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       insufficient_db_cluster_capacity_fault() :: %{
         "message" => String.t() | atom()
       }
@@ -5122,12 +6056,16 @@ defmodule AWS.RDS do
         "AdditionalEncryptionContext" => map(),
         "CreateTime" => non_neg_integer(),
         "DataFilter" => String.t() | atom(),
+        "DataRules" => String.t() | atom(),
         "Description" => String.t() | atom(),
+        "ErrorMessage" => String.t() | atom(),
         "Errors" => list(integration_error()),
         "IntegrationArn" => String.t() | atom(),
+        "IntegrationCreateTime" => non_neg_integer(),
         "IntegrationName" => String.t() | atom(),
         "KMSKeyId" => String.t() | atom(),
         "SourceArn" => String.t() | atom(),
+        "Statistics" => integration_statistics(),
         "Status" => list(any()),
         "Tags" => list(tag()),
         "TargetArn" => String.t() | atom()
@@ -5196,6 +6134,20 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      integration_statistics() :: %{
+        "ReplicationLagMilliseconds" => float(),
+        "TablesDropped" => float(),
+        "TablesErrored" => float(),
+        "TablesReplicating" => float()
+      }
+      
+  """
+  @type integration_statistics() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       invalid_blue_green_deployment_state_fault() :: %{
         "message" => String.t() | atom()
       }
@@ -5207,12 +6159,45 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      invalid_branch_source_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type invalid_branch_source_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      invalid_branch_state_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type invalid_branch_state_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       invalid_custom_db_engine_version_state_fault() :: %{
         "message" => String.t() | atom()
       }
       
   """
   @type invalid_custom_db_engine_version_state_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      invalid_data_group_state_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type invalid_data_group_state_fault() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -5257,6 +6242,41 @@ defmodule AWS.RDS do
       
   """
   @type invalid_db_cluster_endpoint_state_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      invalid_db_cluster_group_automated_backup_state_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type invalid_db_cluster_group_automated_backup_state_fault() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+      
+      invalid_db_cluster_group_snapshot_state_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type invalid_db_cluster_group_snapshot_state_fault() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      invalid_db_cluster_group_state_fault() :: %{
+        "message" => String.t() | atom()
+      }
+      
+  """
+  @type invalid_db_cluster_group_state_fault() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -5619,6 +6639,48 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      member_cluster_override() :: %{
+        "DBClusterIdentifier" => String.t() | atom(),
+        "ProvisioningConfiguration" => member_cluster_provisioning_configuration(),
+        "SourceDBClusterResourceId" => String.t() | atom()
+      }
+      
+  """
+  @type member_cluster_override() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      member_cluster_provisioning_configuration() :: %{
+        "CopyTagsToSnapshot" => boolean(),
+        "DBSubnetGroupName" => String.t() | atom(),
+        "DeletionProtection" => boolean(),
+        "EngineLifecycleSupport" => String.t() | atom(),
+        "KmsKeyId" => String.t() | atom(),
+        "TagSpecifications" => list(tag_specification()),
+        "Tags" => list(tag())
+      }
+      
+  """
+  @type member_cluster_provisioning_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      membership_interval() :: %{
+        "End" => non_neg_integer(),
+        "Start" => non_neg_integer()
+      }
+      
+  """
+  @type membership_interval() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       metric() :: %{
         "MetricQuery" => metric_query(),
         "Name" => String.t() | atom(),
@@ -5764,6 +6826,30 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      modify_data_group_message() :: %{
+        optional("DataGroupEndpointName") => String.t() | atom(),
+        optional("EnableEndpoint") => boolean(),
+        required("DataGroupIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type modify_data_group_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      modify_data_group_result() :: %{
+        optional("DataGroup") => data_group()
+      }
+      
+  """
+  @type modify_data_group_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       modify_db_capacity_reservation_request() :: %{
         optional("CapacityPerAvailabilityZone") => integer(),
         optional("EndDate") => non_neg_integer(),
@@ -5803,6 +6889,39 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      modify_db_cluster_group_message() :: %{
+        optional("AdminUserPassword") => String.t() | atom(),
+        optional("AdminUsername") => String.t() | atom(),
+        optional("ApplyImmediately") => boolean(),
+        optional("BackupRetentionPeriod") => integer(),
+        optional("CopyTagsToSnapshot") => boolean(),
+        optional("DeletionProtection") => boolean(),
+        optional("EnableRouting") => boolean(),
+        optional("EngineVersion") => String.t() | atom(),
+        optional("PreferredBackupWindow") => String.t() | atom(),
+        optional("PreferredMaintenanceWindow") => String.t() | atom(),
+        optional("RoutingEndpointConfiguration") => routing_endpoint_configuration(),
+        required("DBClusterGroupIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type modify_db_cluster_group_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      modify_db_cluster_group_result() :: %{
+        optional("DBClusterGroup") => db_cluster_group()
+      }
+      
+  """
+  @type modify_db_cluster_group_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       modify_db_cluster_message() :: %{
         optional("AllocatedStorage") => integer(),
         optional("AllowEngineModeChange") => boolean(),
@@ -5815,6 +6934,7 @@ defmodule AWS.RDS do
         optional("CACertificateIdentifier") => String.t() | atom(),
         optional("CloudwatchLogsExportConfiguration") => cloudwatch_logs_export_configuration(),
         optional("CopyTagsToSnapshot") => boolean(),
+        optional("DBClusterGroupUpgradeWave") => integer(),
         optional("DBClusterInstanceClass") => String.t() | atom(),
         optional("DBClusterParameterGroupName") => String.t() | atom(),
         optional("DBInstanceParameterGroupName") => String.t() | atom(),
@@ -6245,6 +7365,7 @@ defmodule AWS.RDS do
       
       modify_integration_message() :: %{
         optional("DataFilter") => String.t() | atom(),
+        optional("DataRules") => String.t() | atom(),
         optional("Description") => String.t() | atom(),
         optional("IntegrationName") => String.t() | atom(),
         required("IntegrationIdentifier") => String.t() | atom()
@@ -6305,6 +7426,30 @@ defmodule AWS.RDS do
       
   """
   @type modify_tenant_database_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      move_data_group_message() :: %{
+        optional("TargetDBClusterIdentifier") => String.t() | atom(),
+        required("DataGroupIdentifier") => String.t() | atom(),
+        required("MoveOperation") => list(any())
+      }
+      
+  """
+  @type move_data_group_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      move_data_group_result() :: %{
+        optional("DataGroup") => data_group()
+      }
+      
+  """
+  @type move_data_group_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -6552,6 +7697,7 @@ defmodule AWS.RDS do
         "SupportedNetworkTypes" => list(String.t() | atom()),
         "SupportsAdditionalStorageVolumes" => boolean(),
         "SupportsClusters" => boolean(),
+        "SupportsDBClusterGroup" => boolean(),
         "SupportsDedicatedLogVolume" => boolean(),
         "SupportsEnhancedMonitoring" => boolean(),
         "SupportsGlobalDatabases" => boolean(),
@@ -7021,6 +8167,18 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      remove_db_cluster_from_db_cluster_group_message() :: %{
+        required("DBClusterGroupIdentifier") => String.t() | atom(),
+        required("DBClusterIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type remove_db_cluster_from_db_cluster_group_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       remove_from_global_cluster_message() :: %{
         required("DbClusterIdentifier") => String.t() | atom(),
         required("GlobalClusterIdentifier") => String.t() | atom()
@@ -7337,6 +8495,7 @@ defmodule AWS.RDS do
         optional("DBClusterInstanceClass") => String.t() | atom(),
         optional("DBClusterParameterGroupName") => String.t() | atom(),
         optional("DBSubnetGroupName") => String.t() | atom(),
+        optional("DataGroupRestoreConfigurations") => list(data_group_restore_configuration()),
         optional("DatabaseName") => String.t() | atom(),
         optional("DeletionProtection") => boolean(),
         optional("Domain") => String.t() | atom(),
@@ -7390,6 +8549,81 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      restore_db_cluster_group_from_snapshot_message() :: %{
+        optional("AdminUserPassword") => String.t() | atom(),
+        optional("AdminUsername") => String.t() | atom(),
+        optional("BackupRetentionPeriod") => integer(),
+        optional("CopyTagsToSnapshot") => boolean(),
+        optional("DeletionProtection") => boolean(),
+        optional("EnableRouting") => boolean(),
+        optional("MemberClusterOverrides") => list(member_cluster_override()),
+        optional("MemberClusterProvisioningConfiguration") => member_cluster_provisioning_configuration(),
+        optional("PreferredBackupWindow") => String.t() | atom(),
+        optional("PreferredMaintenanceWindow") => String.t() | atom(),
+        optional("RoutingEndpointConfiguration") => routing_endpoint_configuration(),
+        optional("TagSpecifications") => list(tag_specification()),
+        optional("Tags") => list(tag()),
+        required("DBClusterGroupIdentifier") => String.t() | atom(),
+        required("DBClusterGroupSnapshotIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type restore_db_cluster_group_from_snapshot_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      restore_db_cluster_group_from_snapshot_result() :: %{
+        optional("DBClusterGroup") => db_cluster_group()
+      }
+      
+  """
+  @type restore_db_cluster_group_from_snapshot_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      restore_db_cluster_group_to_point_in_time_message() :: %{
+        optional("AdminUserPassword") => String.t() | atom(),
+        optional("AdminUsername") => String.t() | atom(),
+        optional("BackupRetentionPeriod") => integer(),
+        optional("CopyTagsToSnapshot") => boolean(),
+        optional("DeletionProtection") => boolean(),
+        optional("EnableRouting") => boolean(),
+        optional("MemberClusterOverrides") => list(member_cluster_override()),
+        optional("MemberClusterProvisioningConfiguration") => member_cluster_provisioning_configuration(),
+        optional("PreferredBackupWindow") => String.t() | atom(),
+        optional("PreferredMaintenanceWindow") => String.t() | atom(),
+        optional("RestoreToTime") => non_neg_integer(),
+        optional("RoutingEndpointConfiguration") => routing_endpoint_configuration(),
+        optional("SourceDBClusterGroupIdentifier") => String.t() | atom(),
+        optional("SourceDBClusterGroupResourceId") => String.t() | atom(),
+        optional("TagSpecifications") => list(tag_specification()),
+        optional("Tags") => list(tag()),
+        optional("UseLatestRestorableTime") => boolean(),
+        required("DBClusterGroupIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type restore_db_cluster_group_to_point_in_time_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      restore_db_cluster_group_to_point_in_time_result() :: %{
+        optional("DBClusterGroup") => db_cluster_group()
+      }
+      
+  """
+  @type restore_db_cluster_group_to_point_in_time_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       restore_db_cluster_to_point_in_time_message() :: %{
         optional("AssociatedRoles") => list(db_cluster_associated_role()),
         optional("BacktrackWindow") => float(),
@@ -7398,6 +8632,7 @@ defmodule AWS.RDS do
         optional("DBClusterInstanceClass") => String.t() | atom(),
         optional("DBClusterParameterGroupName") => String.t() | atom(),
         optional("DBSubnetGroupName") => String.t() | atom(),
+        optional("DataGroupRestoreConfigurations") => list(data_group_restore_configuration()),
         optional("DeletionProtection") => boolean(),
         optional("Domain") => String.t() | atom(),
         optional("DomainIAMRoleName") => String.t() | atom(),
@@ -7684,6 +8919,19 @@ defmodule AWS.RDS do
 
   ## Example:
       
+      resync_integration_message() :: %{
+        optional("FullResync") => boolean(),
+        optional("Tables") => list(String.t() | atom()),
+        required("IntegrationIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type resync_integration_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       revoke_db_security_group_ingress_message() :: %{
         optional("CIDRIP") => String.t() | atom(),
         optional("EC2SecurityGroupId") => String.t() | atom(),
@@ -7705,6 +8953,39 @@ defmodule AWS.RDS do
       
   """
   @type revoke_db_security_group_ingress_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      routing_endpoint_configuration() :: %{
+        "NetworkType" => list(any()),
+        "Parameters" => map(),
+        "VpcSecurityGroupIds" => list(String.t() | atom()),
+        "VpcSubnetIds" => list(String.t() | atom())
+      }
+      
+  """
+  @type routing_endpoint_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      routing_endpoint_configuration_info() :: %{
+        "Endpoint" => String.t() | atom(),
+        "NetworkType" => list(any()),
+        "Parameters" => map(),
+        "Port" => integer(),
+        "ReaderEndpoint" => String.t() | atom(),
+        "Status" => list(any()),
+        "VpcId" => String.t() | atom(),
+        "VpcSecurityGroupIds" => list(String.t() | atom()),
+        "VpcSubnetIds" => list(String.t() | atom())
+      }
+      
+  """
+  @type routing_endpoint_configuration_info() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -8509,6 +9790,7 @@ defmodule AWS.RDS do
         "IsMajorVersionUpgrade" => boolean(),
         "SupportedEngineModes" => list(String.t() | atom()),
         "SupportsBabelfish" => boolean(),
+        "SupportsDataGroups" => boolean(),
         "SupportsGlobalDatabases" => boolean(),
         "SupportsIntegrations" => boolean(),
         "SupportsLimitlessDatabase" => boolean(),
@@ -8629,6 +9911,13 @@ defmodule AWS.RDS do
   """
   @type vpc_security_group_membership() :: %{(String.t() | atom()) => any()}
 
+  @type add_db_cluster_to_db_cluster_group_errors() ::
+          invalid_db_cluster_state_fault()
+          | invalid_db_cluster_group_state_fault()
+          | db_cluster_not_found_fault()
+          | db_cluster_group_not_found_fault()
+          | db_cluster_group_member_quota_exceeded_fault()
+
   @type add_role_to_db_cluster_errors() ::
           invalid_db_cluster_state_fault()
           | db_cluster_role_quota_exceeded_fault()
@@ -8658,13 +9947,19 @@ defmodule AWS.RDS do
           | db_proxy_endpoint_not_found_fault()
           | db_instance_not_found_fault()
           | db_cluster_not_found_fault()
+          | db_cluster_group_snapshot_not_found_fault()
+          | db_cluster_group_not_found_fault()
+          | db_cluster_group_automated_backup_not_found_fault()
           | db_capacity_reservation_not_found_fault()
+          | data_group_not_found_fault()
+          | branch_not_found_fault()
           | blue_green_deployment_not_found_fault()
 
   @type apply_pending_maintenance_action_errors() ::
           resource_not_found_fault()
           | invalid_db_instance_state_fault()
           | invalid_db_cluster_state_fault()
+          | invalid_db_cluster_group_state_fault()
 
   @type authorize_db_security_group_ingress_errors() ::
           invalid_db_security_group_state_fault()
@@ -8727,6 +10022,17 @@ defmodule AWS.RDS do
           | db_cluster_not_found_fault()
           | blue_green_deployment_already_exists_fault()
 
+  @type create_branch_errors() ::
+          invalid_vpc_network_state_fault()
+          | invalid_db_cluster_state_fault()
+          | invalid_branch_state_fault()
+          | invalid_branch_source_fault()
+          | insufficient_capacity_fault()
+          | db_cluster_not_found_fault()
+          | branch_quota_exceeded_fault()
+          | branch_not_found_fault()
+          | branch_already_exists_fault()
+
   @type create_custom_db_engine_version_errors() ::
           kms_key_not_accessible_fault()
           | invalid_custom_db_engine_version_state_fault()
@@ -8735,6 +10041,16 @@ defmodule AWS.RDS do
           | custom_db_engine_version_not_found_fault()
           | custom_db_engine_version_already_exists_fault()
           | create_custom_db_engine_version_fault()
+
+  @type create_data_group_errors() ::
+          kms_key_not_accessible_fault()
+          | invalid_db_cluster_state_fault()
+          | db_cluster_not_found_fault()
+          | data_group_quota_exceeded_fault()
+          | data_group_name_in_use_fault()
+          | data_group_endpoint_quota_exceeded_fault()
+          | data_group_endpoint_name_required_fault()
+          | data_group_endpoint_already_exists_fault()
 
   @type create_db_capacity_reservation_errors() ::
           insufficient_db_instance_capacity_fault()
@@ -8776,6 +10092,18 @@ defmodule AWS.RDS do
           | db_cluster_not_found_fault()
           | db_cluster_endpoint_quota_exceeded_fault()
           | db_cluster_endpoint_already_exists_fault()
+
+  @type create_db_cluster_group_errors() ::
+          invalid_subnet()
+          | insufficient_available_ips_in_subnet_fault()
+          | db_cluster_group_quota_exceeded_fault()
+          | db_cluster_group_already_exists_fault()
+
+  @type create_db_cluster_group_snapshot_errors() ::
+          invalid_db_cluster_group_state_fault()
+          | db_cluster_group_snapshot_quota_exceeded_fault()
+          | db_cluster_group_snapshot_already_exists_fault()
+          | db_cluster_group_not_found_fault()
 
   @type create_db_cluster_parameter_group_errors() ::
           db_parameter_group_quota_exceeded_fault() | db_parameter_group_already_exists_fault()
@@ -8921,9 +10249,17 @@ defmodule AWS.RDS do
   @type delete_blue_green_deployment_errors() ::
           invalid_blue_green_deployment_state_fault() | blue_green_deployment_not_found_fault()
 
+  @type delete_branch_errors() ::
+          invalid_branch_state_fault() | db_cluster_not_found_fault() | branch_not_found_fault()
+
   @type delete_custom_db_engine_version_errors() ::
           invalid_custom_db_engine_version_state_fault()
           | custom_db_engine_version_not_found_fault()
+
+  @type delete_data_group_errors() ::
+          invalid_db_cluster_state_fault()
+          | invalid_data_group_state_fault()
+          | data_group_not_found_fault()
 
   @type delete_db_cluster_errors() ::
           snapshot_quota_exceeded_fault()
@@ -8943,6 +10279,17 @@ defmodule AWS.RDS do
           invalid_db_cluster_state_fault()
           | invalid_db_cluster_endpoint_state_fault()
           | db_cluster_endpoint_not_found_fault()
+
+  @type delete_db_cluster_group_errors() ::
+          invalid_db_cluster_group_state_fault() | db_cluster_group_not_found_fault()
+
+  @type delete_db_cluster_group_automated_backup_errors() ::
+          invalid_db_cluster_group_automated_backup_state_fault()
+          | db_cluster_group_automated_backup_not_found_fault()
+
+  @type delete_db_cluster_group_snapshot_errors() ::
+          invalid_db_cluster_group_snapshot_state_fault()
+          | db_cluster_group_snapshot_not_found_fault()
 
   @type delete_db_cluster_parameter_group_errors() ::
           invalid_db_parameter_group_state_fault() | db_parameter_group_not_found_fault()
@@ -9015,7 +10362,16 @@ defmodule AWS.RDS do
 
   @type describe_blue_green_deployments_errors() :: blue_green_deployment_not_found_fault()
 
+  @type describe_branches_errors() :: db_cluster_not_found_fault() | branch_not_found_fault()
+
   @type describe_certificates_errors() :: certificate_not_found_fault()
+
+  @type describe_data_group_restore_windows_errors() ::
+          db_cluster_automated_backup_not_found_fault()
+          | data_group_restore_window_not_found_fault()
+
+  @type describe_data_groups_errors() ::
+          db_cluster_not_found_fault() | data_group_not_found_fault()
 
   @type describe_db_capacity_reservations_errors() :: db_capacity_reservation_not_found_fault()
 
@@ -9027,11 +10383,25 @@ defmodule AWS.RDS do
 
   @type describe_db_cluster_endpoints_errors() :: db_cluster_not_found_fault()
 
+  @type describe_db_cluster_group_automated_backup_members_errors() ::
+          db_cluster_group_automated_backup_not_found_fault()
+
+  @type describe_db_cluster_group_automated_backups_errors() ::
+          db_cluster_group_automated_backup_not_found_fault()
+
+  @type describe_db_cluster_group_snapshots_errors() ::
+          db_cluster_group_snapshot_not_found_fault()
+
+  @type describe_db_cluster_groups_errors() :: db_cluster_group_not_found_fault()
+
   @type describe_db_cluster_parameter_groups_errors() :: db_parameter_group_not_found_fault()
 
   @type describe_db_cluster_parameters_errors() :: db_parameter_group_not_found_fault()
 
   @type describe_db_cluster_snapshot_attributes_errors() :: db_cluster_snapshot_not_found_fault()
+
+  @type describe_db_cluster_snapshot_data_groups_errors() ::
+          db_cluster_snapshot_not_found_fault() | db_cluster_snapshot_data_group_not_found_fault()
 
   @type describe_db_cluster_snapshots_errors() :: db_cluster_snapshot_not_found_fault()
 
@@ -9133,7 +10503,12 @@ defmodule AWS.RDS do
           | db_proxy_endpoint_not_found_fault()
           | db_instance_not_found_fault()
           | db_cluster_not_found_fault()
+          | db_cluster_group_snapshot_not_found_fault()
+          | db_cluster_group_not_found_fault()
+          | db_cluster_group_automated_backup_not_found_fault()
           | db_capacity_reservation_not_found_fault()
+          | data_group_not_found_fault()
+          | branch_not_found_fault()
           | blue_green_deployment_not_found_fault()
 
   @type modify_activity_stream_errors() ::
@@ -9151,6 +10526,15 @@ defmodule AWS.RDS do
   @type modify_custom_db_engine_version_errors() ::
           invalid_custom_db_engine_version_state_fault()
           | custom_db_engine_version_not_found_fault()
+
+  @type modify_data_group_errors() ::
+          invalid_db_cluster_state_fault()
+          | invalid_data_group_state_fault()
+          | db_cluster_not_found_fault()
+          | data_group_not_found_fault()
+          | data_group_endpoint_quota_exceeded_fault()
+          | data_group_endpoint_name_required_fault()
+          | data_group_endpoint_already_exists_fault()
 
   @type modify_db_capacity_reservation_errors() ::
           invalid_db_capacity_reservation_state_fault()
@@ -9187,6 +10571,13 @@ defmodule AWS.RDS do
           | invalid_db_cluster_endpoint_state_fault()
           | db_instance_not_found_fault()
           | db_cluster_endpoint_not_found_fault()
+
+  @type modify_db_cluster_group_errors() ::
+          invalid_subnet()
+          | invalid_db_cluster_group_state_fault()
+          | insufficient_available_ips_in_subnet_fault()
+          | db_cluster_group_not_found_fault()
+          | db_cluster_group_already_exists_fault()
 
   @type modify_db_cluster_parameter_group_errors() ::
           invalid_db_parameter_group_state_fault() | db_parameter_group_not_found_fault()
@@ -9294,6 +10685,16 @@ defmodule AWS.RDS do
           | invalid_db_instance_state_fault()
           | db_instance_not_found_fault()
 
+  @type move_data_group_errors() ::
+          kms_key_not_accessible_fault()
+          | invalid_db_cluster_state_fault()
+          | invalid_data_group_state_fault()
+          | db_cluster_not_found_fault()
+          | data_group_quota_exceeded_fault()
+          | data_group_not_found_fault()
+          | data_group_name_in_use_fault()
+          | data_group_endpoint_quota_exceeded_fault()
+
   @type promote_read_replica_errors() ::
           invalid_db_instance_state_fault() | db_instance_not_found_fault()
 
@@ -9329,6 +10730,12 @@ defmodule AWS.RDS do
           | db_instance_not_found_fault()
           | db_cluster_not_found_fault()
 
+  @type remove_db_cluster_from_db_cluster_group_errors() ::
+          invalid_db_cluster_state_fault()
+          | invalid_db_cluster_group_state_fault()
+          | db_cluster_not_found_fault()
+          | db_cluster_group_not_found_fault()
+
   @type remove_from_global_cluster_errors() ::
           invalid_global_cluster_state_fault()
           | invalid_db_cluster_state_fault()
@@ -9362,7 +10769,12 @@ defmodule AWS.RDS do
           | db_proxy_endpoint_not_found_fault()
           | db_instance_not_found_fault()
           | db_cluster_not_found_fault()
+          | db_cluster_group_snapshot_not_found_fault()
+          | db_cluster_group_not_found_fault()
+          | db_cluster_group_automated_backup_not_found_fault()
           | db_capacity_reservation_not_found_fault()
+          | data_group_not_found_fault()
+          | branch_not_found_fault()
           | blue_green_deployment_not_found_fault()
 
   @type reset_db_cluster_parameter_group_errors() ::
@@ -9414,6 +10826,33 @@ defmodule AWS.RDS do
           | db_cluster_role_quota_exceeded_fault()
           | db_cluster_quota_exceeded_fault()
           | db_cluster_parameter_group_not_found_fault()
+          | db_cluster_already_exists_fault()
+
+  @type restore_db_cluster_group_from_snapshot_errors() ::
+          kms_key_not_accessible_fault()
+          | invalid_vpc_network_state_fault()
+          | invalid_subnet()
+          | invalid_db_cluster_group_snapshot_state_fault()
+          | insufficient_available_ips_in_subnet_fault()
+          | db_subnet_group_not_found_fault()
+          | db_cluster_quota_exceeded_fault()
+          | db_cluster_group_snapshot_not_found_fault()
+          | db_cluster_group_quota_exceeded_fault()
+          | db_cluster_group_already_exists_fault()
+          | db_cluster_already_exists_fault()
+
+  @type restore_db_cluster_group_to_point_in_time_errors() ::
+          kms_key_not_accessible_fault()
+          | invalid_vpc_network_state_fault()
+          | invalid_subnet()
+          | invalid_db_cluster_group_state_fault()
+          | insufficient_available_ips_in_subnet_fault()
+          | db_subnet_group_not_found_fault()
+          | db_cluster_quota_exceeded_fault()
+          | db_cluster_group_quota_exceeded_fault()
+          | db_cluster_group_not_found_fault()
+          | db_cluster_group_automated_backup_not_found_fault()
+          | db_cluster_group_already_exists_fault()
           | db_cluster_already_exists_fault()
 
   @type restore_db_cluster_to_point_in_time_errors() ::
@@ -9525,6 +10964,11 @@ defmodule AWS.RDS do
           | backup_policy_not_found_fault()
           | authorization_not_found_fault()
 
+  @type resync_integration_errors() ::
+          invalid_integration_state_fault()
+          | integration_not_found_fault()
+          | integration_conflict_operation_fault()
+
   @type revoke_db_security_group_ingress_errors() ::
           invalid_db_security_group_state_fault()
           | db_security_group_not_found_fault()
@@ -9632,6 +11076,30 @@ defmodule AWS.RDS do
       signing_name: "rds",
       target_prefix: "AmazonRDSv19"
     }
+  end
+
+  @doc """
+  Adds an Aurora DB cluster to a DB cluster group.
+
+  The DB cluster must use the same database engine as the DB cluster group. The DB
+  cluster's maintenance window can't overlap the backup window of the DB cluster
+  group, and its backup retention period must be at least the backup retention
+  period of the DB cluster group.
+  """
+  @spec add_db_cluster_to_db_cluster_group(
+          map(),
+          add_db_cluster_to_db_cluster_group_message(),
+          list()
+        ) ::
+          {:ok, nil, any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, add_db_cluster_to_db_cluster_group_errors()}
+  def add_db_cluster_to_db_cluster_group(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AddDBClusterToDBClusterGroup", input, options)
   end
 
   @doc """
@@ -10014,6 +11482,36 @@ defmodule AWS.RDS do
   end
 
   @doc """
+  Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB
+  cluster of the branch.
+
+  Amazon Relational Database Service (Amazon RDS) creates the branch as an
+  isolated, writable copy of the DB cluster with its own endpoint, for development
+  and testing.
+
+  Every branch has a time to live (TTL). When the TTL ends, Amazon RDS deletes the
+  branch.
+
+  A DB cluster can have up to 50 branches, or up to 10 branches for a free plan
+  account. Branches that are being deleted count toward this quota. For the quota
+  on branches per account, see [Quotas for Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html)
+  in the *Amazon Aurora User Guide*.
+
+  CreateBranch returns the branch with the status `creating`.
+  """
+  @spec create_branch(map(), create_branch_message(), list()) ::
+          {:ok, create_branch_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_branch_errors()}
+  def create_branch(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateBranch", input, options)
+  end
+
+  @doc """
   Creates a custom DB engine version (CEV).
   """
   @spec create_custom_db_engine_version(map(), create_custom_db_engine_version_message(), list()) ::
@@ -10026,6 +11524,27 @@ defmodule AWS.RDS do
       metadata()
 
     Request.request_post(client, meta, "CreateCustomDBEngineVersion", input, options)
+  end
+
+  @doc """
+  Creates a data group in an Aurora DB cluster.
+
+  A data group is a container for one or more databases in an Aurora DB cluster
+  that you manage as a single unit.
+
+  Creating a data group is asynchronous. The data group has the status `creating`
+  until it becomes `active`.
+  """
+  @spec create_data_group(map(), create_data_group_message(), list()) ::
+          {:ok, create_data_group_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_data_group_errors()}
+  def create_data_group(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateDataGroup", input, options)
   end
 
   @doc """
@@ -10151,6 +11670,46 @@ defmodule AWS.RDS do
       metadata()
 
     Request.request_post(client, meta, "CreateDBClusterEndpoint", input, options)
+  end
+
+  @doc """
+  Creates a DB cluster group.
+
+  A DB cluster group is a set of Aurora DB clusters that Amazon RDS backs up,
+  restores, and upgrades together. After you create a DB cluster group, use
+  `AddDBClusterToDBClusterGroup` to add DB clusters to it.
+  """
+  @spec create_db_cluster_group(map(), create_db_cluster_group_message(), list()) ::
+          {:ok, create_db_cluster_group_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_db_cluster_group_errors()}
+  def create_db_cluster_group(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateDBClusterGroup", input, options)
+  end
+
+  @doc """
+  Creates a snapshot of a DB cluster group.
+
+  The snapshot contains a consistent snapshot of each member DB cluster.
+  """
+  @spec create_db_cluster_group_snapshot(
+          map(),
+          create_db_cluster_group_snapshot_message(),
+          list()
+        ) ::
+          {:ok, create_db_cluster_group_snapshot_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_db_cluster_group_snapshot_errors()}
+  def create_db_cluster_group_snapshot(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateDBClusterGroupSnapshot", input, options)
   end
 
   @doc """
@@ -10578,6 +12137,27 @@ defmodule AWS.RDS do
   end
 
   @doc """
+  Deletes a branch.
+
+  Amazon RDS sets the status of the branch to `deleting` and deletes it
+  asynchronously.
+
+  You can't delete a branch that other branches were created from. Delete those
+  branches first.
+  """
+  @spec delete_branch(map(), delete_branch_message(), list()) ::
+          {:ok, delete_branch_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_branch_errors()}
+  def delete_branch(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteBranch", input, options)
+  end
+
+  @doc """
   Deletes a custom engine version.
 
   To run this command, make sure you meet the following prerequisites:
@@ -10610,6 +12190,26 @@ defmodule AWS.RDS do
       metadata()
 
     Request.request_post(client, meta, "DeleteCustomDBEngineVersion", input, options)
+  end
+
+  @doc """
+  Deletes a data group.
+
+  Before you delete a data group, drop the databases in it.
+
+  You can delete a data group only when its status is `active`, `create-failed`,
+  or `inaccessible-encryption-credentials`.
+  """
+  @spec delete_data_group(map(), delete_data_group_message(), list()) ::
+          {:ok, delete_data_group_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_data_group_errors()}
+  def delete_data_group(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteDataGroup", input, options)
   end
 
   @doc """
@@ -10679,6 +12279,64 @@ defmodule AWS.RDS do
       metadata()
 
     Request.request_post(client, meta, "DeleteDBClusterEndpoint", input, options)
+  end
+
+  @doc """
+  Deletes a DB cluster group.
+
+  You can't delete a DB cluster group that has deletion protection enabled.
+
+  Remove all DB clusters from the DB cluster group with
+  `RemoveDBClusterFromDBClusterGroup` before you delete it.
+  """
+  @spec delete_db_cluster_group(map(), delete_db_cluster_group_message(), list()) ::
+          {:ok, delete_db_cluster_group_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_db_cluster_group_errors()}
+  def delete_db_cluster_group(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteDBClusterGroup", input, options)
+  end
+
+  @doc """
+  Deletes the automated backups of a DB cluster group.
+  """
+  @spec delete_db_cluster_group_automated_backup(
+          map(),
+          delete_db_cluster_group_automated_backup_message(),
+          list()
+        ) ::
+          {:ok, delete_db_cluster_group_automated_backup_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_db_cluster_group_automated_backup_errors()}
+  def delete_db_cluster_group_automated_backup(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteDBClusterGroupAutomatedBackup", input, options)
+  end
+
+  @doc """
+  Deletes a DB cluster group snapshot.
+  """
+  @spec delete_db_cluster_group_snapshot(
+          map(),
+          delete_db_cluster_group_snapshot_message(),
+          list()
+        ) ::
+          {:ok, delete_db_cluster_group_snapshot_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_db_cluster_group_snapshot_errors()}
+  def delete_db_cluster_group_snapshot(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteDBClusterGroupSnapshot", input, options)
   end
 
   @doc """
@@ -11070,6 +12728,28 @@ defmodule AWS.RDS do
   end
 
   @doc """
+  Describes branches.
+
+  You can describe one branch, the branches of a DB cluster, or all of your
+  branches in the Amazon Web Services Region.
+
+  Results are paginated. If more results are available, the response includes a
+  `Marker`. To get the next page, call `DescribeBranches` again with that
+  `Marker`.
+  """
+  @spec describe_branches(map(), describe_branches_message(), list()) ::
+          {:ok, describe_branches_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_branches_errors()}
+  def describe_branches(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeBranches", input, options)
+  end
+
+  @doc """
   Lists the set of certificate authority (CA) certificates provided by Amazon RDS
   for this Amazon Web Services account.
 
@@ -11088,6 +12768,45 @@ defmodule AWS.RDS do
       metadata()
 
     Request.request_post(client, meta, "DescribeCertificates", input, options)
+  end
+
+  @doc """
+  Returns the times to which you can restore a data group.
+
+  Specify `DataGroupIdentifier` to return the restore windows of a data group. To
+  return only the restore window that contains a specific time, also specify
+  `RestoreToTime`. Or specify `DBClusterAutomatedBackupsArn` and `RestoreToTime`
+  to return the data groups that an automated backup contains at that time.
+  """
+  @spec describe_data_group_restore_windows(
+          map(),
+          describe_data_group_restore_windows_message(),
+          list()
+        ) ::
+          {:ok, describe_data_group_restore_windows_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_data_group_restore_windows_errors()}
+  def describe_data_group_restore_windows(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeDataGroupRestoreWindows", input, options)
+  end
+
+  @doc """
+  Returns information about data groups.
+  """
+  @spec describe_data_groups(map(), describe_data_groups_message(), list()) ::
+          {:ok, describe_data_groups_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_data_groups_errors()}
+  def describe_data_groups(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeDataGroups", input, options)
   end
 
   @doc """
@@ -11181,6 +12900,93 @@ defmodule AWS.RDS do
   end
 
   @doc """
+  Returns the DB clusters that were members of a DB cluster group at a specified
+  point in time, from the automated backups of the DB cluster group, and the time
+  interval during which each DB cluster was a member.
+
+  Use this operation to find the DB clusters that you can restore to that point in
+  time.
+
+  You must specify `RestoreToTime`, and either `DBClusterGroupIdentifier` or
+  `DBClusterGroupResourceId`.
+  """
+  @spec describe_db_cluster_group_automated_backup_members(
+          map(),
+          describe_db_cluster_group_automated_backup_members_message(),
+          list()
+        ) ::
+          {:ok, describe_db_cluster_group_automated_backup_members_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_db_cluster_group_automated_backup_members_errors()}
+  def describe_db_cluster_group_automated_backup_members(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(
+      client,
+      meta,
+      "DescribeDBClusterGroupAutomatedBackupMembers",
+      input,
+      options
+    )
+  end
+
+  @doc """
+  Returns the automated backups of DB cluster groups, including retained automated
+  backups of deleted DB cluster groups.
+  """
+  @spec describe_db_cluster_group_automated_backups(
+          map(),
+          describe_db_cluster_group_automated_backups_message(),
+          list()
+        ) ::
+          {:ok, describe_db_cluster_group_automated_backups_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_db_cluster_group_automated_backups_errors()}
+  def describe_db_cluster_group_automated_backups(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeDBClusterGroupAutomatedBackups", input, options)
+  end
+
+  @doc """
+  Returns information about DB cluster group snapshots.
+  """
+  @spec describe_db_cluster_group_snapshots(
+          map(),
+          describe_db_cluster_group_snapshots_message(),
+          list()
+        ) ::
+          {:ok, describe_db_cluster_group_snapshots_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_db_cluster_group_snapshots_errors()}
+  def describe_db_cluster_group_snapshots(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeDBClusterGroupSnapshots", input, options)
+  end
+
+  @doc """
+  Returns information about DB cluster groups.
+  """
+  @spec describe_db_cluster_groups(map(), describe_db_cluster_groups_message(), list()) ::
+          {:ok, describe_db_cluster_groups_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_db_cluster_groups_errors()}
+  def describe_db_cluster_groups(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeDBClusterGroups", input, options)
+  end
+
+  @doc """
   Returns a list of `DBClusterParameterGroup` descriptions.
 
   If a `DBClusterParameterGroupName` parameter is specified, the list will contain
@@ -11258,6 +13064,25 @@ defmodule AWS.RDS do
       metadata()
 
     Request.request_post(client, meta, "DescribeDBClusterSnapshotAttributes", input, options)
+  end
+
+  @doc """
+  Returns information about the data groups in DB cluster snapshots.
+  """
+  @spec describe_db_cluster_snapshot_data_groups(
+          map(),
+          describe_db_cluster_snapshot_data_groups_message(),
+          list()
+        ) ::
+          {:ok, describe_db_cluster_snapshot_data_groups_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_db_cluster_snapshot_data_groups_errors()}
+  def describe_db_cluster_snapshot_data_groups(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DescribeDBClusterSnapshotDataGroups", input, options)
   end
 
   @doc """
@@ -12330,6 +14155,26 @@ defmodule AWS.RDS do
   end
 
   @doc """
+  Modifies the settings of a data group.
+
+  You can enable the data group endpoint, rename it, or disable it.
+
+  You can modify a data group only when its status is `active`. To move a data
+  group to another DB cluster, use `MoveDataGroup`.
+  """
+  @spec modify_data_group(map(), modify_data_group_message(), list()) ::
+          {:ok, modify_data_group_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, modify_data_group_errors()}
+  def modify_data_group(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ModifyDataGroup", input, options)
+  end
+
+  @doc """
   Modifies a DB capacity reservation.
 
   You can change the reserved capacity in each Availability Zone of the
@@ -12400,6 +14245,21 @@ defmodule AWS.RDS do
       metadata()
 
     Request.request_post(client, meta, "ModifyDBClusterEndpoint", input, options)
+  end
+
+  @doc """
+  Modifies the settings of a DB cluster group.
+  """
+  @spec modify_db_cluster_group(map(), modify_db_cluster_group_message(), list()) ::
+          {:ok, modify_db_cluster_group_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, modify_db_cluster_group_errors()}
+  def modify_db_cluster_group(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ModifyDBClusterGroup", input, options)
   end
 
   @doc """
@@ -12778,6 +14638,26 @@ defmodule AWS.RDS do
   end
 
   @doc """
+  Runs one step of moving a data group from its DB cluster to another Aurora DB
+  cluster in the same Amazon Web Services account and Amazon Web Services Region.
+
+  A move has two steps. First, run `prepare-move`. When the data group status is
+  `ready-to-move`, run `execute-move` with the same target DB cluster to complete
+  the move. To cancel a move before you execute it, run `cancel-move`.
+  """
+  @spec move_data_group(map(), move_data_group_message(), list()) ::
+          {:ok, move_data_group_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, move_data_group_errors()}
+  def move_data_group(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "MoveDataGroup", input, options)
+  end
+
+  @doc """
   Promotes a read replica DB instance to a standalone DB instance.
 
      Backup duration is a function of the amount of changes to the
@@ -12930,6 +14810,27 @@ defmodule AWS.RDS do
       metadata()
 
     Request.request_post(client, meta, "RegisterDBProxyTargets", input, options)
+  end
+
+  @doc """
+  Removes a DB cluster from a DB cluster group.
+
+  The DB cluster continues to run as a standalone DB cluster.
+  """
+  @spec remove_db_cluster_from_db_cluster_group(
+          map(),
+          remove_db_cluster_from_db_cluster_group_message(),
+          list()
+        ) ::
+          {:ok, nil, any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, remove_db_cluster_from_db_cluster_group_errors()}
+  def remove_db_cluster_from_db_cluster_group(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "RemoveDBClusterFromDBClusterGroup", input, options)
   end
 
   @doc """
@@ -13176,6 +15077,53 @@ defmodule AWS.RDS do
   end
 
   @doc """
+  Creates a new DB cluster group from a DB cluster group snapshot.
+
+  Amazon RDS creates a DB cluster for each member DB cluster in the snapshot. The
+  restored DB clusters have no DB instances. Add DB instances to them with
+  `CreateDBInstance`.
+  """
+  @spec restore_db_cluster_group_from_snapshot(
+          map(),
+          restore_db_cluster_group_from_snapshot_message(),
+          list()
+        ) ::
+          {:ok, restore_db_cluster_group_from_snapshot_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, restore_db_cluster_group_from_snapshot_errors()}
+  def restore_db_cluster_group_from_snapshot(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "RestoreDBClusterGroupFromSnapshot", input, options)
+  end
+
+  @doc """
+  Restores a DB cluster group to a specified point in time.
+
+  Amazon RDS creates a new DB cluster group and a new DB cluster for each DB
+  cluster that was a member of the source DB cluster group at that time. The
+  source DB cluster group is not affected. The restored DB clusters have no DB
+  instances. Add DB instances to them with `CreateDBInstance`.
+  """
+  @spec restore_db_cluster_group_to_point_in_time(
+          map(),
+          restore_db_cluster_group_to_point_in_time_message(),
+          list()
+        ) ::
+          {:ok, restore_db_cluster_group_to_point_in_time_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, restore_db_cluster_group_to_point_in_time_errors()}
+  def restore_db_cluster_group_to_point_in_time(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "RestoreDBClusterGroupToPointInTime", input, options)
+  end
+
+  @doc """
   Restores a DB cluster to an arbitrary point in time.
 
   Users can restore to any point in time before `LatestRestorableTime` for up to
@@ -13333,6 +15281,24 @@ defmodule AWS.RDS do
       metadata()
 
     Request.request_post(client, meta, "RestoreDBInstanceToPointInTime", input, options)
+  end
+
+  @doc """
+  Resynchronizes the data in an integration with an Amazon S3 Tables target.
+
+  You can resynchronize all tables in the integration, or specify individual
+  tables to resynchronize.
+  """
+  @spec resync_integration(map(), resync_integration_message(), list()) ::
+          {:ok, integration(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, resync_integration_errors()}
+  def resync_integration(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ResyncIntegration", input, options)
   end
 
   @doc """

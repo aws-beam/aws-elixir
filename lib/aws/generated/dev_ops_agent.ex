@@ -51,6 +51,31 @@ defmodule AWS.DevOpsAgent do
 
   ## Example:
 
+      agent_space_configuration() :: %{
+        "relationshipType" => list(any()),
+        "targetAgentSpaceArn" => String.t() | atom(),
+        "targetAgentSpaceDescription" => String.t() | atom(),
+        "targetAgentSpaceName" => String.t() | atom()
+      }
+
+  """
+  @type agent_space_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      agent_space_service_details() :: %{
+        "assumableRoleArn" => String.t() | atom()
+      }
+
+  """
+  @type agent_space_service_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       approval_action() :: %{
         "action" => list(any()),
         "approvalId" => String.t() | atom(),
@@ -2279,6 +2304,17 @@ defmodule AWS.DevOpsAgent do
 
   """
   @type register_service_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      registered_agent_space_service_details() :: %{
+        "assumableRoleArn" => String.t() | atom()
+      }
+
+  """
+  @type registered_agent_space_service_details() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 

@@ -541,6 +541,19 @@ defmodule AWS.CustomerProfiles do
 
   ## Example:
 
+      conflict_exception() :: %{
+        "Message" => String.t() | atom(),
+        "ResourceId" => String.t() | atom(),
+        "ResourceType" => String.t() | atom()
+      }
+
+  """
+  @type conflict_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       conflict_resolution() :: %{
         "ConflictResolvingModel" => list(any()),
         "SourceName" => String.t() | atom()
@@ -665,6 +678,30 @@ defmodule AWS.CustomerProfiles do
 
   """
   @type create_domain_layout_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_domain_replica_definition_request() :: %{
+        optional("DeadLetterQueueUrl") => String.t() | atom(),
+        required("KmsKey") => String.t() | atom(),
+        required("Region") => String.t() | atom()
+      }
+
+  """
+  @type create_domain_replica_definition_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_domain_replica_definition_response() :: %{
+        "DomainReplicaDefinition" => domain_replica_definition()
+      }
+
+  """
+  @type create_domain_replica_definition_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1543,6 +1580,21 @@ defmodule AWS.CustomerProfiles do
 
   ## Example:
 
+      domain_replica_definition() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "DeadLetterQueueUrl" => String.t() | atom(),
+        "KmsKey" => String.t() | atom(),
+        "LastUpdatedAt" => non_neg_integer(),
+        "Region" => String.t() | atom()
+      }
+
+  """
+  @type domain_replica_definition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       domain_stats() :: %{
         "MeteringProfileCount" => float(),
         "ObjectCount" => float(),
@@ -1950,6 +2002,26 @@ defmodule AWS.CustomerProfiles do
 
   """
   @type get_domain_object_type_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_domain_replica_definition_request() :: %{}
+
+  """
+  @type get_domain_replica_definition_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_domain_replica_definition_response() :: %{
+        "DomainReplicaDefinition" => domain_replica_definition()
+      }
+
+  """
+  @type get_domain_replica_definition_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3092,6 +3164,30 @@ defmodule AWS.CustomerProfiles do
 
   """
   @type list_domain_object_types_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_domain_replica_definitions_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_domain_replica_definitions_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_domain_replica_definitions_response() :: %{
+        "DomainReplicaDefinitions" => list(domain_replica_definition()),
+        "NextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_domain_replica_definitions_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -5104,6 +5200,28 @@ defmodule AWS.CustomerProfiles do
 
   ## Example:
 
+      update_domain_replica_definition_request() :: %{
+        required("DeadLetterQueueUrl") => String.t() | atom()
+      }
+
+  """
+  @type update_domain_replica_definition_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_domain_replica_definition_response() :: %{
+        "DomainReplicaDefinition" => domain_replica_definition()
+      }
+
+  """
+  @type update_domain_replica_definition_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       update_domain_request() :: %{
         optional("DataStore") => data_store_request(),
         optional("DeadLetterQueueUrl") => String.t() | atom(),
@@ -5402,6 +5520,14 @@ defmodule AWS.CustomerProfiles do
           | bad_request_exception()
           | access_denied_exception()
 
+  @type create_domain_replica_definition_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
   @type create_event_stream_errors() ::
           throttling_exception()
           | resource_not_found_exception()
@@ -5661,6 +5787,13 @@ defmodule AWS.CustomerProfiles do
           | bad_request_exception()
           | access_denied_exception()
 
+  @type get_domain_replica_definition_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
   @type get_event_stream_errors() ::
           throttling_exception()
           | resource_not_found_exception()
@@ -5865,6 +5998,13 @@ defmodule AWS.CustomerProfiles do
           | access_denied_exception()
 
   @type list_domain_object_types_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
+  @type list_domain_replica_definitions_errors() ::
           throttling_exception()
           | resource_not_found_exception()
           | internal_server_exception()
@@ -6137,6 +6277,13 @@ defmodule AWS.CustomerProfiles do
           | access_denied_exception()
 
   @type update_domain_layout_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | bad_request_exception()
+          | access_denied_exception()
+
+  @type update_domain_replica_definition_errors() ::
           throttling_exception()
           | resource_not_found_exception()
           | internal_server_exception()
@@ -6573,6 +6720,62 @@ defmodule AWS.CustomerProfiles do
     url_path =
       "/domains/#{AWS.Util.encode_uri(domain_name)}/layouts/#{AWS.Util.encode_uri(layout_definition_name)}"
 
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates a replica definition for a domain.
+
+  The replica definition enables replication of
+  the domain's Customer Profiles configuration to the specified replica Region.
+
+  This API is available only to Amazon Connect Global Resiliency customers. To
+  onboard Customer Profiles to Amazon Connect
+  Global Resiliency, contact AWS Support.
+
+  A domain can have only one replica definition. Replication is supported between
+  US East
+  (N. Virginia) and US West (Oregon), so the replica Region is the other Region of
+  this pair.
+  You can create a replica definition only for a domain that contains no profiles,
+  and you
+  cannot create one for a domain that was itself created by replication. After you
+  create a
+  replica definition, you cannot change its `KmsKey`.
+
+  If the domain is associated with an Amazon Connect instance, it must be an
+  Amazon Connect Customer
+  instance, and the caller must have permission to call
+  `connect:DescribeInstanceAttribute` on it.
+  """
+  @spec create_domain_replica_definition(
+          map(),
+          String.t() | atom(),
+          create_domain_replica_definition_request(),
+          list()
+        ) ::
+          {:ok, create_domain_replica_definition_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_domain_replica_definition_errors()}
+  def create_domain_replica_definition(%Client{} = client, domain_name, input, options \\ []) do
+    url_path = "/domains/#{AWS.Util.encode_uri(domain_name)}/replica-definitions"
     headers = []
     custom_headers = []
     query_params = []
@@ -8011,6 +8214,30 @@ defmodule AWS.CustomerProfiles do
   end
 
   @doc """
+  Returns the replica definition of a domain for the specified replica Region.
+
+  This API is available only to Amazon Connect Global Resiliency customers. To
+  onboard Customer Profiles to Amazon Connect
+  Global Resiliency, contact AWS Support.
+  """
+  @spec get_domain_replica_definition(map(), String.t() | atom(), String.t() | atom(), list()) ::
+          {:ok, get_domain_replica_definition_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_domain_replica_definition_errors()}
+  def get_domain_replica_definition(%Client{} = client, domain_name, region, options \\ []) do
+    url_path =
+      "/domains/#{AWS.Util.encode_uri(domain_name)}/replica-definitions/#{AWS.Util.encode_uri(region)}"
+
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Returns information about the specified event stream in a specific domain.
   """
   @spec get_event_stream(map(), String.t() | atom(), String.t() | atom(), list()) ::
@@ -8999,6 +9226,54 @@ defmodule AWS.CustomerProfiles do
         options \\ []
       ) do
     url_path = "/domains/#{AWS.Util.encode_uri(domain_name)}/domain-object-types"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"max-results", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"next-token", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns the replica definitions of a domain.
+
+  This API is available only to Amazon Connect Global Resiliency customers. To
+  onboard Customer Profiles to Amazon Connect
+  Global Resiliency, contact AWS Support.
+  """
+  @spec list_domain_replica_definitions(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_domain_replica_definitions_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_domain_replica_definitions_errors()}
+  def list_domain_replica_definitions(
+        %Client{} = client,
+        domain_name,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/domains/#{AWS.Util.encode_uri(domain_name)}/replica-definitions"
     headers = []
     query_params = []
 
@@ -10822,6 +11097,62 @@ defmodule AWS.CustomerProfiles do
       client,
       meta,
       :put,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates the replica definition of a domain for the specified replica Region.
+
+  Only
+  `DeadLetterQueueUrl` can be updated. `Region` and `KmsKey`
+  cannot be changed.
+
+  If the domain is associated with an Amazon Connect instance, it must be an
+  Amazon Connect Customer
+  instance, and the caller must have permission to call
+  `connect:DescribeInstanceAttribute` on it.
+
+  This API is available only to Amazon Connect Global Resiliency customers. To
+  onboard Customer Profiles to Amazon Connect
+  Global Resiliency, contact AWS Support.
+  """
+  @spec update_domain_replica_definition(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          update_domain_replica_definition_request(),
+          list()
+        ) ::
+          {:ok, update_domain_replica_definition_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_domain_replica_definition_errors()}
+  def update_domain_replica_definition(
+        %Client{} = client,
+        domain_name,
+        region,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/domains/#{AWS.Util.encode_uri(domain_name)}/replica-definitions/#{AWS.Util.encode_uri(region)}"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
       url_path,
       query_params,
       custom_headers ++ headers,

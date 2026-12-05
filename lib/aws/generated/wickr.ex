@@ -477,8 +477,10 @@ defmodule AWS.Wickr do
   ## Example:
 
       create_network_request() :: %{
+        optional("clientToken") => String.t() | atom(),
         optional("enablePremiumFreeTrial") => [boolean()],
         optional("encryptionKeyArn") => String.t() | atom(),
+        optional("tags") => map(),
         required("accessLevel") => list(any()),
         required("networkName") => String.t() | atom()
       }
@@ -748,7 +750,8 @@ defmodule AWS.Wickr do
         "networkArn" => String.t() | atom(),
         "networkId" => String.t() | atom(),
         "networkName" => String.t() | atom(),
-        "standing" => [integer()]
+        "standing" => [integer()],
+        "tags" => map()
       }
 
   """
@@ -846,6 +849,28 @@ defmodule AWS.Wickr do
 
   """
   @type get_security_group_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_serverless_data_retention_resources_request() :: %{}
+
+  """
+  @type get_serverless_data_retention_resources_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_serverless_data_retention_resources_response() :: %{
+        "kmsKeyArn" => String.t() | atom(),
+        "passwordRecoveryKmsKeyArn" => String.t() | atom(),
+        "s3BucketName" => String.t() | atom()
+      }
+
+  """
+  @type get_serverless_data_retention_resources_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1133,6 +1158,26 @@ defmodule AWS.Wickr do
 
   ## Example:
 
+      list_tags_for_resource_request() :: %{}
+
+  """
+  @type list_tags_for_resource_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      list_tags_for_resource_response() :: %{
+        "tags" => map()
+      }
+
+  """
+  @type list_tags_for_resource_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       list_users_request() :: %{
         optional("firstName") => String.t() | atom(),
         optional("groupId") => String.t() | atom(),
@@ -1173,7 +1218,8 @@ defmodule AWS.Wickr do
         "networkArn" => String.t() | atom(),
         "networkId" => String.t() | atom(),
         "networkName" => String.t() | atom(),
-        "standing" => [integer()]
+        "standing" => [integer()],
+        "tags" => map()
       }
 
   """
@@ -1261,6 +1307,30 @@ defmodule AWS.Wickr do
 
   """
   @type permitted_wickr_enterprise_network() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_serverless_data_retention_resources_request() :: %{
+        optional("passwordRecoveryKmsKeyArn") => String.t() | atom(),
+        required("kmsKeyArn") => String.t() | atom(),
+        required("s3BucketName") => String.t() | atom()
+      }
+
+  """
+  @type put_serverless_data_retention_resources_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_serverless_data_retention_resources_response() :: %{
+        "message" => String.t() | atom()
+      }
+
+  """
+  @type put_serverless_data_retention_resources_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1395,6 +1465,28 @@ defmodule AWS.Wickr do
 
   ## Example:
 
+      register_serverless_data_retention_portfolio_request() :: %{}
+
+  """
+  @type register_serverless_data_retention_portfolio_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      register_serverless_data_retention_portfolio_response() :: %{
+        "portfolioId" => String.t() | atom()
+      }
+
+  """
+  @type register_serverless_data_retention_portfolio_response() :: %{
+          (String.t() | atom()) => any()
+        }
+
+  @typedoc """
+
+  ## Example:
+
       resource_not_found_error() :: %{
         "message" => String.t() | atom()
       }
@@ -1513,12 +1605,76 @@ defmodule AWS.Wickr do
 
   ## Example:
 
+      start_serverless_data_retention_bot_device_request() :: %{}
+
+  """
+  @type start_serverless_data_retention_bot_device_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      start_serverless_data_retention_bot_device_response() :: %{
+        "message" => String.t() | atom()
+      }
+
+  """
+  @type start_serverless_data_retention_bot_device_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      stop_data_retention_bot_device_request() :: %{
+        required("dataRetentionType") => String.t() | atom()
+      }
+
+  """
+  @type stop_data_retention_bot_device_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      stop_data_retention_bot_device_response() :: %{
+        "message" => String.t() | atom()
+      }
+
+  """
+  @type stop_data_retention_bot_device_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      tag_resource_request() :: %{
+        required("tags") => map()
+      }
+
+  """
+  @type tag_resource_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       unauthorized_error() :: %{
         "message" => String.t() | atom()
       }
 
   """
   @type unauthorized_error() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      untag_resource_request() :: %{
+        required("tagKeys") => list(String.t() | atom())
+      }
+
+  """
+  @type untag_resource_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1978,6 +2134,15 @@ defmodule AWS.Wickr do
           | forbidden_error()
           | bad_request_error()
 
+  @type get_serverless_data_retention_resources_errors() ::
+          validation_error()
+          | unauthorized_error()
+          | resource_not_found_error()
+          | rate_limit_error()
+          | internal_server_error()
+          | forbidden_error()
+          | bad_request_error()
+
   @type get_user_errors() ::
           validation_error()
           | unauthorized_error()
@@ -2058,7 +2223,25 @@ defmodule AWS.Wickr do
           | forbidden_error()
           | bad_request_error()
 
+  @type list_tags_for_resource_errors() ::
+          validation_error()
+          | unauthorized_error()
+          | resource_not_found_error()
+          | rate_limit_error()
+          | internal_server_error()
+          | forbidden_error()
+          | bad_request_error()
+
   @type list_users_errors() ::
+          validation_error()
+          | unauthorized_error()
+          | resource_not_found_error()
+          | rate_limit_error()
+          | internal_server_error()
+          | forbidden_error()
+          | bad_request_error()
+
+  @type put_serverless_data_retention_resources_errors() ::
           validation_error()
           | unauthorized_error()
           | resource_not_found_error()
@@ -2086,6 +2269,51 @@ defmodule AWS.Wickr do
           | bad_request_error()
 
   @type register_opentdf_config_errors() ::
+          validation_error()
+          | unauthorized_error()
+          | resource_not_found_error()
+          | rate_limit_error()
+          | internal_server_error()
+          | forbidden_error()
+          | bad_request_error()
+
+  @type register_serverless_data_retention_portfolio_errors() ::
+          validation_error()
+          | unauthorized_error()
+          | resource_not_found_error()
+          | rate_limit_error()
+          | internal_server_error()
+          | forbidden_error()
+          | bad_request_error()
+
+  @type start_serverless_data_retention_bot_device_errors() ::
+          validation_error()
+          | unauthorized_error()
+          | resource_not_found_error()
+          | rate_limit_error()
+          | internal_server_error()
+          | forbidden_error()
+          | bad_request_error()
+
+  @type stop_data_retention_bot_device_errors() ::
+          validation_error()
+          | unauthorized_error()
+          | resource_not_found_error()
+          | rate_limit_error()
+          | internal_server_error()
+          | forbidden_error()
+          | bad_request_error()
+
+  @type tag_resource_errors() ::
+          validation_error()
+          | unauthorized_error()
+          | resource_not_found_error()
+          | rate_limit_error()
+          | internal_server_error()
+          | forbidden_error()
+          | bad_request_error()
+
+  @type untag_resource_errors() ::
           validation_error()
           | unauthorized_error()
           | resource_not_found_error()
@@ -2548,7 +2776,13 @@ defmodule AWS.Wickr do
           | {:error, create_network_errors()}
   def create_network(%Client{} = client, input, options \\ []) do
     url_path = "/networks"
-    headers = []
+
+    {headers, input} =
+      [
+        {"clientToken", "X-Client-Token"}
+      ]
+      |> Request.build_params(input)
+
     custom_headers = []
     query_params = []
 
@@ -2867,8 +3101,7 @@ defmodule AWS.Wickr do
 
   @doc """
   Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including
-  SSO settings and optional token information if access token parameters are
-  provided.
+  SSO settings.
   """
   @spec get_oidc_info(
           map(),
@@ -2995,6 +3228,27 @@ defmodule AWS.Wickr do
   def get_security_group(%Client{} = client, group_id, network_id, options \\ []) do
     url_path =
       "/networks/#{AWS.Util.encode_uri(network_id)}/security-groups/#{AWS.Util.encode_uri(group_id)}"
+
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Retrieves the serverless data retention resources configured for a Wickr
+  network, including the Amazon S3 bucket and Amazon Web Services KMS keys.
+  """
+  @spec get_serverless_data_retention_resources(map(), String.t() | atom(), list()) ::
+          {:ok, get_serverless_data_retention_resources_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_serverless_data_retention_resources_errors()}
+  def get_serverless_data_retention_resources(%Client{} = client, network_id, options \\ []) do
+    url_path =
+      "/networks/#{AWS.Util.encode_uri(network_id)}/data-retention-bots/serverless/resources"
 
     headers = []
     query_params = []
@@ -3604,6 +3858,24 @@ defmodule AWS.Wickr do
   end
 
   @doc """
+  Lists the tags associated with a specified Wickr network.
+  """
+  @spec list_tags_for_resource(map(), String.t() | atom(), list()) ::
+          {:ok, list_tags_for_resource_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_tags_for_resource_errors()}
+  def list_tags_for_resource(%Client{} = client, arn, options \\ []) do
+    url_path = "/tags/#{AWS.Util.encode_uri(arn)}"
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Retrieves a paginated list of users in a specified Wickr network.
 
   You can filter and sort the results based on various criteria such as name,
@@ -3714,6 +3986,49 @@ defmodule AWS.Wickr do
   end
 
   @doc """
+  Configures the serverless data retention resources for a Wickr network,
+  including the Amazon S3 bucket and Amazon Web Services KMS key used to store
+  retained data.
+  """
+  @spec put_serverless_data_retention_resources(
+          map(),
+          String.t() | atom(),
+          put_serverless_data_retention_resources_request(),
+          list()
+        ) ::
+          {:ok, put_serverless_data_retention_resources_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_serverless_data_retention_resources_errors()}
+  def put_serverless_data_retention_resources(
+        %Client{} = client,
+        network_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/networks/#{AWS.Util.encode_uri(network_id)}/data-retention-bots/serverless/resources"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :put,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Registers and saves an OpenID Connect (OIDC) configuration for a Wickr network,
   enabling Single Sign-On (SSO) authentication through an identity provider.
   """
@@ -3810,6 +4125,187 @@ defmodule AWS.Wickr do
       client,
       meta,
       :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Registers a Wickr network for serverless data retention by associating the
+  network with a Service Catalog portfolio, and returns the portfolio identifier.
+  """
+  @spec register_serverless_data_retention_portfolio(
+          map(),
+          String.t() | atom(),
+          register_serverless_data_retention_portfolio_request(),
+          list()
+        ) ::
+          {:ok, register_serverless_data_retention_portfolio_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, register_serverless_data_retention_portfolio_errors()}
+  def register_serverless_data_retention_portfolio(
+        %Client{} = client,
+        network_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/networks/#{AWS.Util.encode_uri(network_id)}/data-retention-bots/serverless/portfolio"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Starts the serverless data retention bot device for a Wickr network.
+  """
+  @spec start_serverless_data_retention_bot_device(
+          map(),
+          String.t() | atom(),
+          start_serverless_data_retention_bot_device_request(),
+          list()
+        ) ::
+          {:ok, start_serverless_data_retention_bot_device_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, start_serverless_data_retention_bot_device_errors()}
+  def start_serverless_data_retention_bot_device(
+        %Client{} = client,
+        network_id,
+        input,
+        options \\ []
+      ) do
+    url_path = "/networks/#{AWS.Util.encode_uri(network_id)}/data-retention-bots/device/start"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Stops the data retention bot device for a Wickr network.
+  """
+  @spec stop_data_retention_bot_device(
+          map(),
+          String.t() | atom(),
+          stop_data_retention_bot_device_request(),
+          list()
+        ) ::
+          {:ok, stop_data_retention_bot_device_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, stop_data_retention_bot_device_errors()}
+  def stop_data_retention_bot_device(%Client{} = client, network_id, input, options \\ []) do
+    url_path = "/networks/#{AWS.Util.encode_uri(network_id)}/data-retention-bots/device/stop"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Adds or updates tags for a specified Wickr network.
+
+  If a tag key is already associated with the network, this operation replaces its
+  value.
+  """
+  @spec tag_resource(map(), String.t() | atom(), tag_resource_request(), list()) ::
+          {:ok, nil, any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, tag_resource_errors()}
+  def tag_resource(%Client{} = client, arn, input, options \\ []) do
+    url_path = "/tags/#{AWS.Util.encode_uri(arn)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Removes the specified tag keys from a Wickr network.
+  """
+  @spec untag_resource(map(), String.t() | atom(), untag_resource_request(), list()) ::
+          {:ok, nil, any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, untag_resource_errors()}
+  def untag_resource(%Client{} = client, arn, input, options \\ []) do
+    url_path = "/tags/#{AWS.Util.encode_uri(arn)}"
+    headers = []
+    custom_headers = []
+
+    {query_params, input} =
+      [
+        {"tagKeys", "tagKeys"}
+      ]
+      |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
       url_path,
       query_params,
       custom_headers ++ headers,

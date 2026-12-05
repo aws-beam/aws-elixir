@@ -34,12 +34,32 @@ defmodule AWS.MediaLive do
 
       ab_watermarking_custom_profile() :: %{
         "EmbeddingFrequency" => float(),
+        "FrequencyMode" => list(any()),
+        "InitialOffset" => integer(),
         "SceneCut" => float(),
         "TargetPsnr" => float()
       }
 
   """
   @type ab_watermarking_custom_profile() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ab_watermarking_vmask_profile() :: %{
+        "EmbeddingFrequency" => float(),
+        "FrequencyMode" => list(any()),
+        "InitialOffset" => integer(),
+        "Preset" => list(any()),
+        "PsnrHf" => float(),
+        "PsnrLf" => float(),
+        "SceneCut" => float(),
+        "Strength" => float()
+      }
+
+  """
+  @type ab_watermarking_vmask_profile() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1187,6 +1207,7 @@ defmodule AWS.MediaLive do
         "OperatorId" => integer(),
         "PolyPeriod" => integer(),
         "Profile" => list(any()),
+        "VmaskProfile" => ab_watermarking_vmask_profile(),
         "WatermarkIdLength" => list(any())
       }
 
@@ -2886,6 +2907,15 @@ defmodule AWS.MediaLive do
 
   ## Example:
 
+      dolby_vision84_settings() :: %{}
+
+  """
+  @type dolby_vision84_settings() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
       dvb_nit_settings() :: %{
         "NetworkId" => integer(),
         "NetworkName" => String.t() | atom(),
@@ -3619,6 +3649,7 @@ defmodule AWS.MediaLive do
       h265_color_space_settings() :: %{
         "ColorSpacePassthroughSettings" => color_space_passthrough_settings(),
         "DolbyVision81Settings" => dolby_vision81_settings(),
+        "DolbyVision84Settings" => dolby_vision84_settings(),
         "Hdr10Settings" => hdr10_settings(),
         "Hlg2020Settings" => hlg2020_settings(),
         "Rec601Settings" => rec601_settings(),
@@ -5460,6 +5491,7 @@ defmodule AWS.MediaLive do
         "OperatorId" => integer(),
         "PolyPeriod" => integer(),
         "Profile" => list(any()),
+        "VmaskProfile" => ab_watermarking_vmask_profile(),
         "WatermarkIdLength" => list(any())
       }
 

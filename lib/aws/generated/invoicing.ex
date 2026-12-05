@@ -190,6 +190,7 @@ defmodule AWS.Invoicing do
       
       create_procurement_portal_preference_request() :: %{
         optional("ClientToken") => String.t() | atom(),
+        optional("EinvoiceDeliveryEmail") => String.t() | atom(),
         optional("EinvoiceDeliveryPreference") => einvoice_delivery_preference(),
         optional("MarketplacePunchOutEnabled") => [boolean()],
         optional("MarketplacePunchOutPreference") => marketplace_punch_out_preference(),
@@ -805,6 +806,7 @@ defmodule AWS.Invoicing do
         "BuyerIdentifier" => String.t() | atom(),
         "Contacts" => list(contact()),
         "CreateDate" => [non_neg_integer()],
+        "EinvoiceDeliveryEmail" => String.t() | atom(),
         "EinvoiceDeliveryEnabled" => [boolean()],
         "EinvoiceDeliveryPreference" => einvoice_delivery_preference(),
         "EinvoiceDeliveryPreferenceStatus" => list(any()),
@@ -1073,6 +1075,7 @@ defmodule AWS.Invoicing do
       test_env_preference() :: %{
         "BuyerDomain" => list(any()),
         "BuyerIdentifier" => String.t() | atom(),
+        "EinvoiceDeliveryEmail" => String.t() | atom(),
         "ProcurementPortalInstanceEndpoint" => String.t() | atom(),
         "ProcurementPortalSharedSecret" => String.t() | atom(),
         "PurchaseOrderRetrievalEndpoint" => String.t() | atom(),
@@ -1090,6 +1093,7 @@ defmodule AWS.Invoicing do
       test_env_preference_input() :: %{
         "BuyerDomain" => list(any()),
         "BuyerIdentifier" => String.t() | atom(),
+        "EinvoiceDeliveryEmail" => String.t() | atom(),
         "ProcurementPortalInstanceEndpoint" => String.t() | atom(),
         "ProcurementPortalSharedSecret" => String.t() | atom(),
         "SupplierDomain" => list(any()),
@@ -1620,10 +1624,11 @@ defmodule AWS.Invoicing do
   end
 
   @doc """
-  Returns the suppliers configured for a specified procurement portal, including
+  Returns the allowlisted suppliers for a specified procurement portal, including
   supplier identifiers and associated metadata.
 
-  For faster, more reliable responses, use pagination.
+  Use this operation to select a supplier identifier for every portal except
+  Coupa. For faster, more reliable responses, use pagination.
   """
   @spec list_procurement_portal_suppliers(
           map(),

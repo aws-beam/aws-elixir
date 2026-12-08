@@ -1343,6 +1343,7 @@ defmodule AWS.StorageGateway do
         "FileSharesVisible" => boolean(),
         "GatewayARN" => String.t() | atom(),
         "SMBGuestPasswordSet" => boolean(),
+        "SMBLdapsSettings" => smb_ldaps_settings(),
         "SMBLocalGroups" => smb_local_groups(),
         "SMBSecurityStrategy" => list(any())
       }
@@ -2452,6 +2453,32 @@ defmodule AWS.StorageGateway do
 
   ## Example:
       
+      smb_ldaps_certificate_info() :: %{
+        "CommonName" => String.t() | atom(),
+        "ExpiresAt" => non_neg_integer(),
+        "ImportedAt" => non_neg_integer(),
+        "Issuer" => String.t() | atom()
+      }
+      
+  """
+  @type smb_ldaps_certificate_info() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      smb_ldaps_settings() :: %{
+        "Certificates" => list(smb_ldaps_certificate_info()),
+        "Transport" => list(any())
+      }
+      
+  """
+  @type smb_ldaps_settings() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       smb_local_groups() :: %{
         "GatewayAdmins" => list(String.t() | atom())
       }
@@ -2825,6 +2852,7 @@ defmodule AWS.StorageGateway do
   ## Example:
       
       update_gateway_software_now_input() :: %{
+        optional("TargetSoftwareVersion") => String.t() | atom(),
         required("GatewayARN") => String.t() | atom()
       }
       
@@ -2836,7 +2864,8 @@ defmodule AWS.StorageGateway do
   ## Example:
       
       update_gateway_software_now_output() :: %{
-        "GatewayARN" => String.t() | atom()
+        "GatewayARN" => String.t() | atom(),
+        "TargetSoftwareVersion" => String.t() | atom()
       }
       
   """
@@ -2969,6 +2998,30 @@ defmodule AWS.StorageGateway do
       
   """
   @type update_smb_file_share_visibility_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_smb_ldaps_settings_input() :: %{
+        optional("LdapsCaCertificateBundle") => String.t() | atom(),
+        required("GatewayARN") => String.t() | atom(),
+        required("Transport") => list(any())
+      }
+      
+  """
+  @type update_smb_ldaps_settings_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_smb_ldaps_settings_output() :: %{
+        "GatewayARN" => String.t() | atom()
+      }
+      
+  """
+  @type update_smb_ldaps_settings_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3377,6 +3430,9 @@ defmodule AWS.StorageGateway do
           invalid_gateway_request_exception() | internal_server_error()
 
   @type update_smb_file_share_visibility_errors() ::
+          invalid_gateway_request_exception() | internal_server_error()
+
+  @type update_smb_ldaps_settings_errors() ::
           invalid_gateway_request_exception() | internal_server_error()
 
   @type update_smb_local_groups_errors() ::
@@ -5751,7 +5807,19 @@ defmodule AWS.StorageGateway do
   Updates the gateway virtual machine (VM) software.
 
   The request immediately triggers the
-  software update.
+  software update. By default, the gateway updates to the latest software version
+  that is
+  available to it. To update the gateway to a specific software version that was
+  already made available to it instead, specify
+  `TargetSoftwareVersion`. You can't specify
+  `TargetSoftwareVersion` for Amazon FSx File Gateway.
+
+  For information about the software versions for each gateway type, see the
+  release
+  notes in the [Amazon S3 File Gateway User Guide](https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html),
+  the [Volume Gateway User Guide](https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html),
+  or the [Tape Gateway User
+  Guide](https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html).
 
   When you make this request, you get a `200 OK` success response
   immediately. However, it might take some time for the update to complete. You
@@ -5910,6 +5978,115 @@ defmodule AWS.StorageGateway do
       metadata()
 
     Request.request_post(client, meta, "UpdateSMBFileShareVisibility", input, options)
+  end
+
+  @doc """
+  Sets the transport that an Amazon S3 file gateway uses to communicate with your
+  Active Directory domain controllers, and optionally sets the certificate
+  authority (CA)
+  certificates that the gateway trusts for LDAPS.
+
+  With `LDAPS`, the gateway sends
+  LDAP traffic to the domain controller over TCP port 636 and no longer needs port
+  389. It
+  checks that each domain controller's certificate chains to a CA certificate in
+  the
+  bundle and contains the domain controller's fully qualified domain name (FQDN).
+  It
+  doesn't check whether a certificate has been revoked. To stop trusting a CA,
+  replace
+  the bundle with one that doesn't contain it. This action is only supported for
+  Amazon S3 file gateways.
+
+  You can call this operation before or after the gateway joins the domain. If
+  your
+  network blocks port 389, set `LDAPS` before you join the gateway to the domain.
+  A join over LDAP needs port 389. Applying a change doesn't require you to join
+  the
+  gateway to the domain again.
+
+  On a joined gateway, setting `LDAPS` or switching from `LDAPS` to
+  `LDAP` briefly restarts the gateway service that looks up Active Directory
+  users and groups. Existing SMB connections stay open.
+
+  `UpdateSMBLdapsSettings` doesn't test the connection to your domain
+  controllers. If the bundle doesn't contain the CA that issued their
+  certificates, the
+  call succeeds, but the gateway can't look up Active Directory users and groups
+  over
+  LDAPS, and a later `JoinDomain` fails.
+
+  The CA certificate bundle is replace-only. If you specify
+  `LdapsCaCertificateBundle`, it replaces the bundle that the gateway stores.
+  If you omit it, the gateway keeps the stored bundle. Switching the transport to
+  `LDAP` keeps the stored bundle, so you can switch back to `LDAPS`
+  later without supplying it again. The gateway reuses the stored bundle as it is
+  and
+  doesn't check whether its certificates have expired. To rotate CA certificates,
+  first
+  specify a bundle that contains both the old and the new CA certificates. After
+  all your
+  domain controllers use certificates from the new CA, specify a bundle that
+  contains only
+  the new CA certificates.
+
+  Supply the certificates of the root CA and of every intermediate CA that issued
+  your
+  domain controllers' certificates, not a domain controller's own certificate.
+  If a domain controller uses a self-signed certificate, supply that certificate.
+  If your
+  domain controller certificates were issued by AWS Private CA, use the
+  `Certificate` value and, if it is present, the
+  `CertificateChain` value that the
+  `GetCertificateAuthorityCertificate` operation returns. Don't use a
+  domain controller certificate that `GetCertificate` returns. LDAPS stops
+  working when that certificate is renewed.
+
+  This operation can return the following `errorCode` values in a
+  `StorageGatewayError`:
+
+    *
+
+  `LdapsCertificateInvalid`: The bundle isn't in PEM format, contains
+  no certificate or more than 10 certificates, contains a certificate that can't
+  be
+  parsed, or contains a private key or another block that isn't a certificate.
+  Nothing is changed.
+
+    *
+
+  `LdapsCertificateExpired`: At least one certificate in the bundle has
+  expired. Nothing is changed.
+
+    *
+
+  `LdapsCertificateNotFound`: You specified `LDAPS`, but the
+  request has no bundle and the gateway has none stored. Nothing is changed.
+
+    *
+
+  `OutdatedGateway` or `NotSupported`: The gateway software
+  version doesn't support LDAPS. Update the gateway software. Nothing is
+  changed.
+
+  If the call fails with an `InternalServerError`, the change might be partly
+  applied. Call `UpdateSMBLdapsSettings` again with the same parameters.
+
+  For information about the network ports that LDAPS requires, see [Use LDAPS with Active
+  Directory](https://docs.aws.amazon.com/filegateway/latest/files3/smb-ldaps.html)
+  in the *Amazon S3 File Gateway User
+  Guide*.
+  """
+  @spec update_smb_ldaps_settings(map(), update_smb_ldaps_settings_input(), list()) ::
+          {:ok, update_smb_ldaps_settings_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_smb_ldaps_settings_errors()}
+  def update_smb_ldaps_settings(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "UpdateSMBLdapsSettings", input, options)
   end
 
   @doc """

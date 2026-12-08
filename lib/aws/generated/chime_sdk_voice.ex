@@ -2756,6 +2756,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
           | access_denied_exception()
 
@@ -2938,6 +2939,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type delete_voice_connector_external_systems_configuration_errors() ::
@@ -2947,6 +2949,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type delete_voice_connector_group_errors() ::
@@ -2966,6 +2969,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type delete_voice_connector_proxy_errors() ::
@@ -2984,6 +2988,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type delete_voice_connector_termination_errors() ::
@@ -2993,6 +2998,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type delete_voice_connector_termination_credentials_errors() ::
@@ -3002,6 +3008,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type delete_voice_profile_errors() ::
@@ -3033,6 +3040,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type disassociate_phone_numbers_from_voice_connector_group_errors() ::
@@ -3393,6 +3401,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type put_voice_connector_external_systems_configuration_errors() ::
@@ -3412,6 +3421,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type put_voice_connector_origination_errors() ::
@@ -3421,6 +3431,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
           | access_denied_exception()
 
@@ -3441,6 +3452,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type put_voice_connector_termination_errors() ::
@@ -3450,6 +3462,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
           | access_denied_exception()
 
@@ -3460,6 +3473,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type restore_phone_number_errors() ::
@@ -3623,6 +3637,7 @@ defmodule AWS.ChimeSDKVoice do
           | service_failure_exception()
           | not_found_exception()
           | forbidden_exception()
+          | conflict_exception()
           | bad_request_exception()
 
   @type update_voice_connector_group_errors() ::

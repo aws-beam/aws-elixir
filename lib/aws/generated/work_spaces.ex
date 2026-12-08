@@ -395,6 +395,7 @@ defmodule AWS.WorkSpaces do
         "AgentRuntimeId" => String.t() | atom(),
         "AgenticConnectorIds" => list(String.t() | atom()),
         "AgenticContextIds" => list(String.t() | atom()),
+        "AgenticManagementMode" => list(any()),
         "CreatedAt" => non_neg_integer(),
         "Description" => String.t() | atom(),
         "Id" => String.t() | atom(),
@@ -424,6 +425,7 @@ defmodule AWS.WorkSpaces do
   ## Example:
       
       agentic_persona_configuration_summary() :: %{
+        "AgenticManagementMode" => list(any()),
         "Description" => String.t() | atom(),
         "Id" => String.t() | atom(),
         "Name" => String.t() | atom()
@@ -452,6 +454,7 @@ defmodule AWS.WorkSpaces do
       agentic_workspace_configuration() :: %{
         "AgentEnforcedPolicy" => agent_enforced_policy_association(),
         "AgentRuntime" => workspace_agent_runtime(),
+        "AgenticManagementMode" => list(any()),
         "AgenticRuntimeState" => agentic_runtime_state(),
         "Connectors" => list(workspace_agentic_connector()),
         "Contexts" => list(workspace_agentic_context()),
@@ -1175,6 +1178,7 @@ defmodule AWS.WorkSpaces do
         optional("AgentEnforcedPolicyId") => String.t() | atom(),
         optional("AgenticConnectorIds") => list(String.t() | atom()),
         optional("AgenticContextIds") => list(String.t() | atom()),
+        optional("AgenticManagementMode") => list(any()),
         optional("ClientToken") => String.t() | atom(),
         optional("Description") => String.t() | atom(),
         optional("Tags") => list(tag()),

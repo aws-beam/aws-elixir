@@ -105,6 +105,206 @@ defmodule AWS.PartnerCentralAccount do
 
   ## Example:
       
+      associate_business_plan_request() :: %{
+        required("AssociationResourceIdentifier") => String.t() | atom(),
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom(),
+        required("PlanItemId") => String.t() | atom()
+      }
+      
+  """
+  @type associate_business_plan_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_business_plan_response() :: %{}
+      
+  """
+  @type associate_business_plan_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      association_summary() :: %{
+        "AssociatedAt" => non_neg_integer(),
+        "AssociationResourceArn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "PlanId" => String.t() | atom(),
+        "PlanItemId" => String.t() | atom()
+      }
+      
+  """
+  @type association_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      attachment_detail() :: %{
+        "ContentType" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "FileName" => String.t() | atom(),
+        "PlanItemId" => String.t() | atom(),
+        "SizeBytes" => float(),
+        "Source" => list(any())
+      }
+      
+  """
+  @type attachment_detail() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      attachment_summary() :: %{
+        "Catalog" => String.t() | atom(),
+        "ContentType" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "FileName" => String.t() | atom(),
+        "PlanArn" => String.t() | atom(),
+        "PlanId" => String.t() | atom(),
+        "PlanItemId" => String.t() | atom(),
+        "SizeBytes" => float(),
+        "Source" => list(any())
+      }
+      
+  """
+  @type attachment_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      business_plan_attachment_import_task() :: %{
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "EndedAt" => non_neg_integer(),
+        "ErrorDetailList" => list(business_plan_error_detail()),
+        "FileName" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "PlanItemId" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "Status" => list(any()),
+        "TaskId" => String.t() | atom()
+      }
+      
+  """
+  @type business_plan_attachment_import_task() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      business_plan_error_detail() :: %{
+        "Message" => [String.t() | atom()],
+        "Name" => [String.t() | atom()],
+        "Reason" => list(any())
+      }
+      
+  """
+  @type business_plan_error_detail() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      business_plan_history_attribute_change() :: %{
+        "AttributeName" => String.t() | atom(),
+        "NewValue" => any(),
+        "OldValue" => any()
+      }
+      
+  """
+  @type business_plan_history_attribute_change() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      business_plan_history_entry() :: %{
+        "Action" => list(any()),
+        "Catalog" => String.t() | atom(),
+        "ChangedAt" => non_neg_integer(),
+        "ChangedBy" => list(any()),
+        "Changes" => list(business_plan_history_attribute_change()),
+        "Id" => String.t() | atom(),
+        "PlanArn" => String.t() | atom(),
+        "PlanId" => String.t() | atom(),
+        "PlanItemId" => String.t() | atom(),
+        "Scope" => list(any()),
+        "Type" => list(any())
+      }
+      
+  """
+  @type business_plan_history_entry() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      business_plan_item_summary() :: %{
+        "Catalog" => String.t() | atom(),
+        "DisplayName" => String.t() | atom(),
+        "Location" => list(any()),
+        "Name" => String.t() | atom(),
+        "Owner" => String.t() | atom(),
+        "ParentItemId" => String.t() | atom(),
+        "PlanArn" => String.t() | atom(),
+        "PlanId" => String.t() | atom(),
+        "PlanItemId" => String.t() | atom(),
+        "Stage" => list(any()),
+        "Status" => list(any()),
+        "Type" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type business_plan_item_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      business_plan_submission_task() :: %{
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "EndedAt" => non_neg_integer(),
+        "ErrorDetailList" => list(business_plan_error_detail()),
+        "Id" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "Status" => list(any()),
+        "TaskId" => String.t() | atom()
+      }
+      
+  """
+  @type business_plan_submission_task() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      business_plan_summary() :: %{
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "EndedAt" => non_neg_integer(),
+        "Id" => String.t() | atom(),
+        "Location" => list(any()),
+        "Name" => String.t() | atom(),
+        "Status" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type business_plan_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       business_validation_error() :: %{
         "Code" => list(any()),
         "Message" => [String.t() | atom()]
@@ -139,6 +339,71 @@ defmodule AWS.PartnerCentralAccount do
       
   """
   @type business_verification_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      cancel_business_plan_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        required("Catalog") => String.t() | atom(),
+        required("Identifier") => String.t() | atom()
+      }
+      
+  """
+  @type cancel_business_plan_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      cancel_business_plan_response() :: %{
+        "AnalysisDocument" => String.t() | atom(),
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "EndedAt" => non_neg_integer(),
+        "Id" => String.t() | atom(),
+        "Location" => list(any()),
+        "Name" => String.t() | atom(),
+        "Status" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type cancel_business_plan_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      cancel_business_plan_submission_task_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom(),
+        required("TaskId") => String.t() | atom()
+      }
+      
+  """
+  @type cancel_business_plan_submission_task_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      cancel_business_plan_submission_task_response() :: %{
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "EndedAt" => non_neg_integer(),
+        "ErrorDetailList" => list(business_plan_error_detail()),
+        "Id" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "Status" => list(any()),
+        "TaskId" => String.t() | atom()
+      }
+      
+  """
+  @type cancel_business_plan_submission_task_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -339,6 +604,95 @@ defmodule AWS.PartnerCentralAccount do
 
   ## Example:
       
+      create_business_plan_item_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("ContributesToItemIds") => list(String.t() | atom()),
+        optional("DueAt") => non_neg_integer(),
+        optional("Keywords") => list(String.t() | atom()),
+        optional("Location") => list(any()),
+        optional("Owner") => String.t() | atom(),
+        optional("ParentItemId") => String.t() | atom(),
+        optional("Stage") => list(any()),
+        optional("Status") => list(any()),
+        required("Catalog") => String.t() | atom(),
+        required("Detail") => any(),
+        required("Name") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom(),
+        required("Type") => list(any())
+      }
+      
+  """
+  @type create_business_plan_item_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_business_plan_item_response() :: %{
+        "Catalog" => String.t() | atom(),
+        "CompletionStatus" => list(any()),
+        "ContributesToItemIds" => list(String.t() | atom()),
+        "CreatedAt" => non_neg_integer(),
+        "Detail" => any(),
+        "DueAt" => non_neg_integer(),
+        "Keywords" => list(String.t() | atom()),
+        "Location" => list(any()),
+        "Name" => String.t() | atom(),
+        "Owner" => String.t() | atom(),
+        "ParentItemId" => String.t() | atom(),
+        "PlanArn" => String.t() | atom(),
+        "PlanId" => String.t() | atom(),
+        "PlanItemId" => String.t() | atom(),
+        "Stage" => list(any()),
+        "Status" => list(any()),
+        "Type" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type create_business_plan_item_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_business_plan_request() :: %{
+        optional("AnalysisDocument") => String.t() | atom(),
+        optional("ClientToken") => String.t() | atom(),
+        optional("EndedAt") => non_neg_integer(),
+        optional("Tags") => list(tag()),
+        required("Catalog") => String.t() | atom(),
+        required("Location") => list(any()),
+        required("Name") => String.t() | atom()
+      }
+      
+  """
+  @type create_business_plan_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      create_business_plan_response() :: %{
+        "AnalysisDocument" => String.t() | atom(),
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "EndedAt" => non_neg_integer(),
+        "Id" => String.t() | atom(),
+        "Location" => list(any()),
+        "Name" => String.t() | atom(),
+        "Status" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type create_business_plan_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       create_connection_invitation_request() :: %{
         required("Catalog") => String.t() | atom(),
         required("ClientToken") => String.t() | atom(),
@@ -415,6 +769,56 @@ defmodule AWS.PartnerCentralAccount do
 
   ## Example:
       
+      delete_business_plan_attachment_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        required("Catalog") => String.t() | atom(),
+        required("FileName") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type delete_business_plan_attachment_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_business_plan_attachment_response() :: %{
+        "Arn" => String.t() | atom(),
+        "Attachment" => attachment_summary(),
+        "Catalog" => String.t() | atom(),
+        "Id" => String.t() | atom()
+      }
+      
+  """
+  @type delete_business_plan_attachment_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_business_plan_item_request() :: %{
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom(),
+        required("PlanItemId") => String.t() | atom()
+      }
+      
+  """
+  @type delete_business_plan_item_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      delete_business_plan_item_response() :: %{}
+      
+  """
+  @type delete_business_plan_item_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
       disassociate_aws_training_certification_email_domain_request() :: %{
         optional("ClientToken") => String.t() | atom(),
         required("Catalog") => String.t() | atom(),
@@ -435,6 +839,29 @@ defmodule AWS.PartnerCentralAccount do
       
   """
   @type disassociate_aws_training_certification_email_domain_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_business_plan_request() :: %{
+        required("AssociationResourceIdentifier") => String.t() | atom(),
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom(),
+        required("PlanItemId") => String.t() | atom()
+      }
+      
+  """
+  @type disassociate_business_plan_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_business_plan_response() :: %{}
+      
+  """
+  @type disassociate_business_plan_response() :: %{}
 
   @typedoc """
 
@@ -487,6 +914,220 @@ defmodule AWS.PartnerCentralAccount do
       
   """
   @type get_alliance_lead_contact_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_attachment_import_task_request() :: %{
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom(),
+        required("TaskId") => String.t() | atom()
+      }
+      
+  """
+  @type get_business_plan_attachment_import_task_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_attachment_import_task_response() :: %{
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "EndedAt" => non_neg_integer(),
+        "ErrorDetailList" => list(business_plan_error_detail()),
+        "FileName" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "PlanItemId" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "Status" => list(any()),
+        "TaskId" => String.t() | atom()
+      }
+      
+  """
+  @type get_business_plan_attachment_import_task_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_attachment_request() :: %{
+        required("Catalog") => String.t() | atom(),
+        required("FileName") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type get_business_plan_attachment_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_attachment_response() :: %{
+        "Arn" => String.t() | atom(),
+        "Attachment" => attachment_detail(),
+        "Catalog" => String.t() | atom(),
+        "DownloadUrl" => String.t() | atom(),
+        "Id" => String.t() | atom()
+      }
+      
+  """
+  @type get_business_plan_attachment_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_item_request() :: %{
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom(),
+        required("PlanItemId") => String.t() | atom()
+      }
+      
+  """
+  @type get_business_plan_item_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_item_response() :: %{
+        "Catalog" => String.t() | atom(),
+        "CompletionStatus" => list(any()),
+        "ContributesToItemIds" => list(String.t() | atom()),
+        "CreatedAt" => non_neg_integer(),
+        "Detail" => any(),
+        "DueAt" => non_neg_integer(),
+        "Keywords" => list(String.t() | atom()),
+        "Location" => list(any()),
+        "Name" => String.t() | atom(),
+        "Owner" => String.t() | atom(),
+        "ParentItemId" => String.t() | atom(),
+        "PlanArn" => String.t() | atom(),
+        "PlanId" => String.t() | atom(),
+        "PlanItemId" => String.t() | atom(),
+        "Stage" => list(any()),
+        "Status" => list(any()),
+        "Type" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type get_business_plan_item_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_item_schema_request() :: %{
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type get_business_plan_item_schema_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_item_schema_response() :: %{
+        "Catalog" => String.t() | atom(),
+        "PlanArn" => String.t() | atom(),
+        "PlanId" => String.t() | atom(),
+        "Schema" => any()
+      }
+      
+  """
+  @type get_business_plan_item_schema_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_request() :: %{
+        required("Catalog") => String.t() | atom(),
+        required("Identifier") => String.t() | atom()
+      }
+      
+  """
+  @type get_business_plan_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_response() :: %{
+        "AnalysisDocument" => String.t() | atom(),
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "EndedAt" => non_neg_integer(),
+        "Id" => String.t() | atom(),
+        "Location" => list(any()),
+        "Name" => String.t() | atom(),
+        "Status" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type get_business_plan_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_settings_request() :: %{
+        required("Catalog") => String.t() | atom()
+      }
+      
+  """
+  @type get_business_plan_settings_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_settings_response() :: %{
+        "AllowAwsEngagement" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type get_business_plan_settings_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_submission_task_request() :: %{
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom(),
+        required("TaskId") => String.t() | atom()
+      }
+      
+  """
+  @type get_business_plan_submission_task_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_business_plan_submission_task_response() :: %{
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "EndedAt" => non_neg_integer(),
+        "ErrorDetailList" => list(business_plan_error_detail()),
+        "Id" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "Status" => list(any()),
+        "TaskId" => String.t() | atom()
+      }
+      
+  """
+  @type get_business_plan_submission_task_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -809,6 +1450,203 @@ defmodule AWS.PartnerCentralAccount do
 
   ## Example:
       
+      list_business_plan_associations_request() :: %{
+        optional("AssociationResourceIdentifier") => String.t() | atom(),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("PlanIdentifier") => String.t() | atom(),
+        required("Catalog") => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plan_associations_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plan_associations_response() :: %{
+        "Associations" => list(association_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plan_associations_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plan_attachment_import_tasks_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plan_attachment_import_tasks_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plan_attachment_import_tasks_response() :: %{
+        "NextToken" => String.t() | atom(),
+        "Tasks" => list(business_plan_attachment_import_task())
+      }
+      
+  """
+  @type list_business_plan_attachment_import_tasks_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plan_attachments_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("PlanItemId") => String.t() | atom(),
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plan_attachments_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plan_attachments_response() :: %{
+        "AttachmentSummaryList" => list(attachment_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plan_attachments_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plan_history_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("PlanItemId") => String.t() | atom(),
+        optional("Scope") => list(any()),
+        optional("Type") => list(any()),
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plan_history_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plan_history_response() :: %{
+        "Entries" => list(business_plan_history_entry()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plan_history_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plan_items_request() :: %{
+        optional("ContributionByItemId") => String.t() | atom(),
+        optional("ContributionToItemId") => String.t() | atom(),
+        optional("Location") => list(any()),
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("ParentItemId") => String.t() | atom(),
+        optional("PlanIdentifier") => String.t() | atom(),
+        optional("Status") => list(any()),
+        optional("Type") => list(any()),
+        required("Catalog") => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plan_items_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plan_items_response() :: %{
+        "BusinessPlanItemSummaryList" => list(business_plan_item_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plan_items_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plan_submission_tasks_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plan_submission_tasks_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plan_submission_tasks_response() :: %{
+        "NextToken" => String.t() | atom(),
+        "Tasks" => list(business_plan_submission_task())
+      }
+      
+  """
+  @type list_business_plan_submission_tasks_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plans_request() :: %{
+        optional("EndedAfter") => non_neg_integer(),
+        optional("EndedBefore") => non_neg_integer(),
+        optional("Location") => list(any()),
+        optional("MaxResults") => integer(),
+        optional("Name") => String.t() | atom(),
+        optional("NextToken") => String.t() | atom(),
+        optional("Status") => list(any()),
+        required("Catalog") => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plans_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_business_plans_response() :: %{
+        "BusinessPlanSummaryList" => list(business_plan_summary()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_business_plans_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       list_connection_invitations_request() :: %{
         optional("ConnectionType") => list(any()),
         optional("MaxResults") => integer(),
@@ -1014,6 +1852,31 @@ defmodule AWS.PartnerCentralAccount do
 
   ## Example:
       
+      put_business_plan_settings_request() :: %{
+        optional("AllowAwsEngagement") => list(any()),
+        optional("ClientToken") => String.t() | atom(),
+        required("Catalog") => String.t() | atom()
+      }
+      
+  """
+  @type put_business_plan_settings_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      put_business_plan_settings_response() :: %{
+        "AllowAwsEngagement" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type put_business_plan_settings_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       put_profile_visibility_request() :: %{
         required("Catalog") => String.t() | atom(),
         required("Identifier") => String.t() | atom(),
@@ -1165,6 +2028,72 @@ defmodule AWS.PartnerCentralAccount do
       
   """
   @type service_quota_exceeded_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      start_business_plan_attachment_import_task_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("PlanItemId") => String.t() | atom(),
+        required("Catalog") => String.t() | atom(),
+        required("FileUrl") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type start_business_plan_attachment_import_task_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      start_business_plan_attachment_import_task_response() :: %{
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "EndedAt" => non_neg_integer(),
+        "ErrorDetailList" => list(business_plan_error_detail()),
+        "FileName" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "PlanItemId" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "Status" => list(any()),
+        "TaskId" => String.t() | atom()
+      }
+      
+  """
+  @type start_business_plan_attachment_import_task_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      start_business_plan_submission_task_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        required("Catalog") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type start_business_plan_submission_task_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      start_business_plan_submission_task_response() :: %{
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "EndedAt" => non_neg_integer(),
+        "ErrorDetailList" => list(business_plan_error_detail()),
+        "Id" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "Status" => list(any()),
+        "TaskId" => String.t() | atom()
+      }
+      
+  """
+  @type start_business_plan_submission_task_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1379,6 +2308,94 @@ defmodule AWS.PartnerCentralAccount do
 
   ## Example:
       
+      update_business_plan_item_request() :: %{
+        optional("ContributesToItemIds") => list(String.t() | atom()),
+        optional("Detail") => any(),
+        optional("DueAt") => non_neg_integer(),
+        optional("Keywords") => list(String.t() | atom()),
+        optional("Location") => list(any()),
+        optional("Owner") => String.t() | atom(),
+        optional("ParentItemId") => String.t() | atom(),
+        optional("Stage") => list(any()),
+        optional("Status") => list(any()),
+        optional("Type") => list(any()),
+        required("Catalog") => String.t() | atom(),
+        required("Name") => String.t() | atom(),
+        required("PlanIdentifier") => String.t() | atom(),
+        required("PlanItemId") => String.t() | atom()
+      }
+      
+  """
+  @type update_business_plan_item_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_business_plan_item_response() :: %{
+        "Catalog" => String.t() | atom(),
+        "CompletionStatus" => list(any()),
+        "ContributesToItemIds" => list(String.t() | atom()),
+        "CreatedAt" => non_neg_integer(),
+        "Detail" => any(),
+        "DueAt" => non_neg_integer(),
+        "Keywords" => list(String.t() | atom()),
+        "Location" => list(any()),
+        "Name" => String.t() | atom(),
+        "Owner" => String.t() | atom(),
+        "ParentItemId" => String.t() | atom(),
+        "PlanArn" => String.t() | atom(),
+        "PlanId" => String.t() | atom(),
+        "PlanItemId" => String.t() | atom(),
+        "Stage" => list(any()),
+        "Status" => list(any()),
+        "Type" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type update_business_plan_item_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_business_plan_request() :: %{
+        optional("AnalysisDocument") => String.t() | atom(),
+        optional("EndedAt") => non_neg_integer(),
+        optional("Location") => list(any()),
+        optional("Name") => String.t() | atom(),
+        required("Catalog") => String.t() | atom(),
+        required("Identifier") => String.t() | atom()
+      }
+      
+  """
+  @type update_business_plan_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_business_plan_response() :: %{
+        "AnalysisDocument" => String.t() | atom(),
+        "Arn" => String.t() | atom(),
+        "Catalog" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "EndedAt" => non_neg_integer(),
+        "Id" => String.t() | atom(),
+        "Location" => list(any()),
+        "Name" => String.t() | atom(),
+        "Status" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+      
+  """
+  @type update_business_plan_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       update_connection_preferences_request() :: %{
         optional("ExcludedParticipantIdentifiers") => list(String.t() | atom()),
         required("AccessType") => list(any()),
@@ -1435,6 +2452,29 @@ defmodule AWS.PartnerCentralAccount do
           | conflict_exception()
           | access_denied_exception()
 
+  @type associate_business_plan_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type cancel_business_plan_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type cancel_business_plan_submission_task_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type cancel_connection_errors() ::
           validation_exception()
           | throttling_exception()
@@ -1459,6 +2499,23 @@ defmodule AWS.PartnerCentralAccount do
           | conflict_exception()
           | access_denied_exception()
 
+  @type create_business_plan_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_business_plan_item_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type create_connection_invitation_errors() ::
           validation_exception()
           | throttling_exception()
@@ -1475,6 +2532,22 @@ defmodule AWS.PartnerCentralAccount do
           | conflict_exception()
           | access_denied_exception()
 
+  @type delete_business_plan_attachment_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type delete_business_plan_item_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type disassociate_aws_training_certification_email_domain_errors() ::
           validation_exception()
           | throttling_exception()
@@ -1482,7 +2555,62 @@ defmodule AWS.PartnerCentralAccount do
           | conflict_exception()
           | access_denied_exception()
 
+  @type disassociate_business_plan_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type get_alliance_lead_contact_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_business_plan_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_business_plan_attachment_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_business_plan_attachment_import_task_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_business_plan_item_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_business_plan_item_schema_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_business_plan_settings_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_business_plan_submission_task_errors() ::
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
@@ -1558,6 +2686,52 @@ defmodule AWS.PartnerCentralAccount do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type list_business_plan_associations_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_business_plan_attachment_import_tasks_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_business_plan_attachments_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_business_plan_history_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_business_plan_items_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_business_plan_submission_tasks_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_business_plans_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type list_connection_invitations_errors() ::
           validation_exception()
           | throttling_exception()
@@ -1590,6 +2764,13 @@ defmodule AWS.PartnerCentralAccount do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type put_business_plan_settings_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type put_profile_visibility_errors() ::
           validation_exception()
           | throttling_exception()
@@ -1611,6 +2792,23 @@ defmodule AWS.PartnerCentralAccount do
           | throttling_exception()
           | service_quota_exceeded_exception()
           | internal_server_exception()
+          | access_denied_exception()
+
+  @type start_business_plan_attachment_import_task_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type start_business_plan_submission_task_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type start_profile_update_task_errors() ::
@@ -1655,6 +2853,22 @@ defmodule AWS.PartnerCentralAccount do
           | access_denied_exception()
 
   @type untag_resource_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type update_business_plan_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type update_business_plan_item_errors() ::
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
@@ -1728,6 +2942,69 @@ defmodule AWS.PartnerCentralAccount do
   end
 
   @doc """
+  Links an item in a business plan to an opportunity or a campaign in AWS Partner
+  Central.
+
+  If the link already exists, the request succeeds without changing anything. You
+  can link items in a plan of any status, and each item can have up to 20
+  associations.
+  """
+  @spec associate_business_plan(map(), associate_business_plan_request(), list()) ::
+          {:ok, associate_business_plan_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, associate_business_plan_errors()}
+  def associate_business_plan(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AssociateBusinessPlan", input, options)
+  end
+
+  @doc """
+  Cancels a business plan in `DRAFT`, `IN_REVIEW`, or `ACTIVE` status and returns
+  the canceled plan.
+
+  You can't undo this action. Canceling an `IN_REVIEW` plan also cancels its open
+  submission task.
+  """
+  @spec cancel_business_plan(map(), cancel_business_plan_request(), list()) ::
+          {:ok, cancel_business_plan_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, cancel_business_plan_errors()}
+  def cancel_business_plan(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CancelBusinessPlan", input, options)
+  end
+
+  @doc """
+  Cancels the open submission task of a business plan, which withdraws the plan
+  from review.
+
+  The task status changes to `CANCELED`, and the plan returns from `IN_REVIEW` to
+  `DRAFT` status. You can cancel only the plan's most recent submission task, and
+  only while its status is `IN_PROGRESS`.
+  """
+  @spec cancel_business_plan_submission_task(
+          map(),
+          cancel_business_plan_submission_task_request(),
+          list()
+        ) ::
+          {:ok, cancel_business_plan_submission_task_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, cancel_business_plan_submission_task_errors()}
+  def cancel_business_plan_submission_task(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CancelBusinessPlanSubmissionTask", input, options)
+  end
+
+  @doc """
   Cancels an existing connection between partners, terminating the partnership
   relationship.
   """
@@ -1775,6 +3052,55 @@ defmodule AWS.PartnerCentralAccount do
   end
 
   @doc """
+  Creates a business plan in `DRAFT` status.
+
+  The UTC calendar year of `EndedAt` is the plan year, and it must be the current
+  year or the next year. Plan names must be unique in your account for each
+  catalog. If you don't provide an `AnalysisDocument`, the plan starts with a
+  narrative template.
+
+  The *Rate of business plans per account per year* quota limits how many business
+  plans you can create each year. For more information, see [Quotas for the AWS Partner Central Account
+  API](https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html).
+  For more information about business plans, see [Working with business plans](https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html)
+  in the *AWS Partner Central Developer Guide*.
+  """
+  @spec create_business_plan(map(), create_business_plan_request(), list()) ::
+          {:ok, create_business_plan_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_business_plan_errors()}
+  def create_business_plan(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateBusinessPlan", input, options)
+  end
+
+  @doc """
+  Creates an item in a business plan.
+
+  An item is a goal, key performance indicator (KPI), initiative, or activity. The
+  plan must be in `DRAFT` or `ACTIVE` status.
+
+  The item's `Detail` must follow the plan's item schema. To get the schema, call
+  `GetBusinessPlanItemSchema`. The *Items per business plan* quota limits how many
+  items a plan can contain. For more information, see [Quotas for the AWS Partner Central Account
+  API](https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html).
+  """
+  @spec create_business_plan_item(map(), create_business_plan_item_request(), list()) ::
+          {:ok, create_business_plan_item_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_business_plan_item_errors()}
+  def create_business_plan_item(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "CreateBusinessPlanItem", input, options)
+  end
+
+  @doc """
   Creates a new connection invitation to establish a partnership with another
   organization.
   """
@@ -1804,6 +3130,48 @@ defmodule AWS.PartnerCentralAccount do
       metadata()
 
     Request.request_post(client, meta, "CreatePartner", input, options)
+  end
+
+  @doc """
+  Deletes an attachment from a business plan and returns the details of the
+  deleted attachment.
+
+  The plan must be in `DRAFT` or `ACTIVE` status. You can't delete an attachment
+  while an attachment import task for it is in progress.
+  """
+  @spec delete_business_plan_attachment(map(), delete_business_plan_attachment_request(), list()) ::
+          {:ok, delete_business_plan_attachment_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_business_plan_attachment_errors()}
+  def delete_business_plan_attachment(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteBusinessPlanAttachment", input, options)
+  end
+
+  @doc """
+  Permanently deletes an item from a business plan.
+
+  The plan must be in `DRAFT` status.
+
+  Before you delete an item, remove its child activities, contribution links, and
+  associations.
+
+  To stop working on an item without deleting it, call `UpdateBusinessPlanItem`
+  and set its `Status` to `DROPPED`.
+  """
+  @spec delete_business_plan_item(map(), delete_business_plan_item_request(), list()) ::
+          {:ok, delete_business_plan_item_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_business_plan_item_errors()}
+  def delete_business_plan_item(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DeleteBusinessPlanItem", input, options)
   end
 
   @doc """
@@ -1837,6 +3205,24 @@ defmodule AWS.PartnerCentralAccount do
   end
 
   @doc """
+  Removes the link between an item in a business plan and an opportunity or a
+  campaign.
+
+  If the link doesn't exist, the request succeeds without changing anything.
+  """
+  @spec disassociate_business_plan(map(), disassociate_business_plan_request(), list()) ::
+          {:ok, disassociate_business_plan_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, disassociate_business_plan_errors()}
+  def disassociate_business_plan(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DisassociateBusinessPlan", input, options)
+  end
+
+  @doc """
   Retrieves the alliance lead contact information for a partner account.
   """
   @spec get_alliance_lead_contact(map(), get_alliance_lead_contact_request(), list()) ::
@@ -1849,6 +3235,144 @@ defmodule AWS.PartnerCentralAccount do
       metadata()
 
     Request.request_post(client, meta, "GetAllianceLeadContact", input, options)
+  end
+
+  @doc """
+  Returns the details of a business plan.
+
+  To get the plan's items, attachments, and change history, call
+  `ListBusinessPlanItems`, `ListBusinessPlanAttachments`, and
+  `ListBusinessPlanHistory`.
+  """
+  @spec get_business_plan(map(), get_business_plan_request(), list()) ::
+          {:ok, get_business_plan_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_business_plan_errors()}
+  def get_business_plan(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetBusinessPlan", input, options)
+  end
+
+  @doc """
+  Returns the details of an attachment in a business plan and a presigned URL that
+  you can use to download the file.
+
+  You can get an attachment only after its attachment import task succeeds.
+  """
+  @spec get_business_plan_attachment(map(), get_business_plan_attachment_request(), list()) ::
+          {:ok, get_business_plan_attachment_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_business_plan_attachment_errors()}
+  def get_business_plan_attachment(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetBusinessPlanAttachment", input, options)
+  end
+
+  @doc """
+  Returns the details of an attachment import task.
+
+  If the task status is `FAILED`, `ErrorDetailList` describes why the file wasn't
+  attached.
+  """
+  @spec get_business_plan_attachment_import_task(
+          map(),
+          get_business_plan_attachment_import_task_request(),
+          list()
+        ) ::
+          {:ok, get_business_plan_attachment_import_task_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_business_plan_attachment_import_task_errors()}
+  def get_business_plan_attachment_import_task(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetBusinessPlanAttachmentImportTask", input, options)
+  end
+
+  @doc """
+  Returns the details of an item in a business plan, including its `Detail`.
+
+  You can get the items of a plan in any status.
+  """
+  @spec get_business_plan_item(map(), get_business_plan_item_request(), list()) ::
+          {:ok, get_business_plan_item_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_business_plan_item_errors()}
+  def get_business_plan_item(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetBusinessPlanItem", input, options)
+  end
+
+  @doc """
+  Returns the JSON Schema (draft-07) that the items of a business plan must
+  follow.
+
+  Use the schema to build the `Detail` of each item. A plan keeps the schema that
+  it was created with.
+  """
+  @spec get_business_plan_item_schema(map(), get_business_plan_item_schema_request(), list()) ::
+          {:ok, get_business_plan_item_schema_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_business_plan_item_schema_errors()}
+  def get_business_plan_item_schema(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetBusinessPlanItemSchema", input, options)
+  end
+
+  @doc """
+  Returns your business plan settings for a catalog, including whether you allow
+  AWS to make changes to your business plans.
+
+  If you have never turned on AWS engagement in the catalog, `AllowAwsEngagement`
+  is `DISABLED`.
+  """
+  @spec get_business_plan_settings(map(), get_business_plan_settings_request(), list()) ::
+          {:ok, get_business_plan_settings_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_business_plan_settings_errors()}
+  def get_business_plan_settings(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetBusinessPlanSettings", input, options)
+  end
+
+  @doc """
+  Returns the details of a submission task.
+
+  When AWS approves the plan, the task status is `SUCCEEDED` and the plan status
+  is `ACTIVE`. When AWS asks for changes, the task status is `FAILED`,
+  `ErrorDetailList` contains the reason `REWORK_NEEDED`, and the plan returns to
+  `DRAFT` status.
+  """
+  @spec get_business_plan_submission_task(
+          map(),
+          get_business_plan_submission_task_request(),
+          list()
+        ) ::
+          {:ok, get_business_plan_submission_task_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_business_plan_submission_task_errors()}
+  def get_business_plan_submission_task(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetBusinessPlanSubmissionTask", input, options)
   end
 
   @doc """
@@ -2029,6 +3553,158 @@ defmodule AWS.PartnerCentralAccount do
   end
 
   @doc """
+  Lists the associations between your business plan items and opportunities or
+  campaigns, newest first.
+
+  To narrow the results, filter by plan, by associated resource, or by both.
+  Without filters, the operation lists the associations of all your plans in the
+  catalog. If the response includes `NextToken`, call the operation again with
+  that token to get the next page.
+  """
+  @spec list_business_plan_associations(map(), list_business_plan_associations_request(), list()) ::
+          {:ok, list_business_plan_associations_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_business_plan_associations_errors()}
+  def list_business_plan_associations(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListBusinessPlanAssociations", input, options)
+  end
+
+  @doc """
+  Lists the attachment import tasks of a business plan, newest first.
+
+  If the response includes `NextToken`, call the operation again with that token
+  to get the next page.
+  """
+  @spec list_business_plan_attachment_import_tasks(
+          map(),
+          list_business_plan_attachment_import_tasks_request(),
+          list()
+        ) ::
+          {:ok, list_business_plan_attachment_import_tasks_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_business_plan_attachment_import_tasks_errors()}
+  def list_business_plan_attachment_import_tasks(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListBusinessPlanAttachmentImportTasks", input, options)
+  end
+
+  @doc """
+  Lists the attachments of a business plan in file name order.
+
+  The list includes only attachments whose import task succeeded.
+
+  A page can contain fewer results than `MaxResults`, or none, while more results
+  remain. If the response includes `NextToken`, call the operation again with that
+  token to get the next page. To download a file, call
+  `GetBusinessPlanAttachment`.
+  """
+  @spec list_business_plan_attachments(map(), list_business_plan_attachments_request(), list()) ::
+          {:ok, list_business_plan_attachments_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_business_plan_attachments_errors()}
+  def list_business_plan_attachments(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListBusinessPlanAttachments", input, options)
+  end
+
+  @doc """
+  Lists the change history of a business plan and its items, newest first.
+
+  Each entry lists the attributes that one change modified, and whether you or AWS
+  made the change. If the response includes `NextToken`, call the operation again
+  with that token to get the next page.
+  """
+  @spec list_business_plan_history(map(), list_business_plan_history_request(), list()) ::
+          {:ok, list_business_plan_history_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_business_plan_history_errors()}
+  def list_business_plan_history(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListBusinessPlanHistory", input, options)
+  end
+
+  @doc """
+  Lists business plan items, most recently updated first.
+
+  To list the items of one plan, provide `PlanIdentifier`. If you don't, the
+  operation lists the items of all your plans in the catalog. If the response
+  includes `NextToken`, call the operation again with that token to get the next
+  page.
+
+  The filters match item fields such as `Type` and `Status`, not the fields in an
+  item's `Detail`. Use `ParentItemId` to list an initiative's activities,
+  `ContributionByItemId` to list the goals and key performance indicators (KPIs)
+  that an item contributes to, and `ContributionToItemId` to list the items that
+  contribute to a goal or KPI.
+  """
+  @spec list_business_plan_items(map(), list_business_plan_items_request(), list()) ::
+          {:ok, list_business_plan_items_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_business_plan_items_errors()}
+  def list_business_plan_items(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListBusinessPlanItems", input, options)
+  end
+
+  @doc """
+  Lists the submission tasks of a business plan, newest first.
+
+  The list includes every time that the plan was submitted for review. If the
+  response includes `NextToken`, call the operation again with that token to get
+  the next page.
+  """
+  @spec list_business_plan_submission_tasks(
+          map(),
+          list_business_plan_submission_tasks_request(),
+          list()
+        ) ::
+          {:ok, list_business_plan_submission_tasks_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_business_plan_submission_tasks_errors()}
+  def list_business_plan_submission_tasks(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListBusinessPlanSubmissionTasks", input, options)
+  end
+
+  @doc """
+  Lists your business plans in a catalog, most recently updated first.
+
+  You can filter the results by status, name, location, and end date. If the
+  response includes `NextToken`, call the operation again with that token to get
+  the next page.
+  """
+  @spec list_business_plans(map(), list_business_plans_request(), list()) ::
+          {:ok, list_business_plans_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_business_plans_errors()}
+  def list_business_plans(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListBusinessPlans", input, options)
+  end
+
+  @doc """
   Lists connection invitations for the partner account, with optional filtering by
   status, type, and other criteria.
   """
@@ -2106,6 +3782,31 @@ defmodule AWS.PartnerCentralAccount do
   end
 
   @doc """
+  Updates your business plan settings for a catalog.
+
+  To allow AWS to make changes to your business plans in the catalog, set
+  `AllowAwsEngagement` to `ENABLED`. To stop allowing changes, set it to
+  `DISABLED`. The setting doesn't affect AWS access to view your plans.
+
+  AWS can make changes only when your account also has the
+  `AWSServiceRoleForPartnerCentralAccount` service-linked role. This operation
+  doesn't create the role. For more information, see [Managing service-linked roles for business
+  plans](https://docs.aws.amazon.com/partner-central/latest/getting-started/using-roles-for-partner-central-account.html)
+  in the *AWS Partner Central Getting Started Guide*.
+  """
+  @spec put_business_plan_settings(map(), put_business_plan_settings_request(), list()) ::
+          {:ok, put_business_plan_settings_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_business_plan_settings_errors()}
+  def put_business_plan_settings(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "PutBusinessPlanSettings", input, options)
+  end
+
+  @doc """
   Sets the visibility level for a partner profile, controlling who can view the
   profile information.
   """
@@ -2151,6 +3852,61 @@ defmodule AWS.PartnerCentralAccount do
       metadata()
 
     Request.request_post(client, meta, "SendEmailVerificationCode", input, options)
+  end
+
+  @doc """
+  Starts a task that attaches a file to a business plan.
+
+  In `FileUrl`, provide an HTTPS URL for the file. The plan must be in `DRAFT` or
+  `ACTIVE` status.
+
+  The attachment's file name is the last segment of the URL path. If the plan
+  already has an attachment with that name, the new file replaces it. To check
+  whether the file was attached, call `GetBusinessPlanAttachmentImportTask`. The
+  *Attachments per business plan* quota limits how many attachments a plan can
+  contain, including imports in progress. For more information, see [Quotas for the AWS Partner Central Account
+  API](https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html).
+  """
+  @spec start_business_plan_attachment_import_task(
+          map(),
+          start_business_plan_attachment_import_task_request(),
+          list()
+        ) ::
+          {:ok, start_business_plan_attachment_import_task_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, start_business_plan_attachment_import_task_errors()}
+  def start_business_plan_attachment_import_task(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "StartBusinessPlanAttachmentImportTask", input, options)
+  end
+
+  @doc """
+  Submits a business plan in `DRAFT` status for AWS review.
+
+  The plan status changes to `IN_REVIEW`, and the task status is `IN_PROGRESS`. To
+  get the result of the review, call `GetBusinessPlanSubmissionTask`.
+
+  The plan must contain the content that its item schema requires. A plan can have
+  only one open submission task. For more information, see [Working with business plans](https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html)
+  in the *AWS Partner Central Developer Guide*.
+  """
+  @spec start_business_plan_submission_task(
+          map(),
+          start_business_plan_submission_task_request(),
+          list()
+        ) ::
+          {:ok, start_business_plan_submission_task_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, start_business_plan_submission_task_errors()}
+  def start_business_plan_submission_task(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "StartBusinessPlanSubmissionTask", input, options)
   end
 
   @doc """
@@ -2262,6 +4018,48 @@ defmodule AWS.PartnerCentralAccount do
       metadata()
 
     Request.request_post(client, meta, "UntagResource", input, options)
+  end
+
+  @doc """
+  Updates a business plan and returns the updated plan.
+
+  Only the fields that you provide change. The plan must be in `DRAFT` or `ACTIVE`
+  status. If you change `EndedAt`, the new end date must be in the same UTC
+  calendar year as the current one.
+  """
+  @spec update_business_plan(map(), update_business_plan_request(), list()) ::
+          {:ok, update_business_plan_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_business_plan_errors()}
+  def update_business_plan(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "UpdateBusinessPlan", input, options)
+  end
+
+  @doc """
+  Updates an item in a business plan and returns the updated item.
+
+  Only the fields that you provide change. `ContributesToItemIds` and `Keywords`
+  are exceptions: a list that you provide replaces the current list. The plan must
+  be in `DRAFT` or `ACTIVE` status, and you can't change the item's `Type`.
+
+  You must provide `Name` in every update, even one that changes only the
+  `Status`. To stop working on an item without deleting it, set its `Status` to
+  `DROPPED`.
+  """
+  @spec update_business_plan_item(map(), update_business_plan_item_request(), list()) ::
+          {:ok, update_business_plan_item_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_business_plan_item_errors()}
+  def update_business_plan_item(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "UpdateBusinessPlanItem", input, options)
   end
 
   @doc """

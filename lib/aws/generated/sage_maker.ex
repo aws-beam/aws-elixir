@@ -9506,6 +9506,7 @@ defmodule AWS.SageMaker do
       
       describe_reserved_capacity_response() :: %{
         "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom(),
         "AvailableInstanceCount" => integer(),
         "DurationHours" => float(),
         "DurationMinutes" => float(),
@@ -9754,6 +9755,7 @@ defmodule AWS.SageMaker do
         "EndTime" => non_neg_integer(),
         "InUseInstanceCount" => integer(),
         "ReservedCapacitySummaries" => list(reserved_capacity_summary()),
+        "ResourceAssociations" => list(resource_association()),
         "StartTime" => non_neg_integer(),
         "Status" => list(any()),
         "StatusMessage" => String.t() | atom(),
@@ -20004,6 +20006,7 @@ defmodule AWS.SageMaker do
       
       reserved_capacity_offering() :: %{
         "AvailabilityZone" => String.t() | atom(),
+        "AvailabilityZoneId" => String.t() | atom(),
         "DurationHours" => float(),
         "DurationMinutes" => float(),
         "EndTime" => non_neg_integer(),
@@ -20066,6 +20069,18 @@ defmodule AWS.SageMaker do
       
   """
   @type resource_already_exists() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      resource_association() :: %{
+        "Status" => list(any()),
+        "TargetResource" => list(any())
+      }
+      
+  """
+  @type resource_association() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -22011,6 +22026,7 @@ defmodule AWS.SageMaker do
         "CurrencyCode" => String.t() | atom(),
         "DurationHours" => float(),
         "DurationMinutes" => float(),
+        "EligibleResources" => list(list(any())()),
         "RequestedEndTimeBefore" => non_neg_integer(),
         "RequestedStartTimeAfter" => non_neg_integer(),
         "ReservedCapacityOfferings" => list(reserved_capacity_offering()),
@@ -23825,6 +23841,32 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      update_training_plan_request() :: %{
+        required("TargetResources") => list(list(any())()),
+        required("TrainingPlanArn") => String.t() | atom()
+      }
+      
+  """
+  @type update_training_plan_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      update_training_plan_response() :: %{
+        "ResourceAssociations" => list(resource_association()),
+        "Status" => list(any()),
+        "TargetResources" => list(list(any())()),
+        "TrainingPlanArn" => String.t() | atom()
+      }
+      
+  """
+  @type update_training_plan_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       update_trial_component_request() :: %{
         optional("DisplayName") => String.t() | atom(),
         optional("EndTime") => non_neg_integer(),
@@ -24892,6 +24934,8 @@ defmodule AWS.SageMaker do
           resource_not_found() | resource_limit_exceeded() | resource_in_use()
 
   @type update_training_job_errors() :: resource_not_found() | resource_limit_exceeded()
+
+  @type update_training_plan_errors() :: resource_not_found() | conflict_exception()
 
   @type update_trial_errors() :: resource_not_found() | conflict_exception()
 
@@ -27171,11 +27215,16 @@ defmodule AWS.SageMaker do
   SageMaker HyperPod clusters, automatically provisioning resources, setting up
   infrastructure, executing workloads, and handling infrastructure failures.
 
+  After you create a plan, you can associate it with more target resources by
+  using
+  [UpdateTrainingPlan](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html), so that several types of workloads can use one plan's capacity.
+
   ## Plan creation workflow
 
     * Users search for available plan offerings based on their
   requirements (e.g., instance type, count, start time, duration) using the `
-  [SearchTrainingPlanOfferings](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html) ` API operation.
+  [SearchTrainingPlanOfferings](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html)
+  ` API operation.
 
     * They create a plan that best matches their needs using the ID of
   the plan offering they want to use.
@@ -33836,6 +33885,46 @@ defmodule AWS.SageMaker do
       metadata()
 
     Request.request_post(client, meta, "UpdateTrainingJob", input, options)
+  end
+
+  @doc """
+  Use this operation to update a training plan.
+
+  You can update the target resources that the plan is associated with: add a
+  target resource so that more than one type of workload can use the plan's
+  capacity, or remove one. Specify the complete list of target resources that you
+  want the plan to have. Your list must differ from the plan's current list by
+  exactly one target resource.
+
+  When you add a target resource, the status of its association is `Pending` until
+  the target resource can use the plan's capacity, and then `Active`. If the
+  association fails, its status is `Failed`. To try again, call UpdateTrainingPlan
+  with the same list. To check the status, call
+  [DescribeTrainingPlan](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingPlan.html) and look at `ResourceAssociations`. To find which target resources a training
+  plan offering supports, see `EligibleResources` in the response of
+  [SearchTrainingPlanOfferings](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html).
+
+  The following rules apply:
+
+    * Only the account that owns the training plan can update it.
+
+    * The plan's status must be `Scheduled` (bought, and waiting for its
+  start time) or `Active` (its capacity is available now).
+
+    * You can't remove the target resource that the plan was bought for.
+
+    * You can't change the target resources of an UltraServer plan.
+  """
+  @spec update_training_plan(map(), update_training_plan_request(), list()) ::
+          {:ok, update_training_plan_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_training_plan_errors()}
+  def update_training_plan(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "UpdateTrainingPlan", input, options)
   end
 
   @doc """

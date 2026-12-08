@@ -12320,6 +12320,7 @@ defmodule AWS.Connect do
 
       replication_status_summary() :: %{
         "Region" => String.t() | atom(),
+        "RegionalAccessUrl" => String.t() | atom(),
         "ReplicationStatus" => list(any()),
         "ReplicationStatusReason" => String.t() | atom()
       }

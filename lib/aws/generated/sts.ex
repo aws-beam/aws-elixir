@@ -135,8 +135,8 @@ defmodule AWS.STS do
         optional("Policy") => String.t() | atom(),
         optional("PolicyArns") => list(policy_descriptor_type()),
         optional("ProviderId") => String.t() | atom(),
+        optional("RoleSessionName") => String.t() | atom(),
         required("RoleArn") => String.t() | atom(),
-        required("RoleSessionName") => String.t() | atom(),
         required("WebIdentityToken") => String.t() | atom()
       }
       

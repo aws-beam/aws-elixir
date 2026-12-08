@@ -172,6 +172,7 @@ defmodule AWS.Organizations do
   ## Example:
       
       accept_handshake_request() :: %{
+        optional("OneTimePasscode") => String.t() | atom(),
         required("HandshakeId") => String.t() | atom()
       }
       
@@ -1781,6 +1782,18 @@ defmodule AWS.Organizations do
 
   ## Example:
       
+      one_time_passcode_resend_cooldown_exception() :: %{
+        "Message" => String.t() | atom(),
+        "NextPasscodeAvailableAt" => non_neg_integer()
+      }
+      
+  """
+  @type one_time_passcode_resend_cooldown_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       organization() :: %{
         "Arn" => String.t() | atom(),
         "AvailablePolicyTypes" => list(policy_type_summary()),
@@ -2042,6 +2055,28 @@ defmodule AWS.Organizations do
       
   """
   @type remove_account_from_organization_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      resend_one_time_passcode_request() :: %{
+        required("ResourceId") => String.t() | atom()
+      }
+      
+  """
+  @type resend_one_time_passcode_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      resend_one_time_passcode_response() :: %{
+        "PasscodesRemaining" => integer()
+      }
+      
+  """
+  @type resend_one_time_passcode_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2917,6 +2952,17 @@ defmodule AWS.Organizations do
           | account_not_found_exception()
           | access_denied_exception()
 
+  @type resend_one_time_passcode_errors() ::
+          unsupported_api_endpoint_exception()
+          | too_many_requests_exception()
+          | service_exception()
+          | one_time_passcode_resend_cooldown_exception()
+          | invalid_input_exception()
+          | handshake_not_found_exception()
+          | constraint_violation_exception()
+          | concurrent_modification_exception()
+          | access_denied_exception()
+
   @type tag_resource_errors() ::
           too_many_requests_exception()
           | target_not_found_exception()
@@ -3034,6 +3080,16 @@ defmodule AWS.Organizations do
   For more information, see [Responding to invitations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_accept-decline-invite.html)
   and [Enabling all features](https://docs.aws.amazon.com/organizations/latest/userguide/manage-begin-all-features-standard-migration.html#manage-approve-all-features-invite)
   in the *Organizations User Guide*.
+
+  Some invitation handshakes require a one-time passcode to join an organization.
+  For
+  these invitations, the handshake's `Resources` includes a
+  `VERIFICATION_METHOD` entry with the value `ONE_TIME_PASSCODE`,
+  and we send a one-time passcode to the primary email address of the invited
+  account.
+  To accept the invitation, specify the passcode in the `OneTimePasscode`
+  parameter. A passcode is valid for 15 minutes. To get a new passcode, call
+  `ResendOneTimePasscode`.
 
   When a handshake is accepted, Organizations logs membership events in
   CloudTrail, available
@@ -5126,6 +5182,34 @@ defmodule AWS.Organizations do
       metadata()
 
     Request.request_post(client, meta, "RemoveAccountFromOrganization", input, options)
+  end
+
+  @doc """
+  Sends a new one-time passcode for a resource that requires one.
+
+  We send the
+  passcode to the primary email address of the account. The new passcode replaces
+  the
+  previous one, which no longer works. The new passcode is valid for 15 minutes.
+
+  You can request up to three new passcodes for each resource. If you request one
+  too
+  soon after the previous one was sent, the operation fails with
+  `OneTimePasscodeResendCooldownException`, which tells you when you can
+  request the next passcode.
+
+  Only the account that receives the one-time passcode can call this operation.
+  """
+  @spec resend_one_time_passcode(map(), resend_one_time_passcode_request(), list()) ::
+          {:ok, resend_one_time_passcode_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, resend_one_time_passcode_errors()}
+  def resend_one_time_passcode(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ResendOneTimePasscode", input, options)
   end
 
   @doc """

@@ -417,6 +417,7 @@ defmodule AWS.GroundStation do
   ## Example:
 
       dataflow_detail() :: %{
+        "dataflowId" => String.t() | atom(),
         "destination" => destination(),
         "errorMessage" => [String.t() | atom()],
         "source" => source()
@@ -1946,6 +1947,7 @@ defmodule AWS.GroundStation do
   ## Example:
 
       uplink_spectrum_config() :: %{
+        "bandwidth" => frequency_bandwidth(),
         "centerFrequency" => frequency(),
         "polarization" => list(any())
       }
@@ -2141,6 +2143,9 @@ defmodule AWS.GroundStation do
 
   @doc """
   Creates a `Config` with the specified `configData` parameters.
+
+  If you omit `bandwidth` from an `antennaUplinkConfig`, AWS Ground Station uses
+  an effective bandwidth of 15 MHz for provisioning.
 
   Only one type of `configData` can be specified.
   """

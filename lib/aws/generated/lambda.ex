@@ -4642,7 +4642,10 @@ defmodule AWS.Lambda do
           | precondition_failed_exception()
           | invalid_parameter_value_exception()
 
-  @type get_account_settings_errors() :: too_many_requests_exception() | service_exception()
+  @type get_account_settings_errors() ::
+          too_many_requests_exception()
+          | service_exception()
+          | invalid_parameter_value_exception()
 
   @type get_alias_errors() ::
           too_many_requests_exception()
@@ -5093,6 +5096,7 @@ defmodule AWS.Lambda do
           too_many_requests_exception()
           | service_exception()
           | resource_not_found_exception()
+          | resource_conflict_exception()
           | public_policy_exception()
           | precondition_failed_exception()
           | invalid_parameter_value_exception()

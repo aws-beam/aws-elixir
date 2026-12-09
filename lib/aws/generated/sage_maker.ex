@@ -21508,7 +21508,8 @@ defmodule AWS.SageMaker do
         "HiddenAppTypes" => list(list(any())()),
         "HiddenInstanceTypes" => list(list(any())()),
         "HiddenMlTools" => list(list(any())()),
-        "HiddenSageMakerImageVersionAliases" => list(hidden_sage_maker_image())
+        "HiddenSageMakerImageVersionAliases" => list(hidden_sage_maker_image()),
+        "HiddenSpaceFeatures" => list(list(any())())
       }
       
   """

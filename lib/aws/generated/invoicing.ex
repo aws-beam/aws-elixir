@@ -39,6 +39,11 @@ defmodule AWS.Invoicing do
   invoice delivery without affecting live transactions, and manage contact
   information for portal setup and support.
 
+  If you don't use a supported procurement portal, you can create a `CUSTOM`
+  procurement portal preference. Amazon Web Services then sends an Amazon
+  EventBridge event to your account each time it issues a matching e-invoice, so
+  you can build your own e-invoice integration.
+
   Administrative users should understand that billing read-only policies will show
   all procurement portal connection details. Review your IAM policies to ensure
   appropriate access controls are in place for procurement portal preferences.
@@ -190,6 +195,7 @@ defmodule AWS.Invoicing do
       
       create_procurement_portal_preference_request() :: %{
         optional("ClientToken") => String.t() | atom(),
+        optional("Contacts") => list(contact()),
         optional("EinvoiceDeliveryEmail") => String.t() | atom(),
         optional("EinvoiceDeliveryPreference") => einvoice_delivery_preference(),
         optional("MarketplacePunchOutEnabled") => [boolean()],
@@ -201,7 +207,6 @@ defmodule AWS.Invoicing do
         optional("TestEnvPreference") => test_env_preference_input(),
         required("BuyerDomain") => list(any()),
         required("BuyerIdentifier") => String.t() | atom(),
-        required("Contacts") => list(contact()),
         required("EinvoiceDeliveryEnabled") => [boolean()],
         required("ProcurementPortalName") => list(any()),
         required("PurchaseOrderRetrievalEnabled") => [boolean()],
@@ -396,6 +401,31 @@ defmodule AWS.Invoicing do
       
   """
   @type filters() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_einvoice_document_request() :: %{
+        required("DocumentFormat") => list(any()),
+        required("EinvoiceId") => String.t() | atom()
+      }
+      
+  """
+  @type get_einvoice_document_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_einvoice_document_response() :: %{
+        "Document" => String.t() | atom(),
+        "DocumentFormat" => list(any()),
+        "EinvoiceId" => String.t() | atom()
+      }
+      
+  """
+  @type get_einvoice_document_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -904,6 +934,7 @@ defmodule AWS.Invoicing do
       
       put_procurement_portal_preference_request() :: %{
         optional("ClientToken") => String.t() | atom(),
+        optional("Contacts") => list(contact()),
         optional("EinvoiceDeliveryPreference") => einvoice_delivery_preference(),
         optional("MarketplacePunchOutEnabled") => [boolean()],
         optional("MarketplacePunchOutPreference") => marketplace_punch_out_preference(),
@@ -911,7 +942,6 @@ defmodule AWS.Invoicing do
         optional("ProcurementPortalSharedSecret") => String.t() | atom(),
         optional("Selector") => procurement_portal_preference_selector(),
         optional("TestEnvPreference") => test_env_preference_input(),
-        required("Contacts") => list(contact()),
         required("EinvoiceDeliveryEnabled") => [boolean()],
         required("ProcurementPortalPreferenceArn") => String.t() | atom(),
         required("PurchaseOrderRetrievalEnabled") => [boolean()]
@@ -1277,6 +1307,13 @@ defmodule AWS.Invoicing do
           | conflict_exception()
           | access_denied_exception()
 
+  @type get_einvoice_document_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type get_invoice_p_d_f_errors() ::
           validation_exception()
           | throttling_exception()
@@ -1452,6 +1489,16 @@ defmodule AWS.Invoicing do
   Creates a procurement portal preference configuration for e-invoice delivery and
   purchase order retrieval. This preference defines how invoices are delivered to
   a procurement portal and how purchase orders are retrieved.
+
+  A `CUSTOM` preference doesn't connect to a procurement portal. When Amazon Web
+  Services issues an e-invoice that matches the preference, Amazon Web Services
+  sends an `Einvoice Issued` event to the default Amazon EventBridge event bus in
+  your account in the US East (N. Virginia) Region. A `CUSTOM` preference supports
+  e-invoice delivery only. Some required members don't apply to `CUSTOM` and take
+  placeholder values, as described for each member. A `CUSTOM` preference doesn't
+  support Marketplace PunchOut. If you set `MarketplacePunchOutEnabled` to `true`
+  or specify `MarketplacePunchOutPreference`, the request fails with a
+  `ValidationException`.
   """
   @spec create_procurement_portal_preference(
           map(),
@@ -1506,6 +1553,35 @@ defmodule AWS.Invoicing do
       metadata()
 
     Request.request_post(client, meta, "DeleteProcurementPortalPreference", input, options)
+  end
+
+  @doc """
+  * **This feature API is subject to changing at any time.
+
+  For more information, see the [Amazon Web Services Service Terms](https://aws.amazon.com/service-terms/) (Betas and Previews).** *
+
+  Returns one of your e-invoices as a document in a standard e-invoicing format.
+  You can import the document into procurement or accounts payable systems that
+  accept Universal Business Language (UBL) 2.1 or Commerce eXtensible Markup
+  Language (cXML) 1.2. These systems can then process your Amazon Web Services
+  invoices without manual data entry.
+
+  You can get only the e-invoices that belong to the Amazon Web Services account
+  that makes the request. If the e-invoice doesn't exist or belongs to another
+  account, you receive a `ResourceNotFoundException`. E-invoices for billing
+  periods that start before January 1, 2024 (UTC) aren't supported, and you
+  receive a `ValidationException`.
+  """
+  @spec get_einvoice_document(map(), get_einvoice_document_request(), list()) ::
+          {:ok, get_einvoice_document_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_einvoice_document_errors()}
+  def get_einvoice_document(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetEinvoiceDocument", input, options)
   end
 
   @doc """

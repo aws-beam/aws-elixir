@@ -908,6 +908,85 @@ defmodule AWS.Resiliencehubv2 do
 
   ## Example:
 
+      failure_mode_assessment_recency_signal() :: %{
+        "stalenessThresholdDays" => integer(),
+        "status" => list(any()),
+        "weight" => integer()
+      }
+
+  """
+  @type failure_mode_assessment_recency_signal() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      failure_mode_assessment_signals() :: %{
+        "failureModeAssessmentRecency" => failure_mode_assessment_recency_signal(),
+        "failureModeFindingResolutionRate" => failure_mode_finding_resolution_rate_signal(),
+        "failureModeFindingSeverity" => failure_mode_finding_severity_signal(),
+        "policyAchievability" => policy_achievability_signal()
+      }
+
+  """
+  @type failure_mode_assessment_signals() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      failure_mode_finding_resolution_rate_details() :: %{
+        "openFindingCount" => [integer()],
+        "resolvedFindingCount" => [integer()],
+        "totalOpenDays" => [integer()],
+        "totalResolutionDays" => [integer()]
+      }
+
+  """
+  @type failure_mode_finding_resolution_rate_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      failure_mode_finding_resolution_rate_signal() :: %{
+        "resolutionTargetDays" => integer(),
+        "status" => list(any()),
+        "weight" => integer()
+      }
+
+  """
+  @type failure_mode_finding_resolution_rate_signal() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      failure_mode_finding_severity_details() :: %{
+        "openHighFindingCount" => [integer()],
+        "openLowFindingCount" => [integer()],
+        "openMediumFindingCount" => [integer()]
+      }
+
+  """
+  @type failure_mode_finding_severity_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      failure_mode_finding_severity_signal() :: %{
+        "status" => list(any()),
+        "weight" => integer()
+      }
+
+  """
+  @type failure_mode_finding_severity_signal() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       finding() :: %{
         "comment" => [String.t() | atom()],
         "description" => String.t() | atom(),
@@ -1020,6 +1099,51 @@ defmodule AWS.Resiliencehubv2 do
 
   """
   @type get_policy_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_resilience_score_request() :: %{
+        optional("scoreThresholds") => score_thresholds(),
+        optional("signals") => scoring_signals(),
+        required("serviceArn") => String.t() | atom()
+      }
+
+  """
+  @type get_resilience_score_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_resilience_score_response() :: %{
+        "resilienceScore" => resilience_score(),
+        "serviceArn" => String.t() | atom()
+      }
+
+  """
+  @type get_resilience_score_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_scoring_configuration_request() :: %{}
+
+  """
+  @type get_scoring_configuration_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_scoring_configuration_response() :: %{
+        "scoringConfiguration" => scoring_configuration()
+      }
+
+  """
+  @type get_scoring_configuration_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1594,6 +1718,33 @@ defmodule AWS.Resiliencehubv2 do
 
   ## Example:
 
+      list_service_score_events_request() :: %{
+        optional("endTime") => [non_neg_integer()],
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        optional("startTime") => [non_neg_integer()],
+        required("serviceArn") => String.t() | atom()
+      }
+
+  """
+  @type list_service_score_events_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_service_score_events_response() :: %{
+        "events" => list(service_score_event()),
+        "nextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_service_score_events_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       list_service_topology_edges_request() :: %{
         optional("maxResults") => integer(),
         optional("nextToken") => String.t() | atom(),
@@ -2064,6 +2215,18 @@ defmodule AWS.Resiliencehubv2 do
 
   ## Example:
 
+      policy_achievability_signal() :: %{
+        "status" => list(any()),
+        "weight" => integer()
+      }
+
+  """
+  @type policy_achievability_signal() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       policy_attached_to_service_metadata() :: %{
         "accountId" => String.t() | atom(),
         "serviceArn" => String.t() | atom()
@@ -2160,6 +2323,31 @@ defmodule AWS.Resiliencehubv2 do
 
   ## Example:
 
+      put_scoring_configuration_request() :: %{
+        optional("scoreThresholds") => score_thresholds(),
+        optional("signals") => scoring_signals(),
+        required("scope") => list(any()),
+        required("status") => list(any())
+      }
+
+  """
+  @type put_scoring_configuration_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_scoring_configuration_response() :: %{
+        "scoringConfiguration" => scoring_configuration()
+      }
+
+  """
+  @type put_scoring_configuration_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       put_test_sources_request() :: %{
         required("serviceArn") => String.t() | atom(),
         required("testId") => String.t() | atom(),
@@ -2221,6 +2409,42 @@ defmodule AWS.Resiliencehubv2 do
 
   """
   @type report_generation_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      resilience_score() :: %{
+        "band" => list(any()),
+        "score" => [float()],
+        "signals" => list(score_signal())
+      }
+
+  """
+  @type resilience_score() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      resilience_score_summary() :: %{
+        "band" => list(any()),
+        "score" => [float()]
+      }
+
+  """
+  @type resilience_score_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      resilience_testing_signals() :: %{
+        "testRunSuccessRate" => test_run_success_rate_signal()
+      }
+
+  """
+  @type resilience_testing_signals() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2319,6 +2543,61 @@ defmodule AWS.Resiliencehubv2 do
 
   ## Example:
 
+      score_signal() :: %{
+        "details" => list(),
+        "name" => list(any()),
+        "status" => list(any()),
+        "subScore" => [float()],
+        "weight" => [integer()]
+      }
+
+  """
+  @type score_signal() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      score_thresholds() :: %{
+        "fair" => [integer()],
+        "good" => [integer()]
+      }
+
+  """
+  @type score_thresholds() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      scoring_configuration() :: %{
+        "scope" => list(any()),
+        "scoreThresholds" => score_thresholds(),
+        "signals" => scoring_signals(),
+        "source" => list(any()),
+        "status" => list(any()),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type scoring_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      scoring_signals() :: %{
+        "failureModeAssessment" => failure_mode_assessment_signals(),
+        "resilienceTesting" => resilience_testing_signals()
+      }
+
+  """
+  @type scoring_signals() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       service() :: %{
         "accountId" => String.t() | atom(),
         "achievability" => achievability(),
@@ -2340,6 +2619,7 @@ defmodule AWS.Resiliencehubv2 do
         "regions" => list(String.t() | atom()),
         "reportConfiguration" => service_report_configuration(),
         "rerunAssessment" => [boolean()],
+        "resilienceScore" => resilience_score(),
         "resolvedFindingsCount" => [integer()],
         "resourceDiscovery" => resource_discovery_status(),
         "serviceArn" => String.t() | atom(),
@@ -2357,6 +2637,7 @@ defmodule AWS.Resiliencehubv2 do
       service_achievability_updated_metadata() :: %{
         "assessmentId" => [String.t() | atom()],
         "availabilitySlo" => [String.t() | atom()],
+        "dataRecoveryTimeBetweenBackups" => [String.t() | atom()],
         "multiAzRtoRpo" => [String.t() | atom()],
         "multiRegionRtoRpo" => [String.t() | atom()]
       }
@@ -2619,6 +2900,36 @@ defmodule AWS.Resiliencehubv2 do
 
   ## Example:
 
+      service_score_event() :: %{
+        "band" => list(any()),
+        "eventDetails" => service_score_event_details(),
+        "eventId" => String.t() | atom(),
+        "eventType" => list(any()),
+        "newScore" => [float()],
+        "oldScore" => [float()],
+        "serviceArn" => String.t() | atom(),
+        "timestamp" => [non_neg_integer()]
+      }
+
+  """
+  @type service_score_event() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      service_score_event_details() :: %{
+        "description" => [String.t() | atom()],
+        "title" => [String.t() | atom()]
+      }
+
+  """
+  @type service_score_event_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       service_summary() :: %{
         "accountId" => String.t() | atom(),
         "achievability" => achievability(),
@@ -2634,6 +2945,7 @@ defmodule AWS.Resiliencehubv2 do
         "ouId" => String.t() | atom(),
         "policyArn" => String.t() | atom(),
         "regions" => list(String.t() | atom()),
+        "resilienceScore" => resilience_score_summary(),
         "resolvedFindingsCount" => [integer()],
         "serviceArn" => String.t() | atom(),
         "updatedAt" => [non_neg_integer()]
@@ -3115,6 +3427,7 @@ defmodule AWS.Resiliencehubv2 do
         "parameters" => map(),
         "permissionModel" => permission_model(),
         "policy" => test_run_policy_snapshot(),
+        "reasonCode" => list(any()),
         "regionSwitchExecutionId" => String.t() | atom(),
         "regionSwitchPlanArn" => String.t() | atom(),
         "regions" => list(String.t() | atom()),
@@ -3271,10 +3584,35 @@ defmodule AWS.Resiliencehubv2 do
 
   ## Example:
 
+      test_run_success_rate_details() :: %{
+        "passedTestRunCount" => [integer()],
+        "totalTestRunCount" => [integer()]
+      }
+
+  """
+  @type test_run_success_rate_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      test_run_success_rate_signal() :: %{
+        "status" => list(any()),
+        "weight" => integer()
+      }
+
+  """
+  @type test_run_success_rate_signal() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       test_run_summary() :: %{
         "accountTargeting" => list(any()),
         "endedAt" => [non_neg_integer()],
         "errorMessage" => [String.t() | atom()],
+        "reasonCode" => list(any()),
         "serviceArn" => String.t() | atom(),
         "startedAt" => [non_neg_integer()],
         "status" => list(any()),
@@ -3861,6 +4199,16 @@ defmodule AWS.Resiliencehubv2 do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type get_resilience_score_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_scoring_configuration_errors() ::
+          validation_exception() | internal_server_exception() | access_denied_exception()
+
   @type get_service_errors() ::
           validation_exception()
           | resource_not_found_exception()
@@ -3984,6 +4332,12 @@ defmodule AWS.Resiliencehubv2 do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type list_service_score_events_errors() ::
+          validation_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type list_service_topology_edges_errors() ::
           validation_exception() | internal_server_exception() | access_denied_exception()
 
@@ -4059,6 +4413,9 @@ defmodule AWS.Resiliencehubv2 do
           | resource_not_found_exception()
           | internal_server_exception()
           | access_denied_exception()
+
+  @type put_scoring_configuration_errors() ::
+          validation_exception() | internal_server_exception() | access_denied_exception()
 
   @type put_test_sources_errors() ::
           validation_exception()
@@ -4870,6 +5227,54 @@ defmodule AWS.Resiliencehubv2 do
       else
         query_params
       end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Retrieves the resilience score of a service, or previews it under a proposed
+  scoring configuration.
+  """
+  @spec get_resilience_score(map(), get_resilience_score_request(), list()) ::
+          {:ok, get_resilience_score_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_resilience_score_errors()}
+  def get_resilience_score(%Client{} = client, input, options \\ []) do
+    url_path = "/v2/get-resilience-score"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Retrieves the active resilience scoring configuration for your account.
+  """
+  @spec get_scoring_configuration(map(), list()) ::
+          {:ok, get_scoring_configuration_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_scoring_configuration_errors()}
+  def get_scoring_configuration(%Client{} = client, options \\ []) do
+    url_path = "/v2/get-scoring-configuration"
+    headers = []
+    query_params = []
 
     meta = metadata()
 
@@ -5951,6 +6356,75 @@ defmodule AWS.Resiliencehubv2 do
   end
 
   @doc """
+  Lists score events for a service.
+  """
+  @spec list_service_score_events(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_service_score_events_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_service_score_events_errors()}
+  def list_service_score_events(
+        %Client{} = client,
+        end_time \\ nil,
+        max_results \\ nil,
+        next_token \\ nil,
+        service_arn,
+        start_time \\ nil,
+        options \\ []
+      ) do
+    url_path = "/v2/list-service-score-events"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(end_time) do
+        [{"endTime", end_time} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(service_arn) do
+        [{"serviceArn", service_arn} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(start_time) do
+        [{"startTime", start_time} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Lists topology edges for a service.
   """
   @spec list_service_topology_edges(
@@ -6760,6 +7234,35 @@ defmodule AWS.Resiliencehubv2 do
     meta = metadata()
 
     Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Sets the resilience scoring configuration for your account.
+  """
+  @spec put_scoring_configuration(map(), put_scoring_configuration_request(), list()) ::
+          {:ok, put_scoring_configuration_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_scoring_configuration_errors()}
+  def put_scoring_configuration(%Client{} = client, input, options \\ []) do
+    url_path = "/v2/put-scoring-configuration"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """

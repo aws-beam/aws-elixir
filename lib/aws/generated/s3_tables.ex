@@ -1622,7 +1622,8 @@ defmodule AWS.S3Tables do
   ## Example:
 
       replication_destination() :: %{
-        "destinationTableBucketARN" => String.t() | atom()
+        "destinationTableBucketARN" => String.t() | atom(),
+        "metrics" => replication_metrics()
       }
 
   """
@@ -1653,6 +1654,17 @@ defmodule AWS.S3Tables do
 
   """
   @type replication_information() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      replication_metrics() :: %{
+        "status" => list(any())
+      }
+
+  """
+  @type replication_metrics() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -4662,7 +4674,7 @@ defmodule AWS.S3Tables do
     * The maximum payload size is 50 MiB (52,428,800 bytes). If the
   payload is larger, the request fails with a `BadRequestException` error.
 
-    * The maximum number of rows in a payload is 500,000. If the payload
+    * The maximum number of rows in a payload is 100,000. If the payload
   contains more rows, the request fails with a `BadRequestException` error.
 
     * Only the `default` channel is supported. If you specify any other

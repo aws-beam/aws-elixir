@@ -5591,6 +5591,7 @@ defmodule AWS.MediaLive do
 
       motion_graphics_activate_schedule_action_settings() :: %{
         "Duration" => float(),
+        "Overlays" => list(motion_graphics_overlay_activate_settings()),
         "PasswordParam" => String.t() | atom(),
         "Url" => String.t() | atom(),
         "Username" => String.t() | atom()
@@ -5605,6 +5606,7 @@ defmodule AWS.MediaLive do
 
       motion_graphics_configuration() :: %{
         "MotionGraphicsInsertion" => list(any()),
+        "MotionGraphicsOverlays" => list(motion_graphics_overlay()),
         "MotionGraphicsSettings" => motion_graphics_settings()
       }
 
@@ -5619,6 +5621,32 @@ defmodule AWS.MediaLive do
 
   """
   @type motion_graphics_deactivate_schedule_action_settings() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      motion_graphics_overlay() :: %{
+        "Name" => String.t() | atom(),
+        "VideoDescriptionNames" => list(String.t() | atom())
+      }
+
+  """
+  @type motion_graphics_overlay() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      motion_graphics_overlay_activate_settings() :: %{
+        "Name" => String.t() | atom(),
+        "PasswordParam" => String.t() | atom(),
+        "Url" => String.t() | atom(),
+        "Username" => String.t() | atom()
+      }
+
+  """
+  @type motion_graphics_overlay_activate_settings() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 

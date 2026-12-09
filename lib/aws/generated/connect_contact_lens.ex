@@ -46,7 +46,21 @@ defmodule AWS.ConnectContactLens do
 
   ## Example:
 
+      automated_interaction_summary() :: %{
+        "Content" => String.t() | atom(),
+        "FailureCode" => list(any()),
+        "Status" => list(any())
+      }
+
+  """
+  @type automated_interaction_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       categories() :: %{
+        "InteractionStage" => list(any()),
         "MatchedCategories" => list(String.t() | atom()),
         "MatchedDetails" => map()
       }
@@ -111,7 +125,8 @@ defmodule AWS.ConnectContactLens do
         "ExtractionDefinitionDisplayLabel" => String.t() | atom(),
         "ExtractionDefinitionId" => String.t() | atom(),
         "ExtractionDefinitionName" => String.t() | atom(),
-        "FailureCode" => list(any())
+        "FailureCode" => list(any()),
+        "InteractionStage" => list(any())
       }
 
   """
@@ -230,6 +245,7 @@ defmodule AWS.ConnectContactLens do
   ## Example:
 
       realtime_contact_analysis_segment() :: %{
+        "AutomatedInteractionSummary" => automated_interaction_summary(),
         "Categories" => categories(),
         "ExtractedInformation" => extracted_information(),
         "PostContactSummary" => post_contact_summary(),
@@ -283,6 +299,8 @@ defmodule AWS.ConnectContactLens do
         "Content" => String.t() | atom(),
         "EndOffsetMillis" => integer(),
         "Id" => String.t() | atom(),
+        "InputType" => list(any()),
+        "InteractionStage" => list(any()),
         "IssuesDetected" => list(issue_detected()),
         "LanguageCode" => String.t() | atom(),
         "ParticipantId" => String.t() | atom(),

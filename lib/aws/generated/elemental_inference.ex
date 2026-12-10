@@ -1682,6 +1682,7 @@ defmodule AWS.ElementalInference do
           | too_many_request_exception()
           | resource_not_found_exception()
           | internal_server_error_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type delete_function_errors() ::

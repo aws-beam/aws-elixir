@@ -2862,6 +2862,20 @@ defmodule AWS.SESv2 do
 
   ## Example:
 
+      message_threading() :: %{
+        "ReplyRuleSetArn" => String.t() | atom(),
+        "ReplyToDisplayName" => String.t() | atom(),
+        "ReplyToLocalPartPrefix" => String.t() | atom(),
+        "Status" => list(any())
+      }
+
+  """
+  @type message_threading() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       metric_data_error() :: %{
         "Code" => list(any()),
         "Id" => String.t() | atom(),
@@ -4118,7 +4132,8 @@ defmodule AWS.SESv2 do
 
       tracking_options() :: %{
         "CustomRedirectDomain" => String.t() | atom(),
-        "HttpsPolicy" => list(any())
+        "HttpsPolicy" => list(any()),
+        "MessageThreading" => message_threading()
       }
 
   """
@@ -4171,6 +4186,7 @@ defmodule AWS.SESv2 do
 
       update_configuration_set_request() :: %{
         optional("MessageSecurityOptions") => message_security_options(),
+        optional("TrackingOptions") => tracking_options(),
         required("ConfigurationSetName") => String.t() | atom()
       }
 

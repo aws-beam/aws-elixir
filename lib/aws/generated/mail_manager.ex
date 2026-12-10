@@ -100,6 +100,30 @@ defmodule AWS.MailManager do
 
   ## Example:
       
+      agent_core_harness_reply_engine() :: %{
+        "AgentHarnessArn" => String.t() | atom(),
+        "HarnessQualifier" => String.t() | atom()
+      }
+      
+  """
+  @type agent_core_harness_reply_engine() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      agent_core_runtime_reply_engine() :: %{
+        "AgentRuntimeArn" => String.t() | atom(),
+        "RuntimeQualifier" => String.t() | atom()
+      }
+      
+  """
+  @type agent_core_runtime_reply_engine() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       analysis() :: %{
         "Analyzer" => String.t() | atom(),
         "ResultField" => String.t() | atom()
@@ -162,6 +186,18 @@ defmodule AWS.MailManager do
 
   ## Example:
       
+      archive_message_thread() :: %{
+        "Messages" => list(archive_thread_message()),
+        "Status" => list(any())
+      }
+      
+  """
+  @type archive_message_thread() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       archive_string_expression() :: %{
         "Evaluate" => list(),
         "Operator" => list(any()),
@@ -170,6 +206,20 @@ defmodule AWS.MailManager do
       
   """
   @type archive_string_expression() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      archive_thread_message() :: %{
+        "ArchivedMessageId" => String.t() | atom(),
+        "LinkState" => list(any()),
+        "ParentArchivedMessageId" => String.t() | atom(),
+        "ReceivedTimestamp" => [non_neg_integer()]
+      }
+      
+  """
+  @type archive_thread_message() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -864,7 +914,8 @@ defmodule AWS.MailManager do
       get_archive_message_response() :: %{
         "Envelope" => envelope(),
         "MessageDownloadLink" => String.t() | atom(),
-        "Metadata" => metadata()
+        "Metadata" => metadata(),
+        "Thread" => archive_message_thread()
       }
       
   """
@@ -1195,7 +1246,9 @@ defmodule AWS.MailManager do
         "ARecord" => String.t() | atom(),
         "IngressPointId" => String.t() | atom(),
         "IngressPointName" => String.t() | atom(),
+        "RuleSetId" => String.t() | atom(),
         "Status" => list(any()),
+        "TrafficPolicyId" => String.t() | atom(),
         "Type" => list(any())
       }
       
@@ -1268,6 +1321,17 @@ defmodule AWS.MailManager do
       
   """
   @type invoke_lambda_action() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      lambda_reply_engine() :: %{
+        "FunctionArn" => String.t() | atom()
+      }
+      
+  """
+  @type lambda_reply_engine() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1519,6 +1583,7 @@ defmodule AWS.MailManager do
   ## Example:
       
       list_rule_sets_request() :: %{
+        optional("Filter") => map(),
         optional("NextToken") => String.t() | atom(),
         optional("PageSize") => integer()
       }
@@ -1725,6 +1790,22 @@ defmodule AWS.MailManager do
 
   ## Example:
       
+      reply_action() :: %{
+        "ActionFailurePolicy" => list(any()),
+        "ConfigurationSetName" => String.t() | atom(),
+        "Engine" => list(),
+        "FromEmailAddress" => String.t() | atom(),
+        "RetryTimeMinutes" => integer(),
+        "RoleArn" => String.t() | atom()
+      }
+      
+  """
+  @type reply_action() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       resource_not_found_exception() :: %{
         "Message" => String.t() | atom()
       }
@@ -1748,6 +1829,8 @@ defmodule AWS.MailManager do
         "MessageId" => [String.t() | atom()],
         "ReceivedHeaders" => list([String.t() | atom()]()),
         "ReceivedTimestamp" => [non_neg_integer()],
+        "References" => list([String.t() | atom()]()),
+        "ReplyTo" => list([String.t() | atom()]()),
         "SenderHostname" => [String.t() | atom()],
         "SenderIpAddress" => String.t() | atom(),
         "SourceArn" => [String.t() | atom()],
@@ -2337,7 +2420,8 @@ defmodule AWS.MailManager do
   ## Example:
       
       validation_exception() :: %{
-        "Message" => String.t() | atom()
+        "Message" => String.t() | atom(),
+        "Reason" => list(any())
       }
       
   """

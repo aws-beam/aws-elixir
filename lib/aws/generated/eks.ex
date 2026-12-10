@@ -6899,6 +6899,12 @@ defmodule AWS.EKS do
   `MISCONFIGURATION`: Amazon EKS identifies misconfiguration in your EKS
   Hybrid Nodes setup that could impair functionality of your cluster or
   workloads. These are called configuration insights.
+
+    *
+
+  `CA_ROTATION`: Amazon EKS identifies issues that could impact your
+  ability to complete a cluster certificate authority (CA) rotation. These are
+  called CA rotation insights.
   """
   @spec list_insights(map(), String.t() | atom(), list_insights_request(), list()) ::
           {:ok, list_insights_response(), any()}

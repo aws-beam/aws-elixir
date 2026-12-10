@@ -159,6 +159,7 @@ defmodule AWS.MediaTailor do
         "DurationMillis" => float(),
         "LiveSourceName" => String.t() | atom(),
         "ScheduledStartTimeMillis" => float(),
+        "Scte35Markers" => scte35_markers(),
         "SourceLocationName" => String.t() | atom(),
         "VodSourceName" => String.t() | atom()
       }
@@ -495,6 +496,7 @@ defmodule AWS.MediaTailor do
         optional("AdBreaks") => list(ad_break()),
         optional("AudienceMedia") => list(audience_media()),
         optional("LiveSourceName") => String.t() | atom(),
+        optional("Scte35Markers") => scte35_markers(),
         optional("Tags") => map(),
         optional("VodSourceName") => String.t() | atom(),
         required("ScheduleConfiguration") => schedule_configuration(),
@@ -519,6 +521,7 @@ defmodule AWS.MediaTailor do
         optional("LiveSourceName") => String.t() | atom(),
         optional("ProgramName") => String.t() | atom(),
         optional("ScheduledStartTime") => non_neg_integer(),
+        optional("Scte35Markers") => scte35_markers(),
         optional("SourceLocationName") => String.t() | atom(),
         optional("Tags") => map(),
         optional("VodSourceName") => String.t() | atom()
@@ -897,6 +900,7 @@ defmodule AWS.MediaTailor do
         optional("LiveSourceName") => String.t() | atom(),
         optional("ProgramName") => String.t() | atom(),
         optional("ScheduledStartTime") => non_neg_integer(),
+        optional("Scte35Markers") => scte35_markers(),
         optional("SourceLocationName") => String.t() | atom(),
         optional("Tags") => map(),
         optional("VodSourceName") => String.t() | atom()
@@ -1673,6 +1677,18 @@ defmodule AWS.MediaTailor do
 
   ## Example:
 
+      program_start_end_markers() :: %{
+        "SegmentationUpid" => String.t() | atom(),
+        "SegmentationUpidType" => integer()
+      }
+
+  """
+  @type program_start_end_markers() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       put_channel_policy_request() :: %{
         required("Policy") => String.t() | atom()
       }
@@ -1913,12 +1929,24 @@ defmodule AWS.MediaTailor do
         "ProgramName" => String.t() | atom(),
         "ScheduleAdBreaks" => list(schedule_ad_break()),
         "ScheduleEntryType" => list(any()),
+        "Scte35Markers" => scte35_markers(),
         "SourceLocationName" => String.t() | atom(),
         "VodSourceName" => String.t() | atom()
       }
 
   """
   @type schedule_entry() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      scte35_markers() :: %{
+        "ProgramStartEndMarkers" => program_start_end_markers()
+      }
+
+  """
+  @type scte35_markers() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2211,6 +2239,7 @@ defmodule AWS.MediaTailor do
       update_program_request() :: %{
         optional("AdBreaks") => list(ad_break()),
         optional("AudienceMedia") => list(audience_media()),
+        optional("Scte35Markers") => scte35_markers(),
         required("ScheduleConfiguration") => update_program_schedule_configuration()
       }
 
@@ -2232,6 +2261,7 @@ defmodule AWS.MediaTailor do
         optional("LiveSourceName") => String.t() | atom(),
         optional("ProgramName") => String.t() | atom(),
         optional("ScheduledStartTime") => non_neg_integer(),
+        optional("Scte35Markers") => scte35_markers(),
         optional("SourceLocationName") => String.t() | atom(),
         optional("Tags") => map(),
         optional("VodSourceName") => String.t() | atom()

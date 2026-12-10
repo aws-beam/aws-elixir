@@ -16859,6 +16859,51 @@ defmodule AWS.EC2 do
 
   ## Example:
       
+      disable_aws_organizations_feature_request() :: %{
+        optional("DryRun") => boolean(),
+        required("Feature") => list(any())
+      }
+      
+  """
+  @type disable_aws_organizations_feature_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disable_aws_organizations_feature_result() :: %{
+        "Return" => boolean()
+      }
+      
+  """
+  @type disable_aws_organizations_feature_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disable_aws_organizations_management_request() :: %{
+        optional("DryRun") => boolean()
+      }
+      
+  """
+  @type disable_aws_organizations_management_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disable_aws_organizations_management_result() :: %{
+        "Return" => boolean()
+      }
+      
+  """
+  @type disable_aws_organizations_management_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       disable_capacity_manager_request() :: %{
         optional("ClientToken") => String.t() | atom(),
         optional("DryRun") => boolean()
@@ -18389,6 +18434,52 @@ defmodule AWS.EC2 do
   @type enable_aws_network_performance_metric_subscription_result() :: %{
           (String.t() | atom()) => any()
         }
+
+  @typedoc """
+
+  ## Example:
+      
+      enable_aws_organizations_feature_request() :: %{
+        optional("DryRun") => boolean(),
+        required("Feature") => list(any())
+      }
+      
+  """
+  @type enable_aws_organizations_feature_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      enable_aws_organizations_feature_result() :: %{
+        "Return" => boolean()
+      }
+      
+  """
+  @type enable_aws_organizations_feature_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      enable_aws_organizations_management_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Features") => list(list(any())())
+      }
+      
+  """
+  @type enable_aws_organizations_management_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      enable_aws_organizations_management_result() :: %{
+        "Return" => boolean()
+      }
+      
+  """
+  @type enable_aws_organizations_management_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -20119,6 +20210,30 @@ defmodule AWS.EC2 do
       
   """
   @type get_aws_network_performance_data_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_aws_organizations_feature_state_request() :: %{
+        optional("DryRun") => boolean(),
+        required("Feature") => list(any())
+      }
+      
+  """
+  @type get_aws_organizations_feature_state_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_aws_organizations_feature_state_result() :: %{
+        "Feature" => list(any()),
+        "State" => list(any())
+      }
+      
+  """
+  @type get_aws_organizations_feature_state_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -22636,6 +22751,7 @@ defmodule AWS.EC2 do
         "LastLaunchedTime" => String.t() | atom(),
         "Name" => String.t() | atom(),
         "OwnerId" => String.t() | atom(),
+        "OwnerOrganizationPaths" => list(owner_organization_path()),
         "Platform" => list(any()),
         "PlatformDetails" => String.t() | atom(),
         "ProductCodes" => list(product_code()),
@@ -30351,6 +30467,17 @@ defmodule AWS.EC2 do
       
   """
   @type outpost_lag() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      owner_organization_path() :: %{
+        "Path" => String.t() | atom()
+      }
+      
+  """
+  @type owner_organization_path() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -47999,6 +48126,17 @@ defmodule AWS.EC2 do
 
     *
 
+  **Performance status checks** - Amazon EC2 monitors
+  for hardware issues that affect the performance of accelerated computing
+  instances
+  without making the instance unreachable. Performance status checks run only on
+  supported accelerated instance types. For more information, see [Status checks for your
+  instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html)
+  in the *Amazon EC2 User
+  Guide*.
+
+    *
+
   **Scheduled events** - Amazon EC2 can schedule
   events (such as reboot, stop, or terminate) for your instances related to
   hardware issues, software updates, or system maintenance. For more information,
@@ -51422,6 +51560,70 @@ defmodule AWS.EC2 do
   end
 
   @doc """
+  Disables the specified feature of the Amazon EC2 integration with Amazon Web
+  Services Organizations for your
+  organization in the specified Amazon Web Services Region.
+
+  Call this operation from the management account
+  or the delegated administrator for Amazon EC2.
+
+  Disabling image organization path stamping stops Amazon EC2 from recording the
+  organization
+  path on new AMIs. AMIs that already have an organization path keep it.
+
+  For more information, see [Manage image organization path stamping](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features)
+  in the
+  *Amazon EC2 User Guide*.
+  """
+  @spec disable_aws_organizations_feature(
+          map(),
+          disable_aws_organizations_feature_request(),
+          list()
+        ) ::
+          {:ok, disable_aws_organizations_feature_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def disable_aws_organizations_feature(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DisableAwsOrganizationsFeature", input, options)
+  end
+
+  @doc """
+  Disables the Amazon EC2 integration with Amazon Web Services Organizations for
+  your organization in the
+  specified Amazon Web Services Region.
+
+  Call this operation from the management account. You must first
+  disable every feature of the integration with
+  [DisableAwsOrganizationsFeature](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DisableAwsOrganizationsFeature.html). While any feature is enabled, this operation
+  returns `OperationNotPermitted`.
+
+  After you turn off the integration, Amazon EC2 no longer reads your
+  organization's structure
+  in that Region. AMIs that already have an organization path keep it.
+
+  For more information, see [Turn off the
+  integration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-disable)
+  in the *Amazon EC2 User Guide*.
+  """
+  @spec disable_aws_organizations_management(
+          map(),
+          disable_aws_organizations_management_request(),
+          list()
+        ) ::
+          {:ok, disable_aws_organizations_management_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def disable_aws_organizations_management(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DisableAwsOrganizationsManagement", input, options)
+  end
+
+  @doc """
 
   Disables EC2 Capacity Manager for your account.
 
@@ -52505,6 +52707,77 @@ defmodule AWS.EC2 do
   end
 
   @doc """
+  Enables the specified feature of the Amazon EC2 integration with Amazon Web
+  Services Organizations for your
+  organization in the specified Amazon Web Services Region.
+
+  Feature enablement is per Region, so enable the
+  feature in each Region where you want it to apply. Call this operation from the
+  management
+  account or the delegated administrator for Amazon EC2. You must first turn on
+  the integration
+  with
+  [EnableAwsOrganizationsManagement](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsManagement.html).   After you enable image organization path stamping, you can see the organization
+  path of
+  the owning account on AMIs that accounts in your organization create in that
+  Region.
+
+  For more information, see [Manage image organization path
+  stamping](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features)
+  in the
+  *Amazon EC2 User Guide*.
+  """
+  @spec enable_aws_organizations_feature(
+          map(),
+          enable_aws_organizations_feature_request(),
+          list()
+        ) ::
+          {:ok, enable_aws_organizations_feature_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def enable_aws_organizations_feature(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "EnableAwsOrganizationsFeature", input, options)
+  end
+
+  @doc """
+  Enables the Amazon EC2 integration with Amazon Web Services Organizations for
+  your organization in the
+  specified Amazon Web Services Region.
+
+  Call this operation from the management account, after you enable
+  trusted access for the service principal `organizations.ec2.amazonaws.com` in
+  Amazon Web Services Organizations.
+
+  This operation creates the service-linked role
+  `AWSServiceRoleForEC2Organizations` in the management account if it doesn't
+  exist yet. No feature is enabled by default. To enable image organization path
+  stamping in
+  the same call, pass `image-organization-path-stamping` in the
+  `Features` parameter.
+
+  For more information, see [Set up the Amazon EC2 integration with Amazon Web Services
+  Organizations](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html)
+  in the *Amazon EC2 User Guide*.
+  """
+  @spec enable_aws_organizations_management(
+          map(),
+          enable_aws_organizations_management_request(),
+          list()
+        ) ::
+          {:ok, enable_aws_organizations_management_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def enable_aws_organizations_management(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "EnableAwsOrganizationsManagement", input, options)
+  end
+
+  @doc """
 
   Enables EC2 Capacity Manager for your account.
 
@@ -53318,6 +53591,33 @@ defmodule AWS.EC2 do
       metadata()
 
     Request.request_post(client, meta, "GetAwsNetworkPerformanceData", input, options)
+  end
+
+  @doc """
+  Gets the state of the specified feature of the Amazon EC2 integration with
+  Amazon Web Services Organizations
+  for your organization in the specified Amazon Web Services Region.
+
+  Call this operation from the management
+  account or the delegated administrator for Amazon EC2.
+
+  For more information, see [Manage image organization path stamping](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features)
+  in the
+  *Amazon EC2 User Guide*.
+  """
+  @spec get_aws_organizations_feature_state(
+          map(),
+          get_aws_organizations_feature_state_request(),
+          list()
+        ) ::
+          {:ok, get_aws_organizations_feature_state_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def get_aws_organizations_feature_state(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetAwsOrganizationsFeatureState", input, options)
   end
 
   @doc """
@@ -57806,7 +58106,7 @@ defmodule AWS.EC2 do
   range.
   For the Amazon Web Services GovCloud (US) Regions, authorize only ASN 8987. For
   the Amazon Web Services
-  European Sovereign Cloud, authorize ASNs 16509 and 214101.
+  European Sovereign Cloud, authorize only ASN 214101.
   For more information, see [Bring your own IP addresses (BYOIP)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html) in
   the *Amazon EC2 User Guide*.
 

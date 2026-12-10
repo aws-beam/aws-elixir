@@ -910,6 +910,39 @@ defmodule AWS.Lambda do
 
   ## Example:
 
+      create_layer_request() :: %{
+        optional("Description") => String.t() | atom(),
+        optional("Tags") => map(),
+        required("LayerName") => String.t() | atom()
+      }
+
+  """
+  @type create_layer_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_layer_response() :: %{
+        "Description" => String.t() | atom(),
+        "LastModified" => String.t() | atom(),
+        "LastUpdateStatus" => list(any()),
+        "LastUpdateStatusReason" => String.t() | atom(),
+        "LastUpdateStatusReasonCode" => list(any()),
+        "LayerArn" => String.t() | atom(),
+        "LayerName" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => String.t() | atom(),
+        "StateReasonCode" => list(any())
+      }
+
+  """
+  @type create_layer_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       dead_letter_config() :: %{
         "TargetArn" => String.t() | atom()
       }
@@ -1054,6 +1087,30 @@ defmodule AWS.Lambda do
 
   """
   @type delete_function_url_config_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_layer_request() :: %{}
+
+  """
+  @type delete_layer_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_layer_response() :: %{
+        "Description" => String.t() | atom(),
+        "LastModified" => String.t() | atom(),
+        "LayerArn" => String.t() | atom(),
+        "LayerName" => String.t() | atom(),
+        "State" => list(any())
+      }
+
+  """
+  @type delete_layer_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2140,6 +2197,35 @@ defmodule AWS.Lambda do
 
   ## Example:
 
+      get_layer_request() :: %{}
+
+  """
+  @type get_layer_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_layer_response() :: %{
+        "Description" => String.t() | atom(),
+        "LastModified" => String.t() | atom(),
+        "LastUpdateStatus" => list(any()),
+        "LastUpdateStatusReason" => String.t() | atom(),
+        "LastUpdateStatusReasonCode" => list(any()),
+        "LayerArn" => String.t() | atom(),
+        "LayerName" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => String.t() | atom(),
+        "StateReasonCode" => list(any())
+      }
+
+  """
+  @type get_layer_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_layer_version_by_arn_request() :: %{
         required("Arn") => String.t() | atom()
       }
@@ -2713,9 +2799,11 @@ defmodule AWS.Lambda do
   ## Example:
 
       layers_list_item() :: %{
+        "Description" => String.t() | atom(),
         "LatestMatchingVersion" => layer_versions_list_item(),
         "LayerArn" => String.t() | atom(),
-        "LayerName" => String.t() | atom()
+        "LayerName" => String.t() | atom(),
+        "State" => list(any())
       }
 
   """
@@ -3010,7 +3098,8 @@ defmodule AWS.Lambda do
         optional("CompatibleArchitecture") => list(any()),
         optional("CompatibleRuntime") => list(any()),
         optional("Marker") => String.t() | atom(),
-        optional("MaxItems") => integer()
+        optional("MaxItems") => integer(),
+        optional("States") => list(list(any())())
       }
 
   """
@@ -4399,6 +4488,37 @@ defmodule AWS.Lambda do
 
   ## Example:
 
+      update_layer_request() :: %{
+        optional("Description") => String.t() | atom()
+      }
+
+  """
+  @type update_layer_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_layer_response() :: %{
+        "Description" => String.t() | atom(),
+        "LastModified" => String.t() | atom(),
+        "LastUpdateStatus" => list(any()),
+        "LastUpdateStatusReason" => String.t() | atom(),
+        "LastUpdateStatusReasonCode" => list(any()),
+        "LayerArn" => String.t() | atom(),
+        "LayerName" => String.t() | atom(),
+        "State" => list(any()),
+        "StateReason" => String.t() | atom(),
+        "StateReasonCode" => list(any())
+      }
+
+  """
+  @type update_layer_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       vpc_config() :: %{
         "Ipv6AllowedForDualStack" => boolean(),
         "SecurityGroupIds" => list(String.t() | atom()),
@@ -4550,6 +4670,12 @@ defmodule AWS.Lambda do
           | resource_conflict_exception()
           | invalid_parameter_value_exception()
 
+  @type create_layer_errors() ::
+          too_many_requests_exception()
+          | service_exception()
+          | resource_conflict_exception()
+          | invalid_parameter_value_exception()
+
   @type delete_alias_errors() ::
           too_many_requests_exception()
           | service_exception()
@@ -4615,6 +4741,13 @@ defmodule AWS.Lambda do
           | invalid_parameter_value_exception()
 
   @type delete_function_url_config_errors() ::
+          too_many_requests_exception()
+          | service_exception()
+          | resource_not_found_exception()
+          | resource_conflict_exception()
+          | invalid_parameter_value_exception()
+
+  @type delete_layer_errors() ::
           too_many_requests_exception()
           | service_exception()
           | resource_not_found_exception()
@@ -4743,6 +4876,12 @@ defmodule AWS.Lambda do
           | invalid_parameter_value_exception()
 
   @type get_function_url_config_errors() ::
+          too_many_requests_exception()
+          | service_exception()
+          | resource_not_found_exception()
+          | invalid_parameter_value_exception()
+
+  @type get_layer_errors() ::
           too_many_requests_exception()
           | service_exception()
           | resource_not_found_exception()
@@ -5224,6 +5363,13 @@ defmodule AWS.Lambda do
           | invalid_parameter_value_exception()
 
   @type update_function_url_config_errors() ::
+          too_many_requests_exception()
+          | service_exception()
+          | resource_not_found_exception()
+          | resource_conflict_exception()
+          | invalid_parameter_value_exception()
+
+  @type update_layer_errors() ::
           too_many_requests_exception()
           | service_exception()
           | resource_not_found_exception()
@@ -5725,6 +5871,45 @@ defmodule AWS.Lambda do
   end
 
   @doc """
+  Creates an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html)
+  resource.
+
+  You can add a description and tags to the layer. You can use tags with
+  attribute-based access control (ABAC) to control access to the layer and its
+  versions. For more information, see [Define permissions based on attributes with ABAC
+  authorization](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html).
+  To add a version to the layer, use `PublishLayerVersion`.
+
+  The layer's `State` is `Pending` until the layer is ready. Use `GetLayer` to
+  check when the `State` is `Active`.
+  """
+  @spec create_layer(map(), create_layer_request(), list()) ::
+          {:ok, create_layer_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_layer_errors()}
+  def create_layer(%Client{} = client, input, options \\ []) do
+    url_path = "/2018-10-31/layers"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      202
+    )
+  end
+
+  @doc """
   Deletes a Lambda Event Function
   [alias](https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html).
   """
@@ -6117,6 +6302,42 @@ defmodule AWS.Lambda do
       input,
       options,
       204
+    )
+  end
+
+  @doc """
+  Deletes an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html)
+  resource and all of its versions.
+
+  Lambda also deletes the permissions of each version and the tags of the layer.
+
+  The layer enters the `Deleting` state and might not be deleted immediately. You
+  can't recover a deleted layer. If the layer name has versions but no layer
+  resource, `DeleteLayer` returns `ResourceNotFoundException`.
+  """
+  @spec delete_layer(map(), String.t() | atom(), delete_layer_request(), list()) ::
+          {:ok, delete_layer_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_layer_errors()}
+  def delete_layer(%Client{} = client, layer_name, input, options \\ []) do
+    url_path = "/2018-10-31/layers/#{AWS.Util.encode_uri(layer_name)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      202
     )
   end
 
@@ -6721,6 +6942,31 @@ defmodule AWS.Lambda do
       else
         query_params
       end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Gets information about an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html)
+  resource, including its state and description.
+
+  To get information about a version of the layer, use `GetLayerVersion`.
+
+  If the layer name has versions but no layer resource, GetLayer returns
+  `ResourceNotFoundException`. To get information about those versions, use
+  `ListLayerVersions` and `GetLayerVersion`.
+  """
+  @spec get_layer(map(), String.t() | atom(), list()) ::
+          {:ok, get_layer_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_layer_errors()}
+  def get_layer(%Client{} = client, layer_name, options \\ []) do
+    url_path = "/2018-10-31/layers/#{AWS.Util.encode_uri(layer_name)}"
+    headers = []
+    query_params = []
 
     meta = metadata()
 
@@ -7790,6 +8036,7 @@ defmodule AWS.Lambda do
           String.t() | atom() | nil,
           String.t() | atom() | nil,
           String.t() | atom() | nil,
+          String.t() | atom() | nil,
           list()
         ) ::
           {:ok, list_layers_response(), any()}
@@ -7802,6 +8049,7 @@ defmodule AWS.Lambda do
         compatible_runtime \\ nil,
         marker \\ nil,
         max_items \\ nil,
+        states \\ nil,
         options \\ []
       ) do
     url_path = "/2018-10-31/layers"
@@ -7832,6 +8080,13 @@ defmodule AWS.Lambda do
     query_params =
       if !is_nil(max_items) do
         [{"MaxItems", max_items} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(states) do
+        [{"States", states} | query_params]
       else
         query_params
       end
@@ -7888,8 +8143,9 @@ defmodule AWS.Lambda do
   end
 
   @doc """
-  Returns a function, event source mapping, or code signing configuration's
-  [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html).
+  Returns the [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) of
+  a function, event source mapping, code signing configuration, capacity provider,
+  network connector, customer-managed runtime, or layer.
 
   You can also view function tags with `GetFunction`.
   """
@@ -8754,7 +9010,8 @@ defmodule AWS.Lambda do
 
   @doc """
   Adds [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to a
-  function, event source mapping, or code signing configuration.
+  function, event source mapping, code signing configuration, capacity provider,
+  network connector, customer-managed runtime, or layer.
   """
   @spec tag_resource(map(), String.t() | atom(), tag_resource_request(), list()) ::
           {:ok, nil, any()}
@@ -8784,7 +9041,8 @@ defmodule AWS.Lambda do
 
   @doc """
   Removes [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) from a
-  function, event source mapping, or code signing configuration.
+  function, event source mapping, code signing configuration, capacity provider,
+  network connector, customer-managed runtime, or layer.
   """
   @spec untag_resource(map(), String.t() | atom(), untag_resource_request(), list()) ::
           {:ok, nil, any()}
@@ -9206,6 +9464,42 @@ defmodule AWS.Lambda do
       input,
       options,
       200
+    )
+  end
+
+  @doc """
+  Updates the description of an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html)
+  resource.
+
+  The layer must be in the `Active` state. To change the layer's tags, use
+  `TagResource`.
+
+  The layer's `LastUpdateStatus` is `InProgress` until the update finishes. Use
+  `GetLayer` to check when the `LastUpdateStatus` is `Successful`.
+  """
+  @spec update_layer(map(), String.t() | atom(), update_layer_request(), list()) ::
+          {:ok, update_layer_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_layer_errors()}
+  def update_layer(%Client{} = client, layer_name, input, options \\ []) do
+    url_path = "/2018-10-31/layers/#{AWS.Util.encode_uri(layer_name)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :put,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      202
     )
   end
 end

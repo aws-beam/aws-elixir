@@ -331,7 +331,10 @@ defmodule AWS.SecurityIR do
         "findingsInvestigatedInProgress" => [float()],
         "findingsTriaged" => [float()],
         "findingsTriagedFalsePositive" => [float()],
-        "findingsTruePositive" => [float()]
+        "findingsTriagedInProgress" => [float()],
+        "findingsTruePositive" => [float()],
+        "postureFindings" => [float()],
+        "totalFindingsInvestigated" => [float()]
       }
 
   """
@@ -1060,6 +1063,9 @@ defmodule AWS.SecurityIR do
 
   @doc """
   Cancels an existing membership.
+
+  When you cancel a membership, it will be closed immediately. You will lose
+  access to all membership features and services right away.
   """
   @spec cancel_membership(map(), String.t() | atom(), cancel_membership_request(), list()) ::
           {:ok, cancel_membership_response(), any()}
@@ -1268,7 +1274,13 @@ defmodule AWS.SecurityIR do
   end
 
   @doc """
-  Returns finding-lifecycle metrics for a membership over a date range.
+  Returns finding-lifecycle metrics for a membership over a specified date range.
+
+  This read-only operation provides aggregate counts that describe how security
+  findings progressed through the finding lifecycle, from ingestion through
+  triage, investigation, and escalation, including false-positive, true-positive,
+  and in-progress counts. The metrics are scoped to a single membership and to a
+  day-aligned UTC date range.
   """
   @spec get_finding_metrics(
           map(),
@@ -1406,7 +1418,10 @@ defmodule AWS.SecurityIR do
   end
 
   @doc """
-  Investigation performed by an agent for a security incident...
+  Lists all investigations associated with cases that the requester has access to.
+
+  Investigations are performed by agents to analyze and respond to security
+  incidents.
   """
   @spec list_investigations(
           map(),
@@ -1495,7 +1510,10 @@ defmodule AWS.SecurityIR do
   end
 
   @doc """
-  Send feedback based on response investigation action
+  Submits feedback about an investigation action or result.
+
+  This operation allows users to provide usefulness ratings and comments to help
+  improve the quality of investigation recommendations and actions.
   """
   @spec send_feedback(
           map(),
@@ -1664,6 +1682,10 @@ defmodule AWS.SecurityIR do
 
     * Submitted → Detection and Analysis
 
+    * Submitted → Post-incident Activities
+
+    * Submitted → Containment, Eradication, and Recovery
+
     * Detection and Analysis → Containment, Eradication, and Recovery
 
     * Detection and Analysis → Post-incident Activities
@@ -1736,7 +1758,9 @@ defmodule AWS.SecurityIR do
   @doc """
   Updates the resolver type for a case.
 
-  This is a one-way action and cannot be reversed.
+  This operation only supports changing a case from Self-managed to AWS-supported
+  resolution. Once a case is changed to AWS-supported, it cannot be changed back
+  to Self-managed.
   """
   @spec update_resolver_type(map(), String.t() | atom(), update_resolver_type_request(), list()) ::
           {:ok, update_resolver_type_response(), any()}

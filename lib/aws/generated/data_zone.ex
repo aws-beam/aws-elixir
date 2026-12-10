@@ -88,6 +88,7 @@ defmodule AWS.DataZone do
         "createdAt" => non_neg_integer(),
         "createdBy" => String.t() | atom(),
         "decisionComment" => String.t() | atom(),
+        "defaultSubscribedLocation" => subscribed_location(),
         "domainId" => String.t() | atom(),
         "existingSubscriptionId" => String.t() | atom(),
         "id" => String.t() | atom(),
@@ -866,6 +867,7 @@ defmodule AWS.DataZone do
       cancel_subscription_output() :: %{
         "createdAt" => non_neg_integer(),
         "createdBy" => String.t() | atom(),
+        "defaultSubscribedLocation" => subscribed_location(),
         "domainId" => String.t() | atom(),
         "id" => String.t() | atom(),
         "retainPermissions" => [boolean()],
@@ -2126,6 +2128,8 @@ defmodule AWS.DataZone do
       create_subscription_grant_input() :: %{
         optional("assetTargetNames") => list(asset_target_name_map()),
         optional("clientToken") => [String.t() | atom()],
+        optional("subscribedLocation") => subscribed_location(),
+        optional("subscribedPrincipal") => list(),
         optional("subscriptionTargetIdentifier") => String.t() | atom(),
         required("environmentIdentifier") => String.t() | atom(),
         required("grantedEntity") => list()
@@ -2147,6 +2151,8 @@ defmodule AWS.DataZone do
         "grantedEntity" => list(),
         "id" => String.t() | atom(),
         "status" => list(any()),
+        "subscribedLocation" => subscribed_location(),
+        "subscribedPrincipal" => list(),
         "subscriptionId" => String.t() | atom(),
         "subscriptionTargetId" => String.t() | atom(),
         "updatedAt" => non_neg_integer(),
@@ -2164,6 +2170,7 @@ defmodule AWS.DataZone do
         optional("assetPermissions") => list(asset_permission()),
         optional("assetScopes") => list(accepted_asset_scope()),
         optional("clientToken") => [String.t() | atom()],
+        optional("defaultSubscribedLocation") => subscribed_location(),
         optional("metadataForms") => list(form_input()),
         required("requestReason") => String.t() | atom(),
         required("subscribedListings") => list(subscribed_listing_input()),
@@ -2181,6 +2188,7 @@ defmodule AWS.DataZone do
         "createdAt" => non_neg_integer(),
         "createdBy" => String.t() | atom(),
         "decisionComment" => String.t() | atom(),
+        "defaultSubscribedLocation" => subscribed_location(),
         "domainId" => String.t() | atom(),
         "existingSubscriptionId" => String.t() | atom(),
         "id" => String.t() | atom(),
@@ -3003,6 +3011,8 @@ defmodule AWS.DataZone do
         "grantedEntity" => list(),
         "id" => String.t() | atom(),
         "status" => list(any()),
+        "subscribedLocation" => subscribed_location(),
+        "subscribedPrincipal" => list(),
         "subscriptionId" => String.t() | atom(),
         "subscriptionTargetId" => String.t() | atom(),
         "updatedAt" => non_neg_integer(),
@@ -4738,6 +4748,8 @@ defmodule AWS.DataZone do
         "grantedEntity" => list(),
         "id" => String.t() | atom(),
         "status" => list(any()),
+        "subscribedLocation" => subscribed_location(),
+        "subscribedPrincipal" => list(),
         "subscriptionId" => String.t() | atom(),
         "subscriptionTargetId" => String.t() | atom(),
         "updatedAt" => non_neg_integer(),
@@ -4763,6 +4775,7 @@ defmodule AWS.DataZone do
       get_subscription_output() :: %{
         "createdAt" => non_neg_integer(),
         "createdBy" => String.t() | atom(),
+        "defaultSubscribedLocation" => subscribed_location(),
         "domainId" => String.t() | atom(),
         "id" => String.t() | atom(),
         "retainPermissions" => [boolean()],
@@ -4794,6 +4807,7 @@ defmodule AWS.DataZone do
         "createdAt" => non_neg_integer(),
         "createdBy" => String.t() | atom(),
         "decisionComment" => String.t() | atom(),
+        "defaultSubscribedLocation" => subscribed_location(),
         "domainId" => String.t() | atom(),
         "existingSubscriptionId" => String.t() | atom(),
         "id" => String.t() | atom(),
@@ -6476,6 +6490,7 @@ defmodule AWS.DataZone do
         optional("owningIamPrincipalArn") => String.t() | atom(),
         optional("owningProjectId") => String.t() | atom(),
         optional("owningUserId") => String.t() | atom(),
+        optional("requesterId") => String.t() | atom(),
         optional("sortBy") => list(any()),
         optional("sortOrder") => list(any()),
         optional("subscribedListingId") => String.t() | atom(),
@@ -6510,6 +6525,7 @@ defmodule AWS.DataZone do
         optional("owningIamPrincipalArn") => String.t() | atom(),
         optional("owningProjectId") => String.t() | atom(),
         optional("owningUserId") => String.t() | atom(),
+        optional("requesterId") => String.t() | atom(),
         optional("sortBy") => list(any()),
         optional("sortOrder") => list(any()),
         optional("status") => list(any()),
@@ -6569,6 +6585,7 @@ defmodule AWS.DataZone do
         optional("owningIamPrincipalArn") => String.t() | atom(),
         optional("owningProjectId") => String.t() | atom(),
         optional("owningUserId") => String.t() | atom(),
+        optional("requesterId") => String.t() | atom(),
         optional("sortBy") => list(any()),
         optional("sortOrder") => list(any()),
         optional("status") => list(any()),
@@ -7692,6 +7709,7 @@ defmodule AWS.DataZone do
         "createdAt" => non_neg_integer(),
         "createdBy" => String.t() | atom(),
         "decisionComment" => String.t() | atom(),
+        "defaultSubscribedLocation" => subscribed_location(),
         "domainId" => String.t() | atom(),
         "existingSubscriptionId" => String.t() | atom(),
         "id" => String.t() | atom(),
@@ -7862,6 +7880,7 @@ defmodule AWS.DataZone do
       revoke_subscription_output() :: %{
         "createdAt" => non_neg_integer(),
         "createdBy" => String.t() | atom(),
+        "defaultSubscribedLocation" => subscribed_location(),
         "domainId" => String.t() | atom(),
         "id" => String.t() | atom(),
         "retainPermissions" => [boolean()],
@@ -8795,6 +8814,18 @@ defmodule AWS.DataZone do
 
   ## Example:
 
+      subscribed_location() :: %{
+        "accountId" => String.t() | atom(),
+        "region" => String.t() | atom()
+      }
+
+  """
+  @type subscribed_location() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       subscribed_product_listing() :: %{
         "assetListings" => list(asset_in_data_product_listing_item()),
         "description" => [String.t() | atom()],
@@ -8866,6 +8897,8 @@ defmodule AWS.DataZone do
         "grantedEntity" => list(),
         "id" => String.t() | atom(),
         "status" => list(any()),
+        "subscribedLocation" => subscribed_location(),
+        "subscribedPrincipal" => list(),
         "subscriptionId" => String.t() | atom(),
         "subscriptionTargetId" => String.t() | atom(),
         "updatedAt" => non_neg_integer(),
@@ -8883,6 +8916,7 @@ defmodule AWS.DataZone do
         "createdAt" => non_neg_integer(),
         "createdBy" => String.t() | atom(),
         "decisionComment" => String.t() | atom(),
+        "defaultSubscribedLocation" => subscribed_location(),
         "domainId" => String.t() | atom(),
         "existingSubscriptionId" => String.t() | atom(),
         "id" => String.t() | atom(),
@@ -8906,6 +8940,7 @@ defmodule AWS.DataZone do
       subscription_summary() :: %{
         "createdAt" => non_neg_integer(),
         "createdBy" => String.t() | atom(),
+        "defaultSubscribedLocation" => subscribed_location(),
         "domainId" => String.t() | atom(),
         "id" => String.t() | atom(),
         "retainPermissions" => [boolean()],
@@ -9884,6 +9919,8 @@ defmodule AWS.DataZone do
         "grantedEntity" => list(),
         "id" => String.t() | atom(),
         "status" => list(any()),
+        "subscribedLocation" => subscribed_location(),
+        "subscribedPrincipal" => list(),
         "subscriptionId" => String.t() | atom(),
         "subscriptionTargetId" => String.t() | atom(),
         "updatedAt" => non_neg_integer(),
@@ -9912,6 +9949,7 @@ defmodule AWS.DataZone do
         "createdAt" => non_neg_integer(),
         "createdBy" => String.t() | atom(),
         "decisionComment" => String.t() | atom(),
+        "defaultSubscribedLocation" => subscribed_location(),
         "domainId" => String.t() | atom(),
         "existingSubscriptionId" => String.t() | atom(),
         "id" => String.t() | atom(),
@@ -18049,6 +18087,7 @@ defmodule AWS.DataZone do
           String.t() | atom() | nil,
           String.t() | atom() | nil,
           String.t() | atom() | nil,
+          String.t() | atom() | nil,
           list()
         ) ::
           {:ok, list_subscription_grants_output(), any()}
@@ -18065,6 +18104,7 @@ defmodule AWS.DataZone do
         owning_iam_principal_arn \\ nil,
         owning_project_id \\ nil,
         owning_user_id \\ nil,
+        requester_id \\ nil,
         sort_by \\ nil,
         sort_order \\ nil,
         subscribed_listing_id \\ nil,
@@ -18126,6 +18166,13 @@ defmodule AWS.DataZone do
       end
 
     query_params =
+      if !is_nil(requester_id) do
+        [{"requesterId", requester_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
       if !is_nil(sort_by) do
         [{"sortBy", sort_by} | query_params]
       else
@@ -18182,6 +18229,7 @@ defmodule AWS.DataZone do
           String.t() | atom() | nil,
           String.t() | atom() | nil,
           String.t() | atom() | nil,
+          String.t() | atom() | nil,
           list()
         ) ::
           {:ok, list_subscription_requests_output(), any()}
@@ -18198,6 +18246,7 @@ defmodule AWS.DataZone do
         owning_iam_principal_arn \\ nil,
         owning_project_id \\ nil,
         owning_user_id \\ nil,
+        requester_id \\ nil,
         sort_by \\ nil,
         sort_order \\ nil,
         status \\ nil,
@@ -18253,6 +18302,13 @@ defmodule AWS.DataZone do
     query_params =
       if !is_nil(owning_user_id) do
         [{"owningUserId", owning_user_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(requester_id) do
+        [{"requesterId", requester_id} | query_params]
       else
         query_params
       end
@@ -18374,6 +18430,7 @@ defmodule AWS.DataZone do
           String.t() | atom() | nil,
           String.t() | atom() | nil,
           String.t() | atom() | nil,
+          String.t() | atom() | nil,
           list()
         ) ::
           {:ok, list_subscriptions_output(), any()}
@@ -18390,6 +18447,7 @@ defmodule AWS.DataZone do
         owning_iam_principal_arn \\ nil,
         owning_project_id \\ nil,
         owning_user_id \\ nil,
+        requester_id \\ nil,
         sort_by \\ nil,
         sort_order \\ nil,
         status \\ nil,
@@ -18446,6 +18504,13 @@ defmodule AWS.DataZone do
     query_params =
       if !is_nil(owning_user_id) do
         [{"owningUserId", owning_user_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(requester_id) do
+        [{"requesterId", requester_id} | query_params]
       else
         query_params
       end

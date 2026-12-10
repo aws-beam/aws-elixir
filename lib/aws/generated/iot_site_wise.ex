@@ -153,6 +153,17 @@ defmodule AWS.IoTSiteWise do
 
   ## Example:
 
+      artifacts_persistence_configuration() :: %{
+        "failedExecutionRetentionInHours" => integer()
+      }
+
+  """
+  @type artifacts_persistence_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       asset_binding_value_filter() :: %{
         "assetId" => String.t() | atom()
       }
@@ -1397,6 +1408,7 @@ defmodule AWS.IoTSiteWise do
   ## Example:
 
       compute_node_execution_details() :: %{
+        "attemptNumber" => integer(),
         "computeNodeName" => String.t() | atom(),
         "dependsOn" => list(String.t() | atom()),
         "endTime" => non_neg_integer(),
@@ -1866,6 +1878,7 @@ defmodule AWS.IoTSiteWise do
   ## Example:
 
       create_pipeline_request() :: %{
+        optional("artifactsPersistenceConfiguration") => artifacts_persistence_configuration(),
         optional("clientToken") => String.t() | atom(),
         optional("description") => String.t() | atom(),
         optional("environmentVariables") => map(),
@@ -2462,6 +2475,26 @@ defmodule AWS.IoTSiteWise do
 
   """
   @type delete_gateway_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_pipeline_execution_artifacts_request() :: %{}
+
+  """
+  @type delete_pipeline_execution_artifacts_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_pipeline_execution_artifacts_response() :: %{
+        "artifactsPersistenceStatus" => list(any())
+      }
+
+  """
+  @type delete_pipeline_execution_artifacts_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3201,6 +3234,9 @@ defmodule AWS.IoTSiteWise do
   ## Example:
 
       describe_pipeline_execution_response() :: %{
+        "artifactsPersistenceConfiguration" => artifacts_persistence_configuration(),
+        "artifactsPersistenceExpiresAt" => [non_neg_integer()],
+        "artifactsPersistenceStatus" => list(any()),
         "computeNodeExecutionDetails" => list(compute_node_execution_details()),
         "endTime" => [non_neg_integer()],
         "executionPriority" => integer(),
@@ -3234,6 +3270,7 @@ defmodule AWS.IoTSiteWise do
   ## Example:
 
       describe_pipeline_response() :: %{
+        "artifactsPersistenceConfiguration" => artifacts_persistence_configuration(),
         "computations" => list(compute_node()),
         "createdAt" => non_neg_integer(),
         "description" => String.t() | atom(),
@@ -5856,6 +5893,30 @@ defmodule AWS.IoTSiteWise do
 
   ## Example:
 
+      redrive_pipeline_execution_request() :: %{
+        optional("clientToken") => String.t() | atom(),
+        optional("computeNodeNames") => list(String.t() | atom())
+      }
+
+  """
+  @type redrive_pipeline_execution_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      redrive_pipeline_execution_response() :: %{
+        "computeNodeNames" => list(String.t() | atom()),
+        "pipelineExecutionId" => String.t() | atom()
+      }
+
+  """
+  @type redrive_pipeline_execution_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       resolve_to() :: %{
         "assetId" => String.t() | atom()
       }
@@ -6070,6 +6131,7 @@ defmodule AWS.IoTSiteWise do
 
       start_pipeline_execution_request() :: %{
         optional("clientToken") => String.t() | atom(),
+        optional("executionArtifactsPersistenceConfigurationOverrides") => artifacts_persistence_configuration(),
         optional("executionEnvironmentVariableOverrides") => execution_environment_variables(),
         optional("executionMountOverrides") => mount_overrides(),
         optional("executionPriority") => integer()
@@ -6609,6 +6671,7 @@ defmodule AWS.IoTSiteWise do
   ## Example:
 
       update_pipeline_request() :: %{
+        optional("artifactsPersistenceConfiguration") => artifacts_persistence_configuration(),
         optional("computations") => list(compute_node()),
         optional("description") => String.t() | atom(),
         optional("environmentVariables") => map()
@@ -7179,6 +7242,15 @@ defmodule AWS.IoTSiteWise do
           | conflicting_operation_exception()
           | access_denied_exception()
 
+  @type delete_pipeline_execution_artifacts_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | limit_exceeded_exception()
+          | invalid_request_exception()
+          | internal_failure_exception()
+          | conflicting_operation_exception()
+          | access_denied_exception()
+
   @type delete_portal_errors() ::
           throttling_exception()
           | resource_not_found_exception()
@@ -7734,6 +7806,15 @@ defmodule AWS.IoTSiteWise do
           | internal_failure_exception()
           | conflicting_operation_exception()
 
+  @type redrive_pipeline_execution_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | limit_exceeded_exception()
+          | invalid_request_exception()
+          | internal_failure_exception()
+          | conflicting_operation_exception()
+          | access_denied_exception()
+
   @type start_pipeline_execution_errors() ::
           throttling_exception()
           | resource_not_found_exception()
@@ -7884,6 +7965,7 @@ defmodule AWS.IoTSiteWise do
   @type update_task_errors() ::
           throttling_exception()
           | resource_not_found_exception()
+          | limit_exceeded_exception()
           | invalid_request_exception()
           | internal_failure_exception()
           | conflicting_operation_exception()
@@ -9754,6 +9836,64 @@ defmodule AWS.IoTSiteWise do
   end
 
   @doc """
+  Deletes the retained artifacts of a FAILED pipeline execution before their
+  retention period ends,
+  including the shared storage that its compute nodes used.
+
+  The pipeline execution remains FAILED, but
+  it can no longer be re-driven once deletion begins. This operation is
+  asynchronous: it returns
+  DELETING while the retained artifacts are being deleted and DELETED once they
+  are deleted. This
+  operation is idempotent: calling it when retained artifacts are already DELETING
+  or DELETED returns
+  success with the current status. Calling it on an execution that is not FAILED
+  returns a conflict
+  error. Use DescribePipelineExecution to check the deletion status.
+  """
+  @spec delete_pipeline_execution_artifacts(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          String.t() | atom(),
+          delete_pipeline_execution_artifacts_request(),
+          list()
+        ) ::
+          {:ok, delete_pipeline_execution_artifacts_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_pipeline_execution_artifacts_errors()}
+  def delete_pipeline_execution_artifacts(
+        %Client{} = client,
+        pipeline_execution_id,
+        pipeline_name,
+        workspace_name,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/workspaces/#{AWS.Util.encode_uri(workspace_name)}/pipelines/#{AWS.Util.encode_uri(pipeline_name)}/executions/#{AWS.Util.encode_uri(pipeline_execution_id)}/artifacts"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata() |> Map.put_new(:host_prefix, "data.")
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      202
+    )
+  end
+
+  @doc """
   Deletes a portal from IoT SiteWise Monitor.
   """
   @spec delete_portal(map(), String.t() | atom(), delete_portal_request(), list()) ::
@@ -10673,7 +10813,7 @@ defmodule AWS.IoTSiteWise do
   Use this
   operation to monitor execution progress and inspect per-node results,
   environment
-  variables, and error details.
+  variables, error details, and the lifecycle of retained execution artifacts.
   """
   @spec describe_pipeline_execution(
           map(),
@@ -13938,6 +14078,76 @@ defmodule AWS.IoTSiteWise do
       input,
       options,
       200
+    )
+  end
+
+  @doc """
+  Re-runs the failed compute nodes of a pipeline execution in place, on the same
+  pipeline
+  execution.
+
+  Compute nodes that succeeded are not re-run, and compute nodes that were blocked
+  by a failure run after their parents succeed. The execution keeps its inputs.
+
+  When computeNodeNames is omitted, every compute node that is FAILED at the time
+  of the call
+  is re-run. When computeNodeNames is provided, only the named compute nodes are
+  re-run. In both
+  cases the pipeline execution can be FAILED or RUNNING.
+
+  A FAILED pipeline execution can be re-driven only while its retained artifacts
+  have not expired or
+  been deleted. Calling it on an execution in any state other than FAILED or
+  RUNNING returns a
+  conflict error. Calling it on a FAILED execution whose retained artifacts have
+  expired,
+  are being deleted or have been deleted returns a conflict error. Calling it when
+  no compute node is
+  FAILED, or when a named compute node is not FAILED (for example, because it is
+  already being re-run),
+  returns a conflict error. This operation is asynchronous; use
+  DescribePipelineExecution to see the
+  execution status.
+  """
+  @spec redrive_pipeline_execution(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          String.t() | atom(),
+          redrive_pipeline_execution_request(),
+          list()
+        ) ::
+          {:ok, redrive_pipeline_execution_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, redrive_pipeline_execution_errors()}
+  def redrive_pipeline_execution(
+        %Client{} = client,
+        pipeline_execution_id,
+        pipeline_name,
+        workspace_name,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/workspaces/#{AWS.Util.encode_uri(workspace_name)}/pipelines/#{AWS.Util.encode_uri(pipeline_name)}/executions/#{AWS.Util.encode_uri(pipeline_execution_id)}/redrive"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata() |> Map.put_new(:host_prefix, "data.")
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      202
     )
   end
 

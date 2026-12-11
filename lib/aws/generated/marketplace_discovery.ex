@@ -134,6 +134,21 @@ defmodule AWS.MarketplaceDiscovery do
 
   ## Example:
 
+      aws_vpc_sse_connect_fulfillment_option() :: %{
+        "fulfillmentOptionDisplayName" => [String.t() | atom()],
+        "fulfillmentOptionId" => [String.t() | atom()],
+        "fulfillmentOptionType" => list(any()),
+        "fulfillmentUrl" => [String.t() | atom()],
+        "usageInstructions" => [String.t() | atom()]
+      }
+
+  """
+  @type aws_vpc_sse_connect_fulfillment_option() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       byol_pricing_term() :: %{
         "id" => String.t() | atom(),
         "type" => list(any())
@@ -308,6 +323,21 @@ defmodule AWS.MarketplaceDiscovery do
 
   ## Example:
 
+      data_as_a_service_fulfillment_option() :: %{
+        "fulfillmentOptionDisplayName" => [String.t() | atom()],
+        "fulfillmentOptionId" => [String.t() | atom()],
+        "fulfillmentOptionType" => list(any()),
+        "fulfillmentUrl" => [String.t() | atom()],
+        "usageInstructions" => [String.t() | atom()]
+      }
+
+  """
+  @type data_as_a_service_fulfillment_option() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       data_exchange_fulfillment_option() :: %{
         "dataArtifacts" => list(data_artifact()),
         "fulfillmentOptionDisplayName" => [String.t() | atom()],
@@ -362,6 +392,21 @@ defmodule AWS.MarketplaceDiscovery do
 
   """
   @type ec2_image_builder_component_fulfillment_option() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ecr_public_fulfillment_option() :: %{
+        "fulfillmentOptionDisplayName" => [String.t() | atom()],
+        "fulfillmentOptionId" => [String.t() | atom()],
+        "fulfillmentOptionType" => list(any()),
+        "fulfillmentUrl" => [String.t() | atom()],
+        "usageInstructions" => [String.t() | atom()]
+      }
+
+  """
+  @type ecr_public_fulfillment_option() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -521,6 +566,7 @@ defmodule AWS.MarketplaceDiscovery do
 
       get_offer_output() :: %{
         "agreementProposalId" => String.t() | atom(),
+        "amendmentAgreementId" => String.t() | atom(),
         "associatedEntities" => list(offer_associated_entity()),
         "availableFromTime" => [non_neg_integer()],
         "badges" => list(purchase_option_badge()),
@@ -531,6 +577,7 @@ defmodule AWS.MarketplaceDiscovery do
         "offerName" => String.t() | atom(),
         "pricingModel" => pricing_model(),
         "replacementAgreementId" => String.t() | atom(),
+        "sellerComplianceDocuments" => map(),
         "sellerOfRecord" => seller_information()
       }
 
@@ -1238,6 +1285,21 @@ defmodule AWS.MarketplaceDiscovery do
 
   ## Example:
 
+      rtb_module_fulfillment_option() :: %{
+        "fulfillmentOptionDisplayName" => [String.t() | atom()],
+        "fulfillmentOptionId" => [String.t() | atom()],
+        "fulfillmentOptionType" => list(any()),
+        "fulfillmentUrl" => [String.t() | atom()],
+        "usageInstructions" => [String.t() | atom()]
+      }
+
+  """
+  @type rtb_module_fulfillment_option() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       saas_cloud_formation_deployment_template() :: %{
         "defaultStackName" => [String.t() | atom()],
         "description" => [String.t() | atom()],
@@ -1422,6 +1484,20 @@ defmodule AWS.MarketplaceDiscovery do
 
   """
   @type selector() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      seller_compliance_document() :: %{
+        "contentType" => list(any()),
+        "displayName" => [String.t() | atom()],
+        "documentType" => list(any()),
+        "value" => [String.t() | atom()]
+      }
+
+  """
+  @type seller_compliance_document() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1751,6 +1827,7 @@ defmodule AWS.MarketplaceDiscovery do
         "currencyCode" => String.t() | atom(),
         "id" => String.t() | atom(),
         "maxTotalChargeAmount" => String.t() | atom(),
+        "paymentRequestApprovalStrategies" => list(list(any())()),
         "type" => list(any())
       }
 
@@ -1984,6 +2061,12 @@ defmodule AWS.MarketplaceDiscovery do
 
   The operation returns results in pages. Use `nextToken` to retrieve the next
   page.
+
+  **Do not depend on the order of attribute types in the response.** The order
+  does not follow the order of the values in `attributeTypes`. The service does
+  not guarantee any order between attribute types, and the order can change
+  without notice. You should identify each entry by the attribute type it contains
+  instead of relying on its position in the list.
   """
   @spec list_listing_attributes(map(), list_listing_attributes_input(), list()) ::
           {:ok, list_listing_attributes_output(), any()}

@@ -315,6 +315,26 @@ defmodule AWS.SocialMessaging do
 
   ## Example:
 
+      delete_whats_app_username_input() :: %{
+        required("originationPhoneNumberId") => String.t() | atom()
+      }
+
+  """
+  @type delete_whats_app_username_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_whats_app_username_output() :: %{}
+
+  """
+  @type delete_whats_app_username_output() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
       dependency_exception() :: %{
         "message" => String.t() | atom()
       }
@@ -863,6 +883,28 @@ defmodule AWS.SocialMessaging do
 
   ## Example:
 
+      list_whats_app_username_suggestions_input() :: %{
+        required("originationPhoneNumberId") => String.t() | atom()
+      }
+
+  """
+  @type list_whats_app_username_suggestions_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_whats_app_username_suggestions_output() :: %{
+        "metaUsernameSuggestions" => list(String.t() | atom())
+      }
+
+  """
+  @type list_whats_app_username_suggestions_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       meta_flow_application_info() :: %{
         "id" => String.t() | atom(),
         "link" => String.t() | atom(),
@@ -1380,6 +1422,30 @@ defmodule AWS.SocialMessaging do
 
   ## Example:
 
+      update_whats_app_username_input() :: %{
+        optional("transferAction") => String.t() | atom(),
+        required("originationPhoneNumberId") => String.t() | atom(),
+        required("username") => String.t() | atom()
+      }
+
+  """
+  @type update_whats_app_username_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_whats_app_username_output() :: %{
+        "status" => String.t() | atom()
+      }
+
+  """
+  @type update_whats_app_username_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       validation_exception() :: %{
         "message" => String.t() | atom()
       }
@@ -1518,7 +1584,9 @@ defmodule AWS.SocialMessaging do
         "metaPhoneNumberId" => String.t() | atom(),
         "phoneNumber" => String.t() | atom(),
         "phoneNumberId" => String.t() | atom(),
-        "qualityRating" => String.t() | atom()
+        "qualityRating" => String.t() | atom(),
+        "username" => String.t() | atom(),
+        "usernameStatus" => String.t() | atom()
       }
 
   """
@@ -1675,6 +1743,14 @@ defmodule AWS.SocialMessaging do
           | dependency_exception()
           | access_denied_by_meta_exception()
 
+  @type delete_whats_app_username_errors() ::
+          throttled_request_exception()
+          | resource_not_found_exception()
+          | invalid_parameters_exception()
+          | internal_service_exception()
+          | dependency_exception()
+          | access_denied_exception()
+
   @type deprecate_whats_app_flow_errors() ::
           throttled_request_exception()
           | resource_not_found_exception()
@@ -1795,6 +1871,14 @@ defmodule AWS.SocialMessaging do
           | dependency_exception()
           | access_denied_by_meta_exception()
 
+  @type list_whats_app_username_suggestions_errors() ::
+          throttled_request_exception()
+          | resource_not_found_exception()
+          | invalid_parameters_exception()
+          | internal_service_exception()
+          | dependency_exception()
+          | access_denied_exception()
+
   @type post_whats_app_message_media_errors() ::
           throttled_request_exception()
           | resource_not_found_exception()
@@ -1890,6 +1974,14 @@ defmodule AWS.SocialMessaging do
           | internal_service_exception()
           | dependency_exception()
           | access_denied_by_meta_exception()
+
+  @type update_whats_app_username_errors() ::
+          throttled_request_exception()
+          | resource_not_found_exception()
+          | invalid_parameters_exception()
+          | internal_service_exception()
+          | dependency_exception()
+          | access_denied_exception()
 
   def metadata do
     %{
@@ -2207,6 +2299,46 @@ defmodule AWS.SocialMessaging do
         {"id", "id"},
         {"metaTemplateId", "metaTemplateId"},
         {"templateName", "templateName"}
+      ]
+      |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Deletes the business username of a WhatsApp business phone number.
+
+  Other businesses can then claim the username.
+
+  If your Amazon Web Services account hasn't accepted the WhatsApp username
+  agreement, this operation returns `AccessDeniedException`. Accept the agreement,
+  and then retry the request.
+  """
+  @spec delete_whats_app_username(map(), delete_whats_app_username_input(), list()) ::
+          {:ok, delete_whats_app_username_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_whats_app_username_errors()}
+  def delete_whats_app_username(%Client{} = client, input, options \\ []) do
+    url_path = "/v1/whatsapp/username"
+    headers = []
+    custom_headers = []
+
+    {query_params, input} =
+      [
+        {"originationPhoneNumberId", "originationPhoneNumberId"}
       ]
       |> Request.build_params(input)
 
@@ -2859,6 +2991,44 @@ defmodule AWS.SocialMessaging do
   end
 
   @doc """
+  Lists the usernames that Meta has reserved for the business portfolio of a
+  WhatsApp business phone number.
+
+  A reserved username is more likely to be approved. To adopt one, call
+  `UpdateWhatsAppUsername`. If a Facebook Page or Instagram account already uses a
+  suggested username, you must link your phone number to that account first.
+
+  If your Amazon Web Services account hasn't accepted the WhatsApp username
+  agreement, this operation returns `AccessDeniedException`. Accept the agreement,
+  and then retry the request.
+  """
+  @spec list_whats_app_username_suggestions(map(), String.t() | atom(), list()) ::
+          {:ok, list_whats_app_username_suggestions_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_whats_app_username_suggestions_errors()}
+  def list_whats_app_username_suggestions(
+        %Client{} = client,
+        origination_phone_number_id,
+        options \\ []
+      ) do
+    url_path = "/v1/whatsapp/username/suggestions"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(origination_phone_number_id) do
+        [{"originationPhoneNumberId", origination_phone_number_id} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Upload a media file to the WhatsApp service.
 
   Only the specified
@@ -3283,6 +3453,42 @@ defmodule AWS.SocialMessaging do
           | {:error, update_whats_app_message_template_errors()}
   def update_whats_app_message_template(%Client{} = client, input, options \\ []) do
     url_path = "/v1/whatsapp/template"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Adopts or changes the business username of a WhatsApp business phone number.
+
+  A phone number can have only one username, and usernames are unique across
+  WhatsApp.
+
+  If your Amazon Web Services account hasn't accepted the WhatsApp username
+  agreement, this operation returns `AccessDeniedException`. Accept the agreement,
+  and then retry the request.
+  """
+  @spec update_whats_app_username(map(), update_whats_app_username_input(), list()) ::
+          {:ok, update_whats_app_username_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_whats_app_username_errors()}
+  def update_whats_app_username(%Client{} = client, input, options \\ []) do
+    url_path = "/v1/whatsapp/username"
     headers = []
     custom_headers = []
     query_params = []

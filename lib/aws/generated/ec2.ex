@@ -7522,6 +7522,7 @@ defmodule AWS.EC2 do
         optional("Throughput") => integer(),
         optional("TrimOnAttach") => list(any()),
         optional("VolumeInitializationRate") => integer(),
+        optional("VolumePlacement") => volume_placement(),
         optional("VolumeType") => list(any())
       }
       
@@ -18010,6 +18011,7 @@ defmodule AWS.EC2 do
         "SnapshotId" => String.t() | atom(),
         "Throughput" => integer(),
         "VolumeInitializationRate" => integer(),
+        "VolumePlacement" => volume_placement(),
         "VolumeSize" => integer(),
         "VolumeType" => list(any())
       }
@@ -37927,6 +37929,7 @@ defmodule AWS.EC2 do
         "VolumeArn" => String.t() | atom(),
         "VolumeId" => String.t() | atom(),
         "VolumeInitializationRate" => integer(),
+        "VolumePlacement" => volume_placement_response(),
         "VolumeType" => list(any())
       }
       
@@ -38013,6 +38016,30 @@ defmodule AWS.EC2 do
       
   """
   @type volume_modification() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      volume_placement() :: %{
+        "GroupId" => String.t() | atom(),
+        "PartitionNumber" => integer()
+      }
+      
+  """
+  @type volume_placement() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      volume_placement_response() :: %{
+        "GroupId" => String.t() | atom(),
+        "PartitionNumber" => integer()
+      }
+      
+  """
+  @type volume_placement_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 

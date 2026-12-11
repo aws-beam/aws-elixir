@@ -3274,6 +3274,7 @@ defmodule AWS.Omics do
 
       run_log_location() :: %{
         "engineLogStream" => String.t() | atom(),
+        "manifestLogStream" => String.t() | atom(),
         "runLogStream" => String.t() | atom()
       }
 

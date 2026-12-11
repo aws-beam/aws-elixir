@@ -3,8 +3,8 @@
 
 defmodule AWS.Interconnect do
   @moduledoc """
-  Provides managed connections between your AWS network resources and select
-  partner network resources.
+  Provides managed connections between your Amazon Web Services network resources
+  and select partner network resources.
   """
 
   alias AWS.Client
@@ -51,6 +51,22 @@ defmodule AWS.Interconnect do
 
   ## Example:
       
+      address() :: %{
+        "addressNumber" => [String.t() | atom()],
+        "country" => [String.t() | atom()],
+        "locality" => [String.t() | atom()],
+        "postalCode" => [String.t() | atom()],
+        "region" => [String.t() | atom()],
+        "street" => [String.t() | atom()]
+      }
+      
+  """
+  @type address() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       attach_point_descriptor() :: %{
         "identifier" => [String.t() | atom()],
         "name" => [String.t() | atom()],
@@ -71,6 +87,17 @@ defmodule AWS.Interconnect do
       
   """
   @type bandwidths() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      conflict_exception() :: %{
+        "message" => [String.t() | atom()]
+      }
+      
+  """
+  @type conflict_exception() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -217,6 +244,19 @@ defmodule AWS.Interconnect do
 
   ## Example:
       
+      estimated_installation_time() :: %{
+        "max" => [integer()],
+        "min" => [integer()],
+        "unit" => list(any())
+      }
+      
+  """
+  @type estimated_installation_time() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       get_connection_request() :: %{
         required("identifier") => String.t() | atom()
       }
@@ -256,6 +296,29 @@ defmodule AWS.Interconnect do
       
   """
   @type get_environment_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_partner_availability_search_request() :: %{
+        required("searchIdentifier") => String.t() | atom()
+      }
+      
+  """
+  @type get_partner_availability_search_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      get_partner_availability_search_response() :: %{
+        "metadata" => partner_availability_search_metadata(),
+        "results" => list(partner_availability_search_result())
+      }
+      
+  """
+  @type get_partner_availability_search_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -373,6 +436,30 @@ defmodule AWS.Interconnect do
 
   ## Example:
       
+      list_partner_availability_searches_request() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom()
+      }
+      
+  """
+  @type list_partner_availability_searches_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_partner_availability_searches_response() :: %{
+        "items" => list(partner_availability_search_summary()),
+        "nextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_partner_availability_searches_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       list_tags_for_resource_request() :: %{
         required("arn") => String.t() | atom()
       }
@@ -395,6 +482,55 @@ defmodule AWS.Interconnect do
 
   ## Example:
       
+      partner_availability_search_metadata() :: %{
+        "address" => address(),
+        "createdAt" => [non_neg_integer()],
+        "id" => String.t() | atom(),
+        "status" => list(any()),
+        "updatedAt" => [non_neg_integer()]
+      }
+      
+  """
+  @type partner_availability_search_metadata() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      partner_availability_search_result() :: %{
+        "availableBandwidths" => list(String.t() | atom()),
+        "canonicalAddress" => address(),
+        "estimatedInstallationTime" => estimated_installation_time(),
+        "moreInformationUri" => [String.t() | atom()],
+        "partnerId" => [String.t() | atom()],
+        "partnerName" => [String.t() | atom()],
+        "partnerPortal" => [String.t() | atom()],
+        "portTypes" => list(String.t() | atom()),
+        "sla" => [float()],
+        "status" => [String.t() | atom()]
+      }
+      
+  """
+  @type partner_availability_search_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      partner_availability_search_summary() :: %{
+        "createdAt" => [non_neg_integer()],
+        "id" => String.t() | atom(),
+        "status" => list(any()),
+        "updatedAt" => [non_neg_integer()]
+      }
+      
+  """
+  @type partner_availability_search_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       resource_not_found_exception() :: %{
         "message" => [String.t() | atom()]
       }
@@ -412,6 +548,31 @@ defmodule AWS.Interconnect do
       
   """
   @type service_quota_exceeded_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      start_partner_availability_search_request() :: %{
+        optional("bandwidth") => String.t() | atom(),
+        optional("clientToken") => [String.t() | atom()],
+        required("address") => address()
+      }
+      
+  """
+  @type start_partner_availability_search_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      start_partner_availability_search_response() :: %{
+        "canonicalAddress" => address(),
+        "id" => String.t() | atom()
+      }
+      
+  """
+  @type start_partner_availability_search_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -511,12 +672,12 @@ defmodule AWS.Interconnect do
   Accepts a connection proposal which was generated at a supported partner's
   portal.
 
-  The proposal contains the Environment and bandwidth that were chosen on the
+  The proposal contains the `Environment` and bandwidth that were chosen on the
   partner's portal and cannot be modified.
 
-  Upon accepting the proposal a connection will be made between the AWS network as
-  accessed via the selected Attach Point and the network previously selected
-  network on the partner's portal.
+  Upon accepting the proposal a connection will be made between the Amazon Web
+  Services network as accessed via the selected `AttachPoint` and the network
+  previously selected network on the partner's portal.
   """
   @spec accept_connection_proposal(map(), accept_connection_proposal_request(), list()) ::
           {:ok, accept_connection_proposal_response(), any()}
@@ -536,8 +697,8 @@ defmodule AWS.Interconnect do
   end of the connection should attach. You can see a list of the available
   Environments by calling `ListEnvironments`
 
-  The Attach Point specifies where within the AWS Network your connection will
-  logically connect.
+  The `AttachPoint` specifies where within the Amazon Web Services Network your
+  connection will logically connect.
 
   After a successful call to this method, the resulting `Connection` will return
   an Activation Key which will need to be brought to the specific partner's portal
@@ -556,7 +717,7 @@ defmodule AWS.Interconnect do
   end
 
   @doc """
-  Deletes an existing Connection with the supplied identifier.
+  Deletes an existing `Connection` with the supplied identifier.
 
   This operation will also inform the remote partner of your intention to delete
   your connection. Note, the partner may still require you to delete to fully
@@ -576,6 +737,8 @@ defmodule AWS.Interconnect do
 
   @doc """
   Describes the details of a connection proposal generated at a partner's portal.
+
+  This proposal is delivered in the form of an Activation Key.
   """
   @spec describe_connection_proposal(map(), describe_connection_proposal_request(), list()) ::
           {:ok, describe_connection_proposal_response(), any()}
@@ -618,7 +781,28 @@ defmodule AWS.Interconnect do
   end
 
   @doc """
-  Lists all Attach Points the caller has access to that are valid for the
+  Retrieves the status and results of a partner availability search started with
+  `StartPartnerAvailabilitySearch`.
+
+  Partners add results as they respond. While the search is still running, the
+  response contains the results received so far.
+
+  The search and its results remain available for 24 hours after the search
+  starts.
+  """
+  @spec get_partner_availability_search(map(), get_partner_availability_search_request(), list()) ::
+          {:ok, get_partner_availability_search_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def get_partner_availability_search(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "GetPartnerAvailabilitySearch", input, options)
+  end
+
+  @doc """
+  Lists all `AttachPoint` options the caller has access to that are valid for the
   specified `Environment`.
   """
   @spec list_attach_points(map(), list_attach_points_request(), list()) ::
@@ -659,8 +843,10 @@ defmodule AWS.Interconnect do
   end
 
   @doc """
-  Lists all of the environments that can produce connections that will land in the
-  called AWS region.
+  Provides the list of all `Environment` objects known to the service.
+
+  When creating a `Connection`, the selected `Environment` is used to determine
+  the partner and location the resulting connectivity provides access to.
   """
   @spec list_environments(map(), list_environments_request(), list()) ::
           {:ok, list_environments_response(), any()}
@@ -674,9 +860,34 @@ defmodule AWS.Interconnect do
   end
 
   @doc """
+  Lists the partner availability searches that you started in the last 24 hours.
+
+  Each item is a summary that doesn't include the searched address. For more
+  information about the address and the partner results, see
+  `GetPartnerAvailabilitySearch`.
+
+  We recommend using pagination to ensure that the operation returns quickly and
+  successfully.
+  """
+  @spec list_partner_availability_searches(
+          map(),
+          list_partner_availability_searches_request(),
+          list()
+        ) ::
+          {:ok, list_partner_availability_searches_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def list_partner_availability_searches(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListPartnerAvailabilitySearches", input, options)
+  end
+
+  @doc """
   List all current tags on the specified resource.
 
-  Currently this supports `Connection` resources.
+  Currently this only supports `Connection` resources.
   """
   @spec list_tags_for_resource(map(), list_tags_for_resource_request(), list()) ::
           {:ok, list_tags_for_resource_response(), any()}
@@ -690,7 +901,38 @@ defmodule AWS.Interconnect do
   end
 
   @doc """
+  Starts a search for Last Mile partners that can provide connectivity at the
+  specified address.
+
+  The search runs in the background. Use `GetPartnerAvailabilitySearch` with the
+  returned identifier to get the results.
+
+  By calling `StartPartnerAvailabilitySearch`, you authorize Amazon Web Services
+  to share the address, Amazon Web Services Region, and bandwidth in your request
+  with the partners that Amazon Web Services queries for availability. You certify
+  that you have the authority to share this information. Providing the partner
+  with your information might involve transferring it to another country or
+  region.
+  """
+  @spec start_partner_availability_search(
+          map(),
+          start_partner_availability_search_request(),
+          list()
+        ) ::
+          {:ok, start_partner_availability_search_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def start_partner_availability_search(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "StartPartnerAvailabilitySearch", input, options)
+  end
+
+  @doc """
   Add new tags to the specified resource.
+
+  Currently this only supports `Connection` resources.
   """
   @spec tag_resource(map(), tag_resource_request(), list()) ::
           {:ok, tag_resource_response(), any()}
@@ -705,6 +947,8 @@ defmodule AWS.Interconnect do
 
   @doc """
   Removes tags from the specified resource.
+
+  Currently this only supports `Connection` resources.
   """
   @spec untag_resource(map(), untag_resource_request(), list()) ::
           {:ok, untag_resource_response(), any()}

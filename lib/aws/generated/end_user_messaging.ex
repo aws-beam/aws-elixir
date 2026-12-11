@@ -27,6 +27,44 @@ defmodule AWS.EndUserMessaging do
 
   ## Example:
 
+      agreement() :: %{
+        "agreementName" => String.t() | atom(),
+        "agreementStatus" => list(any()),
+        "agreementUrl" => String.t() | atom(),
+        "agreementVersion" => String.t() | atom(),
+        "archivedAt" => [non_neg_integer()],
+        "effectiveAt" => [non_neg_integer()],
+        "expiresAt" => [non_neg_integer()]
+      }
+
+  """
+  @type agreement() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      agreement_acceptance() :: %{
+        "acceptanceArn" => String.t() | atom(),
+        "acceptanceId" => String.t() | atom(),
+        "acceptanceStatus" => list(any()),
+        "acceptedAgreementVersion" => String.t() | atom(),
+        "accountId" => String.t() | atom(),
+        "agreement" => agreement(),
+        "agreementName" => String.t() | atom(),
+        "createdAt" => [non_neg_integer()],
+        "homeRegion" => String.t() | atom(),
+        "tags" => list(tag()),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type agreement_acceptance() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       brand_profile_attribute_input() :: %{
         "attachmentBody" => binary(),
         "attributeName" => String.t() | atom(),
@@ -125,6 +163,29 @@ defmodule AWS.EndUserMessaging do
 
   """
   @type conflict_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_agreement_acceptance_input() :: %{
+        optional("tags") => list(tag()),
+        required("agreementName") => String.t() | atom()
+      }
+
+  """
+  @type create_agreement_acceptance_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_agreement_acceptance_output() :: %{
+        "agreementAcceptance" => agreement_acceptance()
+      }
+
+  """
+  @type create_agreement_acceptance_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -262,6 +323,24 @@ defmodule AWS.EndUserMessaging do
 
   ## Example:
 
+      delete_agreement_acceptance_input() :: %{}
+
+  """
+  @type delete_agreement_acceptance_input() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_agreement_acceptance_output() :: %{}
+
+  """
+  @type delete_agreement_acceptance_output() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
       delete_brand_profile_attribute_input() :: %{}
 
   """
@@ -317,6 +396,62 @@ defmodule AWS.EndUserMessaging do
 
   """
   @type delete_notify_code_configuration_output() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      filter() :: %{
+        "name" => String.t() | atom(),
+        "values" => list(String.t() | atom())
+      }
+
+  """
+  @type filter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_agreement_acceptance_input() :: %{
+        optional("includeAgreement") => [boolean()]
+      }
+
+  """
+  @type get_agreement_acceptance_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_agreement_acceptance_output() :: %{
+        "agreementAcceptance" => agreement_acceptance()
+      }
+
+  """
+  @type get_agreement_acceptance_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_agreement_input() :: %{
+        optional("agreementVersion") => String.t() | atom()
+      }
+
+  """
+  @type get_agreement_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_agreement_output() :: %{
+        "agreement" => agreement()
+      }
+
+  """
+  @type get_agreement_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -475,6 +610,56 @@ defmodule AWS.EndUserMessaging do
 
   """
   @type job_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_agreement_acceptances_input() :: %{
+        optional("filters") => list(filter()),
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_agreement_acceptances_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_agreement_acceptances_output() :: %{
+        "agreementAcceptances" => list(agreement_acceptance()),
+        "nextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_agreement_acceptances_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_agreements_input() :: %{
+        optional("filters") => list(filter()),
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_agreements_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_agreements_output() :: %{
+        "agreements" => list(agreement()),
+        "nextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_agreements_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -797,6 +982,29 @@ defmodule AWS.EndUserMessaging do
 
   ## Example:
 
+      update_agreement_acceptance_input() :: %{
+        optional("acceptanceStatus") => list(any()),
+        optional("acceptedAgreementVersion") => String.t() | atom()
+      }
+
+  """
+  @type update_agreement_acceptance_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_agreement_acceptance_output() :: %{
+        "agreementAcceptance" => agreement_acceptance()
+      }
+
+  """
+  @type update_agreement_acceptance_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       update_brand_profile_attribute_input() :: %{
         optional("attachmentBody") => [binary()],
         optional("attributeValue") => String.t() | atom(),
@@ -1082,6 +1290,14 @@ defmodule AWS.EndUserMessaging do
   """
   @type whats_app_parameters() :: %{(String.t() | atom()) => any()}
 
+  @type create_agreement_acceptance_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type create_brand_profile_errors() ::
           validation_exception()
           | throttling_exception()
@@ -1124,6 +1340,13 @@ defmodule AWS.EndUserMessaging do
           | conflict_exception()
           | access_denied_exception()
 
+  @type delete_agreement_acceptance_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type delete_brand_profile_errors() ::
           validation_exception()
           | throttling_exception()
@@ -1146,6 +1369,19 @@ defmodule AWS.EndUserMessaging do
           | resource_not_found_exception()
           | internal_server_exception()
           | conflict_exception()
+          | access_denied_exception()
+
+  @type get_agreement_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_agreement_acceptance_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
           | access_denied_exception()
 
   @type get_brand_profile_errors() ::
@@ -1173,6 +1409,18 @@ defmodule AWS.EndUserMessaging do
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_agreement_acceptances_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_agreements_errors() ::
+          validation_exception()
+          | throttling_exception()
           | internal_server_exception()
           | access_denied_exception()
 
@@ -1239,6 +1487,14 @@ defmodule AWS.EndUserMessaging do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type update_agreement_acceptance_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type update_brand_profile_errors() ::
           validation_exception()
           | throttling_exception()
@@ -1299,6 +1555,39 @@ defmodule AWS.EndUserMessaging do
       signing_name: "end-user-messaging",
       target_prefix: nil
     }
+  end
+
+  @doc """
+  Accepts an agreement for your account.
+
+  An account has at most one agreement acceptance for each agreement, in any
+  status. If you withdrew an acceptance, use UpdateAgreementAcceptance to accept
+  again. If AWS revoked your acceptance, you can't create a new one.
+  """
+  @spec create_agreement_acceptance(map(), create_agreement_acceptance_input(), list()) ::
+          {:ok, create_agreement_acceptance_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_agreement_acceptance_errors()}
+  def create_agreement_acceptance(%Client{} = client, input, options \\ []) do
+    url_path = "/v1/agreement-acceptances"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -1487,6 +1776,45 @@ defmodule AWS.EndUserMessaging do
   end
 
   @doc """
+  Deletes an agreement acceptance.
+
+  A later CreateAgreementAcceptance returns a new ID. You can't delete an
+  agreement acceptance while its status is REVOKED. To withdraw your acceptance
+  but keep the record visible, use UpdateAgreementAcceptance with an
+  acceptanceStatus of WITHDRAWN.
+  """
+  @spec delete_agreement_acceptance(
+          map(),
+          String.t() | atom(),
+          delete_agreement_acceptance_input(),
+          list()
+        ) ::
+          {:ok, delete_agreement_acceptance_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_agreement_acceptance_errors()}
+  def delete_agreement_acceptance(%Client{} = client, acceptance_id, input, options \\ []) do
+    url_path = "/v1/agreement-acceptances/#{AWS.Util.encode_multi_segment_uri(acceptance_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Deletes a brand profile.
 
   This operation also deletes the attributes of the profile and any associated
@@ -1608,6 +1936,65 @@ defmodule AWS.EndUserMessaging do
   end
 
   @doc """
+  Retrieves an agreement, including a presigned URL for its document.
+
+  If the agreement name or version doesn't exist, the operation returns a
+  ValidationException. The operation also returns agreements that aren't active,
+  so that you can preview upcoming features.
+  """
+  @spec get_agreement(map(), String.t() | atom(), String.t() | atom() | nil, list()) ::
+          {:ok, get_agreement_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_agreement_errors()}
+  def get_agreement(%Client{} = client, agreement_name, agreement_version \\ nil, options \\ []) do
+    url_path = "/v1/agreements/#{AWS.Util.encode_uri(agreement_name)}"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(agreement_version) do
+        [{"agreementVersion", agreement_version} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Retrieves an agreement acceptance.
+  """
+  @spec get_agreement_acceptance(map(), String.t() | atom(), String.t() | atom() | nil, list()) ::
+          {:ok, get_agreement_acceptance_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_agreement_acceptance_errors()}
+  def get_agreement_acceptance(
+        %Client{} = client,
+        acceptance_id,
+        include_agreement \\ nil,
+        options \\ []
+      ) do
+    url_path = "/v1/agreement-acceptances/#{AWS.Util.encode_multi_segment_uri(acceptance_id)}"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(include_agreement) do
+        [{"includeAgreement", include_agreement} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Retrieves the metadata for a brand profile, including its name, status, deletion
   protection setting, and timestamps.
 
@@ -1695,6 +2082,72 @@ defmodule AWS.EndUserMessaging do
     meta = metadata()
 
     Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Retrieves a paginated list of the agreement acceptances in your account.
+
+  The response doesn't include the agreements. Use the nextToken parameter to
+  retrieve additional results. You can filter by the agreementName and
+  acceptanceStatus names.
+  """
+  @spec list_agreement_acceptances(map(), list_agreement_acceptances_input(), list()) ::
+          {:ok, list_agreement_acceptances_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_agreement_acceptances_errors()}
+  def list_agreement_acceptances(%Client{} = client, input, options \\ []) do
+    url_path = "/v1/agreement-acceptances/list"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Retrieves a paginated list of agreements.
+
+  The response doesn't include the agreementUrl of each agreement. To retrieve the
+  document, use GetAgreement. Use the nextToken parameter to retrieve additional
+  results. You can filter by the agreementName and agreementStatus names.
+  """
+  @spec list_agreements(map(), list_agreements_input(), list()) ::
+          {:ok, list_agreements_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_agreements_errors()}
+  def list_agreements(%Client{} = client, input, options \\ []) do
+    url_path = "/v1/agreements/list"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -2044,6 +2497,43 @@ defmodule AWS.EndUserMessaging do
       client,
       meta,
       :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Withdraws an agreement acceptance, accepts again after a withdrawal, or accepts
+  the latest version of the agreement.
+
+  You can't update an agreement acceptance while its status is REVOKED.
+  """
+  @spec update_agreement_acceptance(
+          map(),
+          String.t() | atom(),
+          update_agreement_acceptance_input(),
+          list()
+        ) ::
+          {:ok, update_agreement_acceptance_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_agreement_acceptance_errors()}
+  def update_agreement_acceptance(%Client{} = client, acceptance_id, input, options \\ []) do
+    url_path = "/v1/agreement-acceptances/#{AWS.Util.encode_multi_segment_uri(acceptance_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :put,
       url_path,
       query_params,
       custom_headers ++ headers,

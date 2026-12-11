@@ -9,11 +9,16 @@ defmodule AWS.DSQL do
   you can use to manage Amazon Aurora DSQL.
 
   Amazon Aurora DSQL is a serverless, distributed SQL database suitable for
-  workloads of any size. is available in both single-Region and multi-Region
-  configurations, so your clusters and databases are always available even if an
-  Availability Zone or an Amazon Web Services Region are unavailable. lets you
-  focus on using your data to acquire new insights for your business and
-  customers.
+  workloads of any size. Aurora DSQL is available in both single-Region and
+  multi-Region configurations, so your clusters and databases are always available
+  even if an Availability Zone or an Amazon Web Services Region are unavailable.
+  Aurora DSQL lets you focus on using your data to acquire new insights for your
+  business and customers.
+
+  To investigate cluster cost and performance, such as database load, top SQL
+  statements, and wait events, use Amazon CloudWatch Database Insights. For more
+  information, see [Monitoring Aurora DSQL clusters with Aurora DSQL Database Insights](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/dsql-db-insights.html)
+  in the *Aurora DSQL User Guide*.
   """
 
   alias AWS.Client
@@ -29,6 +34,17 @@ defmodule AWS.DSQL do
 
   """
   @type access_denied_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      cluster_status_reason() :: %{
+        "error" => list(any())
+      }
+
+  """
+  @type cluster_status_reason() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -67,6 +83,8 @@ defmodule AWS.DSQL do
         optional("metricGroups") => list(metric_group_request()),
         optional("multiRegionProperties") => multi_region_properties(),
         optional("policy") => String.t() | atom(),
+        optional("recoveryPeriodInDays") => integer(),
+        optional("source") => list(),
         optional("tags") => map()
       }
 
@@ -86,6 +104,8 @@ defmodule AWS.DSQL do
         "identifier" => String.t() | atom(),
         "metricGroups" => list(metric_group_response()),
         "multiRegionProperties" => multi_region_properties(),
+        "recoveryDetails" => recovery_details(),
+        "source" => list(),
         "status" => list(any())
       }
 
@@ -215,10 +235,12 @@ defmodule AWS.DSQL do
 
   ## Example:
 
-      get_cluster_input() :: %{}
+      get_cluster_input() :: %{
+        optional("includeDeleted") => boolean()
+      }
 
   """
-  @type get_cluster_input() :: %{}
+  @type get_cluster_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -226,14 +248,19 @@ defmodule AWS.DSQL do
 
       get_cluster_output() :: %{
         "arn" => String.t() | atom(),
+        "creationProgressPercent" => integer(),
         "creationTime" => non_neg_integer(),
         "deletionProtectionEnabled" => boolean(),
+        "deletionTime" => non_neg_integer(),
         "encryptionDetails" => encryption_details(),
         "endpoint" => String.t() | atom(),
         "identifier" => String.t() | atom(),
         "metricGroups" => list(metric_group_response()),
         "multiRegionProperties" => multi_region_properties(),
+        "recoveryDetails" => recovery_details(),
+        "source" => list(),
         "status" => list(any()),
+        "statusReason" => cluster_status_reason(),
         "tags" => map()
       }
 
@@ -340,6 +367,7 @@ defmodule AWS.DSQL do
   ## Example:
 
       list_clusters_input() :: %{
+        optional("includeDeleted") => boolean(),
         optional("maxResults") => integer(),
         optional("nextToken") => String.t() | atom()
       }
@@ -441,6 +469,29 @@ defmodule AWS.DSQL do
 
   ## Example:
 
+      point_in_time_source() :: %{
+        "sourceClusterIdentifier" => String.t() | atom(),
+        "target" => list()
+      }
+
+  """
+  @type point_in_time_source() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      point_in_time_source_details() :: %{
+        "sourceClusterArn" => String.t() | atom()
+      }
+
+  """
+  @type point_in_time_source_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       put_cluster_policy_input() :: %{
         optional("bypassPolicyLockoutSafetyCheck") => boolean(),
         optional("clientToken") => String.t() | atom(),
@@ -461,6 +512,19 @@ defmodule AWS.DSQL do
 
   """
   @type put_cluster_policy_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      recovery_details() :: %{
+        "earliestRecoverableTime" => [non_neg_integer()],
+        "recoverableUntil" => [non_neg_integer()],
+        "recoveryPeriodInDays" => integer()
+      }
+
+  """
+  @type recovery_details() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -546,6 +610,18 @@ defmodule AWS.DSQL do
 
   ## Example:
 
+      timespec() :: %{
+        "nanoseconds" => [integer()],
+        "seconds" => [float()]
+      }
+
+  """
+  @type timespec() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       untag_resource_input() :: %{
         required("tagKeys") => list(String.t() | atom())
       }
@@ -562,7 +638,8 @@ defmodule AWS.DSQL do
         optional("deletionProtectionEnabled") => boolean(),
         optional("kmsEncryptionKey") => String.t() | atom(),
         optional("metricGroups") => list(metric_group_request()),
-        optional("multiRegionProperties") => multi_region_properties()
+        optional("multiRegionProperties") => multi_region_properties(),
+        optional("recoveryPeriodInDays") => integer()
       }
 
   """
@@ -608,7 +685,10 @@ defmodule AWS.DSQL do
   @type validation_exception_field() :: %{(String.t() | atom()) => any()}
 
   @type create_cluster_errors() ::
-          validation_exception() | service_quota_exceeded_exception() | conflict_exception()
+          validation_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | conflict_exception()
 
   @type create_stream_errors() ::
           validation_exception()
@@ -713,6 +793,27 @@ defmodule AWS.DSQL do
 
      Each peer cluster: exact ARN of each specified peer cluster
 
+  ### dsql:UpdateClusterRecoveryConfiguration
+
+  With this permission, you can set the cluster's recovery period. You need this
+  permission in the following cases:
+
+     You create an empty cluster and specify `recoveryPeriodInDays`.
+
+     You create a cluster from a source and the new cluster's recovery
+  period isn't 0 (the default). The new cluster's recovery period is the value
+  that you specify. If you don't specify `recoveryPeriodInDays`, the new cluster
+  copies the source cluster's recovery period.
+
+  Resources: `arn:aws:dsql:region:account-id:cluster/*`
+
+  ### dsql:CreateClusterFromSource
+
+  With this permission, you can create a cluster from a source cluster's data. You
+  need this permission when you specify `source`.
+
+  Resources: exact ARN of the source cluster
+
   ### dsql:PutWitnessRegion
 
   When specifying `multiRegionProperties.witnessRegion`, permission to set a
@@ -754,7 +855,7 @@ defmodule AWS.DSQL do
   end
 
   @doc """
-  Creates a new change data capture (CDC) stream for a cluster.
+  Creates a new change data capture (CDC) stream for an Aurora DSQL cluster.
 
   The stream captures database changes and delivers them to the specified target
   destination.
@@ -771,8 +872,8 @@ defmodule AWS.DSQL do
 
   ### iam:PassRole
 
-  Permission to pass the IAM role specified in the target definition to the
-  service.
+  Permission to pass the IAM role specified in the target definition to the Aurora
+  DSQL service.
 
   Resources: ARN of the IAM role specified in `targetDefinition.kinesis.roleArn`
 
@@ -932,15 +1033,22 @@ defmodule AWS.DSQL do
   @doc """
   Retrieves information about a cluster.
   """
-  @spec get_cluster(map(), String.t() | atom(), list()) ::
+  @spec get_cluster(map(), String.t() | atom(), String.t() | atom() | nil, list()) ::
           {:ok, get_cluster_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_cluster_errors()}
-  def get_cluster(%Client{} = client, identifier, options \\ []) do
+  def get_cluster(%Client{} = client, identifier, include_deleted \\ nil, options \\ []) do
     url_path = "/cluster/#{AWS.Util.encode_uri(identifier)}"
     headers = []
     query_params = []
+
+    query_params =
+      if !is_nil(include_deleted) do
+        [{"include-deleted", include_deleted} | query_params]
+      else
+        query_params
+      end
 
     meta = metadata()
 
@@ -1008,15 +1116,34 @@ defmodule AWS.DSQL do
   @doc """
   Retrieves information about a list of clusters.
   """
-  @spec list_clusters(map(), String.t() | atom() | nil, String.t() | atom() | nil, list()) ::
+  @spec list_clusters(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_clusters_output(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, list_clusters_errors()}
-  def list_clusters(%Client{} = client, max_results \\ nil, next_token \\ nil, options \\ []) do
+  def list_clusters(
+        %Client{} = client,
+        include_deleted \\ nil,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
     url_path = "/cluster"
     headers = []
     query_params = []
+
+    query_params =
+      if !is_nil(include_deleted) do
+        [{"include-deleted", include_deleted} | query_params]
+      else
+        query_params
+      end
 
     query_params =
       if !is_nil(max_results) do
@@ -1198,8 +1325,13 @@ defmodule AWS.DSQL do
   The *UpdateCluster* API allows you to modify both single-Region and multi-Region
   cluster configurations.
 
-  With the *multiRegionProperties* parameter, you can add or modify witness Region
-  support and manage peer relationships with clusters in other Regions.
+  With the *multiRegionProperties* parameter, you can set the witness Region and
+  peer clusters of a multi-Region cluster.
+
+  *UpdateCluster* accepts *multiRegionProperties* when a multi-Region cluster is
+  in the `PENDING_SETUP` state. After peering completes, *UpdateCluster* rejects
+  any request that includes *multiRegionProperties*. To use a different witness
+  Region or peer clusters, create a new multi-Region cluster.
 
   Note that updating multi-Region clusters requires additional IAM permissions
   beyond those needed for standard cluster updates, as detailed in the Permissions
@@ -1212,6 +1344,15 @@ defmodule AWS.DSQL do
   ### dsql:UpdateCluster
 
   Permission to update a DSQL cluster.
+
+  Resources: `arn:aws:dsql:*region*:*account-id*:cluster/*cluster-id* `
+
+  ## Definitions
+
+  ### dsql:UpdateClusterRecoveryConfiguration
+
+  With this permission, you can set the cluster's recovery period. You need this
+  permission when you specify `recoveryPeriodInDays`.
 
   Resources: `arn:aws:dsql:*region*:*account-id*:cluster/*cluster-id* `
 

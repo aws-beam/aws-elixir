@@ -525,7 +525,8 @@ defmodule AWS.MarketplaceAgreement do
       buyer_agreement_approval_plan() :: %{
         "levels" => list(buyer_agreement_approval_plan_level()),
         "name" => String.t() | atom(),
-        "planReference" => String.t() | atom()
+        "planReference" => String.t() | atom(),
+        "policySource" => buyer_agreement_approval_policy_source()
       }
       
   """
@@ -566,6 +567,30 @@ defmodule AWS.MarketplaceAgreement do
       
   """
   @type buyer_agreement_approval_plan_level() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      buyer_agreement_approval_policy_rule() :: %{
+        "name" => String.t() | atom()
+      }
+      
+  """
+  @type buyer_agreement_approval_policy_rule() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      buyer_agreement_approval_policy_source() :: %{
+        "approvalPolicyId" => String.t() | atom(),
+        "approvalPolicyRevision" => float(),
+        "matchedRules" => list(buyer_agreement_approval_policy_rule())
+      }
+      
+  """
+  @type buyer_agreement_approval_policy_source() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1179,6 +1204,8 @@ defmodule AWS.MarketplaceAgreement do
         "createdAt" => [non_neg_integer()],
         "currencyCode" => String.t() | atom(),
         "description" => String.t() | atom(),
+        "invoiceDescription" => String.t() | atom(),
+        "invoiceId" => String.t() | atom(),
         "name" => String.t() | atom(),
         "paymentRequestId" => String.t() | atom(),
         "status" => list(any()),
@@ -1629,6 +1656,7 @@ defmodule AWS.MarketplaceAgreement do
         "chargeId" => String.t() | atom(),
         "createdAt" => [non_neg_integer()],
         "currencyCode" => String.t() | atom(),
+        "invoiceId" => String.t() | atom(),
         "name" => String.t() | atom(),
         "paymentRequestId" => String.t() | atom(),
         "status" => list(any()),
@@ -2059,6 +2087,7 @@ defmodule AWS.MarketplaceAgreement do
       send_agreement_payment_request_input() :: %{
         optional("clientToken") => String.t() | atom(),
         optional("description") => String.t() | atom(),
+        optional("invoiceDescription") => String.t() | atom(),
         required("agreementId") => String.t() | atom(),
         required("chargeAmount") => String.t() | atom(),
         required("name") => String.t() | atom(),
@@ -2078,6 +2107,7 @@ defmodule AWS.MarketplaceAgreement do
         "createdAt" => non_neg_integer(),
         "currencyCode" => String.t() | atom(),
         "description" => String.t() | atom(),
+        "invoiceDescription" => String.t() | atom(),
         "name" => String.t() | atom(),
         "paymentRequestId" => String.t() | atom(),
         "status" => list(any())
@@ -2282,6 +2312,7 @@ defmodule AWS.MarketplaceAgreement do
         "currencyCode" => String.t() | atom(),
         "id" => String.t() | atom(),
         "maxTotalChargeAmount" => String.t() | atom(),
+        "paymentRequestApprovalStrategies" => list(list(any())()),
         "type" => String.t() | atom()
       }
       
@@ -2940,10 +2971,11 @@ defmodule AWS.MarketplaceAgreement do
   @doc """
   Retrieves the approval plans that apply to an agreement request.
 
-  Only the acceptor of the agreement request can call this operation. Each
-  approval plan lists its approval levels and the approvers at each level. Pass
-  the `planReference` of an approval plan to `StartAgreementApprovals` to start an
-  agreement approval for it.
+  The acceptor, or the management account or a delegated administrator of the
+  acceptor's AWS organization, can call this operation. Each approval plan lists
+  its approval levels and the approvers at each level. Pass the `planReference` of
+  an approval plan to `StartAgreementApprovals` to start an agreement approval for
+  it.
   """
   @spec get_agreement_request_approval_plans(
           map(),

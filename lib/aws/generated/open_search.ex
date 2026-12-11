@@ -616,6 +616,29 @@ defmodule AWS.OpenSearch do
 
   ## Example:
 
+      cancel_ingestion_job_request() :: %{}
+
+  """
+  @type cancel_ingestion_job_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      cancel_ingestion_job_response() :: %{
+        "DomainName" => String.t() | atom(),
+        "IngestionJobId" => String.t() | atom(),
+        "IngestionJobName" => String.t() | atom(),
+        "Status" => list(any())
+      }
+
+  """
+  @type cancel_ingestion_job_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       cancel_service_software_update_request() :: %{
         required("DomainName") => String.t() | atom()
       }
@@ -1043,6 +1066,59 @@ defmodule AWS.OpenSearch do
 
   ## Example:
 
+      create_ingestion_job_request() :: %{
+        optional("FailureIndexName") => String.t() | atom(),
+        optional("TagList") => list(tag()),
+        required("IndexName") => String.t() | atom(),
+        required("IngestionJobName") => String.t() | atom(),
+        required("Source") => ingestion_job_source()
+      }
+
+  """
+  @type create_ingestion_job_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_ingestion_job_response() :: %{
+        "IngestionJobDetail" => ingestion_job_detail()
+      }
+
+  """
+  @type create_ingestion_job_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_ingestion_stream_request() :: %{
+        optional("FailureIndexName") => String.t() | atom(),
+        optional("TagList") => list(tag()),
+        required("IndexName") => String.t() | atom(),
+        required("IngestionStreamName") => String.t() | atom(),
+        required("RoleArn") => String.t() | atom(),
+        required("Source") => ingestion_stream_source()
+      }
+
+  """
+  @type create_ingestion_stream_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_ingestion_stream_response() :: %{
+        "IngestionStreamDetail" => ingestion_stream_detail()
+      }
+
+  """
+  @type create_ingestion_stream_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       create_outbound_connection_request() :: %{
         optional("ConnectionMode") => list(any()),
         optional("ConnectionProperties") => connection_properties(),
@@ -1304,6 +1380,29 @@ defmodule AWS.OpenSearch do
 
   """
   @type delete_index_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_ingestion_stream_request() :: %{}
+
+  """
+  @type delete_ingestion_stream_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_ingestion_stream_response() :: %{
+        "DomainName" => String.t() | atom(),
+        "IngestionStreamId" => String.t() | atom(),
+        "IngestionStreamName" => String.t() | atom(),
+        "Status" => list(any())
+      }
+
+  """
+  @type delete_ingestion_stream_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2566,6 +2665,46 @@ defmodule AWS.OpenSearch do
 
   ## Example:
 
+      get_ingestion_job_request() :: %{}
+
+  """
+  @type get_ingestion_job_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_ingestion_job_response() :: %{
+        "IngestionJobDetail" => ingestion_job_detail()
+      }
+
+  """
+  @type get_ingestion_job_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_ingestion_stream_request() :: %{}
+
+  """
+  @type get_ingestion_stream_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_ingestion_stream_response() :: %{
+        "IngestionStreamDetail" => ingestion_stream_detail()
+      }
+
+  """
+  @type get_ingestion_stream_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_migration_request() :: %{}
 
   """
@@ -2784,6 +2923,187 @@ defmodule AWS.OpenSearch do
 
   """
   @type inbound_connection_status() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_issue() :: %{
+        "Code" => list(any()),
+        "Message" => String.t() | atom()
+      }
+
+  """
+  @type ingestion_issue() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_job_detail() :: %{
+        "ActiveAlerts" => list(ingestion_issue()),
+        "Arn" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "DomainArn" => String.t() | atom(),
+        "DomainName" => String.t() | atom(),
+        "FailureIndexName" => String.t() | atom(),
+        "FailureReasons" => list(ingestion_issue()),
+        "IndexName" => String.t() | atom(),
+        "IngestionJobId" => String.t() | atom(),
+        "IngestionJobName" => String.t() | atom(),
+        "Source" => ingestion_job_source(),
+        "State" => list(any()),
+        "Statistics" => ingestion_statistics(),
+        "Status" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type ingestion_job_detail() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_job_s3_source() :: %{
+        "Bucket" => String.t() | atom(),
+        "BucketOwnerAccountId" => String.t() | atom(),
+        "KeyPrefix" => String.t() | atom()
+      }
+
+  """
+  @type ingestion_job_s3_source() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_job_source() :: %{
+        "S3" => ingestion_job_s3_source()
+      }
+
+  """
+  @type ingestion_job_source() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_job_summary() :: %{
+        "Arn" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "IndexName" => String.t() | atom(),
+        "IngestionJobId" => String.t() | atom(),
+        "IngestionJobName" => String.t() | atom(),
+        "Status" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type ingestion_job_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_s3_statistics() :: %{
+        "ObjectsDiscovered" => float(),
+        "ObjectsFailed" => float(),
+        "ObjectsIngested" => float()
+      }
+
+  """
+  @type ingestion_s3_statistics() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_statistics() :: %{
+        "S3" => ingestion_s3_statistics()
+      }
+
+  """
+  @type ingestion_statistics() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_stream_bucket_config() :: %{
+        "Bucket" => String.t() | atom(),
+        "BucketOwnerAccountId" => String.t() | atom(),
+        "InitialScan" => list(any())
+      }
+
+  """
+  @type ingestion_stream_bucket_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_stream_detail() :: %{
+        "ActiveAlerts" => list(ingestion_issue()),
+        "Arn" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "DomainArn" => String.t() | atom(),
+        "DomainName" => String.t() | atom(),
+        "FailureIndexName" => String.t() | atom(),
+        "FailureReasons" => list(ingestion_issue()),
+        "IndexName" => String.t() | atom(),
+        "IngestionStreamId" => String.t() | atom(),
+        "IngestionStreamName" => String.t() | atom(),
+        "RoleArn" => String.t() | atom(),
+        "Source" => ingestion_stream_source(),
+        "State" => list(any()),
+        "Statistics" => ingestion_statistics(),
+        "Status" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type ingestion_stream_detail() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_stream_s3_source() :: %{
+        "Buckets" => list(ingestion_stream_bucket_config()),
+        "SqsArn" => String.t() | atom()
+      }
+
+  """
+  @type ingestion_stream_s3_source() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_stream_source() :: %{
+        "S3" => ingestion_stream_s3_source()
+      }
+
+  """
+  @type ingestion_stream_source() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ingestion_stream_summary() :: %{
+        "Arn" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "IndexName" => String.t() | atom(),
+        "IngestionStreamId" => String.t() | atom(),
+        "IngestionStreamName" => String.t() | atom(),
+        "Status" => list(any()),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type ingestion_stream_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3192,6 +3512,54 @@ defmodule AWS.OpenSearch do
 
   """
   @type list_domains_for_package_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_ingestion_jobs_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_ingestion_jobs_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_ingestion_jobs_response() :: %{
+        "IngestionJobSummaries" => list(ingestion_job_summary()),
+        "NextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_ingestion_jobs_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_ingestion_streams_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_ingestion_streams_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_ingestion_streams_response() :: %{
+        "IngestionStreamSummaries" => list(ingestion_stream_summary()),
+        "NextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_ingestion_streams_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -5140,6 +5508,15 @@ defmodule AWS.OpenSearch do
           | disabled_operation_exception()
           | base_exception()
 
+  @type cancel_ingestion_job_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_exception()
+          | disabled_operation_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type cancel_service_software_update_errors() ::
           validation_exception()
           | resource_not_found_exception()
@@ -5177,6 +5554,30 @@ defmodule AWS.OpenSearch do
           | internal_exception()
           | disabled_operation_exception()
           | dependency_failure_exception()
+          | access_denied_exception()
+
+  @type create_ingestion_job_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | limit_exceeded_exception()
+          | internal_exception()
+          | disabled_operation_exception()
+          | dependency_failure_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_ingestion_stream_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | limit_exceeded_exception()
+          | internal_exception()
+          | disabled_operation_exception()
+          | dependency_failure_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type create_outbound_connection_errors() ::
@@ -5242,6 +5643,15 @@ defmodule AWS.OpenSearch do
           | internal_exception()
           | disabled_operation_exception()
           | dependency_failure_exception()
+          | access_denied_exception()
+
+  @type delete_ingestion_stream_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_exception()
+          | disabled_operation_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type delete_outbound_connection_errors() ::
@@ -5467,6 +5877,22 @@ defmodule AWS.OpenSearch do
           | dependency_failure_exception()
           | access_denied_exception()
 
+  @type get_ingestion_job_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_exception()
+          | disabled_operation_exception()
+          | access_denied_exception()
+
+  @type get_ingestion_stream_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_exception()
+          | disabled_operation_exception()
+          | access_denied_exception()
+
   @type get_migration_errors() ::
           validation_exception()
           | resource_not_found_exception()
@@ -5547,6 +5973,22 @@ defmodule AWS.OpenSearch do
           | resource_not_found_exception()
           | internal_exception()
           | base_exception()
+          | access_denied_exception()
+
+  @type list_ingestion_jobs_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_exception()
+          | disabled_operation_exception()
+          | access_denied_exception()
+
+  @type list_ingestion_streams_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_exception()
+          | disabled_operation_exception()
           | access_denied_exception()
 
   @type list_insights_errors() ::
@@ -6149,6 +6591,52 @@ defmodule AWS.OpenSearch do
   end
 
   @doc """
+  Cancels an in-progress ingestion job.
+
+  Documents that were already indexed before the
+  cancellation remain in the index.
+  """
+  @spec cancel_ingestion_job(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          cancel_ingestion_job_request(),
+          list()
+        ) ::
+          {:ok, cancel_ingestion_job_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, cancel_ingestion_job_errors()}
+  def cancel_ingestion_job(
+        %Client{} = client,
+        domain_name,
+        ingestion_job_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/2021-01-01/opensearch/domain/#{AWS.Util.encode_uri(domain_name)}/ingestionJob/#{AWS.Util.encode_uri(ingestion_job_id)}/cancel"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Cancels a scheduled service software update for an Amazon OpenSearch Service
   domain.
 
@@ -6305,6 +6793,84 @@ defmodule AWS.OpenSearch do
           | {:error, create_index_errors()}
   def create_index(%Client{} = client, domain_name, input, options \\ []) do
     url_path = "/2021-01-01/opensearch/domain/#{AWS.Util.encode_uri(domain_name)}/index"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates an ingestion job that performs a one-time bulk ingestion of data from an
+  Amazon S3 bucket into an index in an OpenSearch Service domain.
+
+  An ingestion job scans
+  the source bucket, indexes the documents it finds, and then completes. To
+  continuously
+  ingest new data as it arrives, use `CreateIngestionStream` instead.
+  """
+  @spec create_ingestion_job(map(), String.t() | atom(), create_ingestion_job_request(), list()) ::
+          {:ok, create_ingestion_job_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_ingestion_job_errors()}
+  def create_ingestion_job(%Client{} = client, domain_name, input, options \\ []) do
+    url_path = "/2021-01-01/opensearch/domain/#{AWS.Util.encode_uri(domain_name)}/ingestionJob"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates an ingestion stream that continuously ingests data from Amazon S3
+  buckets
+  into an index in an OpenSearch Service domain.
+
+  An ingestion stream processes Amazon S3
+  event notifications delivered to an Amazon SQS queue and ingests new objects as
+  they
+  arrive. The stream continues to ingest data until you delete it. To perform a
+  one-time
+  bulk ingestion instead, use `CreateIngestionJob`.
+  """
+  @spec create_ingestion_stream(
+          map(),
+          String.t() | atom(),
+          create_ingestion_stream_request(),
+          list()
+        ) ::
+          {:ok, create_ingestion_stream_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_ingestion_stream_errors()}
+  def create_ingestion_stream(%Client{} = client, domain_name, input, options \\ []) do
+    url_path = "/2021-01-01/opensearch/domain/#{AWS.Util.encode_uri(domain_name)}/ingestionStream"
     headers = []
     custom_headers = []
     query_params = []
@@ -6615,6 +7181,52 @@ defmodule AWS.OpenSearch do
   def delete_index(%Client{} = client, domain_name, index_name, input, options \\ []) do
     url_path =
       "/2021-01-01/opensearch/domain/#{AWS.Util.encode_uri(domain_name)}/index/#{AWS.Util.encode_uri(index_name)}"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Deletes an ingestion stream.
+
+  Documents that were already indexed by the stream remain
+  in the index.
+  """
+  @spec delete_ingestion_stream(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          delete_ingestion_stream_request(),
+          list()
+        ) ::
+          {:ok, delete_ingestion_stream_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_ingestion_stream_errors()}
+  def delete_ingestion_stream(
+        %Client{} = client,
+        domain_name,
+        ingestion_stream_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/2021-01-01/opensearch/domain/#{AWS.Util.encode_uri(domain_name)}/ingestionStream/#{AWS.Util.encode_uri(ingestion_stream_id)}"
 
     headers = []
     custom_headers = []
@@ -7741,6 +8353,50 @@ defmodule AWS.OpenSearch do
   end
 
   @doc """
+  Returns information about an ingestion job, including its configuration, status,
+  and
+  processing state.
+  """
+  @spec get_ingestion_job(map(), String.t() | atom(), String.t() | atom(), list()) ::
+          {:ok, get_ingestion_job_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_ingestion_job_errors()}
+  def get_ingestion_job(%Client{} = client, domain_name, ingestion_job_id, options \\ []) do
+    url_path =
+      "/2021-01-01/opensearch/domain/#{AWS.Util.encode_uri(domain_name)}/ingestionJob/#{AWS.Util.encode_uri(ingestion_job_id)}"
+
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns information about an ingestion stream, including its configuration,
+  status,
+  and processing state.
+  """
+  @spec get_ingestion_stream(map(), String.t() | atom(), String.t() | atom(), list()) ::
+          {:ok, get_ingestion_stream_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_ingestion_stream_errors()}
+  def get_ingestion_stream(%Client{} = client, domain_name, ingestion_stream_id, options \\ []) do
+    url_path =
+      "/2021-01-01/opensearch/domain/#{AWS.Util.encode_uri(domain_name)}/ingestionStream/#{AWS.Util.encode_uri(ingestion_stream_id)}"
+
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Retrieves the current status and progress of a migration job, including the
   number of exported and imported objects and error details if the migration
   failed.
@@ -8164,6 +8820,96 @@ defmodule AWS.OpenSearch do
         options \\ []
       ) do
     url_path = "/2021-01-01/packages/#{AWS.Util.encode_uri(package_id)}/domains"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns a list of ingestion jobs in a domain.
+  """
+  @spec list_ingestion_jobs(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_ingestion_jobs_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_ingestion_jobs_errors()}
+  def list_ingestion_jobs(
+        %Client{} = client,
+        domain_name,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/2021-01-01/opensearch/domain/#{AWS.Util.encode_uri(domain_name)}/ingestionJobs"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns a list of ingestion streams in a domain.
+  """
+  @spec list_ingestion_streams(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_ingestion_streams_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_ingestion_streams_errors()}
+  def list_ingestion_streams(
+        %Client{} = client,
+        domain_name,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path =
+      "/2021-01-01/opensearch/domain/#{AWS.Util.encode_uri(domain_name)}/ingestionStreams"
+
     headers = []
     query_params = []
 

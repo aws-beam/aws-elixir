@@ -461,6 +461,7 @@ defmodule AWS.ElasticLoadBalancingv2 do
         optional("Port") => integer(),
         optional("Protocol") => list(any()),
         optional("ProtocolVersion") => String.t() | atom(),
+        optional("QuicCidEncryptionEnabled") => boolean(),
         optional("Tags") => list(tag()),
         optional("TargetControlPort") => integer(),
         optional("TargetType") => list(any()),
@@ -1893,6 +1894,19 @@ defmodule AWS.ElasticLoadBalancingv2 do
 
   ## Example:
       
+      quic_cid_encryption() :: %{
+        "Reason" => list(any()),
+        "SecretArn" => String.t() | atom(),
+        "SecretStatus" => list(any())
+      }
+      
+  """
+  @type quic_cid_encryption() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       redirect_action_config() :: %{
         "Host" => String.t() | atom(),
         "Path" => String.t() | atom(),
@@ -2347,6 +2361,7 @@ defmodule AWS.ElasticLoadBalancingv2 do
         "Port" => integer(),
         "Protocol" => list(any()),
         "ProtocolVersion" => String.t() | atom(),
+        "QuicCidEncryption" => quic_cid_encryption(),
         "TargetControlPort" => integer(),
         "TargetGroupArn" => String.t() | atom(),
         "TargetGroupName" => String.t() | atom(),

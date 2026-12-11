@@ -258,6 +258,29 @@ defmodule AWS.S3Vectors do
 
   ## Example:
 
+      get_vector_bucket_logging_input() :: %{
+        optional("vectorBucketArn") => String.t() | atom(),
+        optional("vectorBucketName") => String.t() | atom()
+      }
+
+  """
+  @type get_vector_bucket_logging_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_vector_bucket_logging_output() :: %{
+        "vectorBucketLoggingStatus" => vector_bucket_logging_status()
+      }
+
+  """
+  @type get_vector_bucket_logging_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_vector_bucket_output() :: %{
         "vectorBucket" => vector_bucket()
       }
@@ -524,6 +547,19 @@ defmodule AWS.S3Vectors do
 
   ## Example:
 
+      logging_enabled() :: %{
+        "targetBucket" => String.t() | atom(),
+        "targetObjectKeyFormat" => target_object_key_format(),
+        "targetPrefix" => String.t() | atom()
+      }
+
+  """
+  @type logging_enabled() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       metadata_configuration() :: %{
         "nonFilterableMetadataKeys" => list(String.t() | atom()),
         "textSearchConfigurations" => list(text_search_configuration())
@@ -569,6 +605,17 @@ defmodule AWS.S3Vectors do
 
   ## Example:
 
+      partitioned_prefix() :: %{
+        "partitionDateSource" => list(any())
+      }
+
+  """
+  @type partitioned_prefix() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       put_input_vector() :: %{
         "data" => list(),
         "key" => String.t() | atom(),
@@ -599,6 +646,28 @@ defmodule AWS.S3Vectors do
 
   """
   @type put_vector_bucket_default_index_mode_output() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      put_vector_bucket_logging_input() :: %{
+        optional("vectorBucketArn") => String.t() | atom(),
+        optional("vectorBucketName") => String.t() | atom(),
+        required("vectorBucketLoggingStatus") => vector_bucket_logging_status()
+      }
+
+  """
+  @type put_vector_bucket_logging_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_vector_bucket_logging_output() :: %{}
+
+  """
+  @type put_vector_bucket_logging_output() :: %{}
 
   @typedoc """
 
@@ -776,6 +845,17 @@ defmodule AWS.S3Vectors do
 
   ## Example:
 
+      target_object_key_format() :: %{
+        "partitionedPrefix" => partitioned_prefix()
+      }
+
+  """
+  @type target_object_key_format() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       text_search_configuration() :: %{
         "language" => list(any()),
         "metadataKey" => String.t() | atom(),
@@ -919,6 +999,17 @@ defmodule AWS.S3Vectors do
 
   ## Example:
 
+      vector_bucket_logging_status() :: %{
+        "loggingEnabled" => logging_enabled()
+      }
+
+  """
+  @type vector_bucket_logging_status() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       vector_bucket_summary() :: %{
         "creationTime" => [non_neg_integer()],
         "vectorBucketArn" => String.t() | atom(),
@@ -960,6 +1051,9 @@ defmodule AWS.S3Vectors do
 
   @type get_vector_bucket_errors() :: service_unavailable_exception() | not_found_exception()
 
+  @type get_vector_bucket_logging_errors() ::
+          service_unavailable_exception() | not_found_exception()
+
   @type get_vector_bucket_policy_errors() ::
           service_unavailable_exception() | not_found_exception()
 
@@ -982,6 +1076,9 @@ defmodule AWS.S3Vectors do
 
   @type put_vector_bucket_default_index_mode_errors() ::
           service_unavailable_exception() | not_found_exception()
+
+  @type put_vector_bucket_logging_errors() ::
+          service_unavailable_exception() | not_found_exception() | conflict_exception()
 
   @type put_vector_bucket_policy_errors() ::
           service_unavailable_exception() | not_found_exception()
@@ -1344,6 +1441,47 @@ defmodule AWS.S3Vectors do
   end
 
   @doc """
+  Gets the server access logging configuration for a vector bucket.
+
+  To specify the bucket, use either the vector bucket name or the vector bucket
+  Amazon Resource Name (ARN). For more information, see [Server access logging for vector
+  buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html)
+  in the *Amazon Simple Storage Service User Guide*.
+
+  ## Definitions
+
+  ### Permissions
+
+  You must have the `s3vectors:GetVectorBucketLogging` permission to use this
+  operation.
+  """
+  @spec get_vector_bucket_logging(map(), get_vector_bucket_logging_input(), list()) ::
+          {:ok, get_vector_bucket_logging_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_vector_bucket_logging_errors()}
+  def get_vector_bucket_logging(%Client{} = client, input, options \\ []) do
+    url_path = "/GetVectorBucketLogging"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Gets details about a vector bucket policy.
 
   To specify the bucket, you must use either the vector bucket name or the vector
@@ -1605,6 +1743,72 @@ defmodule AWS.S3Vectors do
           | {:error, put_vector_bucket_default_index_mode_errors()}
   def put_vector_bucket_default_index_mode(%Client{} = client, input, options \\ []) do
     url_path = "/PutVectorBucketDefaultIndexMode"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Sets, updates, or removes the server access logging configuration for a vector
+  bucket.
+
+  When logging is enabled, Amazon S3 delivers a record of the requests made to the
+  vector bucket and its vector indexes to the target general purpose bucket that
+  you specify. To disable logging, call this operation with an empty
+  `vectorBucketLoggingStatus`. For more information, see [Server access logging for vector
+  buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html)
+  in the *Amazon Simple Storage Service User Guide*.
+
+  To specify the vector bucket, use either the vector bucket name or the vector
+  bucket Amazon Resource Name (ARN).
+
+  When you enable or update logging, `PutVectorBucketLogging` checks that the
+  target bucket is in the same Amazon Web Services Region and owned by the same
+  Amazon Web Services account as the vector bucket, doesn't use SSE-KMS or
+  DSSE-KMS default encryption, and doesn't have S3 Object Lock enabled. If a check
+  fails, the request returns a `ValidationException` that identifies the failed
+  requirement.
+
+  ## Definitions
+
+  ### Permissions
+
+  You must have the `s3vectors:PutVectorBucketLogging` permission to use this
+  operation.
+
+  To enable or update logging, you also need the `s3:ListBucket`,
+  `s3:GetBucketLocation`, `s3:GetEncryptionConfiguration`, and
+  `s3:GetBucketObjectLockConfiguration` permissions on the target bucket. S3
+  Vectors uses your permissions to check the target bucket requirements.
+
+  To deliver logs, the target bucket must have a bucket policy that grants
+  `s3:PutObject` to the logging service principal (`logging.s3.amazonaws.com`). If
+  you enable logging with the Amazon Web Services SDKs, the Amazon Web Services
+  CLI, or the S3 Vectors API, you must add this bucket policy. For more
+  information, see [Server access logging for vector buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html)
+  in the *Amazon Simple Storage Service User Guide*.
+  """
+  @spec put_vector_bucket_logging(map(), put_vector_bucket_logging_input(), list()) ::
+          {:ok, put_vector_bucket_logging_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_vector_bucket_logging_errors()}
+  def put_vector_bucket_logging(%Client{} = client, input, options \\ []) do
+    url_path = "/PutVectorBucketLogging"
     headers = []
     custom_headers = []
     query_params = []

@@ -7405,7 +7405,7 @@ defmodule AWS.LexModelsV2 do
   def metadata do
     %{
       api_version: "2020-08-07",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "models-v2-lex",
       global?: false,

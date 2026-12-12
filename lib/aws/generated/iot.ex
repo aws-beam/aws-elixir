@@ -11886,7 +11886,7 @@ defmodule AWS.IoT do
   def metadata do
     %{
       api_version: "2015-05-28",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "iot",
       global?: false,

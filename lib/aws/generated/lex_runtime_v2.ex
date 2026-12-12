@@ -718,7 +718,7 @@ defmodule AWS.LexRuntimeV2 do
   def metadata do
     %{
       api_version: "2020-08-07",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "runtime-v2-lex",
       global?: false,

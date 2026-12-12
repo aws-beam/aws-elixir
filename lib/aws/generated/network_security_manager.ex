@@ -2384,7 +2384,7 @@ defmodule AWS.NetworkSecurityManager do
   def metadata do
     %{
       api_version: "2025-10-30",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "network-security-manager",
       global?: false,

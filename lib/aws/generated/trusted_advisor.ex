@@ -729,7 +729,7 @@ defmodule AWS.TrustedAdvisor do
   def metadata do
     %{
       api_version: "2022-09-15",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "trustedadvisor",
       global?: false,

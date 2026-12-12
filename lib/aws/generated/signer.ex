@@ -1019,7 +1019,7 @@ defmodule AWS.Signer do
   def metadata do
     %{
       api_version: "2017-08-25",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "signer",
       global?: false,

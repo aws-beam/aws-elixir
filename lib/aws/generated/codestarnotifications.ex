@@ -630,7 +630,7 @@ defmodule AWS.Codestarnotifications do
   def metadata do
     %{
       api_version: "2019-10-15",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "codestar-notifications",
       global?: false,

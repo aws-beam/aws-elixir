@@ -1465,7 +1465,7 @@ defmodule AWS.ConnectHealth do
   def metadata do
     %{
       api_version: "2025-01-29",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "health-agent",
       global?: false,

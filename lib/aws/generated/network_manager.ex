@@ -5814,7 +5814,7 @@ defmodule AWS.NetworkManager do
   def metadata do
     %{
       api_version: "2019-07-05",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: "us-west-2",
       endpoint_prefix: "networkmanager",
       global?: true,

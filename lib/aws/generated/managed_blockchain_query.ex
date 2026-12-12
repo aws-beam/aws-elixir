@@ -729,7 +729,7 @@ defmodule AWS.ManagedBlockchainQuery do
   def metadata do
     %{
       api_version: "2023-05-04",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "managedblockchain-query",
       global?: false,

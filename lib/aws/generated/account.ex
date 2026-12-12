@@ -640,7 +640,7 @@ defmodule AWS.Account do
   def metadata do
     %{
       api_version: "2021-02-01",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: "us-east-1",
       endpoint_prefix: "account",
       global?: true,

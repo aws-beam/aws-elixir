@@ -1068,7 +1068,7 @@ defmodule AWS.LambdaCore do
   def metadata do
     %{
       api_version: "2026-04-30",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "lambda",
       global?: false,

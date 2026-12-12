@@ -928,7 +928,7 @@ defmodule AWS.ServiceCatalogAppRegistry do
   def metadata do
     %{
       api_version: "2020-06-24",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "servicecatalog-appregistry",
       global?: false,

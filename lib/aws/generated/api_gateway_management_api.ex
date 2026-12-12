@@ -122,7 +122,7 @@ defmodule AWS.ApiGatewayManagementApi do
   def metadata do
     %{
       api_version: "2018-11-29",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "execute-api",
       global?: false,

@@ -1115,7 +1115,7 @@ defmodule AWS.S3Vectors do
   def metadata do
     %{
       api_version: "2025-07-15",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "s3vectors",
       global?: false,

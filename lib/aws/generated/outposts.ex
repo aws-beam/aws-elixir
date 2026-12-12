@@ -2083,7 +2083,7 @@ defmodule AWS.Outposts do
   def metadata do
     %{
       api_version: "2019-12-03",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "outposts",
       global?: false,

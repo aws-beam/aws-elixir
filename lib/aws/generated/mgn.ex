@@ -5039,7 +5039,7 @@ defmodule AWS.Mgn do
   def metadata do
     %{
       api_version: "2020-02-26",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "mgn",
       global?: false,

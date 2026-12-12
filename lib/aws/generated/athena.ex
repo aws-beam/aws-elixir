@@ -3158,7 +3158,7 @@ defmodule AWS.Athena do
   def metadata do
     %{
       api_version: "2017-05-18",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "athena",
       global?: false,

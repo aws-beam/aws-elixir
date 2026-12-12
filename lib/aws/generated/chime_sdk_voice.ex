@@ -3685,7 +3685,7 @@ defmodule AWS.ChimeSDKVoice do
   def metadata do
     %{
       api_version: "2022-08-03",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "voice-chime",
       global?: false,

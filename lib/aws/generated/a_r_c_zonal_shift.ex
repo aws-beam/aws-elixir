@@ -673,7 +673,7 @@ defmodule AWS.ARCZonalShift do
   def metadata do
     %{
       api_version: "2022-10-30",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "arc-zonal-shift",
       global?: false,

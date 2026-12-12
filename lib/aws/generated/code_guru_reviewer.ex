@@ -897,7 +897,7 @@ defmodule AWS.CodeGuruReviewer do
   def metadata do
     %{
       api_version: "2019-09-19",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "codeguru-reviewer",
       global?: false,

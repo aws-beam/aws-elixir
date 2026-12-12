@@ -6219,7 +6219,7 @@ defmodule AWS.OpenSearch do
   def metadata do
     %{
       api_version: "2021-01-01",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "es",
       global?: false,

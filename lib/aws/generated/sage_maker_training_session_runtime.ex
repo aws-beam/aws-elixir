@@ -599,7 +599,7 @@ defmodule AWS.SageMakerTrainingSessionRuntime do
   def metadata do
     %{
       api_version: "2025-02-10",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "training-session-runtime.sagemaker",
       global?: false,

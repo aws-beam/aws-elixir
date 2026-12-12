@@ -1114,7 +1114,7 @@ defmodule AWS.MPA do
   def metadata do
     %{
       api_version: "2022-07-26",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "mpa",
       global?: false,

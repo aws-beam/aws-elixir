@@ -969,7 +969,7 @@ defmodule AWS.Route53RecoveryControlConfig do
   def metadata do
     %{
       api_version: "2020-11-02",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "route53-recovery-control-config",
       global?: false,

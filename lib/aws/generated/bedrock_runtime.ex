@@ -2128,7 +2128,7 @@ defmodule AWS.BedrockRuntime do
   def metadata do
     %{
       api_version: "2023-09-30",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "bedrock-runtime",
       global?: false,

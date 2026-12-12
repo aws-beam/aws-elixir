@@ -2271,7 +2271,7 @@ defmodule AWS.AgentRegistryControl do
   def metadata do
     %{
       api_version: "2025-12-01",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "agent-registry-control",
       global?: false,

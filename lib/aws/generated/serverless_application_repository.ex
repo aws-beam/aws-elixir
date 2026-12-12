@@ -750,7 +750,7 @@ defmodule AWS.ServerlessApplicationRepository do
   def metadata do
     %{
       api_version: "2017-09-08",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "serverlessrepo",
       global?: false,

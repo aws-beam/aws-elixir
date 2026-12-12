@@ -3576,7 +3576,7 @@ defmodule AWS.Batch do
   def metadata do
     %{
       api_version: "2016-08-10",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "batch",
       global?: false,

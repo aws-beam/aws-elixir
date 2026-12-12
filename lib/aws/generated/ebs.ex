@@ -399,7 +399,7 @@ defmodule AWS.EBS do
   def metadata do
     %{
       api_version: "2019-11-02",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "ebs",
       global?: false,

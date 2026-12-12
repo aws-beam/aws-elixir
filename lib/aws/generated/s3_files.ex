@@ -840,7 +840,7 @@ defmodule AWS.S3Files do
   def metadata do
     %{
       api_version: "2025-05-05",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "s3files",
       global?: false,

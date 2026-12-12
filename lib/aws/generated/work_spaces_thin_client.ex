@@ -778,7 +778,7 @@ defmodule AWS.WorkSpacesThinClient do
   def metadata do
     %{
       api_version: "2023-08-22",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "thinclient",
       global?: false,

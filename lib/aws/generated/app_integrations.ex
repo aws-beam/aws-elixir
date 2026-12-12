@@ -1143,7 +1143,7 @@ defmodule AWS.AppIntegrations do
   def metadata do
     %{
       api_version: "2020-07-29",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "app-integrations",
       global?: false,

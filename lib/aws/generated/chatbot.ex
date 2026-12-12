@@ -1580,7 +1580,7 @@ defmodule AWS.Chatbot do
   def metadata do
     %{
       api_version: "2017-10-11",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "chatbot",
       global?: false,

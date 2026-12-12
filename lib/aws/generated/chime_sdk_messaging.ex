@@ -2199,7 +2199,7 @@ defmodule AWS.ChimeSDKMessaging do
   def metadata do
     %{
       api_version: "2021-05-15",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "messaging-chime",
       global?: false,

@@ -2353,7 +2353,7 @@ defmodule AWS.IoTTwinMaker do
   def metadata do
     %{
       api_version: "2021-11-29",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "iottwinmaker",
       global?: false,

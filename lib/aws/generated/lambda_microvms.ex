@@ -1240,7 +1240,7 @@ defmodule AWS.LambdaMicrovms do
   def metadata do
     %{
       api_version: "2025-09-09",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "lambda",
       global?: false,

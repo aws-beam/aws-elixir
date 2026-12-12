@@ -6314,7 +6314,7 @@ defmodule AWS.CustomerProfiles do
   def metadata do
     %{
       api_version: "2020-08-15",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "profile",
       global?: false,

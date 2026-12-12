@@ -321,7 +321,7 @@ defmodule AWS.ConnectContactLens do
   def metadata do
     %{
       api_version: "2020-08-21",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "contact-lens",
       global?: false,

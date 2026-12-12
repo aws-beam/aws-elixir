@@ -159,7 +159,7 @@ defmodule AWS.KinesisVideoSignaling do
   def metadata do
     %{
       api_version: "2019-12-04",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "kinesisvideo",
       global?: false,

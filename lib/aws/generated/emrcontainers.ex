@@ -1297,7 +1297,7 @@ defmodule AWS.EMRcontainers do
   def metadata do
     %{
       api_version: "2020-10-01",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "emr-containers",
       global?: false,

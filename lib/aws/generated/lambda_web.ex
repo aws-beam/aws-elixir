@@ -1047,7 +1047,7 @@ defmodule AWS.LambdaWeb do
   def metadata do
     %{
       api_version: "2025-03-07",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "lambda",
       global?: false,

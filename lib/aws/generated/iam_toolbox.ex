@@ -196,7 +196,7 @@ defmodule AWS.IAMToolbox do
   def metadata do
     %{
       api_version: "2018-05-10",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "iam-toolbox",
       global?: false,

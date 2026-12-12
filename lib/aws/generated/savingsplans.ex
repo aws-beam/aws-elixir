@@ -547,7 +547,7 @@ defmodule AWS.Savingsplans do
   def metadata do
     %{
       api_version: "2019-06-28",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: "us-east-1",
       endpoint_prefix: "savingsplans",
       global?: true,

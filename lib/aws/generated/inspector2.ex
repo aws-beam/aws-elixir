@@ -6137,7 +6137,7 @@ defmodule AWS.Inspector2 do
   def metadata do
     %{
       api_version: "2020-06-08",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "inspector2",
       global?: false,

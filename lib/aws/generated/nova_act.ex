@@ -817,7 +817,7 @@ defmodule AWS.NovaAct do
   def metadata do
     %{
       api_version: "2025-08-22",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "nova-act",
       global?: false,

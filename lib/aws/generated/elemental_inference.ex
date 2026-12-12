@@ -1889,7 +1889,7 @@ defmodule AWS.ElementalInference do
   def metadata do
     %{
       api_version: "2018-11-14",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "elemental-inference",
       global?: false,

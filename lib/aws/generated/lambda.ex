@@ -5379,7 +5379,7 @@ defmodule AWS.Lambda do
   def metadata do
     %{
       api_version: "2015-03-31",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "lambda",
       global?: false,

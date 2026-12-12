@@ -779,7 +779,7 @@ defmodule AWS.CognitoSync do
   def metadata do
     %{
       api_version: "2014-06-30",
-      content_type: "application/x-amz-json-1.1",
+      content_type: "application/json",
       credential_scope: nil,
       endpoint_prefix: "cognito-sync",
       global?: false,

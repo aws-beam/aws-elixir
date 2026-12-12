@@ -1,5 +1,8 @@
 # Change Log
 
+## [v1.0.17] - 2026-12-12
+- fix: Fix application/json as the header for JSON APIs
+
 ## [v1.0.16] - 2026-11-16
 - fix: Response header parameters dropped by case-sensitive matching
 

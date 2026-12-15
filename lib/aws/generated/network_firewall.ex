@@ -425,7 +425,32 @@ defmodule AWS.NetworkFirewall do
 
   ## Example:
       
+      container_attribute_filter_group() :: %{
+        "AttributeFilters" => list(container_attribute_predicate())
+      }
+      
+  """
+  @type container_attribute_filter_group() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      container_attribute_predicate() :: %{
+        "Key" => String.t() | atom(),
+        "Negated" => boolean(),
+        "Value" => String.t() | atom()
+      }
+      
+  """
+  @type container_attribute_predicate() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       container_monitoring_configuration() :: %{
+        "AttributeFilterGroups" => list(container_attribute_filter_group()),
         "AttributeFilters" => list(container_attribute()),
         "ClusterArn" => String.t() | atom()
       }

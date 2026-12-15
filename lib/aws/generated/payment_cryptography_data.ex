@@ -355,7 +355,8 @@ defmodule AWS.PaymentCryptographyData do
       encrypt_data_output() :: %{
         "CipherText" => String.t() | atom(),
         "KeyArn" => String.t() | atom(),
-        "KeyCheckValue" => String.t() | atom()
+        "KeyCheckValue" => String.t() | atom(),
+        "RandomValue" => String.t() | atom()
       }
 
   """
@@ -499,7 +500,8 @@ defmodule AWS.PaymentCryptographyData do
       generate_mac_output() :: %{
         "KeyArn" => String.t() | atom(),
         "KeyCheckValue" => String.t() | atom(),
-        "Mac" => String.t() | atom()
+        "Mac" => String.t() | atom(),
+        "RandomValue" => String.t() | atom()
       }
 
   """
@@ -628,6 +630,17 @@ defmodule AWS.PaymentCryptographyData do
 
   ## Example:
 
+      incoming_zka_pek_derivation_attributes() :: %{
+        "RandomValue" => String.t() | atom()
+      }
+
+  """
+  @type incoming_zka_pek_derivation_attributes() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       internal_server_exception() :: %{
         "Message" => [String.t() | atom()]
       }
@@ -690,6 +703,30 @@ defmodule AWS.PaymentCryptographyData do
 
   ## Example:
 
+      mac_algorithm_zka_generate() :: %{
+        "Algorithm" => list(any()),
+        "RandomValue" => String.t() | atom()
+      }
+
+  """
+  @type mac_algorithm_zka_generate() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      mac_algorithm_zka_verify() :: %{
+        "Algorithm" => list(any()),
+        "RandomValue" => String.t() | atom()
+      }
+
+  """
+  @type mac_algorithm_zka_verify() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       master_card_attributes() :: %{
         "ApplicationCryptogram" => String.t() | atom(),
         "MajorKeyDerivationMode" => list(any()),
@@ -710,6 +747,17 @@ defmodule AWS.PaymentCryptographyData do
 
   """
   @type outgoing_tr31_key_block() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      outgoing_zka_pek_derivation_attributes() :: %{
+        "RandomValue" => String.t() | atom()
+      }
+
+  """
+  @type outgoing_zka_pek_derivation_attributes() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -857,7 +905,7 @@ defmodule AWS.PaymentCryptographyData do
   ## Example:
 
       translate_key_material_input() :: %{
-        optional("KeyCheckValueAlgorithm") => String.t() | atom(),
+        optional("KeyCheckValueAlgorithm") => list(any()),
         required("IncomingKeyMaterial") => list(),
         required("OutgoingKeyMaterial") => list()
       }
@@ -884,8 +932,10 @@ defmodule AWS.PaymentCryptographyData do
         optional("IncomingAs2805Attributes") => as2805_pek_derivation_attributes(),
         optional("IncomingDukptAttributes") => dukpt_derivation_attributes(),
         optional("IncomingWrappedKey") => wrapped_key(),
+        optional("IncomingZkaAttributes") => incoming_zka_pek_derivation_attributes(),
         optional("OutgoingDukptAttributes") => dukpt_derivation_attributes(),
         optional("OutgoingWrappedKey") => wrapped_key(),
+        optional("OutgoingZkaAttributes") => outgoing_zka_pek_derivation_attributes(),
         required("EncryptedPinBlock") => String.t() | atom(),
         required("IncomingKeyIdentifier") => String.t() | atom(),
         required("IncomingTranslationAttributes") => list(),
@@ -903,7 +953,8 @@ defmodule AWS.PaymentCryptographyData do
       translate_pin_data_output() :: %{
         "KeyArn" => String.t() | atom(),
         "KeyCheckValue" => String.t() | atom(),
-        "PinBlock" => String.t() | atom()
+        "PinBlock" => String.t() | atom(),
+        "RandomValue" => String.t() | atom()
       }
 
   """
@@ -970,7 +1021,7 @@ defmodule AWS.PaymentCryptographyData do
 
       verification_failed_exception() :: %{
         "Message" => [String.t() | atom()],
-        "Reason" => String.t() | atom()
+        "Reason" => list(any())
       }
 
   """
@@ -1161,7 +1212,7 @@ defmodule AWS.PaymentCryptographyData do
   ## Example:
 
       wrapped_key() :: %{
-        "KeyCheckValueAlgorithm" => String.t() | atom(),
+        "KeyCheckValueAlgorithm" => list(any()),
         "WrappedKeyMaterial" => list()
       }
 
@@ -1175,11 +1226,37 @@ defmodule AWS.PaymentCryptographyData do
       wrapped_working_key() :: %{
         "KeyCheckValue" => String.t() | atom(),
         "WrappedKeyMaterial" => String.t() | atom(),
-        "WrappedKeyMaterialFormat" => String.t() | atom()
+        "WrappedKeyMaterialFormat" => list(any())
       }
 
   """
   @type wrapped_working_key() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      zka_decrypt_attributes() :: %{
+        "InitializationVector" => String.t() | atom(),
+        "Mode" => list(any()),
+        "RandomValue" => String.t() | atom()
+      }
+
+  """
+  @type zka_decrypt_attributes() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      zka_encrypt_attributes() :: %{
+        "InitializationVector" => String.t() | atom(),
+        "Mode" => list(any()),
+        "RandomValue" => String.t() | atom()
+      }
+
+  """
+  @type zka_encrypt_attributes() :: %{(String.t() | atom()) => any()}
 
   @type decrypt_data_errors() ::
           validation_exception()
@@ -1308,7 +1385,7 @@ defmodule AWS.PaymentCryptographyData do
 
   @doc """
   Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric
-  (RSA), or derived (DUKPT or EMV) encryption key scheme.
+  (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme.
 
   For more information, see [Decrypt data](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/decrypt-data.html)
   in the *Amazon Web Services Payment Cryptography User Guide*.
@@ -1336,6 +1413,10 @@ defmodule AWS.PaymentCryptographyData do
   supports `TDES` and `AES` algorithms. For EMV decryption, Amazon Web Services
   Payment Cryptography supports `TDES` algorithms. For asymmetric decryption,
   Amazon Web Services Payment Cryptography supports `RSA`.
+
+  To decrypt using DK (ZKA) session key derivation, you must already have a DK
+  (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`,
+  `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
 
   When you use TDES or TDES DUKPT, the ciphertext data length must be a multiple
   of 8 bytes. For AES or AES DUKPT, the ciphertext data length must be a multiple
@@ -1386,7 +1467,7 @@ defmodule AWS.PaymentCryptographyData do
 
   @doc """
   Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric
-  (RSA), or derived (DUKPT or EMV) encryption key scheme.
+  (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme.
 
   For more information, see [Encrypt data](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html)
   in the *Amazon Web Services Payment Cryptography User Guide*.
@@ -1425,6 +1506,10 @@ defmodule AWS.PaymentCryptographyData do
   DUKPT key by calling
   [CreateKey](https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html). To encrypt using EMV, you must already have an IMK (Issuer Master Key) key in
   your account with `KeyModesOfUse` set to `DeriveKey`.
+
+  To encrypt using DK (ZKA) session key derivation, you must already have a DK
+  (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`,
+  `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
 
   For information about valid keys for this operation, see [Understanding key
   attributes](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html)
@@ -1666,6 +1751,10 @@ defmodule AWS.PaymentCryptographyData do
   generation attributes and algorithm to the associated values. The MAC generation
   encryption key must have valid values for `KeyUsage` such as `TR31_M7_HMAC_KEY`
   for HMAC generation, and the key must have `KeyModesOfUse` set to `Generate`.
+
+  To generate a MAC using DK (ZKA) session key derivation, you must already have a
+  DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`,
+  `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
 
   For information about valid keys for this operation, see [Understanding key attributes](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html)
   and [Key types for specific data operations](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html)
@@ -1989,8 +2078,9 @@ defmodule AWS.PaymentCryptographyData do
   from PEK (Pin Encryption Key) to BDK (Base Derivation Key) for DUKPT or from BDK
   for DUKPT to PEK.
 
-  Amazon Web Services Payment Cryptography also supports use of dynamic keys and
-  ECDH (Elliptic Curve Diffie-Hellman) based key exchange for this operation.
+  Amazon Web Services Payment Cryptography also supports use of dynamic keys, ECDH
+  (Elliptic Curve Diffie-Hellman) based key exchange, and DK (ZKA) PAC session key
+  derivation for this operation.
 
   Dynamic keys allow you to pass a PEK as a TR-31 WrappedKeyBlock. They can be
   used when key material is frequently rotated, such as during every card
@@ -2008,6 +2098,13 @@ defmodule AWS.PaymentCryptographyData do
   the PIN block from PEK to a ECDH derived encryption key. For more information on
   establishing ECDH derived keys, see the [Creating keys](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/create-keys.html)
   in the *Amazon Web Services Payment Cryptography User Guide*.
+
+  To translate a PIN block using DK (ZKA), you must already have a DK (ZKA) key in
+  your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`, `KeyAlgorithm` set
+  to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`. Only one side of the
+  translation can use a DK (ZKA) key, and the PIN block on that side must use ISO
+  9564 format 0. You can't use a DK (ZKA) key in a translation that specifies
+  `IncomingAs2805Attributes`.
 
   The allowed combinations of PIN block format translations are guided by PCI. It
   is important to note that not all encrypted PIN block formats (example, format
@@ -2187,6 +2284,10 @@ defmodule AWS.PaymentCryptographyData do
   verify a DUPKT, CMAC, HMAC or EMV MAC by setting generation attributes and
   algorithm to the associated values.
 
+  To verify a MAC using DK (ZKA) session key derivation, you must already have a
+  DK (ZKA) key in your account with `KeyUsage` set to `TR31_11_ZKA_MASTER_KEY`,
+  `KeyAlgorithm` set to `TDES_2KEY`, and `KeyModesOfUse` set to `DeriveKey`.
+
   For information about valid keys for this operation, see [Understanding key attributes](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html)
   and [Key types for specific data operations](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html)
   in the *Amazon Web Services Payment Cryptography User Guide*.
@@ -2232,12 +2333,10 @@ defmodule AWS.PaymentCryptographyData do
   For more information, see [Verify PIN data](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html)
   in the *Amazon Web Services Payment Cryptography User Guide*.
 
-  This operation verifies PIN data for user payment card. A card holder PIN data
-  is never transmitted in clear to or from Amazon Web Services Payment
-  Cryptography. This operation uses PIN Verification Key (PVK) for PIN or PIN
-  Offset generation and then encrypts it using PIN Encryption Key (PEK) to create
-  an `EncryptedPinBlock` for transmission from Amazon Web Services Payment
-  Cryptography.
+  A card holder PIN data is never transmitted in clear to or from Amazon Web
+  Services Payment Cryptography. This operation uses a PIN Verification Key (PVK)
+  for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the
+  incoming `EncryptedPinBlock`.
 
   For information about valid keys for this operation, see [Understanding key attributes](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html)
   and [Key types for specific data operations](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html)

@@ -259,6 +259,7 @@ defmodule AWS.Resiliencehubv2 do
 
       create_report_request() :: %{
         optional("clientToken") => String.t() | atom(),
+        optional("testRunId") => String.t() | atom(),
         required("reportType") => list(any()),
         required("serviceArn") => String.t() | atom()
       }
@@ -398,6 +399,7 @@ defmodule AWS.Resiliencehubv2 do
         optional("parameters") => map(),
         optional("roleName") => String.t() | atom(),
         optional("stopConditions") => list(stop_condition()),
+        optional("testTemplateVersion") => String.t() | atom(),
         required("serviceArn") => String.t() | atom(),
         required("testTemplateArn") => String.t() | atom()
       }
@@ -415,6 +417,61 @@ defmodule AWS.Resiliencehubv2 do
 
   """
   @type create_test_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_test_template_request() :: %{
+        optional("clientToken") => String.t() | atom(),
+        optional("sharingEnabled") => [boolean()],
+        optional("tags") => map(),
+        required("actions") => list(test_template_action_input()),
+        required("description") => String.t() | atom(),
+        required("evaluationCriteria") => list(any()),
+        required("name") => String.t() | atom(),
+        required("testBoundary") => list(any())
+      }
+
+  """
+  @type create_test_template_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_test_template_response() :: %{
+        "testTemplate" => test_template()
+      }
+
+  """
+  @type create_test_template_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_test_template_version_request() :: %{
+        optional("actions") => list(test_template_action_input()),
+        optional("clientToken") => String.t() | atom(),
+        optional("evaluationCriteria") => list(any()),
+        optional("versionDescription") => String.t() | atom(),
+        required("testTemplateArn") => String.t() | atom()
+      }
+
+  """
+  @type create_test_template_version_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_test_template_version_response() :: %{
+        "testTemplate" => test_template()
+      }
+
+  """
+  @type create_test_template_version_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -671,6 +728,28 @@ defmodule AWS.Resiliencehubv2 do
 
   """
   @type delete_test_sources_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_test_template_request() :: %{
+        required("testTemplateArn") => String.t() | atom()
+      }
+
+  """
+  @type delete_test_template_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_test_template_response() :: %{
+        "testTemplateArn" => String.t() | atom()
+      }
+
+  """
+  @type delete_test_template_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1240,6 +1319,7 @@ defmodule AWS.Resiliencehubv2 do
   ## Example:
 
       get_test_template_request() :: %{
+        optional("testTemplateVersion") => String.t() | atom(),
         required("testTemplateArn") => String.t() | atom()
       }
 
@@ -2029,9 +2109,35 @@ defmodule AWS.Resiliencehubv2 do
 
   ## Example:
 
+      list_test_template_versions_request() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        required("testTemplateArn") => String.t() | atom()
+      }
+
+  """
+  @type list_test_template_versions_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_test_template_versions_response() :: %{
+        "nextToken" => String.t() | atom(),
+        "testTemplateVersions" => list(test_template_version_summary())
+      }
+
+  """
+  @type list_test_template_versions_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       list_test_templates_request() :: %{
         optional("maxResults") => integer(),
-        optional("nextToken") => String.t() | atom()
+        optional("nextToken") => String.t() | atom(),
+        optional("source") => list(any())
       }
 
   """
@@ -3383,15 +3489,19 @@ defmodule AWS.Resiliencehubv2 do
       test() :: %{
         "actions" => list(test_action()),
         "creationTime" => [non_neg_integer()],
+        "evaluationCriteria" => list(any()),
         "loggingConfiguration" => logging_configuration(),
+        "maxDurationInMinutes" => [integer()],
         "name" => [String.t() | atom()],
         "parameters" => map(),
         "roleName" => String.t() | atom(),
         "serviceArn" => String.t() | atom(),
         "stopConditions" => list(stop_condition()),
         "successfulTestRuns" => [integer()],
+        "testBoundary" => list(any()),
         "testId" => String.t() | atom(),
         "testTemplateArn" => String.t() | atom(),
+        "testTemplateVersion" => String.t() | atom(),
         "totalTestRuns" => [integer()]
       }
 
@@ -3404,8 +3514,11 @@ defmodule AWS.Resiliencehubv2 do
 
       test_action() :: %{
         "actionId" => [String.t() | atom()],
+        "actionName" => String.t() | atom(),
         "description" => [String.t() | atom()],
-        "resourceType" => [String.t() | atom()]
+        "parameters" => map(),
+        "resourceType" => [String.t() | atom()],
+        "startAfter" => list(String.t() | atom())
       }
 
   """
@@ -3424,6 +3537,7 @@ defmodule AWS.Resiliencehubv2 do
         "eventCount" => [integer()],
         "experiments" => list(experiment_details()),
         "loggingConfiguration" => logging_configuration(),
+        "maxDurationInMinutes" => [integer()],
         "parameters" => map(),
         "permissionModel" => permission_model(),
         "policy" => test_run_policy_snapshot(),
@@ -3440,7 +3554,8 @@ defmodule AWS.Resiliencehubv2 do
         "stopConditions" => list(stop_condition()),
         "testId" => String.t() | atom(),
         "testRunId" => String.t() | atom(),
-        "testTemplateArn" => String.t() | atom()
+        "testTemplateArn" => String.t() | atom(),
+        "testTemplateVersion" => String.t() | atom()
       }
 
   """
@@ -3617,7 +3732,8 @@ defmodule AWS.Resiliencehubv2 do
         "startedAt" => [non_neg_integer()],
         "status" => list(any()),
         "testRunId" => String.t() | atom(),
-        "testTemplateArn" => String.t() | atom()
+        "testTemplateArn" => String.t() | atom(),
+        "testTemplateVersion" => String.t() | atom()
       }
 
   """
@@ -3633,6 +3749,7 @@ defmodule AWS.Resiliencehubv2 do
         "successfulTestRuns" => [integer()],
         "testId" => String.t() | atom(),
         "testTemplateArn" => String.t() | atom(),
+        "testTemplateVersion" => String.t() | atom(),
         "totalTestRuns" => [integer()]
       }
 
@@ -3645,14 +3762,39 @@ defmodule AWS.Resiliencehubv2 do
 
       test_template() :: %{
         "actions" => list(test_action()),
+        "createdAt" => [non_neg_integer()],
         "description" => [String.t() | atom()],
+        "evaluationCriteria" => list(any()),
+        "maxDurationInMinutes" => [integer()],
         "name" => [String.t() | atom()],
+        "organizationId" => String.t() | atom(),
         "parameters" => list(test_template_parameter()),
-        "testTemplateArn" => String.t() | atom()
+        "sharingEnabled" => [boolean()],
+        "tags" => map(),
+        "testBoundary" => list(any()),
+        "testTemplateArn" => String.t() | atom(),
+        "updatedAt" => [non_neg_integer()],
+        "version" => String.t() | atom(),
+        "versionCreatedAt" => [non_neg_integer()],
+        "versionDescription" => [String.t() | atom()]
       }
 
   """
   @type test_template() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      test_template_action_input() :: %{
+        "actionId" => String.t() | atom(),
+        "actionName" => String.t() | atom(),
+        "parameters" => map(),
+        "startAfter" => list(String.t() | atom())
+      }
+
+  """
+  @type test_template_action_input() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3675,13 +3817,35 @@ defmodule AWS.Resiliencehubv2 do
   ## Example:
 
       test_template_summary() :: %{
+        "createdAt" => [non_neg_integer()],
         "description" => [String.t() | atom()],
+        "latestVersion" => String.t() | atom(),
         "name" => [String.t() | atom()],
+        "organizationId" => String.t() | atom(),
+        "sharingEnabled" => [boolean()],
+        "source" => list(any()),
+        "testBoundary" => list(any()),
         "testTemplateArn" => String.t() | atom()
       }
 
   """
   @type test_template_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      test_template_version_summary() :: %{
+        "description" => [String.t() | atom()],
+        "name" => [String.t() | atom()],
+        "testTemplateArn" => String.t() | atom(),
+        "version" => String.t() | atom(),
+        "versionCreatedAt" => [non_neg_integer()],
+        "versionDescription" => [String.t() | atom()]
+      }
+
+  """
+  @type test_template_version_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3923,6 +4087,7 @@ defmodule AWS.Resiliencehubv2 do
         optional("parameters") => map(),
         optional("roleName") => String.t() | atom(),
         optional("stopConditions") => list(stop_condition()),
+        optional("testTemplateVersion") => String.t() | atom(),
         required("serviceArn") => String.t() | atom(),
         required("testId") => String.t() | atom()
       }
@@ -3940,6 +4105,30 @@ defmodule AWS.Resiliencehubv2 do
 
   """
   @type update_test_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_test_template_request() :: %{
+        optional("description") => String.t() | atom(),
+        optional("sharingEnabled") => [boolean()],
+        required("testTemplateArn") => String.t() | atom()
+      }
+
+  """
+  @type update_test_template_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_test_template_response() :: %{
+        "testTemplate" => test_template()
+      }
+
+  """
+  @type update_test_template_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -4104,6 +4293,22 @@ defmodule AWS.Resiliencehubv2 do
           | conflict_exception()
           | access_denied_exception()
 
+  @type create_test_template_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_test_template_version_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type create_user_journey_errors() ::
           validation_exception()
           | service_quota_exceeded_exception()
@@ -4168,6 +4373,14 @@ defmodule AWS.Resiliencehubv2 do
 
   @type delete_test_sources_errors() ::
           validation_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type delete_test_template_errors() ::
+          validation_exception()
+          | throttling_exception()
           | resource_not_found_exception()
           | internal_server_exception()
           | conflict_exception()
@@ -4396,6 +4609,13 @@ defmodule AWS.Resiliencehubv2 do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type list_test_template_versions_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type list_test_templates_errors() ::
           validation_exception()
           | throttling_exception()
@@ -4521,6 +4741,14 @@ defmodule AWS.Resiliencehubv2 do
 
   @type update_test_errors() ::
           validation_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type update_test_template_errors() ::
+          validation_exception()
+          | throttling_exception()
           | resource_not_found_exception()
           | internal_server_exception()
           | conflict_exception()
@@ -4800,6 +5028,83 @@ defmodule AWS.Resiliencehubv2 do
           | {:error, create_test_errors()}
   def create_test(%Client{} = client, input, options \\ []) do
     url_path = "/v2/create-test"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  The `CreateTestTemplate` operation creates a custom test template in AWS
+  Resilience Hub.
+
+  A custom test template defines the fault actions to run, the order to run them
+  in, the test boundary, and the evaluation criteria. You can then create tests
+  for your services from the template. The new template starts at version 1.
+
+  You don't specify a test duration. The maximum duration of a test run is the
+  duration of the longest chain of actions in the template, up to 720 minutes.
+  Each account has a quota of 100 test templates. If you exceed this quota, the
+  operation fails with a `ServiceQuotaExceededException`.
+  """
+  @spec create_test_template(map(), create_test_template_request(), list()) ::
+          {:ok, create_test_template_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_test_template_errors()}
+  def create_test_template(%Client{} = client, input, options \\ []) do
+    url_path = "/v2/create-test-template"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates a new version of a custom test template.
+
+  You must specify at least one of `evaluationCriteria`, `actions`, or
+  `versionDescription`. Every request creates a new version, even if it matches
+  the previous version. The new version becomes the latest version of the
+  template, and fields that you don't specify keep their values from the previous
+  latest version.
+
+  Tests that you pinned to an earlier version keep using that version until you
+  update them. You can't create versions of recommended test templates.
+  """
+  @spec create_test_template_version(map(), create_test_template_version_request(), list()) ::
+          {:ok, create_test_template_version_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_test_template_version_errors()}
+  def create_test_template_version(%Client{} = client, input, options \\ []) do
+    url_path = "/v2/create-test-template-version"
     headers = []
     custom_headers = []
     query_params = []
@@ -5117,6 +5422,37 @@ defmodule AWS.Resiliencehubv2 do
   end
 
   @doc """
+  Deletes a custom test template and all of its versions.
+
+  You can't delete recommended test templates.
+  """
+  @spec delete_test_template(map(), delete_test_template_request(), list()) ::
+          {:ok, delete_test_template_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_test_template_errors()}
+  def delete_test_template(%Client{} = client, input, options \\ []) do
+    url_path = "/v2/delete-test-template"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Deletes a user journey.
   """
   @spec delete_user_journey(map(), delete_user_journey_request(), list()) ::
@@ -5400,12 +5736,17 @@ defmodule AWS.Resiliencehubv2 do
   Retrieves a resilience test template by ARN, including the parameters it accepts
   and the fault actions it runs.
   """
-  @spec get_test_template(map(), String.t() | atom(), list()) ::
+  @spec get_test_template(map(), String.t() | atom(), String.t() | atom() | nil, list()) ::
           {:ok, get_test_template_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
           | {:error, get_test_template_errors()}
-  def get_test_template(%Client{} = client, test_template_arn, options \\ []) do
+  def get_test_template(
+        %Client{} = client,
+        test_template_arn,
+        test_template_version \\ nil,
+        options \\ []
+      ) do
     url_path = "/v2/get-test-template"
     headers = []
     query_params = []
@@ -5413,6 +5754,13 @@ defmodule AWS.Resiliencehubv2 do
     query_params =
       if !is_nil(test_template_arn) do
         [{"testTemplateArn", test_template_arn} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(test_template_version) do
+        [{"testTemplateVersion", test_template_version} | query_params]
       else
         query_params
       end
@@ -7095,12 +7443,72 @@ defmodule AWS.Resiliencehubv2 do
   end
 
   @doc """
+  Lists the versions of a test template.
+
+  We recommend using pagination to ensure that the operation returns quickly and
+  successfully.
+  """
+  @spec list_test_template_versions(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom(),
+          list()
+        ) ::
+          {:ok, list_test_template_versions_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_test_template_versions_errors()}
+  def list_test_template_versions(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        test_template_arn,
+        options \\ []
+      ) do
+    url_path = "/v2/list-test-template-versions"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(test_template_arn) do
+        [{"testTemplateArn", test_template_arn} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Lists the available resilience test templates.
 
   A test template is a pre-configured, AWS recommended test that defines which
   resilience capability to validate.
   """
-  @spec list_test_templates(map(), String.t() | atom() | nil, String.t() | atom() | nil, list()) ::
+  @spec list_test_templates(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
           {:ok, list_test_templates_response(), any()}
           | {:error, {:unexpected_response, any()}}
           | {:error, term()}
@@ -7109,6 +7517,7 @@ defmodule AWS.Resiliencehubv2 do
         %Client{} = client,
         max_results \\ nil,
         next_token \\ nil,
+        source \\ nil,
         options \\ []
       ) do
     url_path = "/v2/list-test-templates"
@@ -7125,6 +7534,13 @@ defmodule AWS.Resiliencehubv2 do
     query_params =
       if !is_nil(next_token) do
         [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(source) do
+        [{"source", source} | query_params]
       else
         query_params
       end
@@ -7696,6 +8112,38 @@ defmodule AWS.Resiliencehubv2 do
           | {:error, update_test_errors()}
   def update_test(%Client{} = client, input, options \\ []) do
     url_path = "/v2/update-test"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates the description and organization sharing of a custom test template.
+
+  These settings apply to the template as a whole and don't create a new version.
+  To change the actions or evaluation criteria, use `CreateTestTemplateVersion`.
+  """
+  @spec update_test_template(map(), update_test_template_request(), list()) ::
+          {:ok, update_test_template_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_test_template_errors()}
+  def update_test_template(%Client{} = client, input, options \\ []) do
+    url_path = "/v2/update-test-template"
     headers = []
     custom_headers = []
     query_params = []

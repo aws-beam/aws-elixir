@@ -2771,7 +2771,8 @@ defmodule AWS.Deadline do
         "ec2InstanceArn" => String.t() | atom(),
         "ec2InstanceType" => String.t() | atom(),
         "hostName" => String.t() | atom(),
-        "ipAddresses" => ip_addresses()
+        "ipAddresses" => ip_addresses(),
+        "region" => String.t() | atom()
       }
 
   """
@@ -2842,6 +2843,7 @@ defmodule AWS.Deadline do
   ## Example:
 
       job_attachment_settings() :: %{
+        "multiRegionSettings" => multi_region_job_attachment_settings(),
         "rootPrefix" => String.t() | atom(),
         "s3BucketName" => String.t() | atom()
       }
@@ -3868,6 +3870,17 @@ defmodule AWS.Deadline do
 
   ## Example:
 
+      multi_region_job_attachment_settings() :: %{
+        "regions" => list(regional_job_attachment_setting())
+      }
+
+  """
+  @type multi_region_job_attachment_settings() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       parameter_filter_expression() :: %{
         "name" => String.t() | atom(),
         "operator" => list(any()),
@@ -4061,6 +4074,41 @@ defmodule AWS.Deadline do
 
   """
   @type queue_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      region_configuration() :: %{
+        "region" => String.t() | atom()
+      }
+
+  """
+  @type region_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      region_selection_configuration() :: %{
+        "regions" => list(region_configuration())
+      }
+
+  """
+  @type region_selection_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      regional_job_attachment_setting() :: %{
+        "region" => String.t() | atom(),
+        "rootPrefix" => String.t() | atom(),
+        "s3BucketName" => String.t() | atom()
+      }
+
+  """
+  @type regional_job_attachment_setting() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -4278,6 +4326,7 @@ defmodule AWS.Deadline do
         "autoScalingConfiguration" => service_managed_ec2_auto_scaling_configuration(),
         "instanceCapabilities" => service_managed_ec2_instance_capabilities(),
         "instanceMarketOptions" => service_managed_ec2_instance_market_options(),
+        "multiRegionConfiguration" => list(),
         "persistentVolumeConfiguration" => persistent_volume_configuration(),
         "storageProfileId" => String.t() | atom(),
         "vpcConfiguration" => vpc_configuration()
@@ -4415,6 +4464,7 @@ defmodule AWS.Deadline do
         "jobName" => String.t() | atom(),
         "licenseProduct" => String.t() | atom(),
         "queueId" => String.t() | atom(),
+        "region" => String.t() | atom(),
         "runtimeInSeconds" => stats(),
         "usageType" => list(any()),
         "userId" => String.t() | atom()

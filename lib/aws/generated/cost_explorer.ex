@@ -3946,7 +3946,9 @@ defmodule AWS.CostExplorer do
 
   @doc """
 
-  Retrieves a list of your historical cost allocation tag backfill requests.
+  Retrieves a list of your historical cost allocation tag backfill requests,
+  starting with the
+  most recent request.
   """
   @spec list_cost_allocation_tag_backfill_history(
           map(),
@@ -3965,10 +3967,10 @@ defmodule AWS.CostExplorer do
   end
 
   @doc """
-  Get a list of cost allocation tags.
+  Lists cost allocation tags.
 
-  All inputs in the API are optional and serve as
-  filters. By default, all cost allocation tags are returned.
+  All inputs in the API are optional and serve as filters. By
+  default, the operation returns all cost allocation tags.
   """
   @spec list_cost_allocation_tags(map(), list_cost_allocation_tags_request(), list()) ::
           {:ok, list_cost_allocation_tags_response(), any()}
@@ -4127,12 +4129,13 @@ defmodule AWS.CostExplorer do
 
   @doc """
 
-  Request a cost allocation tag backfill.
+  Backfills the activation status (either `active` or `inactive`) of all tag keys
+  from `BackfillFrom` up to the time that you make this request, so that cost data
+  for those months uses each tag key's current status.
 
-  This will backfill the activation status (either `active` or `inactive`) for all
-  tag keys from `para:BackfillFrom` up to the time this request is made.
-
-  You can request a backfill once every 24 hours.
+  You can request a backfill once every 24 hours, and only when no other backfill
+  is in progress. Otherwise, the request fails with a
+  `BackfillLimitExceededException`.
   """
   @spec start_cost_allocation_tag_backfill(
           map(),
@@ -4280,9 +4283,19 @@ defmodule AWS.CostExplorer do
   If the tag
   status that's updated is the same as the existing tag status, the request
   doesn't fail.
-  Instead, it doesn't have any effect on the tag status (for example, activating
-  the active
-  tag).
+  Instead, it doesn't change the tag status (for example, activating the active
+  tag). If some
+  tag keys in the request don't exist, the operation updates the other tag keys
+  and returns an
+  entry in `Errors` for each missing key.
+
+  If none of the tag keys exist, the request fails with a
+  `ValidationException`. Check that the tag keys exist, then try again. If the
+  update would take your account over its quota of
+  active cost allocation tag keys, the request fails with a `ValidationException`.
+  In that case, the request doesn't change the status of any tag key. You can't
+  include the
+  same tag key more than once in a request.
   """
   @spec update_cost_allocation_tags_status(
           map(),
@@ -4303,10 +4316,11 @@ defmodule AWS.CostExplorer do
   @doc """
   Updates an existing cost category.
 
-  Changes made to the cost category rules will be used to
-  categorize the current month’s expenses and future expenses. This won’t change
-  categorization
-  for the previous months.
+  Changes apply from `EffectiveStart`, or from
+  the first day of the current month if you don't specify it. To apply changes to
+  earlier
+  months, set `EffectiveStart` to the first day of a month in the previous 12
+  months.
   """
   @spec update_cost_category_definition(map(), update_cost_category_definition_request(), list()) ::
           {:ok, update_cost_category_definition_response(), any()}

@@ -3,6 +3,7 @@
 
 defmodule AWS.Detective do
   @moduledoc """
+
   Detective uses machine learning and purpose-built visualizations to help you to
   analyze and investigate security issues across your Amazon Web Services (Amazon
   Web Services) workloads.
@@ -89,8 +90,8 @@ defmodule AWS.Detective do
     *
   Remove their account from a behavior graph.
 
-  All API actions are logged as CloudTrail events. See [Logging Detective API Calls with
-  CloudTrail](https://docs.aws.amazon.com/detective/latest/userguide/logging-using-cloudtrail.html).
+  All API actions are logged as CloudTrail events. See [Logging Detective API Calls with CloudTrail
+  ](https://docs.aws.amazon.com/detective/latest/userguide/logging-using-cloudtrail.html).
 
   We replaced the term "master account" with the term "administrator account". An
   administrator account is used to centrally manage multiple accounts. In the case
@@ -1758,6 +1759,7 @@ defmodule AWS.Detective do
   end
 
   @doc """
+
   Detective investigations lets you investigate IAM users and IAM roles using
   indicators of compromise.
 
@@ -1922,6 +1924,7 @@ defmodule AWS.Detective do
   end
 
   @doc """
+
   Detective investigations lets you investigate IAM users and
   IAM roles using indicators of compromise.
 
@@ -2042,6 +2045,9 @@ defmodule AWS.Detective do
   organization.
 
   Can only be called by the organization management account.
+
+  ListOrganizationAdminAccounts is authorized on the
+  `detective:ListOrganizationAdminAccount` identity-based action.
   """
   @spec list_organization_admin_accounts(
           map(),
@@ -2130,6 +2136,7 @@ defmodule AWS.Detective do
   end
 
   @doc """
+
   Detective investigations lets you investigate IAM users and IAM roles using
   indicators of compromise.
 

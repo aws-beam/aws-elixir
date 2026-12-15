@@ -2366,11 +2366,24 @@ defmodule AWS.ObservabilityAdmin do
       vpc_flow_log_parameters() :: %{
         "LogFormat" => [String.t() | atom()],
         "MaxAggregationInterval" => [integer()],
+        "TagFieldSpecifications" => list(vpc_flow_log_tag_field_specification()),
         "TrafficType" => [String.t() | atom()]
       }
 
   """
   @type vpc_flow_log_parameters() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      vpc_flow_log_tag_field_specification() :: %{
+        "ResourceType" => list(any()),
+        "TagKeys" => list(String.t() | atom())
+      }
+
+  """
+  @type vpc_flow_log_tag_field_specification() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 

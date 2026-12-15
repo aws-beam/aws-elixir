@@ -86,7 +86,7 @@ defmodule AWS.PaymentCryptography do
       
       associate_mpa_team_input() :: %{
         optional("RequesterComment") => String.t() | atom(),
-        required("Action") => String.t() | atom(),
+        required("Action") => list(any()),
         required("MpaTeamArn") => String.t() | atom()
       }
       
@@ -171,9 +171,9 @@ defmodule AWS.PaymentCryptography do
   ## Example:
       
       create_key_input() :: %{
-        optional("DeriveKeyUsage") => String.t() | atom(),
+        optional("DeriveKeyUsage") => list(any()),
         optional("Enabled") => [boolean()],
-        optional("KeyCheckValueAlgorithm") => String.t() | atom(),
+        optional("KeyCheckValueAlgorithm") => list(any()),
         optional("ReplicationRegions") => list(String.t() | atom()),
         optional("Tags") => list(tag()),
         required("Exportable") => [boolean()],
@@ -285,7 +285,7 @@ defmodule AWS.PaymentCryptography do
       
       disassociate_mpa_team_input() :: %{
         optional("RequesterComment") => String.t() | atom(),
-        required("Action") => String.t() | atom()
+        required("Action") => list(any())
       }
       
   """
@@ -342,7 +342,7 @@ defmodule AWS.PaymentCryptography do
       
       export_attributes() :: %{
         "ExportDukptInitialKey" => export_dukpt_initial_key(),
-        "KeyCheckValueAlgorithm" => String.t() | atom()
+        "KeyCheckValueAlgorithm" => list(any())
       }
       
   """
@@ -384,7 +384,7 @@ defmodule AWS.PaymentCryptography do
       export_key_cryptogram() :: %{
         "CertificateAuthorityPublicKeyIdentifier" => String.t() | atom(),
         "WrappingKeyCertificate" => String.t() | atom(),
-        "WrappingSpec" => String.t() | atom()
+        "WrappingSpec" => list(any())
       }
       
   """
@@ -433,7 +433,7 @@ defmodule AWS.PaymentCryptography do
       export_tr34_key_block() :: %{
         "CertificateAuthorityPublicKeyIdentifier" => String.t() | atom(),
         "ExportToken" => String.t() | atom(),
-        "KeyBlockFormat" => String.t() | atom(),
+        "KeyBlockFormat" => list(any()),
         "KeyBlockHeaders" => key_block_headers(),
         "RandomNonce" => String.t() | atom(),
         "SigningKeyCertificate" => String.t() | atom(),
@@ -473,7 +473,7 @@ defmodule AWS.PaymentCryptography do
       get_certificate_signing_request_input() :: %{
         required("CertificateSubject") => certificate_subject_type(),
         required("KeyIdentifier") => String.t() | atom(),
-        required("SigningAlgorithm") => String.t() | atom()
+        required("SigningAlgorithm") => list(any())
       }
       
   """
@@ -537,7 +537,7 @@ defmodule AWS.PaymentCryptography do
   ## Example:
       
       get_mpa_team_association_input() :: %{
-        required("Action") => String.t() | atom()
+        required("Action") => list(any())
       }
       
   """
@@ -560,8 +560,8 @@ defmodule AWS.PaymentCryptography do
       
       get_parameters_for_export_input() :: %{
         optional("ReuseLastGeneratedToken") => [boolean()],
-        required("KeyMaterialType") => String.t() | atom(),
-        required("SigningKeyAlgorithm") => String.t() | atom()
+        required("KeyMaterialType") => list(any()),
+        required("SigningKeyAlgorithm") => list(any())
       }
       
   """
@@ -574,7 +574,7 @@ defmodule AWS.PaymentCryptography do
       get_parameters_for_export_output() :: %{
         "ExportToken" => String.t() | atom(),
         "ParametersValidUntilTimestamp" => non_neg_integer(),
-        "SigningKeyAlgorithm" => String.t() | atom(),
+        "SigningKeyAlgorithm" => list(any()),
         "SigningKeyCertificate" => String.t() | atom(),
         "SigningKeyCertificateChain" => String.t() | atom()
       }
@@ -588,8 +588,8 @@ defmodule AWS.PaymentCryptography do
       
       get_parameters_for_import_input() :: %{
         optional("ReuseLastGeneratedToken") => [boolean()],
-        required("KeyMaterialType") => String.t() | atom(),
-        required("WrappingKeyAlgorithm") => String.t() | atom()
+        required("KeyMaterialType") => list(any()),
+        required("WrappingKeyAlgorithm") => list(any())
       }
       
   """
@@ -602,7 +602,7 @@ defmodule AWS.PaymentCryptography do
       get_parameters_for_import_output() :: %{
         "ImportToken" => String.t() | atom(),
         "ParametersValidUntilTimestamp" => non_neg_integer(),
-        "WrappingKeyAlgorithm" => String.t() | atom(),
+        "WrappingKeyAlgorithm" => list(any()),
         "WrappingKeyCertificate" => String.t() | atom(),
         "WrappingKeyCertificateChain" => String.t() | atom()
       }
@@ -663,7 +663,7 @@ defmodule AWS.PaymentCryptography do
       import_as2805_key_cryptogram() :: %{
         "As2805KeyVariant" => list(any()),
         "Exportable" => [boolean()],
-        "KeyAlgorithm" => String.t() | atom(),
+        "KeyAlgorithm" => list(any()),
         "KeyModesOfUse" => key_modes_of_use(),
         "WrappedKeyCryptogram" => String.t() | atom(),
         "WrappingKeyIdentifier" => String.t() | atom()
@@ -699,7 +699,7 @@ defmodule AWS.PaymentCryptography do
         "ImportToken" => String.t() | atom(),
         "KeyAttributes" => key_attributes(),
         "WrappedKeyCryptogram" => String.t() | atom(),
-        "WrappingSpec" => String.t() | atom()
+        "WrappingSpec" => list(any())
       }
       
   """
@@ -711,7 +711,7 @@ defmodule AWS.PaymentCryptography do
       
       import_key_input() :: %{
         optional("Enabled") => [boolean()],
-        optional("KeyCheckValueAlgorithm") => String.t() | atom(),
+        optional("KeyCheckValueAlgorithm") => list(any()),
         optional("ReplicationRegions") => list(String.t() | atom()),
         optional("RequesterComment") => String.t() | atom(),
         optional("Tags") => list(tag()),
@@ -751,7 +751,7 @@ defmodule AWS.PaymentCryptography do
       import_tr34_key_block() :: %{
         "CertificateAuthorityPublicKeyIdentifier" => String.t() | atom(),
         "ImportToken" => String.t() | atom(),
-        "KeyBlockFormat" => String.t() | atom(),
+        "KeyBlockFormat" => list(any()),
         "RandomNonce" => String.t() | atom(),
         "SigningKeyCertificate" => String.t() | atom(),
         "WrappedKeyBlock" => String.t() | atom(),
@@ -781,17 +781,17 @@ defmodule AWS.PaymentCryptography do
         "CreateTimestamp" => non_neg_integer(),
         "DeletePendingTimestamp" => non_neg_integer(),
         "DeleteTimestamp" => non_neg_integer(),
-        "DeriveKeyUsage" => String.t() | atom(),
+        "DeriveKeyUsage" => list(any()),
         "Enabled" => [boolean()],
         "Exportable" => [boolean()],
         "KeyArn" => String.t() | atom(),
         "KeyAttributes" => key_attributes(),
         "KeyCheckValue" => String.t() | atom(),
-        "KeyCheckValueAlgorithm" => String.t() | atom(),
-        "KeyOrigin" => String.t() | atom(),
-        "KeyState" => String.t() | atom(),
+        "KeyCheckValueAlgorithm" => list(any()),
+        "KeyOrigin" => list(any()),
+        "KeyState" => list(any()),
         "MpaStatus" => mpa_status(),
-        "MultiRegionKeyType" => String.t() | atom(),
+        "MultiRegionKeyType" => list(any()),
         "PrimaryRegion" => String.t() | atom(),
         "ReplicationStatus" => map(),
         "UsageStartTimestamp" => non_neg_integer(),
@@ -807,10 +807,10 @@ defmodule AWS.PaymentCryptography do
   ## Example:
       
       key_attributes() :: %{
-        "KeyAlgorithm" => String.t() | atom(),
-        "KeyClass" => String.t() | atom(),
+        "KeyAlgorithm" => list(any()),
+        "KeyClass" => list(any()),
         "KeyModesOfUse" => key_modes_of_use(),
-        "KeyUsage" => String.t() | atom()
+        "KeyUsage" => list(any())
       }
       
   """
@@ -821,7 +821,7 @@ defmodule AWS.PaymentCryptography do
   ## Example:
       
       key_block_headers() :: %{
-        "KeyExportability" => String.t() | atom(),
+        "KeyExportability" => list(any()),
         "KeyModesOfUse" => key_modes_of_use(),
         "KeyVersion" => String.t() | atom(),
         "OptionalBlocks" => map()
@@ -859,8 +859,8 @@ defmodule AWS.PaymentCryptography do
         "KeyArn" => String.t() | atom(),
         "KeyAttributes" => key_attributes(),
         "KeyCheckValue" => String.t() | atom(),
-        "KeyState" => String.t() | atom(),
-        "MultiRegionKeyType" => String.t() | atom(),
+        "KeyState" => list(any()),
+        "MultiRegionKeyType" => list(any()),
         "PrimaryRegion" => String.t() | atom()
       }
       
@@ -897,7 +897,7 @@ defmodule AWS.PaymentCryptography do
   ## Example:
       
       list_keys_input() :: %{
-        optional("KeyState") => String.t() | atom(),
+        optional("KeyState") => list(any()),
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom()
       }
@@ -949,7 +949,7 @@ defmodule AWS.PaymentCryptography do
       mpa_status() :: %{
         "InitiationDate" => non_neg_integer(),
         "MpaSessionArn" => String.t() | atom(),
-        "Status" => String.t() | atom(),
+        "Status" => list(any()),
         "StatusMessage" => String.t() | atom()
       }
       
@@ -961,8 +961,8 @@ defmodule AWS.PaymentCryptography do
   ## Example:
       
       mpa_team_association() :: %{
-        "Action" => String.t() | atom(),
-        "AssociationState" => String.t() | atom(),
+        "Action" => list(any()),
+        "AssociationState" => list(any()),
         "MpaStatus" => mpa_status(),
         "MpaTeamArn" => String.t() | atom()
       }
@@ -1033,7 +1033,7 @@ defmodule AWS.PaymentCryptography do
   ## Example:
       
       replication_status_type() :: %{
-        "Status" => String.t() | atom(),
+        "Status" => list(any()),
         "StatusMessage" => [String.t() | atom()]
       }
       
@@ -1269,9 +1269,9 @@ defmodule AWS.PaymentCryptography do
       
       wrapped_key() :: %{
         "KeyCheckValue" => String.t() | atom(),
-        "KeyCheckValueAlgorithm" => String.t() | atom(),
+        "KeyCheckValueAlgorithm" => list(any()),
         "KeyMaterial" => String.t() | atom(),
-        "WrappedKeyMaterialFormat" => String.t() | atom(),
+        "WrappedKeyMaterialFormat" => list(any()),
         "WrappingKeyArn" => String.t() | atom()
       }
       
@@ -1745,6 +1745,22 @@ defmodule AWS.PaymentCryptography do
   creating ECC key pairs in Amazon Web Services Payment Cryptography you can
   optionally set the `DeriveKeyUsage` parameter, which defines the key usage bound
   to the symmetric key that will be derived using the ECC key pair.
+
+  You can use the `CreateKey` operation to generate a `TR31_11_ZKA_MASTER_KEY` key
+  used for session key derivation.
+
+  Set the following parameters:
+
+    * `KeyClass`: `SYMMETRIC_KEY`
+
+    * `KeyAlgorithm`: `TDES_2KEY`
+
+    * `KeyModesOfUse`: `DeriveKey`
+
+    * `KeyUsage`: `TR31_11_ZKA_MASTER_KEY`
+
+  `TDES_2KEY` is the only key algorithm allowed, and `DeriveKey` is the only key
+  mode of use allowed, for this key usage.
 
   **Cross-account use**: This operation can't be used across different Amazon Web
   Services accounts.
@@ -2615,6 +2631,25 @@ defmodule AWS.PaymentCryptography do
 
     * `CertificateAuthorityPublicKeyIdentifier`: The `keyARN` of the CA
   that signed the public key certificate of the receiving ECC key pair.
+
+  ## To import keys with key usage `TR31_11_ZKA_MASTER_KEY` 
+
+  Using this operation, you can import a `TR31_11_ZKA_MASTER_KEY` key as a
+  `Tr31KeyBlock`, `DiffieHellmanTr31KeyBlock`, `Tr34KeyBlock`, or `KeyCryptogram`.
+  You can use the imported key for session key derivation.
+
+  The key under import must have the following attributes:
+
+    * `KeyClass`: `SYMMETRIC_KEY`
+
+    * `KeyAlgorithm`: `TDES_2KEY`
+
+    * `KeyModesOfUse`: `DeriveKey`
+
+    * `KeyUsage`: `TR31_11_ZKA_MASTER_KEY`
+
+  When you use `KeyCryptogram`, provide these values in `KeyAttributes` for the
+  key under import.
 
   **Cross-account use:** This operation supports cross-account use when the key
   has a resource-based policy that grants access. For more information, see

@@ -424,6 +424,7 @@ defmodule AWS.VPCLattice do
         optional("clientToken") => String.t() | atom(),
         optional("customDomainName") => String.t() | atom(),
         optional("idleTimeoutSeconds") => integer(),
+        optional("maxRequestDurationSeconds") => integer(),
         optional("tags") => map(),
         required("name") => String.t() | atom()
       }
@@ -443,6 +444,7 @@ defmodule AWS.VPCLattice do
         optional("dnsEntry") => dns_entry(),
         optional("id") => String.t() | atom(),
         optional("idleTimeoutSeconds") => integer(),
+        optional("maxRequestDurationSeconds") => integer(),
         optional("name") => String.t() | atom(),
         optional("status") => String.t() | atom()
       }
@@ -1269,6 +1271,7 @@ defmodule AWS.VPCLattice do
         optional("id") => String.t() | atom(),
         optional("idleTimeoutSeconds") => integer(),
         optional("lastUpdatedAt") => non_neg_integer(),
+        optional("maxRequestDurationSeconds") => integer(),
         optional("name") => String.t() | atom(),
         optional("status") => String.t() | atom()
       }
@@ -2560,7 +2563,8 @@ defmodule AWS.VPCLattice do
       update_service_request() :: %{
         optional("authType") => String.t() | atom(),
         optional("certificateArn") => String.t() | atom(),
-        optional("idleTimeoutSeconds") => integer()
+        optional("idleTimeoutSeconds") => integer(),
+        optional("maxRequestDurationSeconds") => integer()
       }
 
   """
@@ -2577,6 +2581,7 @@ defmodule AWS.VPCLattice do
         optional("customDomainName") => String.t() | atom(),
         optional("id") => String.t() | atom(),
         optional("idleTimeoutSeconds") => integer(),
+        optional("maxRequestDurationSeconds") => integer(),
         optional("name") => String.t() | atom()
       }
 
@@ -3140,6 +3145,7 @@ defmodule AWS.VPCLattice do
           | service_quota_exceeded_exception()
           | resource_not_found_exception()
           | internal_server_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type update_resource_gateway_errors() ::

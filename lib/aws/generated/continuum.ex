@@ -5,6 +5,30 @@ defmodule AWS.Continuum do
   @moduledoc """
   AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities
   across the source repositories and AWS resources in your environments.
+
+  Continuum ingests security findings, confirms which ones are genuinely
+  exploitable, ranks them by risk, and produces patches you can review and apply.
+
+  An *environment* is the unit of analysis in AWS Continuum. It brings together
+  the code sources you select from your integrations, an operating policy that
+  governs scanning and patch creation, and the state of the work Continuum
+  performs. An *integration* connects an environment to an external source
+  provider, such as GitHub or Amazon S3. A *collector* registers AWS Config in
+  your account and forwards infrastructure state to the environments it is
+  associated with.
+
+  As Continuum processes an environment, it records *scans*, *findings*, and
+  *issues*. A scan builds the selected source and analyzes it. A finding is a
+  single reported vulnerability, which Continuum validates for exploitability. A
+  confirmed finding is promoted into an issue, a remediation work item that
+  carries severity, validation evidence, and the patches Continuum produces to
+  resolve it.
+
+  This API reference describes the operations and data types for AWS Continuum.
+
+  For more information, see the [AWS Continuum User Guide](https://docs.aws.amazon.com/continuum/latest/userguide/what-is-continuum.html).
+  For information about service quotas, see
+  [Quotas](https://docs.aws.amazon.com/continuum/latest/userguide/quotas.html).
   """
 
   alias AWS.Client
@@ -87,6 +111,197 @@ defmodule AWS.Continuum do
 
   """
   @type associated_environment() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_delete_pentests_input() :: %{
+        required("environmentId") => [String.t() | atom()],
+        required("pentestIds") => list([String.t() | atom()]())
+      }
+
+  """
+  @type batch_delete_pentests_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_delete_pentests_output() :: %{
+        "deleted" => list(pentest()),
+        "failed" => list(delete_pentest_failure())
+      }
+
+  """
+  @type batch_delete_pentests_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentest_findings_input() :: %{
+        required("environmentId") => [String.t() | atom()],
+        required("findingIds") => list([String.t() | atom()]())
+      }
+
+  """
+  @type batch_get_pentest_findings_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentest_findings_output() :: %{
+        "findings" => list(pentest_finding()),
+        "notFound" => list([String.t() | atom()]())
+      }
+
+  """
+  @type batch_get_pentest_findings_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentest_job_tasks_input() :: %{
+        required("environmentId") => [String.t() | atom()],
+        required("taskIds") => list([String.t() | atom()]())
+      }
+
+  """
+  @type batch_get_pentest_job_tasks_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentest_job_tasks_output() :: %{
+        "notFound" => list([String.t() | atom()]()),
+        "tasks" => list(pentest_task())
+      }
+
+  """
+  @type batch_get_pentest_job_tasks_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentest_jobs_input() :: %{
+        required("environmentId") => [String.t() | atom()],
+        required("pentestJobIds") => list([String.t() | atom()]())
+      }
+
+  """
+  @type batch_get_pentest_jobs_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentest_jobs_output() :: %{
+        "notFound" => list([String.t() | atom()]()),
+        "pentestJobs" => list(pentest_job())
+      }
+
+  """
+  @type batch_get_pentest_jobs_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentest_threat_model_runs_input() :: %{
+        required("environmentId") => [String.t() | atom()],
+        required("pentestThreatModelRunIds") => list([String.t() | atom()]())
+      }
+
+  """
+  @type batch_get_pentest_threat_model_runs_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentest_threat_model_runs_output() :: %{
+        "notFound" => list([String.t() | atom()]()),
+        "pentestThreatModelRuns" => list(pentest_threat_model_run())
+      }
+
+  """
+  @type batch_get_pentest_threat_model_runs_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentest_threats_input() :: %{
+        required("environmentId") => [String.t() | atom()],
+        required("threatIds") => list([String.t() | atom()]())
+      }
+
+  """
+  @type batch_get_pentest_threats_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentest_threats_output() :: %{
+        "notFound" => list([String.t() | atom()]()),
+        "threats" => list(pentest_threat())
+      }
+
+  """
+  @type batch_get_pentest_threats_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentests_input() :: %{
+        required("environmentId") => [String.t() | atom()],
+        required("pentestIds") => list([String.t() | atom()]())
+      }
+
+  """
+  @type batch_get_pentests_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_pentests_output() :: %{
+        "notFound" => list([String.t() | atom()]()),
+        "pentests" => list(pentest())
+      }
+
+  """
+  @type batch_get_pentests_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_target_domains_input() :: %{
+        required("targetDomainIds") => list([String.t() | atom()]())
+      }
+
+  """
+  @type batch_get_target_domains_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_target_domains_output() :: %{
+        "notFound" => list([String.t() | atom()]()),
+        "targetDomains" => list(target_domain())
+      }
+
+  """
+  @type batch_get_target_domains_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -254,6 +469,7 @@ defmodule AWS.Continuum do
       create_collector_input() :: %{
         optional("clientToken") => String.t() | atom(),
         optional("kubernetesClusterRole") => kubernetes_cluster_role_configuration(),
+        optional("tags") => map(),
         optional("type") => list(any())
       }
 
@@ -269,6 +485,7 @@ defmodule AWS.Continuum do
         "collectorId" => String.t() | atom(),
         "createdAt" => [non_neg_integer()],
         "status" => list(any()),
+        "tags" => map(),
         "type" => list(any())
       }
 
@@ -280,7 +497,8 @@ defmodule AWS.Continuum do
   ## Example:
 
       create_environment_configuration() :: %{
-        "codeConfiguration" => create_code_configuration()
+        "codeConfiguration" => create_code_configuration(),
+        "pentestConfiguration" => pentest_configuration_input()
       }
 
   """
@@ -292,6 +510,7 @@ defmodule AWS.Continuum do
 
       create_environment_input() :: %{
         optional("configuration") => create_environment_configuration(),
+        optional("tags") => map(),
         required("name") => String.t() | atom()
       }
 
@@ -306,7 +525,8 @@ defmodule AWS.Continuum do
         "createdAt" => [non_neg_integer()],
         "environmentArn" => String.t() | atom(),
         "environmentId" => String.t() | atom(),
-        "status" => list(any())
+        "status" => list(any()),
+        "tags" => map()
       }
 
   """
@@ -374,6 +594,50 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      create_pentest_input() :: %{
+        optional("assets") => pentest_assets(),
+        optional("cleanUpStrategy") => list(any()),
+        optional("codeRemediationStrategy") => list(any()),
+        optional("disableManagedSkills") => list(list(any())()),
+        optional("excludeRiskTypes") => list(list(any())()),
+        optional("logConfig") => pentest_cloud_watch_log(),
+        optional("maxTaskHours") => [float()],
+        optional("networkTrafficConfig") => pentest_network_traffic_config(),
+        optional("serviceRole") => String.t() | atom(),
+        optional("threatModelingStrategy") => list(any()),
+        optional("vpcConfig") => pentest_vpc_config(),
+        required("environmentId") => [String.t() | atom()],
+        required("title") => [String.t() | atom()]
+      }
+
+  """
+  @type create_pentest_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_pentest_output() :: %{
+        "assets" => pentest_assets(),
+        "cleanUpStrategy" => list(any()),
+        "createdAt" => [non_neg_integer()],
+        "environmentId" => [String.t() | atom()],
+        "excludeRiskTypes" => list(list(any())()),
+        "logConfig" => pentest_cloud_watch_log(),
+        "maxTaskHours" => [float()],
+        "pentestId" => [String.t() | atom()],
+        "serviceRole" => String.t() | atom(),
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type create_pentest_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       create_supply_chain_policy_exception_request() :: %{
         optional("clientToken") => String.t() | atom(),
         optional("tags") => map(),
@@ -433,6 +697,36 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      create_target_domain_input() :: %{
+        optional("tags") => map(),
+        required("targetDomainName") => [String.t() | atom()],
+        required("verificationMethod") => list(any())
+      }
+
+  """
+  @type create_target_domain_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_target_domain_output() :: %{
+        "createdAt" => [non_neg_integer()],
+        "domainName" => [String.t() | atom()],
+        "targetDomainId" => String.t() | atom(),
+        "verificationDetails" => target_domain_verification_details(),
+        "verificationStatus" => list(any()),
+        "verificationStatusReason" => [String.t() | atom()],
+        "verifiedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type create_target_domain_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       delete_collector_input() :: %{}
 
   """
@@ -460,6 +754,18 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      delete_pentest_failure() :: %{
+        "pentestId" => [String.t() | atom()],
+        "reason" => [String.t() | atom()]
+      }
+
+  """
+  @type delete_pentest_failure() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       delete_supply_chain_policy_exception_request() :: %{}
 
   """
@@ -473,6 +779,26 @@ defmodule AWS.Continuum do
 
   """
   @type delete_supply_chain_policy_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_target_domain_input() :: %{}
+
+  """
+  @type delete_target_domain_input() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_target_domain_output() :: %{
+        "targetDomainId" => String.t() | atom()
+      }
+
+  """
+  @type delete_target_domain_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -530,7 +856,8 @@ defmodule AWS.Continuum do
   ## Example:
 
       environment_configuration_details() :: %{
-        "codeConfiguration" => code_configuration_details()
+        "codeConfiguration" => code_configuration_details(),
+        "pentestConfiguration" => pentest_configuration_details()
       }
 
   """
@@ -958,6 +1285,7 @@ defmodule AWS.Continuum do
         "createdAt" => [non_neg_integer()],
         "kubernetesClusterRoleArn" => String.t() | atom(),
         "status" => list(any()),
+        "tags" => map(),
         "type" => list(any()),
         "updatedAt" => [non_neg_integer()]
       }
@@ -987,6 +1315,7 @@ defmodule AWS.Continuum do
         "status" => list(any()),
         "statusMessage" => String.t() | atom(),
         "statusUpdatedAt" => [non_neg_integer()],
+        "tags" => map(),
         "updatedAt" => [non_neg_integer()]
       }
 
@@ -1649,6 +1978,248 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      list_pentest_actor_messages_input() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        required("actorIdentifier") => [String.t() | atom()],
+        required("environmentId") => [String.t() | atom()]
+      }
+
+  """
+  @type list_pentest_actor_messages_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_actor_messages_output() :: %{
+        "messages" => list(pentest_actor_message()),
+        "nextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_pentest_actor_messages_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_discovered_endpoints_input() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        optional("prefix") => [String.t() | atom()],
+        required("environmentId") => [String.t() | atom()],
+        required("pentestJobId") => [String.t() | atom()]
+      }
+
+  """
+  @type list_pentest_discovered_endpoints_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_discovered_endpoints_output() :: %{
+        "discoveredEndpoints" => list(pentest_discovered_endpoint()),
+        "nextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_pentest_discovered_endpoints_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_findings_input() :: %{
+        optional("confidence") => list(any()),
+        optional("maxResults") => integer(),
+        optional("name") => [String.t() | atom()],
+        optional("nextToken") => String.t() | atom(),
+        optional("pentestJobId") => [String.t() | atom()],
+        optional("riskLevel") => list(any()),
+        optional("riskType") => [String.t() | atom()],
+        optional("status") => list(any()),
+        required("environmentId") => [String.t() | atom()]
+      }
+
+  """
+  @type list_pentest_findings_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_findings_output() :: %{
+        "findingsSummaries" => list(pentest_finding_summary()),
+        "nextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_pentest_findings_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_integrated_resources_input() :: %{
+        optional("integrationId") => String.t() | atom(),
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        optional("resourceType") => list(any()),
+        required("environmentId") => [String.t() | atom()]
+      }
+
+  """
+  @type list_pentest_integrated_resources_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_integrated_resources_output() :: %{
+        "integratedResourceSummaries" => list(pentest_integrated_resource_summary()),
+        "nextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_pentest_integrated_resources_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_job_tasks_input() :: %{
+        optional("categoryName") => [String.t() | atom()],
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        optional("stepName") => list(any()),
+        required("environmentId") => [String.t() | atom()]
+      }
+
+  """
+  @type list_pentest_job_tasks_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_job_tasks_output() :: %{
+        "nextToken" => String.t() | atom(),
+        "taskSummaries" => list(pentest_task_summary())
+      }
+
+  """
+  @type list_pentest_job_tasks_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_jobs_input() :: %{
+        optional("jobType") => list(any()),
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        required("environmentId") => [String.t() | atom()],
+        required("pentestId") => [String.t() | atom()]
+      }
+
+  """
+  @type list_pentest_jobs_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_jobs_output() :: %{
+        "nextToken" => String.t() | atom(),
+        "pentestJobSummaries" => list(pentest_job_summary())
+      }
+
+  """
+  @type list_pentest_jobs_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_threat_model_runs_input() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        required("environmentId") => [String.t() | atom()],
+        required("pentestId") => [String.t() | atom()]
+      }
+
+  """
+  @type list_pentest_threat_model_runs_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_threat_model_runs_output() :: %{
+        "nextToken" => String.t() | atom(),
+        "pentestThreatModelRunSummaries" => list(pentest_threat_model_run_summary())
+      }
+
+  """
+  @type list_pentest_threat_model_runs_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_threats_input() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        required("environmentId") => [String.t() | atom()],
+        required("pentestThreatModelRunId") => [String.t() | atom()]
+      }
+
+  """
+  @type list_pentest_threats_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentest_threats_output() :: %{
+        "nextToken" => String.t() | atom(),
+        "threats" => list(pentest_threat_summary())
+      }
+
+  """
+  @type list_pentest_threats_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentests_input() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom(),
+        required("environmentId") => [String.t() | atom()]
+      }
+
+  """
+  @type list_pentests_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_pentests_output() :: %{
+        "nextToken" => String.t() | atom(),
+        "pentestSummaries" => list(pentest_summary())
+      }
+
+  """
+  @type list_pentests_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       list_supply_chain_policies_request() :: %{
         optional("maxResults") => [integer()],
         optional("nextToken") => String.t() | atom(),
@@ -1713,6 +2284,30 @@ defmodule AWS.Continuum do
 
   """
   @type list_tags_for_resource_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_target_domains_input() :: %{
+        optional("maxResults") => integer(),
+        optional("nextToken") => String.t() | atom()
+      }
+
+  """
+  @type list_target_domains_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_target_domains_output() :: %{
+        "nextToken" => String.t() | atom(),
+        "targetDomainSummaries" => list(target_domain_summary())
+      }
+
+  """
+  @type list_target_domains_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1802,6 +2397,801 @@ defmodule AWS.Continuum do
 
   """
   @type patch_delivery() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest() :: %{
+        "assets" => pentest_assets(),
+        "cleanUpStrategy" => list(any()),
+        "codeRemediationStrategy" => list(any()),
+        "createdAt" => [non_neg_integer()],
+        "disableManagedSkills" => list(list(any())()),
+        "environmentId" => [String.t() | atom()],
+        "excludeRiskTypes" => list(list(any())()),
+        "logConfig" => pentest_cloud_watch_log(),
+        "maxTaskHours" => [float()],
+        "networkTrafficConfig" => pentest_network_traffic_config(),
+        "pentestId" => [String.t() | atom()],
+        "serviceRole" => String.t() | atom(),
+        "threatModelingStrategy" => list(any()),
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()],
+        "vpcConfig" => pentest_vpc_config()
+      }
+
+  """
+  @type pentest() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_actor() :: %{
+        "authentication" => pentest_authentication(),
+        "description" => [String.t() | atom()],
+        "enableEmailMfa" => [boolean()],
+        "identifier" => [String.t() | atom()],
+        "mfaForwardingAddress" => String.t() | atom(),
+        "uris" => list([String.t() | atom()]())
+      }
+
+  """
+  @type pentest_actor() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_actor_message() :: %{
+        "body" => String.t() | atom(),
+        "receivedAt" => [non_neg_integer()],
+        "sender" => String.t() | atom(),
+        "subject" => String.t() | atom()
+      }
+
+  """
+  @type pentest_actor_message() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_assets() :: %{
+        "actors" => list(pentest_actor()),
+        "clientCertificates" => list(pentest_client_certificate()),
+        "documents" => list(pentest_document_info()),
+        "endpoints" => list(pentest_endpoint()),
+        "integratedRepositories" => list(pentest_integrated_repository()),
+        "sourceCode" => list(pentest_source_code_repository()),
+        "trustedCaCertificates" => list(pentest_trusted_ca_certificate())
+      }
+
+  """
+  @type pentest_assets() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_authentication() :: %{
+        "providerType" => list(any()),
+        "value" => String.t() | atom()
+      }
+
+  """
+  @type pentest_authentication() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_aws_resources() :: %{
+        "iamRoles" => list(String.t() | atom()),
+        "lambdaFunctionArns" => list(String.t() | atom()),
+        "logGroups" => list(String.t() | atom()),
+        "s3Buckets" => list(String.t() | atom()),
+        "secretArns" => list(String.t() | atom()),
+        "vpcs" => list(pentest_vpc())
+      }
+
+  """
+  @type pentest_aws_resources() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_category() :: %{
+        "isPrimary" => [boolean()],
+        "name" => [String.t() | atom()]
+      }
+
+  """
+  @type pentest_category() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_client_certificate() :: %{
+        "name" => String.t() | atom(),
+        "origins" => list([String.t() | atom()]()),
+        "secretArn" => [String.t() | atom()]
+      }
+
+  """
+  @type pentest_client_certificate() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_cloud_watch_log() :: %{
+        "logGroup" => [String.t() | atom()],
+        "logStream" => [String.t() | atom()]
+      }
+
+  """
+  @type pentest_cloud_watch_log() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_code_remediation_task() :: %{
+        "status" => list(any()),
+        "statusReason" => [String.t() | atom()],
+        "taskDetails" => list(pentest_code_remediation_task_details())
+      }
+
+  """
+  @type pentest_code_remediation_task() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_code_remediation_task_details() :: %{
+        "codeDiffLink" => String.t() | atom(),
+        "pullRequestLink" => [String.t() | atom()],
+        "repoName" => [String.t() | atom()],
+        "status" => list(any()),
+        "statusCode" => [String.t() | atom()],
+        "statusReason" => [String.t() | atom()]
+      }
+
+  """
+  @type pentest_code_remediation_task_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_configuration_details() :: %{
+        "awsResources" => pentest_aws_resources(),
+        "targetDomainIds" => list(String.t() | atom()),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type pentest_configuration_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_configuration_input() :: %{
+        "awsResources" => pentest_aws_resources(),
+        "targetDomainIds" => list(String.t() | atom())
+      }
+
+  """
+  @type pentest_configuration_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_custom_header() :: %{
+        "name" => [String.t() | atom()],
+        "value" => String.t() | atom()
+      }
+
+  """
+  @type pentest_custom_header() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_discovered_endpoint() :: %{
+        "description" => [String.t() | atom()],
+        "environmentId" => [String.t() | atom()],
+        "evidence" => String.t() | atom(),
+        "operation" => [String.t() | atom()],
+        "pentestJobId" => [String.t() | atom()],
+        "taskId" => [String.t() | atom()],
+        "uri" => [String.t() | atom()]
+      }
+
+  """
+  @type pentest_discovered_endpoint() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_document_info() :: %{
+        "s3Location" => [String.t() | atom()]
+      }
+
+  """
+  @type pentest_document_info() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_endpoint() :: %{
+        "uri" => [String.t() | atom()]
+      }
+
+  """
+  @type pentest_endpoint() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_error_information() :: %{
+        "code" => list(any()),
+        "message" => [String.t() | atom()]
+      }
+
+  """
+  @type pentest_error_information() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_execution_context() :: %{
+        "context" => String.t() | atom(),
+        "contextType" => list(any()),
+        "timestamp" => [non_neg_integer()]
+      }
+
+  """
+  @type pentest_execution_context() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_finding() :: %{
+        "alignmentRationale" => String.t() | atom(),
+        "attackScript" => String.t() | atom(),
+        "codeRemediationTask" => pentest_code_remediation_task(),
+        "confidence" => list(any()),
+        "createdAt" => [non_neg_integer()],
+        "customerNote" => String.t() | atom(),
+        "description" => String.t() | atom(),
+        "environmentId" => [String.t() | atom()],
+        "findingId" => [String.t() | atom()],
+        "lastUpdatedBy" => [String.t() | atom()],
+        "name" => [String.t() | atom()],
+        "originalFindingId" => [String.t() | atom()],
+        "pentestId" => [String.t() | atom()],
+        "pentestJobId" => [String.t() | atom()],
+        "reasoning" => String.t() | atom(),
+        "remediationCode" => String.t() | atom(),
+        "revalidationJobIds" => list([String.t() | atom()]()),
+        "riskLevel" => list(any()),
+        "riskScore" => [String.t() | atom()],
+        "riskType" => [String.t() | atom()],
+        "status" => list(any()),
+        "taskId" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()],
+        "validationStatus" => list(any()),
+        "verificationScript" => pentest_verification_script()
+      }
+
+  """
+  @type pentest_finding() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_finding_summary() :: %{
+        "confidence" => list(any()),
+        "createdAt" => [non_neg_integer()],
+        "environmentId" => [String.t() | atom()],
+        "findingId" => [String.t() | atom()],
+        "name" => [String.t() | atom()],
+        "pentestId" => [String.t() | atom()],
+        "pentestJobId" => [String.t() | atom()],
+        "riskLevel" => list(any()),
+        "riskType" => [String.t() | atom()],
+        "status" => list(any()),
+        "updatedAt" => [non_neg_integer()],
+        "validationStatus" => list(any())
+      }
+
+  """
+  @type pentest_finding_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_git_hub_repository_metadata() :: %{
+        "accessType" => list(any()),
+        "instanceUrl" => String.t() | atom(),
+        "name" => String.t() | atom(),
+        "owner" => String.t() | atom(),
+        "providerResourceId" => String.t() | atom(),
+        "reference" => String.t() | atom()
+      }
+
+  """
+  @type pentest_git_hub_repository_metadata() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_git_hub_repository_resource() :: %{
+        "name" => String.t() | atom(),
+        "owner" => String.t() | atom(),
+        "providerResourceId" => String.t() | atom()
+      }
+
+  """
+  @type pentest_git_hub_repository_resource() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_git_hub_resource_capabilities() :: %{
+        "remediateCode" => [boolean()]
+      }
+
+  """
+  @type pentest_git_hub_resource_capabilities() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_git_lab_repository_metadata() :: %{
+        "accessType" => list(any()),
+        "instanceUrl" => String.t() | atom(),
+        "name" => String.t() | atom(),
+        "namespace" => String.t() | atom(),
+        "providerResourceId" => String.t() | atom(),
+        "reference" => String.t() | atom()
+      }
+
+  """
+  @type pentest_git_lab_repository_metadata() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_git_lab_repository_resource() :: %{
+        "name" => String.t() | atom(),
+        "namespace" => String.t() | atom(),
+        "providerResourceId" => String.t() | atom()
+      }
+
+  """
+  @type pentest_git_lab_repository_resource() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_git_lab_resource_capabilities() :: %{
+        "remediateCode" => [boolean()]
+      }
+
+  """
+  @type pentest_git_lab_resource_capabilities() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_integrated_repository() :: %{
+        "branch" => [String.t() | atom()],
+        "integrationId" => [String.t() | atom()],
+        "providerResourceId" => String.t() | atom()
+      }
+
+  """
+  @type pentest_integrated_repository() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_integrated_resource_input_item() :: %{
+        "capabilities" => list(),
+        "resource" => list()
+      }
+
+  """
+  @type pentest_integrated_resource_input_item() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_integrated_resource_summary() :: %{
+        "capabilities" => list(),
+        "integrationId" => String.t() | atom(),
+        "resource" => list()
+      }
+
+  """
+  @type pentest_integrated_resource_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_job() :: %{
+        "actors" => list(pentest_actor()),
+        "cleanUpStrategy" => list(any()),
+        "clientCertificates" => list(pentest_client_certificate()),
+        "codeRemediationStrategy" => list(any()),
+        "createdAt" => [non_neg_integer()],
+        "disableManagedSkills" => list(list(any())()),
+        "documents" => list(pentest_document_info()),
+        "endpoints" => list(pentest_endpoint()),
+        "errorInformation" => pentest_error_information(),
+        "excludeRiskTypes" => list(list(any())()),
+        "executionContext" => list(pentest_execution_context()),
+        "integratedRepositories" => list(pentest_integrated_repository()),
+        "jobType" => list(any()),
+        "logConfig" => pentest_cloud_watch_log(),
+        "maxTaskHours" => [float()],
+        "networkTrafficConfig" => pentest_network_traffic_config(),
+        "overview" => String.t() | atom(),
+        "pentestId" => [String.t() | atom()],
+        "pentestJobId" => [String.t() | atom()],
+        "pentestThreatModelRunId" => [String.t() | atom()],
+        "selectedFindingIds" => list([String.t() | atom()]()),
+        "serviceRole" => String.t() | atom(),
+        "sourceCode" => list(pentest_source_code_repository()),
+        "status" => list(any()),
+        "steps" => list(pentest_step()),
+        "title" => [String.t() | atom()],
+        "trustedCaCertificates" => list(pentest_trusted_ca_certificate()),
+        "updatedAt" => [non_neg_integer()],
+        "vpcConfig" => pentest_vpc_config()
+      }
+
+  """
+  @type pentest_job() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_job_summary() :: %{
+        "createdAt" => [non_neg_integer()],
+        "jobType" => list(any()),
+        "pentestId" => [String.t() | atom()],
+        "pentestJobId" => [String.t() | atom()],
+        "status" => list(any()),
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type pentest_job_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_log_location() :: %{
+        "cloudWatchLog" => pentest_cloud_watch_log(),
+        "logType" => list(any())
+      }
+
+  """
+  @type pentest_log_location() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_network_traffic_config() :: %{
+        "customHeaders" => list(pentest_custom_header()),
+        "rules" => list(pentest_network_traffic_rule())
+      }
+
+  """
+  @type pentest_network_traffic_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_network_traffic_rule() :: %{
+        "effect" => list(any()),
+        "networkTrafficRuleType" => list(any()),
+        "pattern" => [String.t() | atom()]
+      }
+
+  """
+  @type pentest_network_traffic_rule() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_source_code_repository() :: %{
+        "s3Location" => [String.t() | atom()]
+      }
+
+  """
+  @type pentest_source_code_repository() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_step() :: %{
+        "createdAt" => [non_neg_integer()],
+        "name" => list(any()),
+        "status" => list(any()),
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type pentest_step() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_summary() :: %{
+        "createdAt" => [non_neg_integer()],
+        "environmentId" => [String.t() | atom()],
+        "pentestId" => [String.t() | atom()],
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type pentest_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_task() :: %{
+        "categories" => list(pentest_category()),
+        "createdAt" => [non_neg_integer()],
+        "description" => String.t() | atom(),
+        "environmentId" => [String.t() | atom()],
+        "executionStatus" => list(any()),
+        "logsLocation" => pentest_log_location(),
+        "pentestId" => [String.t() | atom()],
+        "pentestJobId" => [String.t() | atom()],
+        "riskType" => list(any()),
+        "taskHours" => [float()],
+        "taskId" => [String.t() | atom()],
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type pentest_task() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_task_summary() :: %{
+        "createdAt" => [non_neg_integer()],
+        "environmentId" => [String.t() | atom()],
+        "executionStatus" => list(any()),
+        "pentestId" => [String.t() | atom()],
+        "pentestJobId" => [String.t() | atom()],
+        "riskType" => list(any()),
+        "taskHours" => [float()],
+        "taskId" => [String.t() | atom()],
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type pentest_task_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_threat() :: %{
+        "anchor" => pentest_threat_anchor_shape(),
+        "createdAt" => [non_neg_integer()],
+        "createdBy" => list(any()),
+        "evidence" => list(pentest_threat_evidence_shape()),
+        "impactedAssets" => list([String.t() | atom()]()),
+        "pentestThreatModelRunId" => [String.t() | atom()],
+        "prerequisites" => String.t() | atom(),
+        "recommendation" => String.t() | atom(),
+        "severity" => list(any()),
+        "statement" => String.t() | atom(),
+        "status" => list(any()),
+        "stride" => list(list(any())()),
+        "threatAction" => String.t() | atom(),
+        "threatId" => [String.t() | atom()],
+        "threatImpact" => String.t() | atom(),
+        "threatSource" => String.t() | atom(),
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type pentest_threat() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_threat_anchor_shape() :: %{
+        "id" => [String.t() | atom()],
+        "kind" => [String.t() | atom()]
+      }
+
+  """
+  @type pentest_threat_anchor_shape() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_threat_evidence_shape() :: %{
+        "packageId" => [String.t() | atom()],
+        "path" => String.t() | atom()
+      }
+
+  """
+  @type pentest_threat_evidence_shape() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_threat_model_run() :: %{
+        "createdAt" => [non_neg_integer()],
+        "documents" => list(pentest_document_info()),
+        "environmentId" => [String.t() | atom()],
+        "errorInformation" => pentest_error_information(),
+        "executionEndTime" => [non_neg_integer()],
+        "executionStartTime" => [non_neg_integer()],
+        "integratedRepositories" => list(pentest_integrated_repository()),
+        "pentestId" => [String.t() | atom()],
+        "pentestThreatModelRunId" => [String.t() | atom()],
+        "sourceCode" => list(pentest_source_code_repository()),
+        "status" => list(any()),
+        "systemOverview" => String.t() | atom(),
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type pentest_threat_model_run() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_threat_model_run_summary() :: %{
+        "createdAt" => [non_neg_integer()],
+        "environmentId" => [String.t() | atom()],
+        "pentestId" => [String.t() | atom()],
+        "pentestThreatModelRunId" => [String.t() | atom()],
+        "status" => list(any()),
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type pentest_threat_model_run_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_threat_summary() :: %{
+        "createdAt" => [non_neg_integer()],
+        "createdBy" => list(any()),
+        "pentestThreatModelRunId" => [String.t() | atom()],
+        "severity" => list(any()),
+        "statement" => String.t() | atom(),
+        "status" => list(any()),
+        "stride" => list(list(any())()),
+        "threatId" => [String.t() | atom()],
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type pentest_threat_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_trusted_ca_certificate() :: %{
+        "source" => list()
+      }
+
+  """
+  @type pentest_trusted_ca_certificate() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_verification_script() :: %{
+        "envVars" => list(pentest_verification_script_env_var()),
+        "instructions" => String.t() | atom(),
+        "scriptType" => [String.t() | atom()],
+        "scriptUrl" => String.t() | atom()
+      }
+
+  """
+  @type pentest_verification_script() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_verification_script_env_var() :: %{
+        "name" => [String.t() | atom()],
+        "value" => String.t() | atom()
+      }
+
+  """
+  @type pentest_verification_script_env_var() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_vpc() :: %{
+        "securityGroupArns" => list(String.t() | atom()),
+        "subnetArns" => list(String.t() | atom()),
+        "vpcArn" => String.t() | atom()
+      }
+
+  """
+  @type pentest_vpc() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      pentest_vpc_config() :: %{
+        "securityGroupArns" => list(String.t() | atom()),
+        "subnetArns" => list(String.t() | atom()),
+        "vpcArn" => String.t() | atom()
+      }
+
+  """
+  @type pentest_vpc_config() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2220,6 +3610,126 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      start_pentest_code_remediation_input() :: %{
+        required("environmentId") => [String.t() | atom()],
+        required("findingIds") => list([String.t() | atom()]()),
+        required("pentestJobId") => [String.t() | atom()]
+      }
+
+  """
+  @type start_pentest_code_remediation_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      start_pentest_code_remediation_output() :: %{}
+
+  """
+  @type start_pentest_code_remediation_output() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      start_pentest_job_input() :: %{
+        optional("jobType") => list(any()),
+        optional("selectedFindingIds") => list([String.t() | atom()]()),
+        required("environmentId") => [String.t() | atom()]
+      }
+
+  """
+  @type start_pentest_job_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      start_pentest_job_output() :: %{
+        "createdAt" => [non_neg_integer()],
+        "environmentId" => [String.t() | atom()],
+        "pentestId" => [String.t() | atom()],
+        "pentestJobId" => [String.t() | atom()],
+        "status" => list(any()),
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type start_pentest_job_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      start_pentest_threat_model_run_input() :: %{
+        required("environmentId") => [String.t() | atom()]
+      }
+
+  """
+  @type start_pentest_threat_model_run_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      start_pentest_threat_model_run_output() :: %{
+        "createdAt" => [non_neg_integer()],
+        "environmentId" => [String.t() | atom()],
+        "pentestId" => [String.t() | atom()],
+        "pentestThreatModelRunId" => [String.t() | atom()],
+        "status" => list(any()),
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type start_pentest_threat_model_run_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      stop_pentest_job_input() :: %{
+        required("environmentId") => [String.t() | atom()]
+      }
+
+  """
+  @type stop_pentest_job_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      stop_pentest_job_output() :: %{}
+
+  """
+  @type stop_pentest_job_output() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      stop_pentest_threat_model_run_input() :: %{
+        required("environmentId") => [String.t() | atom()]
+      }
+
+  """
+  @type stop_pentest_threat_model_run_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      stop_pentest_threat_model_run_output() :: %{}
+
+  """
+  @type stop_pentest_threat_model_run_output() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
       supply_chain_policy() :: %{
         "description" => String.t() | atom(),
         "name" => String.t() | atom(),
@@ -2264,6 +3774,74 @@ defmodule AWS.Continuum do
 
   """
   @type tag_resource_output() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      target_domain() :: %{
+        "createdAt" => [non_neg_integer()],
+        "domainName" => [String.t() | atom()],
+        "targetDomainId" => String.t() | atom(),
+        "verificationDetails" => target_domain_verification_details(),
+        "verificationStatus" => list(any()),
+        "verificationStatusReason" => [String.t() | atom()],
+        "verifiedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type target_domain() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      target_domain_dns_verification() :: %{
+        "dnsRecordName" => [String.t() | atom()],
+        "dnsRecordType" => list(any()),
+        "token" => [String.t() | atom()]
+      }
+
+  """
+  @type target_domain_dns_verification() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      target_domain_http_verification() :: %{
+        "routePath" => [String.t() | atom()],
+        "token" => [String.t() | atom()]
+      }
+
+  """
+  @type target_domain_http_verification() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      target_domain_summary() :: %{
+        "domainName" => [String.t() | atom()],
+        "targetDomainId" => String.t() | atom(),
+        "verificationStatus" => list(any())
+      }
+
+  """
+  @type target_domain_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      target_domain_verification_details() :: %{
+        "dnsTxt" => target_domain_dns_verification(),
+        "httpRoute" => target_domain_http_verification(),
+        "method" => list(any())
+      }
+
+  """
+  @type target_domain_verification_details() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2343,7 +3921,8 @@ defmodule AWS.Continuum do
   ## Example:
 
       update_environment_configuration() :: %{
-        "codeConfiguration" => update_code_configuration()
+        "codeConfiguration" => update_code_configuration(),
+        "pentestConfiguration" => pentest_configuration_input()
       }
 
   """
@@ -2411,6 +3990,101 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      update_pentest_finding_input() :: %{
+        optional("attackScript") => String.t() | atom(),
+        optional("customerNote") => String.t() | atom(),
+        optional("description") => String.t() | atom(),
+        optional("name") => [String.t() | atom()],
+        optional("reasoning") => String.t() | atom(),
+        optional("riskLevel") => list(any()),
+        optional("riskScore") => [String.t() | atom()],
+        optional("riskType") => [String.t() | atom()],
+        optional("status") => list(any()),
+        required("environmentId") => [String.t() | atom()]
+      }
+
+  """
+  @type update_pentest_finding_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_pentest_finding_output() :: %{}
+
+  """
+  @type update_pentest_finding_output() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      update_pentest_input() :: %{
+        optional("assets") => pentest_assets(),
+        optional("cleanUpStrategy") => list(any()),
+        optional("codeRemediationStrategy") => list(any()),
+        optional("disableManagedSkills") => list(list(any())()),
+        optional("excludeRiskTypes") => list(list(any())()),
+        optional("logConfig") => pentest_cloud_watch_log(),
+        optional("maxTaskHours") => [float()],
+        optional("networkTrafficConfig") => pentest_network_traffic_config(),
+        optional("serviceRole") => String.t() | atom(),
+        optional("threatModelingStrategy") => list(any()),
+        optional("title") => [String.t() | atom()],
+        optional("vpcConfig") => pentest_vpc_config(),
+        required("environmentId") => [String.t() | atom()]
+      }
+
+  """
+  @type update_pentest_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_pentest_integrated_resources_input() :: %{
+        required("environmentId") => [String.t() | atom()],
+        required("integrationId") => String.t() | atom(),
+        required("items") => list(pentest_integrated_resource_input_item())
+      }
+
+  """
+  @type update_pentest_integrated_resources_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_pentest_integrated_resources_output() :: %{}
+
+  """
+  @type update_pentest_integrated_resources_output() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      update_pentest_output() :: %{
+        "assets" => pentest_assets(),
+        "cleanUpStrategy" => list(any()),
+        "createdAt" => [non_neg_integer()],
+        "environmentId" => [String.t() | atom()],
+        "excludeRiskTypes" => list(list(any())()),
+        "logConfig" => pentest_cloud_watch_log(),
+        "maxTaskHours" => [float()],
+        "pentestId" => [String.t() | atom()],
+        "serviceRole" => String.t() | atom(),
+        "title" => [String.t() | atom()],
+        "updatedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type update_pentest_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       update_s3_configuration() :: %{
         "externalId" => String.t() | atom(),
         "roleArn" => String.t() | atom()
@@ -2471,6 +4145,34 @@ defmodule AWS.Continuum do
 
   """
   @type update_supply_chain_policy_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_target_domain_input() :: %{
+        required("verificationMethod") => list(any())
+      }
+
+  """
+  @type update_target_domain_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_target_domain_output() :: %{
+        "createdAt" => [non_neg_integer()],
+        "domainName" => [String.t() | atom()],
+        "targetDomainId" => String.t() | atom(),
+        "verificationDetails" => target_domain_verification_details(),
+        "verificationStatus" => list(any()),
+        "verificationStatusReason" => [String.t() | atom()],
+        "verifiedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type update_target_domain_output() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2638,12 +4340,98 @@ defmodule AWS.Continuum do
   """
   @type validation_source_reference() :: %{(String.t() | atom()) => any()}
 
+  @typedoc """
+
+  ## Example:
+
+      verify_target_domain_input() :: %{
+        required("targetDomainId") => String.t() | atom()
+      }
+
+  """
+  @type verify_target_domain_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      verify_target_domain_output() :: %{
+        "createdAt" => [non_neg_integer()],
+        "domainName" => [String.t() | atom()],
+        "status" => list(any()),
+        "targetDomainId" => String.t() | atom(),
+        "updatedAt" => [non_neg_integer()],
+        "verificationStatusReason" => [String.t() | atom()],
+        "verifiedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type verify_target_domain_output() :: %{(String.t() | atom()) => any()}
+
   @type associate_collector_errors() ::
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
           | internal_server_exception()
           | conflict_exception()
+          | access_denied_exception()
+
+  @type batch_delete_pentests_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type batch_get_pentest_findings_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type batch_get_pentest_job_tasks_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type batch_get_pentest_jobs_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type batch_get_pentest_threat_model_runs_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type batch_get_pentest_threats_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type batch_get_pentests_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type batch_get_target_domains_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
           | access_denied_exception()
 
   @type create_code_finding_errors() ::
@@ -2694,6 +4482,15 @@ defmodule AWS.Continuum do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type create_pentest_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type create_supply_chain_policy_errors() ::
           validation_exception()
           | throttling_exception()
@@ -2705,6 +4502,14 @@ defmodule AWS.Continuum do
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_target_domain_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
           | internal_server_exception()
           | conflict_exception()
           | access_denied_exception()
@@ -2743,6 +4548,14 @@ defmodule AWS.Continuum do
   @type delete_supply_chain_policy_exception_errors() ::
           validation_exception()
           | throttling_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type delete_target_domain_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
           | internal_server_exception()
           | conflict_exception()
           | access_denied_exception()
@@ -2924,6 +4737,69 @@ defmodule AWS.Continuum do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type list_pentest_actor_messages_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_pentest_discovered_endpoints_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_pentest_findings_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_pentest_integrated_resources_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_pentest_job_tasks_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_pentest_jobs_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_pentest_threat_model_runs_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_pentest_threats_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_pentests_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type list_supply_chain_policies_errors() ::
           validation_exception()
           | throttling_exception()
@@ -2943,6 +4819,12 @@ defmodule AWS.Continuum do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type list_target_domains_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type put_resource_policy_errors() ::
           validation_exception()
           | throttling_exception()
@@ -2954,6 +4836,50 @@ defmodule AWS.Continuum do
   @type start_integration_authorization_errors() ::
           validation_exception()
           | throttling_exception()
+          | service_quota_exceeded_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type start_pentest_code_remediation_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type start_pentest_job_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type start_pentest_threat_model_run_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | service_quota_exceeded_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type stop_pentest_job_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type stop_pentest_threat_model_run_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
           | internal_server_exception()
           | conflict_exception()
           | access_denied_exception()
@@ -2996,6 +4922,30 @@ defmodule AWS.Continuum do
           | conflict_exception()
           | access_denied_exception()
 
+  @type update_pentest_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type update_pentest_finding_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type update_pentest_integrated_resources_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type update_supply_chain_policy_errors() ::
           validation_exception()
           | throttling_exception()
@@ -3005,6 +4955,22 @@ defmodule AWS.Continuum do
           | access_denied_exception()
 
   @type update_supply_chain_policy_exception_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type update_target_domain_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type verify_target_domain_errors() ::
           validation_exception()
           | throttling_exception()
           | resource_not_found_exception()
@@ -3067,6 +5033,242 @@ defmodule AWS.Continuum do
   end
 
   @doc """
+  Deletes multiple penetration tests in a single request.
+  """
+  @spec batch_delete_pentests(map(), batch_delete_pentests_input(), list()) ::
+          {:ok, batch_delete_pentests_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_delete_pentests_errors()}
+  def batch_delete_pentests(%Client{} = client, input, options \\ []) do
+    url_path = "/pentests:batch-delete"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Retrieves multiple security testing findings in a single request.
+  """
+  @spec batch_get_pentest_findings(map(), batch_get_pentest_findings_input(), list()) ::
+          {:ok, batch_get_pentest_findings_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_pentest_findings_errors()}
+  def batch_get_pentest_findings(%Client{} = client, input, options \\ []) do
+    url_path = "/pentest-findings:batch-get"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Retrieves multiple security testing tasks for a pentest job in a single request.
+  """
+  @spec batch_get_pentest_job_tasks(map(), batch_get_pentest_job_tasks_input(), list()) ::
+          {:ok, batch_get_pentest_job_tasks_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_pentest_job_tasks_errors()}
+  def batch_get_pentest_job_tasks(%Client{} = client, input, options \\ []) do
+    url_path = "/pentest-job-tasks:batch-get"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Retrieves multiple security testing jobs in a single request.
+  """
+  @spec batch_get_pentest_jobs(map(), batch_get_pentest_jobs_input(), list()) ::
+          {:ok, batch_get_pentest_jobs_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_pentest_jobs_errors()}
+  def batch_get_pentest_jobs(%Client{} = client, input, options \\ []) do
+    url_path = "/pentest-jobs:batch-get"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Retrieves details for one or more pentest threat model runs.
+  """
+  @spec batch_get_pentest_threat_model_runs(
+          map(),
+          batch_get_pentest_threat_model_runs_input(),
+          list()
+        ) ::
+          {:ok, batch_get_pentest_threat_model_runs_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_pentest_threat_model_runs_errors()}
+  def batch_get_pentest_threat_model_runs(%Client{} = client, input, options \\ []) do
+    url_path = "/pentest-threat-model-runs:batch-get"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Retrieves details for one or more threats.
+  """
+  @spec batch_get_pentest_threats(map(), batch_get_pentest_threats_input(), list()) ::
+          {:ok, batch_get_pentest_threats_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_pentest_threats_errors()}
+  def batch_get_pentest_threats(%Client{} = client, input, options \\ []) do
+    url_path = "/pentest-threats:batch-get"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Retrieves multiple penetration tests in a single request.
+  """
+  @spec batch_get_pentests(map(), batch_get_pentests_input(), list()) ::
+          {:ok, batch_get_pentests_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_pentests_errors()}
+  def batch_get_pentests(%Client{} = client, input, options \\ []) do
+    url_path = "/pentests:batch-get"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Retrieves multiple target domains in a single request.
+  """
+  @spec batch_get_target_domains(map(), batch_get_target_domains_input(), list()) ::
+          {:ok, batch_get_target_domains_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, batch_get_target_domains_errors()}
+  def batch_get_target_domains(%Client{} = client, input, options \\ []) do
+    url_path = "/target-domains:batch-get"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Ingests a customer-supplied security finding into an environment.
 
   Continuum validates the document synchronously against the required overlay
@@ -3108,27 +5310,20 @@ defmodule AWS.Continuum do
   @doc """
   Creates an explicit scan request for one environment.
 
-  CP creates durable work before
-  any queue delivery occurs.
+  CP creates durable work before any queue delivery occurs.
 
   Retrying a request that succeeded, with the same clientToken on the same
-  environment,
-  returns the original scan instead of starting another one. Token handling is not
-  yet
-  atomic: requests with the same token that run at the same time, or a retry after
-  a
-  request that failed partway through, can leave an additional scan, which may end
-  in
-  the FAILED state with a message that it was superseded. Deleting the environment
-  makes its tokens unusable; a later request with one of them returns
-  ResourceNotFoundException.
+  environment, returns the original scan instead of starting another one. Token
+  handling is not yet atomic: requests with the same token that run at the same
+  time, or a retry after a request that failed partway through, can leave an
+  additional scan, which may end in the FAILED state with a message that it was
+  superseded. Deleting the environment makes its tokens unusable; a later request
+  with one of them returns ResourceNotFoundException.
 
   Each environment can have a limited number of scans in progress at the same
-  time.
-  Once that limit is enforced, a request that would exceed it returns
+  time. Once that limit is enforced, a request that would exceed it returns
   ServiceQuotaExceededException; wait for a scan to finish (ListCodeScans shows
-  each
-  scan's status), then retry.
+  each scan's status), then retry.
   """
   @spec create_code_scan(map(), String.t() | atom(), create_code_scan_input(), list()) ::
           {:ok, create_code_scan_output(), any()}
@@ -3221,10 +5416,26 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Creates a Continuum Integration.
+  Creates a new integration with an external source provider.
 
-  The ContinuumControlPlane adapter Lambda forwards the API
-  Gateway event (customer identity + FAS) to HoFES, which executes this operation.
+  Repeating an identical request with the same clientToken returns the original
+  integrationId, integrationArn, and createdAt. Token records are retained for
+  eight hours after success or terminal failure, including after the integration
+  is deleted; replaying a deleted integration's token does not recreate it. An
+  identical request with a retained terminal failure returns the recorded error.
+
+  Reusing a token with different parameters returns ValidationException. A fresh
+  token starts a new create attempt; if the name is already owned by another
+  integration, ConflictException includes that integration's identifier. An
+  attempt still in progress may return ThrottlingException with retryAfterSeconds
+  set to 1; retry with the same token and identical parameters.
+
+  GitHub authorization codes are single use. Retry an unresolved attempt with its
+  original token and unchanged parameters first. If the service reports a terminal
+  failure, an expired attempt, or a successful token exchange whose integration
+  could not be saved, restart GitHub authorization with a fresh token and
+  authorization code. The service does not checkpoint provider results for
+  recovery by another request.
   """
   @spec create_integration(map(), create_integration_input(), list()) ::
           {:ok, create_integration_output(), any()}
@@ -3270,6 +5481,35 @@ defmodule AWS.Continuum do
     query_params = []
 
     meta = metadata() |> Map.put_new(:host_prefix, "data-")
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates a new penetration test configuration.
+  """
+  @spec create_pentest(map(), create_pentest_input(), list()) ::
+          {:ok, create_pentest_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_pentest_errors()}
+  def create_pentest(%Client{} = client, input, options \\ []) do
+    url_path = "/pentests"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
 
     Request.request_rest(
       client,
@@ -3354,6 +5594,35 @@ defmodule AWS.Continuum do
   end
 
   @doc """
+  Creates a target domain.
+  """
+  @spec create_target_domain(map(), create_target_domain_input(), list()) ::
+          {:ok, create_target_domain_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_target_domain_errors()}
+  def create_target_domain(%Client{} = client, input, options \\ []) do
+    url_path = "/target-domains"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Deletes the Collector for the caller's account.
 
   The Collector first enters PENDING_DELETION, then the service removes its
@@ -3416,7 +5685,13 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Deletes a Continuum integration owned by the forwarded customer account.
+  Deletes an integration and releases its name and account quota.
+
+  Its retained CreateIntegration token receipt can still replay the original
+  result without recreating the integration. Shared provider registrations are
+  retained: deleting one integration does not remove provider access used by
+  another integration. A fresh GitHub CreateIntegration attempt requires a fresh
+  OAuth authorization code and a new clientToken.
   """
   @spec delete_integration(map(), String.t() | atom(), delete_integration_input(), list()) ::
           {:ok, nil, any()}
@@ -3511,6 +5786,35 @@ defmodule AWS.Continuum do
       input,
       options,
       204
+    )
+  end
+
+  @doc """
+  Deletes a target domain record.
+  """
+  @spec delete_target_domain(map(), String.t() | atom(), delete_target_domain_input(), list()) ::
+          {:ok, delete_target_domain_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_target_domain_errors()}
+  def delete_target_domain(%Client{} = client, target_domain_id, input, options \\ []) do
+    url_path = "/target-domains/#{AWS.Util.encode_uri(target_domain_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
     )
   end
 
@@ -3662,17 +5966,17 @@ defmodule AWS.Continuum do
   @doc """
   Authorizes an Environment's access to a Collector's data.
 
-  Continuum calls this
-  operation with the Environment's Collector data-access role before it reads the
-  Collector's inventory, so grant continuum:GetCollectorDataAccessAuthorization to
-  that role and, for a Collector in another account, in the Collector's resource
-  policy. The operation evaluates the action against the exact Collector ARN and
-  the Collector's current resource policy using IAM and the caller's authenticated
-  request context, with environmentArn as the continuum:EnvironmentArn condition
-  key. A successful request returns HTTP 200 with no response members. If access
-  is not granted, the operation returns AccessDeniedException without disclosing
-  Collector existence, ownership, or the policy layer that denied access. The
-  service does not reinterpret the policy using only an account ID.
+  Continuum calls this operation with the Environment's Collector data-access role
+  before it reads the Collector's inventory, so grant
+  continuum:GetCollectorDataAccessAuthorization to that role and, for a Collector
+  in another account, in the Collector's resource policy. The operation evaluates
+  the action against the exact Collector ARN and the Collector's current resource
+  policy using IAM and the caller's authenticated request context, with
+  environmentArn as the continuum:EnvironmentArn condition key. A successful
+  request returns HTTP 200 with no response members. If access is not granted, the
+  operation returns AccessDeniedException without disclosing Collector existence,
+  ownership, or the policy layer that denied access. The service does not
+  reinterpret the policy using only an account ID.
   """
   @spec get_collector_data_access_authorization(
           map(),
@@ -3734,7 +6038,7 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Reads a Continuum integration owned by the forwarded customer account.
+  Retrieves information about an integration.
   """
   @spec get_integration(map(), String.t() | atom(), list()) ::
           {:ok, get_integration_output(), any()}
@@ -4240,9 +6544,6 @@ defmodule AWS.Continuum do
 
   @doc """
   Lists all environments in your account in descending environmentId order.
-
-  This complete-inventory operation intentionally has no response filters; see the
-  input documentation for the API standards justification.
   """
   @spec list_environments(map(), String.t() | atom() | nil, String.t() | atom() | nil, list()) ::
           {:ok, list_environments_output(), any()}
@@ -4274,7 +6575,7 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Lists Continuum integrations owned by the forwarded customer account.
+  Lists the integrations in your account in descending integrationId order.
   """
   @spec list_integrations(map(), String.t() | atom() | nil, String.t() | atom() | nil, list()) ::
           {:ok, list_integrations_output(), any()}
@@ -4364,6 +6665,626 @@ defmodule AWS.Continuum do
       end
 
     meta = metadata() |> Map.put_new(:host_prefix, "data-")
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists the MFA messages received for an actor at its server-generated address.
+  """
+  @spec list_pentest_actor_messages(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_pentest_actor_messages_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_pentest_actor_messages_errors()}
+  def list_pentest_actor_messages(
+        %Client{} = client,
+        pentest_id,
+        actor_identifier,
+        environment_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/pentests/#{AWS.Util.encode_uri(pentest_id)}/actor-messages"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(actor_identifier) do
+        [{"actorIdentifier", actor_identifier} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(environment_id) do
+        [{"environmentId", environment_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists discovered endpoints associated with a pentest job with optional URI
+  prefix filtering.
+  """
+  @spec list_pentest_discovered_endpoints(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_pentest_discovered_endpoints_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_pentest_discovered_endpoints_errors()}
+  def list_pentest_discovered_endpoints(
+        %Client{} = client,
+        environment_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        pentest_job_id,
+        prefix \\ nil,
+        options \\ []
+      ) do
+    url_path = "/pentest-discovered-endpoints"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(environment_id) do
+        [{"environmentId", environment_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(pentest_job_id) do
+        [{"pentestJobId", pentest_job_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(prefix) do
+        [{"prefix", prefix} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists findings with filtering and pagination support.
+
+  When filters are applied, the actual number of results returned may be less than
+  the specified limit.
+  """
+  @spec list_pentest_findings(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_pentest_findings_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_pentest_findings_errors()}
+  def list_pentest_findings(
+        %Client{} = client,
+        confidence \\ nil,
+        environment_id,
+        max_results \\ nil,
+        name \\ nil,
+        next_token \\ nil,
+        pentest_job_id \\ nil,
+        risk_level \\ nil,
+        risk_type \\ nil,
+        status \\ nil,
+        options \\ []
+      ) do
+    url_path = "/pentest-findings"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(confidence) do
+        [{"confidence", confidence} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(environment_id) do
+        [{"environmentId", environment_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(name) do
+        [{"name", name} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(pentest_job_id) do
+        [{"pentestJobId", pentest_job_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(risk_level) do
+        [{"riskLevel", risk_level} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(risk_type) do
+        [{"riskType", risk_type} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(status) do
+        [{"status", status} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists the integrated resources for an Environment.
+  """
+  @spec list_pentest_integrated_resources(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_pentest_integrated_resources_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_pentest_integrated_resources_errors()}
+  def list_pentest_integrated_resources(
+        %Client{} = client,
+        environment_id,
+        integration_id \\ nil,
+        max_results \\ nil,
+        next_token \\ nil,
+        resource_type \\ nil,
+        options \\ []
+      ) do
+    url_path = "/pentest-integrated-resources"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(environment_id) do
+        [{"environmentId", environment_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(integration_id) do
+        [{"integrationId", integration_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(resource_type) do
+        [{"resourceType", resource_type} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists tasks associated with a specific pentest job.
+  """
+  @spec list_pentest_job_tasks(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_pentest_job_tasks_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_pentest_job_tasks_errors()}
+  def list_pentest_job_tasks(
+        %Client{} = client,
+        pentest_job_id,
+        category_name \\ nil,
+        environment_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        step_name \\ nil,
+        options \\ []
+      ) do
+    url_path = "/pentest-jobs/#{AWS.Util.encode_uri(pentest_job_id)}/tasks"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(category_name) do
+        [{"categoryName", category_name} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(environment_id) do
+        [{"environmentId", environment_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(step_name) do
+        [{"stepName", step_name} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists penetration test jobs associated with a penetration test.
+  """
+  @spec list_pentest_jobs(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom(),
+          list()
+        ) ::
+          {:ok, list_pentest_jobs_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_pentest_jobs_errors()}
+  def list_pentest_jobs(
+        %Client{} = client,
+        environment_id,
+        job_type \\ nil,
+        max_results \\ nil,
+        next_token \\ nil,
+        pentest_id,
+        options \\ []
+      ) do
+    url_path = "/pentest-jobs"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(environment_id) do
+        [{"environmentId", environment_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(job_type) do
+        [{"jobType", job_type} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(pentest_id) do
+        [{"pentestId", pentest_id} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists pentest threat model runs for a pentest.
+  """
+  @spec list_pentest_threat_model_runs(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom(),
+          list()
+        ) ::
+          {:ok, list_pentest_threat_model_runs_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_pentest_threat_model_runs_errors()}
+  def list_pentest_threat_model_runs(
+        %Client{} = client,
+        environment_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        pentest_id,
+        options \\ []
+      ) do
+    url_path = "/pentest-threat-model-runs"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(environment_id) do
+        [{"environmentId", environment_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(pentest_id) do
+        [{"pentestId", pentest_id} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists the threats from a pentest threat model run.
+  """
+  @spec list_pentest_threats(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom(),
+          list()
+        ) ::
+          {:ok, list_pentest_threats_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_pentest_threats_errors()}
+  def list_pentest_threats(
+        %Client{} = client,
+        environment_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        pentest_threat_model_run_id,
+        options \\ []
+      ) do
+    url_path = "/pentest-threats"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(environment_id) do
+        [{"environmentId", environment_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(pentest_threat_model_run_id) do
+        [{"pentestThreatModelRunId", pentest_threat_model_run_id} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Lists penetration tests in an Environment.
+  """
+  @spec list_pentests(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_pentests_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_pentests_errors()}
+  def list_pentests(
+        %Client{} = client,
+        environment_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/pentests"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(environment_id) do
+        [{"environmentId", environment_id} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
 
     Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
   end
@@ -4481,6 +7402,43 @@ defmodule AWS.Continuum do
   end
 
   @doc """
+  Lists target domains.
+  """
+  @spec list_target_domains(map(), String.t() | atom() | nil, String.t() | atom() | nil, list()) ::
+          {:ok, list_target_domains_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_target_domains_errors()}
+  def list_target_domains(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        options \\ []
+      ) do
+    url_path = "/target-domains"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Creates or replaces the resource policy attached to a Continuum resource.
   """
   @spec put_resource_policy(map(), put_resource_policy_input(), list()) ::
@@ -4510,14 +7468,11 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Starts an OAuth authorization for a new Continuum integration.
+  Starts an OAuth authorization for a new integration and returns the values the
+  caller sends to the provider's authorization endpoint.
 
-  Returns a server-stored OAuth
-  `state` nonce and the PKCE code challenge for the matching code verifier HoFES
-  retains. The
-  caller sends the state and code challenge to the provider's authorize endpoint;
-  CreateIntegration
-  redeems the authorization code with the matching state.
+  The authorization belongs to the calling AWS account, can be redeemed once by
+  CreateIntegration from that same account, and expires after ten minutes.
   """
   @spec start_integration_authorization(map(), start_integration_authorization_input(), list()) ::
           {:ok, start_integration_authorization_output(), any()}
@@ -4542,6 +7497,168 @@ defmodule AWS.Continuum do
       input,
       options,
       201
+    )
+  end
+
+  @doc """
+  Start code remediation for the findings.
+  """
+  @spec start_pentest_code_remediation(map(), start_pentest_code_remediation_input(), list()) ::
+          {:ok, start_pentest_code_remediation_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, start_pentest_code_remediation_errors()}
+  def start_pentest_code_remediation(%Client{} = client, input, options \\ []) do
+    url_path = "/pentest-code-remediations"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Initiates the execution of a penetration test.
+  """
+  @spec start_pentest_job(map(), String.t() | atom(), start_pentest_job_input(), list()) ::
+          {:ok, start_pentest_job_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, start_pentest_job_errors()}
+  def start_pentest_job(%Client{} = client, pentest_id, input, options \\ []) do
+    url_path = "/pentests/#{AWS.Util.encode_uri(pentest_id)}/jobs"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Starts a threat model run for a pentest.
+  """
+  @spec start_pentest_threat_model_run(
+          map(),
+          String.t() | atom(),
+          start_pentest_threat_model_run_input(),
+          list()
+        ) ::
+          {:ok, start_pentest_threat_model_run_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, start_pentest_threat_model_run_errors()}
+  def start_pentest_threat_model_run(%Client{} = client, pentest_id, input, options \\ []) do
+    url_path = "/pentests/#{AWS.Util.encode_uri(pentest_id)}/threat-model-runs"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Stops the execution of a running penetration test.
+  """
+  @spec stop_pentest_job(map(), String.t() | atom(), stop_pentest_job_input(), list()) ::
+          {:ok, stop_pentest_job_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, stop_pentest_job_errors()}
+  def stop_pentest_job(%Client{} = client, pentest_job_id, input, options \\ []) do
+    url_path = "/pentest-jobs/#{AWS.Util.encode_uri(pentest_job_id)}/stop"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Stops a running pentest threat model run.
+  """
+  @spec stop_pentest_threat_model_run(
+          map(),
+          String.t() | atom(),
+          stop_pentest_threat_model_run_input(),
+          list()
+        ) ::
+          {:ok, stop_pentest_threat_model_run_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, stop_pentest_threat_model_run_errors()}
+  def stop_pentest_threat_model_run(
+        %Client{} = client,
+        pentest_threat_model_run_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/pentest-threat-model-runs/#{AWS.Util.encode_uri(pentest_threat_model_run_id)}/stop"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
     )
   end
 
@@ -4648,8 +7765,8 @@ defmodule AWS.Continuum do
   Updates the customer-controlled mutable properties of an environment.
 
   Only the name, the environment's S3 integration source and repository
-  selections, its scan frequency, its network policy, its patch creation policy,
-  its focus mode, and its pentest configuration can be changed.
+  selections, its scan frequency, its network policy, and its patch creation
+  policy can be changed.
   """
   @spec update_environment(map(), String.t() | atom(), update_environment_input(), list()) ::
           {:ok, update_environment_output(), any()}
@@ -4678,11 +7795,17 @@ defmodule AWS.Continuum do
   end
 
   @doc """
-  Updates a Continuum integration.
+  Rotates the credentials used by an Amazon S3 integration.
 
-  Only S3 integrations can be updated today; GitHub integrations
-  cannot be modified. The integration's name, provider type, and bucket remain
-  fixed.
+  Only S3 integrations can be updated; GitHub integrations cannot be modified. The
+  integration's name, provider type, and bucket remain fixed.
+
+  The caller must have iam:PassRole permission for the supplied role, including
+  when only the external ID changes. Continuum verifies that the role can be
+  assumed with the requested external ID and can access the existing bucket before
+  saving both credentials atomically. Omitting externalId preserves its current
+  value. Repeating both current credentials leaves updatedAt unchanged, but still
+  requires authorization and access validation.
   """
   @spec update_integration(map(), String.t() | atom(), update_integration_input(), list()) ::
           {:ok, update_integration_output(), any()}
@@ -4691,6 +7814,97 @@ defmodule AWS.Continuum do
           | {:error, update_integration_errors()}
   def update_integration(%Client{} = client, integration_id, input, options \\ []) do
     url_path = "/integrations/#{AWS.Util.encode_uri(integration_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates an existing penetration test with new configuration or settings.
+  """
+  @spec update_pentest(map(), String.t() | atom(), update_pentest_input(), list()) ::
+          {:ok, update_pentest_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_pentest_errors()}
+  def update_pentest(%Client{} = client, pentest_id, input, options \\ []) do
+    url_path = "/pentests/#{AWS.Util.encode_uri(pentest_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates an existing security finding with new details or status.
+  """
+  @spec update_pentest_finding(map(), String.t() | atom(), update_pentest_finding_input(), list()) ::
+          {:ok, update_pentest_finding_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_pentest_finding_errors()}
+  def update_pentest_finding(%Client{} = client, finding_id, input, options \\ []) do
+    url_path = "/pentest-findings/#{AWS.Util.encode_uri(finding_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates the integrated resources for an Environment.
+  """
+  @spec update_pentest_integrated_resources(
+          map(),
+          update_pentest_integrated_resources_input(),
+          list()
+        ) ::
+          {:ok, update_pentest_integrated_resources_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_pentest_integrated_resources_errors()}
+  def update_pentest_integrated_resources(%Client{} = client, input, options \\ []) do
+    url_path = "/pentest-integrated-resources"
     headers = []
     custom_headers = []
     query_params = []
@@ -4778,6 +7992,64 @@ defmodule AWS.Continuum do
       client,
       meta,
       :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates a target domain record.
+  """
+  @spec update_target_domain(map(), String.t() | atom(), update_target_domain_input(), list()) ::
+          {:ok, update_target_domain_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_target_domain_errors()}
+  def update_target_domain(%Client{} = client, target_domain_id, input, options \\ []) do
+    url_path = "/target-domains/#{AWS.Util.encode_uri(target_domain_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Verify ownership for a registered target domain.
+  """
+  @spec verify_target_domain(map(), verify_target_domain_input(), list()) ::
+          {:ok, verify_target_domain_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, verify_target_domain_errors()}
+  def verify_target_domain(%Client{} = client, input, options \\ []) do
+    url_path = "/target-domains/verify"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
       url_path,
       query_params,
       custom_headers ++ headers,

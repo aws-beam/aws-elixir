@@ -1745,6 +1745,7 @@ defmodule AWS.Omics do
       get_run_task_response() :: %{
         "cacheHit" => [boolean()],
         "cacheS3Uri" => String.t() | atom(),
+        "configuration" => configuration_details(),
         "cpus" => [integer()],
         "creationTime" => non_neg_integer(),
         "failureReason" => String.t() | atom(),
@@ -1754,6 +1755,7 @@ defmodule AWS.Omics do
         "logStream" => String.t() | atom(),
         "memory" => [integer()],
         "name" => String.t() | atom(),
+        "networkingMode" => String.t() | atom(),
         "startTime" => non_neg_integer(),
         "status" => String.t() | atom(),
         "statusMessage" => String.t() | atom(),

@@ -3,6 +3,7 @@
 
 defmodule AWS.LicenseManager do
   @moduledoc """
+
   License Manager makes it easier to manage licenses from software vendors across
   multiple
   Amazon Web Services accounts and on-premises servers.
@@ -3231,8 +3232,10 @@ defmodule AWS.LicenseManager do
 
   A grant shares the use of license
   entitlements with a specific Amazon Web Services account, an organization, or an
-  organizational unit (OU). For more information, see [Granted licenses in License Manager](https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html)
-  in the *License Manager User Guide*.
+  organizational unit (OU). For more information, see [Granted licenses in License Manager
+  ](https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html)
+  in the *
+  License Manager User Guide*.
 
   Set the type of grant with the `GrantType` field:
 
@@ -3276,8 +3279,10 @@ defmodule AWS.LicenseManager do
   Creates a new version of the specified grant.
 
   For more information, see
-  [Granted licenses in License Manager](https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html)
-  in the *License Manager User Guide*.
+  [Granted licenses in License Manager
+  ](https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html)
+  in the *
+  License Manager User Guide*.
   """
   @spec create_grant_version(map(), create_grant_version_request(), list()) ::
           {:ok, create_grant_version_response(), any()}

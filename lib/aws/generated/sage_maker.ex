@@ -5400,6 +5400,7 @@ defmodule AWS.SageMaker do
         optional("CheckpointConfig") => checkpoint_config(),
         optional("DebugHookConfig") => debug_hook_config(),
         optional("DebugRuleConfigurations") => list(debug_rule_configuration()),
+        optional("DetailedObservabilityConfig") => detailed_observability_config(),
         optional("EnableInterContainerTrafficEncryption") => boolean(),
         optional("EnableManagedSpotTraining") => boolean(),
         optional("EnableNetworkIsolation") => boolean(),
@@ -5868,6 +5869,17 @@ defmodule AWS.SageMaker do
       
   """
   @type dataset_source() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      dcgm_metrics() :: %{
+        "MetricLevel" => list(any())
+      }
+      
+  """
+  @type dcgm_metrics() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -9660,6 +9672,7 @@ defmodule AWS.SageMaker do
         "DebugHookConfig" => debug_hook_config(),
         "DebugRuleConfigurations" => list(debug_rule_configuration()),
         "DebugRuleEvaluationStatuses" => list(debug_rule_evaluation_status()),
+        "DetailedObservabilityConfig" => detailed_observability_config(),
         "EnableInterContainerTrafficEncryption" => boolean(),
         "EnableManagedSpotTraining" => boolean(),
         "EnableNetworkIsolation" => boolean(),
@@ -10036,6 +10049,20 @@ defmodule AWS.SageMaker do
       
   """
   @type detach_cluster_node_volume_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      detailed_observability_config() :: %{
+        "DcgmMetrics" => dcgm_metrics(),
+        "HostMetrics" => host_metrics(),
+        "NcclMetrics" => nccl_metrics(),
+        "NetworkMetrics" => network_metrics()
+      }
+      
+  """
+  @type detailed_observability_config() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -11791,6 +11818,17 @@ defmodule AWS.SageMaker do
       
   """
   @type holiday_config_attributes() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      host_metrics() :: %{
+        "MetricLevel" => list(any())
+      }
+      
+  """
+  @type host_metrics() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -18135,6 +18173,17 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      nccl_metrics() :: %{
+        "MetricLevel" => list(any())
+      }
+      
+  """
+  @type nccl_metrics() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       neo_vpc_config() :: %{
         "SecurityGroupIds" => list(String.t() | atom()),
         "Subnets" => list(String.t() | atom())
@@ -18167,6 +18216,17 @@ defmodule AWS.SageMaker do
       
   """
   @type network_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      network_metrics() :: %{
+        "MetricLevel" => list(any())
+      }
+      
+  """
+  @type network_metrics() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -31439,7 +31499,7 @@ defmodule AWS.SageMaker do
   end
 
   @doc """
-  Lists the leaderboards in the caller's account and Region.
+  Lists the leaderboards in your account in the current Region.
   """
   @spec list_leaderboards(map(), list_leaderboards_request(), list()) ::
           {:ok, list_leaderboards_response(), any()}

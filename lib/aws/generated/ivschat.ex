@@ -119,7 +119,8 @@ defmodule AWS.Ivschat do
     *
   Authentication and generating signatures — See [Authenticating Requests (Amazon Web Services Signature Version
   4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html)
-  in the *Amazon Web Services
+  in the *
+  Amazon Web Services
   General Reference*.
 
     *

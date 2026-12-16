@@ -769,6 +769,20 @@ defmodule AWS.MarketplaceAgreement do
 
   ## Example:
       
+      commitment_term() :: %{
+        "currencyCode" => String.t() | atom(),
+        "id" => String.t() | atom(),
+        "totalAmount" => String.t() | atom(),
+        "type" => String.t() | atom()
+      }
+      
+  """
+  @type commitment_term() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       configurable_upfront_pricing_term() :: %{
         "configuration" => configurable_upfront_pricing_term_configuration(),
         "currencyCode" => String.t() | atom(),
@@ -909,6 +923,66 @@ defmodule AWS.MarketplaceAgreement do
       
   """
   @type dimension() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      dimension_discount() :: %{
+        "dimensionKey" => String.t() | atom(),
+        "discountPercentage" => String.t() | atom()
+      }
+      
+  """
+  @type dimension_discount() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      discount_applies_to() :: %{
+        "products" => list(discount_product())
+      }
+      
+  """
+  @type discount_applies_to() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      discount_pricing_term() :: %{
+        "discounts" => list(discount_rule()),
+        "id" => String.t() | atom(),
+        "type" => String.t() | atom()
+      }
+      
+  """
+  @type discount_pricing_term() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      discount_product() :: %{
+        "id" => String.t() | atom()
+      }
+      
+  """
+  @type discount_product() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      discount_rule() :: %{
+        "appliesTo" => discount_applies_to(),
+        "dimensionDiscounts" => list(dimension_discount()),
+        "priceProtection" => list(any())
+      }
+      
+  """
+  @type discount_rule() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1765,6 +1839,7 @@ defmodule AWS.MarketplaceAgreement do
       proposal_summary() :: %{
         "offerId" => String.t() | atom(),
         "offerSetId" => String.t() | atom(),
+        "principalOfferId" => String.t() | atom(),
         "resources" => list(resource())
       }
       

@@ -5389,7 +5389,9 @@ defmodule AWS.Glue do
       distribution_data() :: %{
         "BinEdges" => list(String.t() | atom()),
         "Count" => list(integer()),
-        "DataType" => String.t() | atom()
+        "DataType" => String.t() | atom(),
+        "NullCount" => integer(),
+        "TailCount" => integer()
       }
       
   """

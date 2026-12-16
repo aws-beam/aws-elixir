@@ -106,16 +106,123 @@ defmodule AWS.MarketplaceDiscovery do
 
   ## Example:
 
+      api_agentic_commerce_configuration() :: %{
+        "paymentProtocols" => list(list(any())()),
+        "publicKeySource" => list()
+      }
+
+  """
+  @type api_agentic_commerce_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      api_endpoint() :: %{
+        "authorizationTypes" => list(list(any())()),
+        "description" => [String.t() | atom()],
+        "endpointType" => list(any()),
+        "endpointUrl" => String.t() | atom(),
+        "endpointUrlParameters" => list(api_endpoint_url_parameter()),
+        "estimatedCostDescription" => [String.t() | atom()],
+        "integrationProtocols" => list(api_integration_protocol()),
+        "name" => [String.t() | atom()],
+        "schemas" => list(api_endpoint_schema())
+      }
+
+  """
+  @type api_endpoint() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      api_endpoint_schema() :: %{
+        "endpointSchemaType" => list(any()),
+        "schemaUrl" => String.t() | atom()
+      }
+
+  """
+  @type api_endpoint_schema() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      api_endpoint_url_parameter() :: %{
+        "defaultValue" => [String.t() | atom()],
+        "description" => [String.t() | atom()],
+        "name" => [String.t() | atom()]
+      }
+
+  """
+  @type api_endpoint_url_parameter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       api_fulfillment_option() :: %{
+        "accessModels" => list(list()),
+        "apiType" => list(any()),
+        "availableFromTime" => [non_neg_integer()],
         "awsSupportedServices" => list(aws_supported_service()),
+        "endpoints" => list(api_endpoint()),
         "fulfillmentOptionDisplayName" => [String.t() | atom()],
         "fulfillmentOptionId" => [String.t() | atom()],
         "fulfillmentOptionType" => list(any()),
+        "quickLaunch" => list(any()),
         "usageInstructions" => [String.t() | atom()]
       }
 
   """
   @type api_fulfillment_option() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      api_integration_protocol() :: %{
+        "integrationProtocolType" => list(any()),
+        "usageInstructions" => [String.t() | atom()]
+      }
+
+  """
+  @type api_integration_protocol() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      api_jwks_key_source() :: %{
+        "jwksUri" => String.t() | atom()
+      }
+
+  """
+  @type api_jwks_key_source() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      api_kms_key_source() :: %{
+        "aliasArn" => String.t() | atom(),
+        "roleArn" => String.t() | atom()
+      }
+
+  """
+  @type api_kms_key_source() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      api_registration_with_seller_configuration() :: %{
+        "fulfillmentUrl" => String.t() | atom()
+      }
+
+  """
+  @type api_registration_with_seller_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -144,6 +251,89 @@ defmodule AWS.MarketplaceDiscovery do
 
   """
   @type aws_vpc_sse_connect_fulfillment_option() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_error() :: %{
+        "code" => list(any()),
+        "identifier" => [String.t() | atom()],
+        "message" => [String.t() | atom()]
+      }
+
+  """
+  @type batch_get_error() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_offer_input() :: %{
+        required("requests") => list(batch_get_offer_request_entry())
+      }
+
+  """
+  @type batch_get_offer_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_offer_output() :: %{
+        "errors" => list(batch_get_error()),
+        "offers" => list(get_offer_result())
+      }
+
+  """
+  @type batch_get_offer_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_offer_request_entry() :: %{
+        "locale" => String.t() | atom(),
+        "offerId" => String.t() | atom()
+      }
+
+  """
+  @type batch_get_offer_request_entry() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_product_input() :: %{
+        required("requests") => list(batch_get_product_request_entry())
+      }
+
+  """
+  @type batch_get_product_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_product_output() :: %{
+        "errors" => list(batch_get_error()),
+        "products" => list(get_product_result())
+      }
+
+  """
+  @type batch_get_product_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      batch_get_product_request_entry() :: %{
+        "locale" => String.t() | atom(),
+        "productId" => String.t() | atom()
+      }
+
+  """
+  @type batch_get_product_request_entry() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -234,6 +424,20 @@ defmodule AWS.MarketplaceDiscovery do
 
   """
   @type cloud_formation_fulfillment_option() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      commitment_term() :: %{
+        "currencyCode" => String.t() | atom(),
+        "id" => String.t() | atom(),
+        "totalAmount" => String.t() | atom(),
+        "type" => list(any())
+      }
+
+  """
+  @type commitment_term() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -352,6 +556,19 @@ defmodule AWS.MarketplaceDiscovery do
 
   ## Example:
 
+      dimension_discount() :: %{
+        "dimensionKey" => String.t() | atom(),
+        "discountPercentage" => String.t() | atom(),
+        "displayName" => String.t() | atom()
+      }
+
+  """
+  @type dimension_discount() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       dimension_label() :: %{
         "displayName" => String.t() | atom(),
         "labelType" => list(any()),
@@ -360,6 +577,55 @@ defmodule AWS.MarketplaceDiscovery do
 
   """
   @type dimension_label() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      discount_applies_to() :: %{
+        "products" => list(discount_product())
+      }
+
+  """
+  @type discount_applies_to() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      discount_pricing_term() :: %{
+        "discounts" => list(discount_rule()),
+        "id" => String.t() | atom(),
+        "type" => list(any())
+      }
+
+  """
+  @type discount_pricing_term() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      discount_product() :: %{
+        "id" => String.t() | atom(),
+        "productName" => String.t() | atom()
+      }
+
+  """
+  @type discount_product() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      discount_rule() :: %{
+        "appliesTo" => discount_applies_to(),
+        "dimensionDiscounts" => list(dimension_discount()),
+        "priceProtection" => list(any())
+      }
+
+  """
+  @type discount_rule() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -588,6 +854,30 @@ defmodule AWS.MarketplaceDiscovery do
 
   ## Example:
 
+      get_offer_result() :: %{
+        "agreementProposalId" => String.t() | atom(),
+        "amendmentAgreementId" => String.t() | atom(),
+        "associatedEntities" => list(offer_associated_entity()),
+        "availableFromTime" => [non_neg_integer()],
+        "badges" => list(purchase_option_badge()),
+        "catalog" => String.t() | atom(),
+        "expirationTime" => [non_neg_integer()],
+        "locale" => String.t() | atom(),
+        "offerId" => String.t() | atom(),
+        "offerName" => String.t() | atom(),
+        "pricingModel" => pricing_model(),
+        "replacementAgreementId" => String.t() | atom(),
+        "sellerComplianceDocuments" => map(),
+        "sellerOfRecord" => seller_information()
+      }
+
+  """
+  @type get_offer_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_offer_set_input() :: %{
         optional("locale") => String.t() | atom(),
         required("offerSetId") => String.t() | atom()
@@ -647,6 +937,64 @@ defmodule AWS.MarketplaceDiscovery do
 
   ## Example:
 
+      get_principal_offer_input() :: %{
+        optional("locale") => String.t() | atom(),
+        required("principalOfferId") => String.t() | atom()
+      }
+
+  """
+  @type get_principal_offer_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_principal_offer_output() :: %{
+        "agreementProposalId" => String.t() | atom(),
+        "availableFromTime" => [non_neg_integer()],
+        "badges" => list(purchase_option_badge()),
+        "catalog" => String.t() | atom(),
+        "expirationTime" => [non_neg_integer()],
+        "locale" => String.t() | atom(),
+        "principalOfferId" => String.t() | atom(),
+        "principalOfferName" => String.t() | atom(),
+        "sellerOfRecord" => seller_information()
+      }
+
+  """
+  @type get_principal_offer_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_principal_offer_terms_input() :: %{
+        optional("locale") => String.t() | atom(),
+        optional("maxResults") => [integer()],
+        optional("nextToken") => String.t() | atom(),
+        required("principalOfferId") => String.t() | atom()
+      }
+
+  """
+  @type get_principal_offer_terms_input() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_principal_offer_terms_output() :: %{
+        "locale" => String.t() | atom(),
+        "nextToken" => String.t() | atom(),
+        "terms" => list(list())
+      }
+
+  """
+  @type get_principal_offer_terms_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_product_input() :: %{
         optional("locale") => String.t() | atom(),
         required("productId") => String.t() | atom()
@@ -681,6 +1029,33 @@ defmodule AWS.MarketplaceDiscovery do
 
   """
   @type get_product_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_product_result() :: %{
+        "catalog" => String.t() | atom(),
+        "categories" => list(category()),
+        "deployedOnAws" => list(any()),
+        "fulfillmentOptionSummaries" => list(fulfillment_option_summary()),
+        "highlights" => list(String.t() | atom()),
+        "listingId" => String.t() | atom(),
+        "locale" => String.t() | atom(),
+        "logoThumbnailUrl" => String.t() | atom(),
+        "longDescription" => String.t() | atom(),
+        "manufacturer" => seller_information(),
+        "productId" => String.t() | atom(),
+        "productName" => String.t() | atom(),
+        "promotionalMedia" => list(list()),
+        "purchaseIndicators" => list(purchase_indicator()),
+        "resources" => list(resource()),
+        "sellerEngagements" => list(seller_engagement()),
+        "shortDescription" => String.t() | atom()
+      }
+
+  """
+  @type get_product_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -886,6 +1261,7 @@ defmodule AWS.MarketplaceDiscovery do
         "listingId" => String.t() | atom(),
         "listingName" => String.t() | atom(),
         "logoThumbnailUrl" => String.t() | atom(),
+        "paymentProtocols" => list(payment_protocol()),
         "pricingModels" => list(pricing_model()),
         "pricingUnits" => list(pricing_unit()),
         "publisher" => seller_information(),
@@ -971,6 +1347,18 @@ defmodule AWS.MarketplaceDiscovery do
 
   """
   @type offer_set_information() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      payment_protocol() :: %{
+        "displayName" => String.t() | atom(),
+        "paymentProtocolType" => list(any())
+      }
+
+  """
+  @type payment_protocol() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1842,6 +2230,10 @@ defmodule AWS.MarketplaceDiscovery do
 
   @type get_offer_terms_errors() :: resource_not_found_exception()
 
+  @type get_principal_offer_errors() :: resource_not_found_exception()
+
+  @type get_principal_offer_terms_errors() :: resource_not_found_exception()
+
   @type get_product_errors() :: resource_not_found_exception()
 
   @type list_fulfillment_options_errors() :: resource_not_found_exception()
@@ -1862,6 +2254,70 @@ defmodule AWS.MarketplaceDiscovery do
       signing_name: "aws-marketplace",
       target_prefix: nil
     }
+  end
+
+  @doc """
+  Retrieves multiple offers in one call.
+
+  The operation returns partial results: the offers that were found are in
+  `offers`, and failures for individual offer IDs are in `errors`. An empty
+  `errors` list means that every requested offer was returned.
+  """
+  @spec batch_get_offer(map(), batch_get_offer_input(), list()) ::
+          {:ok, batch_get_offer_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def batch_get_offer(%Client{} = client, input, options \\ []) do
+    url_path = "/2026-02-05/batchGetOffer"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Retrieves multiple products in one call.
+
+  The operation returns partial results: the products that were found are in
+  `products`, and failures for individual product IDs are in `errors`. An empty
+  `errors` list means that every requested product was returned.
+  """
+  @spec batch_get_product(map(), batch_get_product_input(), list()) ::
+          {:ok, batch_get_product_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def batch_get_product(%Client{} = client, input, options \\ []) do
+    url_path = "/2026-02-05/batchGetProduct"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -1992,6 +2448,69 @@ defmodule AWS.MarketplaceDiscovery do
   end
 
   @doc """
+  Provides details about a principal offer, such as the seller of record,
+  availability dates, and badges.
+  """
+  @spec get_principal_offer(map(), get_principal_offer_input(), list()) ::
+          {:ok, get_principal_offer_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_principal_offer_errors()}
+  def get_principal_offer(%Client{} = client, input, options \\ []) do
+    url_path = "/2026-02-05/getPrincipalOffer"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Retrieves the terms attached to a principal offer, such as discount pricing
+  terms, validity terms, and legal terms.
+
+  The operation returns results in pages. Use `nextToken` to retrieve the next
+  page.
+  """
+  @spec get_principal_offer_terms(map(), get_principal_offer_terms_input(), list()) ::
+          {:ok, get_principal_offer_terms_output(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_principal_offer_terms_errors()}
+  def get_principal_offer_terms(%Client{} = client, input, options \\ []) do
+    url_path = "/2026-02-05/getPrincipalOfferTerms"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Provides details about a product, such as descriptions, highlights, categories,
   fulfillment option summaries, promotional media, and seller engagement options.
   """
@@ -2095,7 +2614,8 @@ defmodule AWS.MarketplaceDiscovery do
   end
 
   @doc """
-  Retrieves the purchase options (offers and offer sets) available to you.
+  Retrieves the purchase options (offers, offer sets, and principal offers)
+  available to you.
 
   You can filter results by product, seller, purchase option type, visibility
   scope, and availability status. The operation returns results in pages. Use

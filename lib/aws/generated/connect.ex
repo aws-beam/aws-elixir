@@ -1521,6 +1521,7 @@ defmodule AWS.Connect do
 
       case_entry() :: %{
         "CaseId" => String.t() | atom(),
+        "CaseReferenceId" => String.t() | atom(),
         "CaseReferenceNumber" => String.t() | atom()
       }
 
@@ -1565,6 +1566,29 @@ defmodule AWS.Connect do
 
   """
   @type categories_attribute_filter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      channels_config() :: %{
+        "Distributions" => list(channels_distribution())
+      }
+
+  """
+  @type channels_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      channels_distribution() :: %{
+        "Enabled" => boolean(),
+        "Region" => String.t() | atom()
+      }
+
+  """
+  @type channels_distribution() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -7810,6 +7834,7 @@ defmodule AWS.Connect do
       get_traffic_distribution_response() :: %{
         "AgentConfig" => agent_config(),
         "Arn" => String.t() | atom(),
+        "ChannelsConfig" => channels_config(),
         "Id" => String.t() | atom(),
         "LastFailoverTime" => non_neg_integer(),
         "SignInConfig" => sign_in_config(),
@@ -16508,6 +16533,7 @@ defmodule AWS.Connect do
 
       update_traffic_distribution_request() :: %{
         optional("AgentConfig") => agent_config(),
+        optional("ChannelsConfig") => channels_config(),
         optional("SignInConfig") => sign_in_config(),
         optional("TelephonyConfig") => telephony_config()
       }

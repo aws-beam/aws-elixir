@@ -5348,9 +5348,9 @@ defmodule AWS.PinpointSMSVoiceV2 do
   @doc """
   Associates the specified origination identity with a pool.
 
-  If the origination identity is a phone number and is already associated with
-  another pool, an error is returned. A sender ID can be associated with multiple
-  pools.
+  If the origination identity is a phone number or an Amazon Web Services RCS
+  Agent and is already associated with another pool, an error is returned. A
+  sender ID can be associated with multiple pools.
 
   If the origination identity configuration doesn't match the pool's
   configuration, an error is returned.
@@ -5511,9 +5511,9 @@ defmodule AWS.PinpointSMSVoiceV2 do
   self-managed opt-out configuration. Deletion protection isn't inherited from the
   origination identity and defaults to false.
 
-  If the origination identity is a phone number and is already associated with
-  another pool, an error is returned. A sender ID can be associated with multiple
-  pools.
+  A phone number or an Amazon Web Services RCS Agent can belong to only one pool.
+  If the origination identity you specify already belongs to another pool, this
+  operation returns an error. A sender ID can belong to multiple pools.
   """
   @spec create_pool(map(), create_pool_request(), list()) ::
           {:ok, create_pool_result(), any()}

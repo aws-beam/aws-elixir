@@ -9785,6 +9785,7 @@ defmodule AWS.SecurityHub do
       describe_security_hub_v2_response() :: %{
         "Features" => map(),
         "HubV2Arn" => String.t() | atom(),
+        "SecurityHubPlan" => list(any()),
         "SubscribedAt" => String.t() | atom()
       }
 
@@ -10117,6 +10118,7 @@ defmodule AWS.SecurityHub do
   ## Example:
 
       enable_security_hub_v2_request() :: %{
+        optional("SecurityHubPlan") => list(any()),
         optional("Tags") => map()
       }
 
@@ -14949,6 +14951,28 @@ defmodule AWS.SecurityHub do
 
   ## Example:
 
+      update_security_hub_v2_request() :: %{
+        required("SecurityHubPlan") => list(any())
+      }
+
+  """
+  @type update_security_hub_v2_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_security_hub_v2_response() :: %{
+        "HubV2Arn" => String.t() | atom()
+      }
+
+  """
+  @type update_security_hub_v2_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       update_standards_control_request() :: %{
         optional("ControlStatus") => list(any()),
         optional("DisabledReason") => String.t() | atom()
@@ -15551,6 +15575,7 @@ defmodule AWS.SecurityHub do
           validation_exception()
           | throttling_exception()
           | internal_server_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type generate_recommended_policy_v2_errors() ::
@@ -16043,6 +16068,14 @@ defmodule AWS.SecurityHub do
           | invalid_input_exception()
           | invalid_access_exception()
           | internal_exception()
+          | access_denied_exception()
+
+  @type update_security_hub_v2_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type update_standards_control_errors() ::
@@ -16941,6 +16974,9 @@ defmodule AWS.SecurityHub do
 
   @doc """
   Grants permission to create a connectorV2 based on input parameters.
+
+  To create an Azure connector, the Security Hub Essentials plan must be enabled
+  for your account. Otherwise, this operation returns an `AccessDeniedException`.
   """
   @spec create_connector_v2(map(), create_connector_v2_request(), list()) ::
           {:ok, create_connector_v2_response(), any()}
@@ -18376,6 +18412,10 @@ defmodule AWS.SecurityHub do
   Begins the recommended policy generation to remediate a Security Hub finding.
 
   `GenerateRecommendedPolicyV2` only supports findings for unused permissions.
+
+  If the Security Hub Essentials plan isn't enabled for your account, or for the
+  account that owns the finding, this operation returns an
+  `AccessDeniedException`.
   """
   @spec generate_recommended_policy_v2(
           map(),
@@ -18992,6 +19032,10 @@ defmodule AWS.SecurityHub do
   Retrieves the recommended policy to remediate a Security Hub finding.
 
   `GetRecommendedPolicyV2` only supports findings for unused permissions.
+
+  If the Security Hub Essentials plan isn't enabled for your account, or for the
+  account that owns the finding, this operation returns an
+  `AccessDeniedException`.
   """
   @spec get_recommended_policy_v2(
           map(),
@@ -19042,6 +19086,12 @@ defmodule AWS.SecurityHub do
   Results are sorted by priority, highest first, and are paginated.
   Use `TargetUid` or `MetadataUid` to scope the request to a single target
   or finding.
+
+  If the Security Hub Essentials plan isn't enabled for your account, this
+  operation returns an `AccessDeniedException`. It also returns an
+  `AccessDeniedException` if you specify a `TargetUid` that belongs to an account
+  without the Essentials plan. If you're the delegated administrator, the results
+  don't include member accounts that don't have the Essentials plan enabled.
   """
   @spec get_remediations_v2(map(), get_remediations_v2_request(), list()) ::
           {:ok, get_remediations_v2_response(), any()}
@@ -19083,6 +19133,9 @@ defmodule AWS.SecurityHub do
   `ResourceInfo.AIDetails.CanonicalId`, you must include a `ResourceCategory`
   string filter with comparison set to `EQUALS` and value `AI/ML` in the
   corresponding `ResourceGroupByRule`.
+
+  If the Security Hub Essentials plan isn't enabled for your account, this
+  operation returns an `AccessDeniedException`.
   """
   @spec get_resources_statistics_v2(map(), get_resources_statistics_v2_request(), list()) ::
           {:ok, get_resources_statistics_v2_response(), any()}
@@ -19115,6 +19168,9 @@ defmodule AWS.SecurityHub do
 
   This operation helps you analyze patterns and changes in resource compliance
   over time.
+
+  If the Security Hub Essentials plan isn't enabled for your account, this
+  operation returns an `AccessDeniedException`.
   """
   @spec get_resources_trends_v2(map(), get_resources_trends_v2_request(), list()) ::
           {:ok, get_resources_trends_v2_response(), any()}
@@ -19165,6 +19221,9 @@ defmodule AWS.SecurityHub do
   If you filter by `ResourceSubCategory`, you must also include a
   `ResourceCategory` string filter with comparison set to `EQUALS` and value
   `AI/ML` in the same request.
+
+  If the Security Hub Essentials plan isn't enabled for your account, this
+  operation returns an `AccessDeniedException`.
   """
   @spec get_resources_v2(map(), get_resources_v2_request(), list()) ::
           {:ok, get_resources_v2_response(), any()}
@@ -19237,6 +19296,9 @@ defmodule AWS.SecurityHub do
 
   This operation returns paginated results. To retrieve additional results, use
   the `NextToken` value from the previous response.
+
+  If the Security Hub Essentials plan isn't enabled for your account, this
+  operation returns an `AccessDeniedException`.
   """
   @spec get_software_resources_v2(map(), get_software_resources_v2_request(), list()) ::
           {:ok, get_software_resources_v2_response(), any()}
@@ -19281,6 +19343,9 @@ defmodule AWS.SecurityHub do
 
   This operation doesn't paginate. Use `MaxStatisticResults` to control how many
   grouping values are returned.
+
+  If the Security Hub Essentials plan isn't enabled for your account, this
+  operation returns an `AccessDeniedException`.
   """
   @spec get_software_statistics_v2(map(), get_software_statistics_v2_request(), list()) ::
           {:ok, get_software_statistics_v2_response(), any()}
@@ -19330,6 +19395,9 @@ defmodule AWS.SecurityHub do
 
   This operation returns paginated results. To retrieve additional results, use
   the `NextToken` value from the previous response.
+
+  If the Security Hub Essentials plan isn't enabled for your account, this
+  operation returns an `AccessDeniedException`.
   """
   @spec get_software_v2(map(), get_software_v2_request(), list()) ::
           {:ok, get_software_v2_response(), any()}
@@ -19870,6 +19938,10 @@ defmodule AWS.SecurityHub do
 
   Results are sorted by
   previous severity, highest first, and are paginated.
+
+  If the Security Hub Essentials plan isn't enabled for your account, or for the
+  account that owns the remediation target, this operation returns an
+  `AccessDeniedException`.
   """
   @spec list_exposures_by_remediation_v2(
           map(),
@@ -20672,6 +20744,9 @@ defmodule AWS.SecurityHub do
 
   @doc """
   Grants permission to update a connectorV2 based on its id and input parameters.
+
+  To update an Azure connector, the Security Hub Essentials plan must be enabled
+  for your account. Otherwise, this operation returns an `AccessDeniedException`.
   """
   @spec update_connector_v2(map(), String.t() | atom(), update_connector_v2_request(), list()) ::
           {:ok, update_connector_v2_response(), any()}
@@ -20890,6 +20965,56 @@ defmodule AWS.SecurityHub do
           | {:error, update_security_hub_configuration_errors()}
   def update_security_hub_configuration(%Client{} = client, input, options \\ []) do
     url_path = "/accounts"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Changes the Security Hub plan for your account in the current Amazon Web
+  Services Region.
+
+  To change the plan, you must first enable Security Hub by calling
+  `EnableSecurityHubV2`.
+
+  The operation is idempotent: if the account already uses the plan that you
+  specify, no change is made. If another request changes the plan at the same
+  time, the request fails with a `ConflictException`, and you can retry it. After
+  a successful request, `DescribeSecurityHubV2` can take a short time to return
+  the new plan.
+
+  If an organization policy sets a plan for your account in the current Amazon Web
+  Services Region, you must specify that same plan. To use a different plan,
+  update the organization policy.
+
+  Some opt-in features, such as `NETWORK_SCANNING`, are available only with the
+  `SECURITYHUB_ESSENTIALS` plan. When you change the plan to `SECURITYHUB`,
+  Security Hub disables these features first, which requires permission to call
+  the `DisableSecurityHubFeatureV2` operation; if a feature can't be disabled, for
+  example because an organization policy manages it, the request fails with a
+  `ConflictException` and the plan doesn't change.
+  """
+  @spec update_security_hub_v2(map(), update_security_hub_v2_request(), list()) ::
+          {:ok, update_security_hub_v2_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_security_hub_v2_errors()}
+  def update_security_hub_v2(%Client{} = client, input, options \\ []) do
+    url_path = "/hubv2"
     headers = []
     custom_headers = []
     query_params = []

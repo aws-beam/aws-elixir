@@ -18670,11 +18670,23 @@ defmodule AWS.SageMaker do
         "AdminUsers" => list(String.t() | atom()),
         "Arguments" => map(),
         "AssignedGroupPatterns" => list(String.t() | atom()),
+        "EventBridgeConfiguration" => partner_app_event_bridge_configuration(),
         "RoleGroupAssignments" => list(role_group_assignment())
       }
       
   """
   @type partner_app_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      partner_app_event_bridge_configuration() :: %{
+        "EventBusName" => String.t() | atom()
+      }
+      
+  """
+  @type partner_app_event_bridge_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 

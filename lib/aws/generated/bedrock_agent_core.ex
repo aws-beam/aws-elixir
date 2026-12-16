@@ -4050,6 +4050,7 @@ defmodule AWS.BedrockAgentCore do
       o_auth_credential_provider() :: %{
         "customParameters" => map(),
         "defaultReturnUrl" => String.t() | atom(),
+        "enableScopeDiscovery" => boolean(),
         "grantType" => list(any()),
         "providerArn" => String.t() | atom(),
         "scopes" => list(String.t() | atom())
@@ -6443,22 +6444,15 @@ defmodule AWS.BedrockAgentCore do
   end
 
   @doc """
-  Authorize a payment intent with its stored payment connector.
+  Authorizes a payment intent with its payment connector.
 
-  Completes provider authorization and transitions the intent to AUTHORIZED
-  (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT —
-  funds captured).
-  For Stripe this is a server-side verify of the browser-confirmed authorization;
-  for
-  PayPal/Amazon Pay it is a mandatory server call that produces the
-  authorization/charge-permission.
+  For the `FUTURE` capture strategy, the funds are held and the payment intent
+  moves to `AUTHORIZED`. For the `INSTANT` capture strategy, the funds are
+  captured and the payment intent moves to `CAPTURED`.
 
-  The partnerCallbackResult varies by partner:
-  - Stripe: not required (confirmed client-side)
-  - PayPal: not required
-  - Amazon Pay: amazonCheckoutSessionId (required)
-
-  Authentication: IAM or OAuth
+  For Stripe, this operation verifies the authorization that the buyer confirmed
+  in the browser. For PayPal and Amazon Pay, this operation creates the
+  authorization with the payment provider.
   """
   @spec authorize_payment_intent(map(), authorize_payment_intent_request(), list()) ::
           {:ok, authorize_payment_intent_response(), any()}
@@ -6599,15 +6593,14 @@ defmodule AWS.BedrockAgentCore do
   end
 
   @doc """
-  Cancel a payment intent.
+  Cancels a payment intent that hasn't been captured.
 
-  Cancels an intent that has not been captured: a pre-authorization intent is
-  abandoned
-  (CANCELLED), and an authorized (held) intent has its authorization released /
-  voided.
-  Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.
+  You can cancel a payment intent in the `CREATED`, `INITIATED`, or `AUTHORIZED`
+  status. A payment intent that the payment provider has authorized has its
+  authorization released (voided). The payment intent moves to `CANCELLED`.
 
-  Authentication: IAM or OAuth
+  Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the `SETUP`
+  capture strategy, cancellation is supported for Stripe only.
   """
   @spec cancel_payment_intent(map(), cancel_payment_intent_request(), list()) ::
           {:ok, cancel_payment_intent_response(), any()}
@@ -6643,27 +6636,25 @@ defmodule AWS.BedrockAgentCore do
   end
 
   @doc """
-  Capture previously-authorized funds for a payment intent (FUTURE capture
-  strategy).
+  Captures funds for a payment intent.
 
-  Settles funds held at Authorize using the intent's
-  partnerAuthorizationReference.
-  Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used
-  for
-  INSTANT intents (already captured at Authorize). Supported for Stripe and
-  PayPal.
+  For the `FUTURE` capture strategy, this operation captures funds that were held
+  at authorization. For the `SETUP` capture strategy, it charges the saved payment
+  method off-session. You don't call this operation for the `INSTANT` capture
+  strategy, which captures the funds at authorization.
 
-  If the provider accepts the capture but has not settled it yet (e.g. PayPal
-  capture status
-  PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted
-  in the intent's
-  capturedAmount, and the intent status is unchanged. Do not retry with a new
-  clientToken: the
-  capture already exists at the provider. Any later CapturePaymentIntent call
-  first refreshes
-  pending captures, and GetPaymentIntent lists them.
+  The payment intent moves to `CAPTURED` when the full amount is captured, or to
+  `PARTIALLY_CAPTURED` when part of it is. Supported for Stripe, PayPal, and
+  Amazon Pay payment connectors. Amazon Pay supports one capture per
+  authorization.
 
-  Authentication: IAM or OAuth
+  If the payment provider accepts the capture but hasn't settled it yet, for
+  example a PayPal capture with the status `PENDING`, the capture is returned with
+  the status `CAPTURE_PENDING`. A pending capture isn't counted in the payment
+  intent's `capturedAmount`, and the payment intent status doesn't change. Don't
+  retry with a new `clientToken`, because the capture already exists with the
+  payment provider. Later `CapturePaymentIntent` calls refresh pending captures,
+  and `GetPaymentIntent` lists them.
   """
   @spec capture_payment_intent(map(), capture_payment_intent_request(), list()) ::
           {:ok, capture_payment_intent_response(), any()}
@@ -6762,10 +6753,10 @@ defmodule AWS.BedrockAgentCore do
   end
 
   @doc """
-  Create an opaque URL for collecting buyer approval of the current PaymentIntent
-  version.
+  Creates a URL that the buyer opens to approve the current version of a payment
+  intent.
 
-  Authentication: IAM or OAuth
+  The URL is opaque, and it must first be opened before the time in `expiresAt`.
   """
   @spec create_buyer_approval_url(map(), create_buyer_approval_url_request(), list()) ::
           {:ok, create_buyer_approval_url_response(), any()}
@@ -6874,15 +6865,15 @@ defmodule AWS.BedrockAgentCore do
   end
 
   @doc """
-  Create a new payment intent.
+  Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and
+  manage payment intents, which represent a buyer's intention to pay a merchant.
 
-  A payment intent represents a customer's intention to make a payment. It
-  captures the
-  checkout details (line items, total amount, return URL) and serves as the entry
-  point
-  for the traditional payment flow before a specific connector is selected.
+  `CreatePaymentIntent` creates a payment intent that records the checkout
+  details, such as the line items, the total amount, and the return URL, and the
+  payment connector that processes the payment.
 
-  Authentication: IAM or OAuth
+  Before the payment can proceed, the buyer approves the payment intent through
+  the URL that `CreateBuyerApprovalUrl` returns.
   """
   @spec create_payment_intent(map(), create_payment_intent_request(), list()) ::
           {:ok, create_payment_intent_response(), any()}
@@ -7730,11 +7721,7 @@ defmodule AWS.BedrockAgentCore do
   end
 
   @doc """
-  Get a payment intent by ID.
-
-  Returns the full payment intent record from the database.
-
-  Authentication: IAM or OAuth
+  Gets a payment intent, including its checkout details, status, and captures.
   """
   @spec get_payment_intent(map(), get_payment_intent_request(), list()) ::
           {:ok, get_payment_intent_response(), any()}
@@ -8044,14 +8031,13 @@ defmodule AWS.BedrockAgentCore do
   end
 
   @doc """
-  Initiate the approved payment intent with its stored payment connector.
+  Initiates a payment intent with its payment connector after the buyer approves
+  it.
 
-  Creates a partner-side payment session only after Buyer Approval is confirmed
-  for the current
-  PaymentIntent version. The connector is selected at CreatePaymentIntent and
-  loaded by the service.
-
-  Authentication: IAM or OAuth
+  This operation creates a payment session with the payment provider, and it
+  succeeds only after buyer approval is confirmed for the current version of the
+  payment intent. The payment connector is the one that you specified when you
+  created the payment intent.
   """
   @spec initiate_payment_intent(map(), initiate_payment_intent_request(), list()) ::
           {:ok, initiate_payment_intent_response(), any()}

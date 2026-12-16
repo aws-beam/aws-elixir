@@ -212,6 +212,7 @@ defmodule AWS.DevOpsAgent do
 
       associate_service_input() :: %{
         optional("capabilities") => map(),
+        optional("notificationPolicy") => notification_policy(),
         required("configuration") => list(),
         required("serviceId") => String.t() | atom()
       }
@@ -241,6 +242,7 @@ defmodule AWS.DevOpsAgent do
         "capabilities" => map(),
         "configuration" => list(),
         "createdAt" => [non_neg_integer()],
+        "notificationPolicy" => notification_policy(),
         "serviceId" => String.t() | atom(),
         "status" => list(any()),
         "updatedAt" => [non_neg_integer()]
@@ -2080,6 +2082,31 @@ defmodule AWS.DevOpsAgent do
 
   ## Example:
 
+      notification_filter() :: %{
+        "excludedTriageOutcomes" => list(list(any())()),
+        "priorities" => list(list(any())()),
+        "sourceAssociationIds" => list(String.t() | atom())
+      }
+
+  """
+  @type notification_filter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      notification_policy() :: %{
+        "delivery" => list(any()),
+        "filter" => notification_filter()
+      }
+
+  """
+  @type notification_policy() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       o_auth_additional_step_details() :: %{
         "authorizationUrl" => [String.t() | atom()]
       }
@@ -3253,6 +3280,7 @@ defmodule AWS.DevOpsAgent do
 
       update_association_input() :: %{
         optional("capabilities") => map(),
+        optional("notificationPolicy") => notification_policy(),
         required("configuration") => list()
       }
 

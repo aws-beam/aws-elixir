@@ -6478,6 +6478,7 @@ defmodule AWS.BedrockAgentCoreControl do
       m_c_p_gateway_configuration() :: %{
         "disableMcpListToolsPagination" => [boolean()],
         "instructions" => String.t() | atom(),
+        "listingFailureMode" => list(any()),
         "searchType" => list(any()),
         "sessionConfiguration" => session_configuration(),
         "streamingConfiguration" => streaming_configuration(),
@@ -6921,6 +6922,7 @@ defmodule AWS.BedrockAgentCoreControl do
       o_auth_credential_provider() :: %{
         "customParameters" => map(),
         "defaultReturnUrl" => String.t() | atom(),
+        "enableScopeDiscovery" => boolean(),
         "grantType" => list(any()),
         "providerArn" => String.t() | atom(),
         "scopes" => list(String.t() | atom())

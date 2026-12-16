@@ -853,6 +853,7 @@ defmodule AWS.AppStream do
         optional("DisplayName") => String.t() | atom(),
         optional("EmbedHostDomains") => list(String.t() | atom()),
         optional("FeedbackURL") => String.t() | atom(),
+        optional("NetworkOptimizerConfiguration") => network_optimizer_configuration(),
         optional("RedirectURL") => String.t() | atom(),
         optional("StorageConnectorAuthentication") => list(any()),
         optional("StorageConnectors") => list(storage_connector()),
@@ -2184,6 +2185,7 @@ defmodule AWS.AppStream do
         "Name" => String.t() | atom(),
         "Platform" => list(any()),
         "PublicBaseImageReleasedDate" => non_neg_integer(),
+        "RootVolumeConfig" => volume_config(),
         "State" => list(any()),
         "StateChangeReason" => image_state_change_reason(),
         "SupportedInstanceFamilies" => list(String.t() | atom()),
@@ -2509,6 +2511,17 @@ defmodule AWS.AppStream do
 
   ## Example:
       
+      network_optimizer_configuration() :: %{
+        "Status" => list(any())
+      }
+      
+  """
+  @type network_optimizer_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       operation_not_permitted_exception() :: %{
         "Message" => String.t() | atom()
       }
@@ -2696,6 +2709,7 @@ defmodule AWS.AppStream do
         "EmbedHostDomains" => list(String.t() | atom()),
         "FeedbackURL" => String.t() | atom(),
         "Name" => String.t() | atom(),
+        "NetworkOptimizerConfiguration" => network_optimizer_configuration(),
         "RedirectURL" => String.t() | atom(),
         "StackErrors" => list(stack_error()),
         "StorageConnectorAuthentication" => list(any()),
@@ -3188,6 +3202,7 @@ defmodule AWS.AppStream do
         optional("DisplayName") => String.t() | atom(),
         optional("EmbedHostDomains") => list(String.t() | atom()),
         optional("FeedbackURL") => String.t() | atom(),
+        optional("NetworkOptimizerConfiguration") => network_optimizer_configuration(),
         optional("RedirectURL") => String.t() | atom(),
         optional("StorageConnectorAuthentication") => list(any()),
         optional("StorageConnectors") => list(storage_connector()),
@@ -3405,7 +3420,10 @@ defmodule AWS.AppStream do
           resource_not_found_exception()
           | resource_not_available_exception()
           | resource_already_exists_exception()
+          | request_limit_exceeded_exception()
+          | operation_not_permitted_exception()
           | limit_exceeded_exception()
+          | invalid_parameter_combination_exception()
           | invalid_account_status_exception()
           | incompatible_image_exception()
 
@@ -3443,6 +3461,7 @@ defmodule AWS.AppStream do
           | operation_not_permitted_exception()
           | limit_exceeded_exception()
           | invalid_role_exception()
+          | invalid_parameter_combination_exception()
           | invalid_account_status_exception()
 
   @type create_entitlement_errors() ::
@@ -3454,9 +3473,11 @@ defmodule AWS.AppStream do
   @type create_export_image_task_errors() ::
           resource_not_found_exception()
           | resource_not_available_exception()
+          | request_limit_exceeded_exception()
           | operation_not_permitted_exception()
           | limit_exceeded_exception()
           | invalid_role_exception()
+          | invalid_parameter_combination_exception()
           | invalid_account_status_exception()
           | concurrent_modification_exception()
 
@@ -3487,11 +3508,15 @@ defmodule AWS.AppStream do
           | concurrent_modification_exception()
 
   @type create_image_builder_streaming_url_errors() ::
-          resource_not_found_exception() | operation_not_permitted_exception()
+          resource_not_found_exception()
+          | resource_not_available_exception()
+          | operation_not_permitted_exception()
 
   @type create_imported_image_errors() ::
           resource_not_found_exception()
+          | resource_not_available_exception()
           | resource_already_exists_exception()
+          | request_limit_exceeded_exception()
           | operation_not_permitted_exception()
           | limit_exceeded_exception()
           | invalid_role_exception()
@@ -3526,9 +3551,12 @@ defmodule AWS.AppStream do
 
   @type create_updated_image_errors() ::
           resource_not_found_exception()
+          | resource_not_available_exception()
           | resource_already_exists_exception()
+          | request_limit_exceeded_exception()
           | operation_not_permitted_exception()
           | limit_exceeded_exception()
+          | invalid_parameter_combination_exception()
           | invalid_account_status_exception()
           | incompatible_image_exception()
           | concurrent_modification_exception()
@@ -3735,6 +3763,9 @@ defmodule AWS.AppStream do
   @type start_image_builder_errors() ::
           resource_not_found_exception()
           | resource_not_available_exception()
+          | request_limit_exceeded_exception()
+          | operation_not_permitted_exception()
+          | limit_exceeded_exception()
           | invalid_account_status_exception()
           | incompatible_image_exception()
           | concurrent_modification_exception()
@@ -3786,6 +3817,7 @@ defmodule AWS.AppStream do
           | resource_in_use_exception()
           | operation_not_permitted_exception()
           | invalid_role_exception()
+          | invalid_parameter_combination_exception()
           | incompatible_image_exception()
           | concurrent_modification_exception()
 
@@ -5404,6 +5436,7 @@ defmodule AWS.AppStream do
   You can update the `DisplayName`, `ComputeCapacity`,
   `ImageARN`, `ImageName`,
   `IdleDisconnectTimeoutInSeconds`, and
+  `RootVolumeConfig`, and
   `DisconnectTimeoutInSeconds` attributes.
 
     *

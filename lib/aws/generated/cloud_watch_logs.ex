@@ -184,6 +184,18 @@ defmodule AWS.CloudWatchLogs do
 
   ## Example:
       
+      api_key_authentication() :: %{
+        "headerName" => String.t() | atom(),
+        "secretArn" => String.t() | atom()
+      }
+      
+  """
+  @type api_key_authentication() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       associate_kms_key_request() :: %{
         optional("logGroupName") => String.t() | atom(),
         optional("resourceIdentifier") => String.t() | atom(),
@@ -215,6 +227,17 @@ defmodule AWS.CloudWatchLogs do
       
   """
   @type associate_source_to_s3_table_integration_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      bearer_token_authentication() :: %{
+        "secretArn" => String.t() | atom()
+      }
+      
+  """
+  @type bearer_token_authentication() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2184,6 +2207,18 @@ defmodule AWS.CloudWatchLogs do
 
   ## Example:
       
+      http_basic_authentication() :: %{
+        "secretArn" => String.t() | atom(),
+        "username" => String.t() | atom()
+      }
+      
+  """
+  @type http_basic_authentication() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       import() :: %{
         "creationTime" => float(),
         "errorMessage" => String.t() | atom(),
@@ -3098,6 +3133,22 @@ defmodule AWS.CloudWatchLogs do
 
   ## Example:
       
+      otlp_destination_configuration() :: %{
+        "authentication" => list(),
+        "endpoint" => String.t() | atom(),
+        "headers" => map(),
+        "logsEndpoint" => String.t() | atom(),
+        "maxPayloadSizeInBytes" => integer(),
+        "tracesEndpoint" => String.t() | atom()
+      }
+      
+  """
+  @type otlp_destination_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       output_log_event() :: %{
         "ingestionTime" => float(),
         "message" => String.t() | atom(),
@@ -3643,11 +3694,12 @@ defmodule AWS.CloudWatchLogs do
       
       put_subscription_filter_request() :: %{
         optional("applyOnTransformedLogs") => boolean(),
+        optional("destinationArn") => String.t() | atom(),
         optional("distribution") => list(any()),
         optional("emitSystemFields") => list(String.t() | atom()),
         optional("fieldSelectionCriteria") => String.t() | atom(),
+        optional("otlpDestination") => otlp_destination_configuration(),
         optional("roleArn") => String.t() | atom(),
-        required("destinationArn") => String.t() | atom(),
         required("filterName") => String.t() | atom(),
         required("filterPattern") => String.t() | atom(),
         required("logGroupName") => String.t() | atom()
@@ -4139,6 +4191,7 @@ defmodule AWS.CloudWatchLogs do
         "filterName" => String.t() | atom(),
         "filterPattern" => String.t() | atom(),
         "logGroupName" => String.t() | atom(),
+        "otlpDestination" => otlp_destination_configuration(),
         "roleArn" => String.t() | atom()
       }
       
@@ -7647,7 +7700,7 @@ defmodule AWS.CloudWatchLogs do
 
   *Subscription filters* — Account-level and log-group-level
   subscription filters are additive. A log group can have up to 1 account-level
-  and up to 2
+  and up to 5
   log-group-level subscription filters.
 
     *
@@ -7843,7 +7896,7 @@ defmodule AWS.CloudWatchLogs do
   type of transformation to the log events ingested into this log group. For more
   information
   about the available processors to use in a transformer, see [ Processors that you can
-  use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors).
+  use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html).
 
   Having log events in standardized format enables visibility across your
   applications for
@@ -9031,9 +9084,13 @@ defmodule AWS.CloudWatchLogs do
 
   With subscription filters, you can subscribe to a real-time stream of log events
   ingested through
-  [PutLogEvents](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html) and have them delivered to a specific destination. When log events are sent to
-  the receiving
-  service, they are Base64 encoded and compressed with the GZIP format.
+  [PutLogEvents](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html) and have them delivered to a specific destination. CloudWatch Logs Base64
+  encodes log
+  events and compresses them with the GZIP format before it sends them to an
+  Amazon Web Services
+  destination. For an OpenTelemetry Protocol (OTLP) endpoint, CloudWatch Logs
+  sends OTLP
+  protobuf payloads compressed with the GZIP format.
 
   The following destinations are supported for subscription filters:
 
@@ -9057,22 +9114,30 @@ defmodule AWS.CloudWatchLogs do
   An Lambda function that belongs to the same account as the
   subscription filter, for same-account delivery.
 
-  Each log group can have up to two subscription filters associated with it. If
+    *
+  An HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a
+  third-party observability platform. Specify it with `otlpDestination` instead
+  of `destinationArn`.
+
+  Each log group can have up to five subscription filters associated with it. If
   you are
   updating an existing filter, you must specify the correct name in `filterName`.
 
   Using regular expressions in filter patterns is supported. For these filters,
   there is a
-  quotas of quota of two regular expression patterns within a single filter
-  pattern. There is
+  quota of two regular expression patterns within a single filter pattern. There
+  is
   also a quota of five regular expression patterns per log group. For more
   information about
   using regular expressions in filter patterns, see [ Filter pattern syntax for metric filters, subscription filters, filter log events, and Live
   Tail](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
 
   To perform a `PutSubscriptionFilter` operation for any destination except a
-  Lambda function, you must also have the `iam:PassRole`
-  permission.
+  Lambda function or an OTLP endpoint, you must also have the
+  `iam:PassRole` permission. For an OTLP endpoint, you don't need
+  `iam:PassRole`. Instead, you must also have permission to read the secret
+  referenced in `otlpDestination`: `secretsmanager:GetSecretValue` on the
+  secret and `kms:Decrypt` on its key.
   """
   @spec put_subscription_filter(map(), put_subscription_filter_request(), list()) ::
           {:ok, nil, any()}
@@ -9134,7 +9199,7 @@ defmodule AWS.CloudWatchLogs do
   processors work one
   after another, in the order that you list them, like a pipeline. For more
   information about
-  the available processors to use in a transformer, see [ Processors that you can use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors).
+  the available processors to use in a transformer, see [ Processors that you can use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html).
 
   Having log events in standardized format enables visibility across your
   applications for

@@ -2018,7 +2018,8 @@ defmodule AWS.BedrockAgentCoreControl do
         "onBehalfOfTokenExchangeConfig" => on_behalf_of_token_exchange_config_type(),
         "privateEndpoint" => list(),
         "privateEndpointOverrides" => list(private_endpoint_override()),
-        "privateKeyJwtConfig" => private_key_jwt_config()
+        "privateKeyJwtConfig" => private_key_jwt_config(),
+        "tokenRefreshConfig" => token_refresh_config_type()
       }
 
   """
@@ -2036,7 +2037,8 @@ defmodule AWS.BedrockAgentCoreControl do
         "onBehalfOfTokenExchangeConfig" => on_behalf_of_token_exchange_config_type(),
         "privateEndpoint" => list(),
         "privateEndpointOverrides" => list(private_endpoint_override()),
-        "privateKeyJwtConfig" => private_key_jwt_config()
+        "privateKeyJwtConfig" => private_key_jwt_config(),
+        "tokenRefreshConfig" => token_refresh_config_type()
       }
 
   """
@@ -8650,6 +8652,17 @@ defmodule AWS.BedrockAgentCoreControl do
 
   """
   @type token_exchange_grant_type_config_type() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      token_refresh_config_type() :: %{
+        "refreshBeforeExpirySeconds" => integer()
+      }
+
+  """
+  @type token_refresh_config_type() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 

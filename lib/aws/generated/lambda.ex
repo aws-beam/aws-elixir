@@ -329,6 +329,30 @@ defmodule AWS.Lambda do
 
   ## Example:
 
+      cancel_durable_execution_job_request() :: %{
+        required("JobId") => String.t() | atom()
+      }
+
+  """
+  @type cancel_durable_execution_job_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      cancel_durable_execution_job_response() :: %{
+        "JobId" => String.t() | atom(),
+        "JobStatus" => list(any()),
+        "JobType" => list(any())
+      }
+
+  """
+  @type cancel_durable_execution_job_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       capacity_provider() :: %{
         "CapacityProviderArn" => String.t() | atom(),
         "CapacityProviderScalingConfig" => capacity_provider_scaling_config(),
@@ -455,6 +479,7 @@ defmodule AWS.Lambda do
   ## Example:
 
       chained_invoke_options() :: %{
+        "ClientContext" => String.t() | atom(),
         "FunctionName" => String.t() | atom(),
         "TenantId" => String.t() | atom(),
         "XAmznTraceId" => String.t() | atom()
@@ -1192,6 +1217,23 @@ defmodule AWS.Lambda do
 
   """
   @type durable_execution_already_started_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      durable_execution_job() :: %{
+        "DryRun" => boolean(),
+        "EndTimestamp" => non_neg_integer(),
+        "JobId" => String.t() | atom(),
+        "JobStatus" => list(any()),
+        "JobType" => list(any()),
+        "Qualifier" => String.t() | atom(),
+        "StartTimestamp" => non_neg_integer()
+      }
+
+  """
+  @type durable_execution_job() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1961,6 +2003,34 @@ defmodule AWS.Lambda do
 
   """
   @type get_durable_execution_history_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_durable_execution_job_request() :: %{
+        required("JobId") => String.t() | atom()
+      }
+
+  """
+  @type get_durable_execution_job_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_durable_execution_job_response() :: %{
+        "EndTimestamp" => non_neg_integer(),
+        "FailureReason" => String.t() | atom(),
+        "JobId" => String.t() | atom(),
+        "JobStatus" => list(any()),
+        "JobType" => list(any()),
+        "StartTimestamp" => non_neg_integer(),
+        "StopDurableExecutionsByFunctionDetails" => stop_durable_executions_by_function_details()
+      }
+
+  """
+  @type get_durable_execution_job_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2882,6 +2952,34 @@ defmodule AWS.Lambda do
 
   """
   @type list_code_signing_configs_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_durable_execution_jobs_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("JobStatuses") => list(list(any())()),
+        optional("JobType") => list(any()),
+        optional("Marker") => String.t() | atom(),
+        optional("MaxItems") => integer(),
+        optional("Qualifier") => String.t() | atom()
+      }
+
+  """
+  @type list_durable_execution_jobs_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_durable_execution_jobs_response() :: %{
+        "Jobs" => list(durable_execution_job()),
+        "NextMarker" => String.t() | atom()
+      }
+
+  """
+  @type list_durable_execution_jobs_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -4168,6 +4266,52 @@ defmodule AWS.Lambda do
 
   ## Example:
 
+      stop_durable_executions_by_function_details() :: %{
+        "ApproximateExecutionsToStopCount" => float(),
+        "DryRun" => boolean(),
+        "ExecutionStatuses" => list(list(any())()),
+        "Qualifier" => String.t() | atom(),
+        "StartedBefore" => non_neg_integer(),
+        "StopReason" => String.t() | atom(),
+        "StoppedExecutionCount" => float()
+      }
+
+  """
+  @type stop_durable_executions_by_function_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      stop_durable_executions_by_function_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("Qualifier") => String.t() | atom(),
+        optional("StartedBefore") => non_neg_integer(),
+        optional("StopReason") => String.t() | atom(),
+        required("ExecutionStatuses") => list(list(any())())
+      }
+
+  """
+  @type stop_durable_executions_by_function_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      stop_durable_executions_by_function_response() :: %{
+        "JobId" => String.t() | atom(),
+        "JobStatus" => list(any()),
+        "JobType" => list(any()),
+        "StartTimestamp" => non_neg_integer()
+      }
+
+  """
+  @type stop_durable_executions_by_function_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       subnet_ip_address_limit_reached_exception() :: %{
         "Message" => String.t() | atom(),
         "Type" => String.t() | atom()
@@ -4617,6 +4761,13 @@ defmodule AWS.Lambda do
           | policy_length_exceeded_exception()
           | invalid_parameter_value_exception()
 
+  @type cancel_durable_execution_job_errors() ::
+          too_many_requests_exception()
+          | service_exception()
+          | resource_not_found_exception()
+          | resource_conflict_exception()
+          | invalid_parameter_value_exception()
+
   @type checkpoint_durable_execution_errors() ::
           too_many_requests_exception()
           | service_exception()
@@ -4815,6 +4966,12 @@ defmodule AWS.Lambda do
           | kms_invalid_state_exception()
           | kms_disabled_exception()
           | kms_access_denied_exception()
+          | invalid_parameter_value_exception()
+
+  @type get_durable_execution_job_errors() ::
+          too_many_requests_exception()
+          | service_exception()
+          | resource_not_found_exception()
           | invalid_parameter_value_exception()
 
   @type get_durable_execution_state_errors() ::
@@ -5066,6 +5223,12 @@ defmodule AWS.Lambda do
   @type list_code_signing_configs_errors() ::
           service_exception() | invalid_parameter_value_exception()
 
+  @type list_durable_execution_jobs_errors() ::
+          too_many_requests_exception()
+          | service_exception()
+          | resource_not_found_exception()
+          | invalid_parameter_value_exception()
+
   @type list_durable_executions_by_function_errors() ::
           too_many_requests_exception()
           | service_exception()
@@ -5137,6 +5300,7 @@ defmodule AWS.Lambda do
 
   @type pause_durable_execution_errors() ::
           too_many_requests_exception()
+          | service_quota_exceeded_exception()
           | service_exception()
           | resource_not_found_exception()
           | resource_conflict_exception()
@@ -5288,6 +5452,13 @@ defmodule AWS.Lambda do
           | kms_invalid_state_exception()
           | kms_disabled_exception()
           | kms_access_denied_exception()
+          | invalid_parameter_value_exception()
+
+  @type stop_durable_executions_by_function_errors() ::
+          too_many_requests_exception()
+          | service_exception()
+          | resource_not_found_exception()
+          | resource_conflict_exception()
           | invalid_parameter_value_exception()
 
   @type tag_resource_errors() ::
@@ -5500,6 +5671,59 @@ defmodule AWS.Lambda do
       input,
       options,
       201
+    )
+  end
+
+  @doc """
+  Cancels a job.
+
+  The job status changes to `CANCELLING`, and then to `CANCELLED`. If the job
+  finishes before Lambda processes the cancellation, its status changes to
+  `COMPLETED`, `FAILED`, or `TIMED_OUT` instead. Executions that the job already
+  stopped stay stopped.
+
+  If the job status is already `CANCELLING` or `CANCELLED`, this operation returns
+  a successful response with the current status. If the job already finished with
+  the status `COMPLETED`, `FAILED`, or `TIMED_OUT`, this operation returns a
+  `ResourceConflictException`.
+
+  For more information, see [Cancelling a job](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel).
+  """
+  @spec cancel_durable_execution_job(
+          map(),
+          String.t() | atom(),
+          cancel_durable_execution_job_request(),
+          list()
+        ) ::
+          {:ok, cancel_durable_execution_job_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, cancel_durable_execution_job_errors()}
+  def cancel_durable_execution_job(%Client{} = client, function_name, input, options \\ []) do
+    url_path =
+      "/2025-12-01/functions/#{AWS.Util.encode_uri(function_name)}/durable-execution-jobs/cancel"
+
+    headers = []
+    custom_headers = []
+
+    {query_params, input} =
+      [
+        {"JobId", "JobId"}
+      ]
+      |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
     )
   end
 
@@ -5879,6 +6103,11 @@ defmodule AWS.Lambda do
   versions. For more information, see [Define permissions based on attributes with ABAC
   authorization](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html).
   To add a version to the layer, use `PublishLayerVersion`.
+
+  If the layer name has versions but no layer resource, those versions become
+  versions of the new layer. Lambda uses the layer's tags for ABAC on requests for
+  those versions. The versions and their permissions don't change. If a layer with
+  this name already exists, `CreateLayer` returns `ResourceConflictException`.
 
   The layer's `State` is `Pending` until the layer is ready. Use `GetLayer` to
   check when the `State` is `Active`.
@@ -6312,8 +6541,10 @@ defmodule AWS.Lambda do
   Lambda also deletes the permissions of each version and the tags of the layer.
 
   The layer enters the `Deleting` state and might not be deleted immediately. You
-  can't recover a deleted layer. If the layer name has versions but no layer
-  resource, `DeleteLayer` returns `ResourceNotFoundException`.
+  can't recover a deleted layer. After you delete a layer, it can take several
+  minutes before you can create a layer with the same name. If the layer name has
+  versions but no layer resource, `DeleteLayer` returns
+  `ResourceNotFoundException`.
   """
   @spec delete_layer(map(), String.t() | atom(), delete_layer_request(), list()) ::
           {:ok, delete_layer_response(), any()}
@@ -6640,6 +6871,39 @@ defmodule AWS.Lambda do
     query_params =
       if !is_nil(reverse_order) do
         [{"ReverseOrder", reverse_order} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns details about a job, including its status.
+
+  For a `StopDurableExecutionsByFunction` job, the response also includes the
+  filters that you specified and how many executions the job has stopped. Lambda
+  keeps a job for at least 90 days after it finishes.
+
+  For more information, see [Tracking jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track).
+  """
+  @spec get_durable_execution_job(map(), String.t() | atom(), String.t() | atom(), list()) ::
+          {:ok, get_durable_execution_job_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_durable_execution_job_errors()}
+  def get_durable_execution_job(%Client{} = client, function_name, job_id, options \\ []) do
+    url_path =
+      "/2025-12-01/functions/#{AWS.Util.encode_uri(function_name)}/durable-execution-jobs/job"
+
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(job_id) do
+        [{"JobId", job_id} | query_params]
       else
         query_params
       end
@@ -7517,6 +7781,99 @@ defmodule AWS.Lambda do
     query_params =
       if !is_nil(max_items) do
         [{"MaxItems", max_items} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns the jobs for a Lambda durable function, newest first.
+
+  You can filter the results by job status, job type, and whether the job is a dry
+  run.
+
+  If you specify a version in `FunctionName` or `Qualifier`, this operation
+  returns only the jobs that you started for that version, not jobs that cover all
+  versions. If you don't specify a version, this operation returns every job for
+  the function. A job that you just started might not appear right away. To get a
+  job by ID, call `GetDurableExecutionJob`.
+
+  For more information, see [Tracking jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track).
+  """
+  @spec list_durable_execution_jobs(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_durable_execution_jobs_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_durable_execution_jobs_errors()}
+  def list_durable_execution_jobs(
+        %Client{} = client,
+        function_name,
+        dry_run \\ nil,
+        job_statuses \\ nil,
+        job_type \\ nil,
+        marker \\ nil,
+        max_items \\ nil,
+        qualifier \\ nil,
+        options \\ []
+      ) do
+    url_path =
+      "/2025-12-01/functions/#{AWS.Util.encode_uri(function_name)}/durable-execution-jobs"
+
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(dry_run) do
+        [{"DryRun", dry_run} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(job_statuses) do
+        [{"JobStatuses", job_statuses} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(job_type) do
+        [{"JobType", job_type} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(marker) do
+        [{"Marker", marker} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(max_items) do
+        [{"MaxItems", max_items} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(qualifier) do
+        [{"Qualifier", qualifier} | query_params]
       else
         query_params
       end
@@ -8992,6 +9349,74 @@ defmodule AWS.Lambda do
     headers = []
     custom_headers = []
     query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Starts a [durable execution job](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html)
+  that stops the durable executions of a Lambda durable function that match the
+  filters.
+
+  Stopped executions change to `STOPPED` and can't be resumed. You get a job ID
+  back right away. To track the job, call `GetDurableExecutionJob`, and to stop
+  it, call `CancelDurableExecutionJob`.
+
+  To use this operation, you must also have permission for
+  `lambda:StopDurableExecution` on the function's durable executions, because the
+  job stops each execution by calling `StopDurableExecution` as you. If a stop
+  request is denied or fails with an error that can't be retried, the job fails,
+  and `FailureReason` says why. Executions that the job already stopped stay
+  stopped. For more information, see [Permissions for durable execution jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions).
+
+  The job can miss an execution that changes status while the job runs, or one
+  that started shortly before the job and isn't listed yet. If matching executions
+  remain after the job finishes, start another job.
+
+  A function version can have one active job (status `IN_PROGRESS` or
+  `CANCELLING`), and a job that covers all versions blocks every other job for the
+  function. A conflicting request returns a `ResourceConflictException`. An
+  account can have up to 5 active jobs in each Amazon Web Services Region. Beyond
+  that, this operation returns a `TooManyRequestsException` with the reason
+  `ConcurrentJobLimitExceeded`. Wait for a job to finish, or cancel one, before
+  you start another. For more information, see [Stop job limits](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits).
+
+  For more information, see [Stopping executions in bulk](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html).
+  """
+  @spec stop_durable_executions_by_function(
+          map(),
+          String.t() | atom(),
+          stop_durable_executions_by_function_request(),
+          list()
+        ) ::
+          {:ok, stop_durable_executions_by_function_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, stop_durable_executions_by_function_errors()}
+  def stop_durable_executions_by_function(%Client{} = client, function_name, input, options \\ []) do
+    url_path =
+      "/2025-12-01/functions/#{AWS.Util.encode_uri(function_name)}/durable-executions/stop"
+
+    headers = []
+    custom_headers = []
+
+    {query_params, input} =
+      [
+        {"Qualifier", "Qualifier"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 

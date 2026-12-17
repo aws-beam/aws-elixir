@@ -171,14 +171,28 @@ defmodule AWS.SageMaker do
         "AIBenchmarkJobArn" => String.t() | atom(),
         "AdapterDetails" => a_i_recommendation_adapter_details(),
         "DeploymentConfiguration" => a_i_recommendation_deployment_configuration(),
+        "EstimatedCost" => a_i_recommendation_estimated_cost(),
         "ExpectedPerformance" => list(a_i_recommendation_performance_metric()),
         "ModelDetails" => a_i_recommendation_model_details(),
         "OptimizationDetails" => list(a_i_recommendation_optimization_detail()),
-        "RecommendationDescription" => String.t() | atom()
+        "RecommendationDescription" => String.t() | atom(),
+        "TargetEvaluations" => list(a_i_recommendation_target_evaluation())
       }
       
   """
   @type a_i_recommendation() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      a_i_recommendation_accelerator_limit() :: %{
+        "MaxAcceleratorDevices" => integer(),
+        "Selector" => a_i_recommendation_node_selector()
+      }
+      
+  """
+  @type a_i_recommendation_accelerator_limit() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -198,7 +212,8 @@ defmodule AWS.SageMaker do
       
       a_i_recommendation_compute_spec() :: %{
         "CapacityReservationConfig" => a_i_capacity_reservation_config(),
-        "InstanceTypes" => list(list(any())())
+        "InstanceTypes" => list(list(any())()),
+        "ResourceLimits" => a_i_recommendation_resource_limits()
       }
       
   """
@@ -209,7 +224,9 @@ defmodule AWS.SageMaker do
   ## Example:
       
       a_i_recommendation_constraint() :: %{
-        "Metric" => list(any())
+        "Metric" => list(any()),
+        "Stat" => list(any()),
+        "Target" => float()
       }
       
   """
@@ -226,6 +243,7 @@ defmodule AWS.SageMaker do
         "InstanceCount" => integer(),
         "InstanceType" => list(any()),
         "MinCpuMemoryRequiredInMb" => integer(),
+        "RoutingConfig" => a_i_recommendation_routing_config(),
         "S3" => list(a_i_recommendation_deployment_s3_channel())
       }
       
@@ -243,6 +261,20 @@ defmodule AWS.SageMaker do
       
   """
   @type a_i_recommendation_deployment_s3_channel() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      a_i_recommendation_estimated_cost() :: %{
+        "CostPerMillionTokens" => float(),
+        "Currency" => list(any()),
+        "HourlyPrice" => float(),
+        "PriceSource" => a_i_recommendation_price_source()
+      }
+      
+  """
+  @type a_i_recommendation_estimated_cost() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -295,6 +327,17 @@ defmodule AWS.SageMaker do
       
   """
   @type a_i_recommendation_model_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      a_i_recommendation_node_selector() :: %{
+        "InstanceType" => list(any())
+      }
+      
+  """
+  @type a_i_recommendation_node_selector() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -358,6 +401,67 @@ defmodule AWS.SageMaker do
       
   """
   @type a_i_recommendation_performance_target() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      a_i_recommendation_price_filter() :: %{
+        "Field" => String.t() | atom(),
+        "Value" => String.t() | atom()
+      }
+      
+  """
+  @type a_i_recommendation_price_filter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      a_i_recommendation_price_source() :: %{
+        "Filters" => list(a_i_recommendation_price_filter()),
+        "ServiceCode" => String.t() | atom()
+      }
+      
+  """
+  @type a_i_recommendation_price_source() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      a_i_recommendation_resource_limits() :: %{
+        "AcceleratorLimits" => list(a_i_recommendation_accelerator_limit())
+      }
+      
+  """
+  @type a_i_recommendation_resource_limits() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      a_i_recommendation_routing_config() :: %{
+        "RoutingStrategy" => list(any())
+      }
+      
+  """
+  @type a_i_recommendation_routing_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      a_i_recommendation_target_evaluation() :: %{
+        "Metric" => list(any()),
+        "Result" => list(any()),
+        "Stat" => list(any()),
+        "Target" => float(),
+        "Value" => float()
+      }
+      
+  """
+  @type a_i_recommendation_target_evaluation() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 

@@ -6269,6 +6269,7 @@ defmodule AWS.EC2 do
       
       create_security_group_request() :: %{
         optional("DryRun") => boolean(),
+        optional("MaxRules") => integer(),
         optional("TagSpecifications") => list(tag_specification()),
         optional("VpcId") => String.t() | atom(),
         required("Description") => String.t() | atom(),
@@ -6284,6 +6285,7 @@ defmodule AWS.EC2 do
       
       create_security_group_result() :: %{
         "GroupId" => String.t() | atom(),
+        "MaxRules" => integer(),
         "SecurityGroupArn" => String.t() | atom(),
         "Tags" => list(tag())
       }
@@ -26842,6 +26844,19 @@ defmodule AWS.EC2 do
 
   ## Example:
       
+      max_rules_update() :: %{
+        "Message" => String.t() | atom(),
+        "Status" => list(any()),
+        "Value" => integer()
+      }
+      
+  """
+  @type max_rules_update() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       media_accelerator_info() :: %{
         "Accelerators" => list(media_device_info()),
         "TotalMediaMemoryInMiB" => integer()
@@ -28336,6 +28351,31 @@ defmodule AWS.EC2 do
       
   """
   @type modify_route_server_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      modify_security_group_attribute_request() :: %{
+        optional("DryRun") => boolean(),
+        optional("MaxRules") => integer(),
+        required("GroupId") => String.t() | atom()
+      }
+      
+  """
+  @type modify_security_group_attribute_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      modify_security_group_attribute_result() :: %{
+        "GroupId" => String.t() | atom(),
+        "MaxRulesUpdate" => max_rules_update()
+      }
+      
+  """
+  @type modify_security_group_attribute_result() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -32804,6 +32844,31 @@ defmodule AWS.EC2 do
 
   ## Example:
       
+      reset_security_group_attribute_request() :: %{
+        optional("DryRun") => boolean(),
+        required("Attribute") => list(any()),
+        required("GroupId") => String.t() | atom()
+      }
+      
+  """
+  @type reset_security_group_attribute_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      reset_security_group_attribute_result() :: %{
+        "GroupId" => String.t() | atom(),
+        "MaxRulesUpdate" => max_rules_update()
+      }
+      
+  """
+  @type reset_security_group_attribute_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       reset_snapshot_attribute_request() :: %{
         optional("DryRun") => boolean(),
         required("Attribute") => list(any()),
@@ -34265,6 +34330,8 @@ defmodule AWS.EC2 do
         "GroupName" => String.t() | atom(),
         "IpPermissions" => list(ip_permission()),
         "IpPermissionsEgress" => list(ip_permission()),
+        "MaxRules" => integer(),
+        "MaxRulesUpdate" => max_rules_update(),
         "OwnerId" => String.t() | atom(),
         "SecurityGroupArn" => String.t() | atom(),
         "Tags" => list(tag()),
@@ -34282,6 +34349,7 @@ defmodule AWS.EC2 do
         "Description" => String.t() | atom(),
         "GroupId" => String.t() | atom(),
         "GroupName" => String.t() | atom(),
+        "MaxRules" => integer(),
         "OwnerId" => String.t() | atom(),
         "PrimaryVpcId" => String.t() | atom(),
         "Tags" => list(tag())
@@ -56958,6 +57026,43 @@ defmodule AWS.EC2 do
   end
 
   @doc """
+  Modifies an attribute of the specified security group.
+
+  To modify the maximum number
+  of inbound or outbound rules, specify `MaxRules`. If you don't specify an
+  attribute, the request fails. Use `MaxRules` to set a limit for one security
+  group that differs from your quota for inbound or outbound rules per security
+  group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6
+  inbound, and
+  IPv6 outbound rules.
+
+  The update is asynchronous. The operation returns `maxRulesUpdate` with a
+  status of `modify-in-progress`. To check the result, use
+  `DescribeSecurityGroups`. The update fails if the security group has
+  more rules than the new value, or if a network interface that uses the security
+  group
+  would exceed its quota for security group rules per network interface. If
+  another
+  update is in progress, the request fails with an `IncorrectState` error. To
+  remove `MaxRules`, use `ResetSecurityGroupAttribute`.
+
+  For more information about `MaxRules` and security group quotas, see
+  [Amazon VPC
+  quotas](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups)
+  in the *Amazon VPC User Guide*.
+  """
+  @spec modify_security_group_attribute(map(), modify_security_group_attribute_request(), list()) ::
+          {:ok, modify_security_group_attribute_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def modify_security_group_attribute(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ModifySecurityGroupAttribute", input, options)
+  end
+
+  @doc """
   Modifies the rules of a security group.
   """
   @spec modify_security_group_rules(map(), modify_security_group_rules_request(), list()) ::
@@ -59266,6 +59371,37 @@ defmodule AWS.EC2 do
       metadata()
 
     Request.request_post(client, meta, "ResetNetworkInterfaceAttribute", input, options)
+  end
+
+  @doc """
+  Resets an attribute of the specified security group to its default value.
+
+  To reset
+  `MaxRules` and use your account-level quota for inbound or outbound rules
+  per security group, specify `maxRules` for `Attribute`.
+
+  The reset is asynchronous. To check the result, use
+  `DescribeSecurityGroups`. The reset fails if the security group has
+  more rules than that quota, or if a network interface that uses the security
+  group
+  would exceed one of its security group quotas. If another update is in progress,
+  the
+  request fails with an `IncorrectState` error.
+
+  For more information about `MaxRules` and security group quotas, see
+  [Amazon VPC
+  quotas](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups)
+  in the *Amazon VPC User Guide*.
+  """
+  @spec reset_security_group_attribute(map(), reset_security_group_attribute_request(), list()) ::
+          {:ok, reset_security_group_attribute_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+  def reset_security_group_attribute(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ResetSecurityGroupAttribute", input, options)
   end
 
   @doc """

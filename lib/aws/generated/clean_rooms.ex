@@ -5257,7 +5257,7 @@ defmodule AWS.CleanRooms do
       validation_exception() :: %{
         "fieldList" => list(validation_exception_field()),
         "message" => [String.t() | atom()],
-        "reason" => String.t() | atom()
+        "reason" => list(any())
       }
 
   """

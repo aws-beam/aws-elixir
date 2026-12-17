@@ -312,6 +312,18 @@ defmodule AWS.SESv2 do
 
   ## Example:
 
+      configuration_set_list_management_options() :: %{
+        "ContactListName" => String.t() | atom(),
+        "TopicName" => String.t() | atom()
+      }
+
+  """
+  @type configuration_set_list_management_options() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       conflict_exception() :: %{
         "message" => String.t() | atom()
       }
@@ -324,6 +336,9 @@ defmodule AWS.SESv2 do
   ## Example:
 
       contact() :: %{
+        "AttributesData" => String.t() | atom(),
+        "ContactExpiryTime" => non_neg_integer(),
+        "DefaultSubscriptionStatus" => list(any()),
         "EmailAddress" => String.t() | atom(),
         "LastUpdatedTimestamp" => non_neg_integer(),
         "TopicDefaultPreferences" => list(topic_preference()),
@@ -333,6 +348,106 @@ defmodule AWS.SESv2 do
 
   """
   @type contact() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      contact_attribute_boolean_expression() :: %{
+        "AttributeName" => String.t() | atom(),
+        "Operator" => list(any())
+      }
+
+  """
+  @type contact_attribute_boolean_expression() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      contact_attribute_date_expression() :: %{
+        "AttributeName" => String.t() | atom(),
+        "Operator" => list(any()),
+        "Value" => non_neg_integer()
+      }
+
+  """
+  @type contact_attribute_date_expression() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      contact_attribute_existence_expression() :: %{
+        "AttributeName" => String.t() | atom(),
+        "Operator" => list(any())
+      }
+
+  """
+  @type contact_attribute_existence_expression() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      contact_attribute_filter() :: %{
+        "FilterGroups" => list(contact_attribute_filter_group()),
+        "LogicalOperator" => list(any())
+      }
+
+  """
+  @type contact_attribute_filter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      contact_attribute_filter_group() :: %{
+        "Expressions" => list(list()),
+        "LogicalOperator" => list(any())
+      }
+
+  """
+  @type contact_attribute_filter_group() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      contact_attribute_number_expression() :: %{
+        "AttributeName" => String.t() | atom(),
+        "Operator" => list(any()),
+        "Value" => float(),
+        "Values" => list(float())
+      }
+
+  """
+  @type contact_attribute_number_expression() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      contact_attribute_string_expression() :: %{
+        "AttributeName" => String.t() | atom(),
+        "Operator" => list(any()),
+        "Values" => list(String.t() | atom())
+      }
+
+  """
+  @type contact_attribute_string_expression() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      contact_attributes_schema_detail() :: %{
+        "Status" => list(any()),
+        "Type" => list(any())
+      }
+
+  """
+  @type contact_attributes_schema_detail() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -352,7 +467,8 @@ defmodule AWS.SESv2 do
 
       contact_list_destination() :: %{
         "ContactListImportAction" => list(any()),
-        "ContactListName" => String.t() | atom()
+        "ContactListName" => String.t() | atom(),
+        "EmailAddressValidation" => email_address_validation()
       }
 
   """
@@ -397,6 +513,7 @@ defmodule AWS.SESv2 do
 
       create_configuration_set_request() :: %{
         optional("ArchivingOptions") => archiving_options(),
+        optional("ContactListOptions") => list(),
         optional("DeliveryOptions") => delivery_options(),
         optional("MessageSecurityOptions") => message_security_options(),
         optional("ReputationOptions") => reputation_options(),
@@ -425,6 +542,7 @@ defmodule AWS.SESv2 do
   ## Example:
 
       create_contact_list_request() :: %{
+        optional("AttributesSchema") => map(),
         optional("Description") => String.t() | atom(),
         optional("Tags") => list(tag()),
         optional("Topics") => list(topic()),
@@ -449,6 +567,7 @@ defmodule AWS.SESv2 do
 
       create_contact_request() :: %{
         optional("AttributesData") => String.t() | atom(),
+        optional("DefaultSubscriptionStatus") => list(any()),
         optional("TopicPreferences") => list(topic_preference()),
         optional("UnsubscribeAll") => boolean(),
         required("EmailAddress") => String.t() | atom()
@@ -539,6 +658,34 @@ defmodule AWS.SESv2 do
 
   """
   @type create_deliverability_test_report_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_dns_setup_url_request() :: %{
+        optional("Bimi") => dns_setup_bimi(),
+        optional("Dkim") => dns_setup_dkim(),
+        optional("Dmarc") => dns_setup_dmarc(),
+        optional("MailFrom") => dns_setup_mail_from(),
+        optional("Tracking") => dns_setup_tracking()
+      }
+
+  """
+  @type create_dns_setup_url_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_dns_setup_url_response() :: %{
+        "DnsProvider" => String.t() | atom(),
+        "SetupRecords" => dns_setup_records(),
+        "SetupUrl" => String.t() | atom()
+      }
+
+  """
+  @type create_dns_setup_url_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1181,6 +1328,94 @@ defmodule AWS.SESv2 do
 
   ## Example:
 
+      dns_setup_bimi() :: %{
+        "CertificateUrl" => String.t() | atom(),
+        "LogoUrl" => String.t() | atom()
+      }
+
+  """
+  @type dns_setup_bimi() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      dns_setup_dkim() :: %{}
+
+  """
+  @type dns_setup_dkim() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      dns_setup_dmarc() :: %{}
+
+  """
+  @type dns_setup_dmarc() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      dns_setup_mail_from() :: %{}
+
+  """
+  @type dns_setup_mail_from() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      dns_setup_not_supported_exception() :: %{
+        "message" => String.t() | atom()
+      }
+
+  """
+  @type dns_setup_not_supported_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      dns_setup_records() :: %{
+        "Bimi" => dns_setup_records_result(),
+        "Dkim" => dns_setup_records_result(),
+        "Dmarc" => dns_setup_records_result(),
+        "MailFrom" => dns_setup_records_result(),
+        "Tracking" => dns_setup_records_result()
+      }
+
+  """
+  @type dns_setup_records() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      dns_setup_records_result() :: %{
+        "Outcome" => list(any()),
+        "Reason" => list(any())
+      }
+
+  """
+  @type dns_setup_records_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      dns_setup_tracking() :: %{
+        "SubdomainPrefix" => String.t() | atom()
+      }
+
+  """
+  @type dns_setup_tracking() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       domain_deliverability_campaign() :: %{
         "CampaignId" => String.t() | atom(),
         "DeleteRate" => float(),
@@ -1255,6 +1490,18 @@ defmodule AWS.SESv2 do
 
   """
   @type email_address_insights_verdict() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      email_address_validation() :: %{
+        "ConfidenceVerdictThreshold" => list(any()),
+        "Status" => list(any())
+      }
+
+  """
+  @type email_address_validation() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1527,6 +1774,7 @@ defmodule AWS.SESv2 do
       get_configuration_set_response() :: %{
         "ArchivingOptions" => archiving_options(),
         "ConfigurationSetName" => String.t() | atom(),
+        "ContactListOptions" => list(),
         "DeliveryOptions" => delivery_options(),
         "MessageSecurityOptions" => message_security_options(),
         "ReputationOptions" => reputation_options(),
@@ -1554,6 +1802,7 @@ defmodule AWS.SESv2 do
   ## Example:
 
       get_contact_list_response() :: %{
+        "AttributesSchemaDetails" => map(),
         "ContactListName" => String.t() | atom(),
         "CreatedTimestamp" => non_neg_integer(),
         "Description" => String.t() | atom(),
@@ -1580,8 +1829,10 @@ defmodule AWS.SESv2 do
 
       get_contact_response() :: %{
         "AttributesData" => String.t() | atom(),
+        "ContactExpiryTime" => non_neg_integer(),
         "ContactListName" => String.t() | atom(),
         "CreatedTimestamp" => non_neg_integer(),
+        "DefaultSubscriptionStatus" => list(any()),
         "EmailAddress" => String.t() | atom(),
         "LastUpdatedTimestamp" => non_neg_integer(),
         "TopicDefaultPreferences" => list(topic_preference()),
@@ -1900,6 +2151,29 @@ defmodule AWS.SESv2 do
 
   ## Example:
 
+      get_health_request() :: %{}
+
+  """
+  @type get_health_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_health_response() :: %{
+        "LastUpdatedTimestamp" => non_neg_integer(),
+        "Score" => integer(),
+        "Status" => list(any()),
+        "Vitals" => list(health_vital())
+      }
+
+  """
+  @type get_health_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_import_job_request() :: %{}
 
   """
@@ -1977,6 +2251,26 @@ defmodule AWS.SESv2 do
 
   ## Example:
 
+      get_recommendation_request() :: %{}
+
+  """
+  @type get_recommendation_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_recommendation_response() :: %{
+        "Recommendation" => recommendation_details()
+      }
+
+  """
+  @type get_recommendation_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_reputation_entity_request() :: %{}
 
   """
@@ -2042,6 +2336,7 @@ defmodule AWS.SESv2 do
   ## Example:
 
       guardian_attributes() :: %{
+        "ActionMode" => list(any()),
         "OptimizedSharedDelivery" => list(any())
       }
 
@@ -2058,6 +2353,35 @@ defmodule AWS.SESv2 do
 
   """
   @type guardian_options() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      health_issue() :: %{
+        "Points" => integer(),
+        "RecommendationIds" => list(String.t() | atom()),
+        "Title" => String.t() | atom()
+      }
+
+  """
+  @type health_issue() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      health_vital() :: %{
+        "Issues" => list(health_issue()),
+        "MaxScore" => integer(),
+        "Reason" => list(any()),
+        "Score" => integer(),
+        "Status" => list(any()),
+        "VitalName" => list(any())
+      }
+
+  """
+  @type health_vital() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2263,6 +2587,7 @@ defmodule AWS.SESv2 do
   ## Example:
 
       list_contacts_filter() :: %{
+        "AttributeFilter" => contact_attribute_filter(),
         "FilteredStatus" => list(any()),
         "TopicFilter" => topic_filter()
       }
@@ -2275,6 +2600,7 @@ defmodule AWS.SESv2 do
   ## Example:
 
       list_contacts_request() :: %{
+        optional("AttributesToGet") => list(String.t() | atom()),
         optional("Filter") => list_contacts_filter(),
         optional("NextToken") => String.t() | atom(),
         optional("PageSize") => integer()
@@ -2553,6 +2879,32 @@ defmodule AWS.SESv2 do
 
   """
   @type list_multi_region_endpoints_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_recommendation_events_request() :: %{
+        optional("NextToken") => String.t() | atom(),
+        optional("PageSize") => integer(),
+        optional("SortOrder") => list(any()),
+        optional("Type") => list(any())
+      }
+
+  """
+  @type list_recommendation_events_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_recommendation_events_response() :: %{
+        "Events" => list(recommendation_event()),
+        "NextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_recommendation_events_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2928,6 +3280,15 @@ defmodule AWS.SESv2 do
 
   """
   @type multi_region_endpoint() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      no_contact_list_options() :: %{}
+
+  """
+  @type no_contact_list_options() :: %{}
 
   @typedoc """
 
@@ -3536,13 +3897,67 @@ defmodule AWS.SESv2 do
         "Description" => String.t() | atom(),
         "Impact" => list(any()),
         "LastUpdatedTimestamp" => non_neg_integer(),
+        "RecommendationId" => String.t() | atom(),
         "ResourceArn" => String.t() | atom(),
         "Status" => list(any()),
-        "Type" => list(any())
+        "Title" => String.t() | atom(),
+        "Type" => list(any()),
+        "Vital" => list(any())
       }
 
   """
   @type recommendation() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      recommendation_action() :: %{
+        "ActionType" => list(any()),
+        "Description" => String.t() | atom(),
+        "Reversibility" => list(any()),
+        "Status" => list(any())
+      }
+
+  """
+  @type recommendation_action() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      recommendation_details() :: %{
+        "Action" => recommendation_action(),
+        "CreatedTimestamp" => non_neg_integer(),
+        "Description" => String.t() | atom(),
+        "Impact" => list(any()),
+        "LastUpdatedTimestamp" => non_neg_integer(),
+        "RecommendationId" => String.t() | atom(),
+        "ResourceArn" => String.t() | atom(),
+        "Status" => list(any()),
+        "SuccessCondition" => String.t() | atom(),
+        "Title" => String.t() | atom(),
+        "Type" => list(any()),
+        "Vital" => list(any())
+      }
+
+  """
+  @type recommendation_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      recommendation_event() :: %{
+        "Description" => String.t() | atom(),
+        "EventId" => String.t() | atom(),
+        "Metadata" => map(),
+        "Timestamp" => non_neg_integer(),
+        "Type" => list(any())
+      }
+
+  """
+  @type recommendation_event() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -4084,6 +4499,7 @@ defmodule AWS.SESv2 do
         "DefaultSubscriptionStatus" => list(any()),
         "Description" => String.t() | atom(),
         "DisplayName" => String.t() | atom(),
+        "SubscriptionManagement" => list(any()),
         "TopicName" => String.t() | atom()
       }
 
@@ -4185,6 +4601,7 @@ defmodule AWS.SESv2 do
   ## Example:
 
       update_configuration_set_request() :: %{
+        optional("ContactListOptions") => list(),
         optional("MessageSecurityOptions") => message_security_options(),
         optional("TrackingOptions") => tracking_options(),
         required("ConfigurationSetName") => String.t() | atom()
@@ -4207,6 +4624,7 @@ defmodule AWS.SESv2 do
   ## Example:
 
       update_contact_list_request() :: %{
+        optional("AttributesSchema") => map(),
         optional("Description") => String.t() | atom(),
         optional("Topics") => list(topic())
       }
@@ -4229,6 +4647,7 @@ defmodule AWS.SESv2 do
 
       update_contact_request() :: %{
         optional("AttributesData") => String.t() | atom(),
+        optional("DefaultSubscriptionStatus") => list(any()),
         optional("TopicPreferences") => list(topic_preference()),
         optional("UnsubscribeAll") => boolean()
       }
@@ -4308,6 +4727,26 @@ defmodule AWS.SESv2 do
 
   """
   @type update_email_template_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      update_recommendation_request() :: %{
+        optional("Status") => list(any())
+      }
+
+  """
+  @type update_recommendation_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_recommendation_response() :: %{}
+
+  """
+  @type update_recommendation_response() :: %{}
 
   @typedoc """
 
@@ -4471,6 +4910,13 @@ defmodule AWS.SESv2 do
           | bad_request_exception()
           | account_suspended_exception()
 
+  @type create_dns_setup_url_errors() ::
+          too_many_requests_exception()
+          | not_found_exception()
+          | internal_service_error_exception()
+          | dns_setup_not_supported_exception()
+          | bad_request_exception()
+
   @type create_email_identity_errors() ::
           too_many_requests_exception()
           | not_found_exception()
@@ -4632,6 +5078,12 @@ defmodule AWS.SESv2 do
   @type get_export_job_errors() ::
           too_many_requests_exception() | not_found_exception() | bad_request_exception()
 
+  @type get_health_errors() ::
+          too_many_requests_exception()
+          | not_found_exception()
+          | internal_service_error_exception()
+          | bad_request_exception()
+
   @type get_import_job_errors() ::
           too_many_requests_exception() | not_found_exception() | bad_request_exception()
 
@@ -4640,6 +5092,12 @@ defmodule AWS.SESv2 do
 
   @type get_multi_region_endpoint_errors() ::
           too_many_requests_exception() | not_found_exception() | bad_request_exception()
+
+  @type get_recommendation_errors() ::
+          too_many_requests_exception()
+          | not_found_exception()
+          | internal_service_error_exception()
+          | bad_request_exception()
 
   @type get_reputation_entity_errors() ::
           too_many_requests_exception() | not_found_exception() | bad_request_exception()
@@ -4683,6 +5141,12 @@ defmodule AWS.SESv2 do
 
   @type list_multi_region_endpoints_errors() ::
           too_many_requests_exception() | bad_request_exception()
+
+  @type list_recommendation_events_errors() ::
+          too_many_requests_exception()
+          | not_found_exception()
+          | internal_service_error_exception()
+          | bad_request_exception()
 
   @type list_recommendations_errors() ::
           too_many_requests_exception() | not_found_exception() | bad_request_exception()
@@ -4859,6 +5323,13 @@ defmodule AWS.SESv2 do
 
   @type update_email_template_errors() ::
           too_many_requests_exception() | not_found_exception() | bad_request_exception()
+
+  @type update_recommendation_errors() ::
+          too_many_requests_exception()
+          | not_found_exception()
+          | internal_service_error_exception()
+          | conflict_exception()
+          | bad_request_exception()
 
   @type update_reputation_entity_customer_managed_status_errors() ::
           too_many_requests_exception() | conflict_exception() | bad_request_exception()
@@ -5252,6 +5723,105 @@ defmodule AWS.SESv2 do
           | {:error, create_deliverability_test_report_errors()}
   def create_deliverability_test_report(%Client{} = client, input, options \\ []) do
     url_path = "/v2/email/deliverability-dashboard/test"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Returns a DNS setup URL that you open at the DNS provider of a domain identity
+  to
+  review and approve the DNS records that Amazon SES recommends.
+
+  Amazon SES doesn't write
+  any DNS records itself. Your DNS provider publishes them only after you approve
+  them
+  there.
+
+  To choose which record sets to request, supply the matching block in the
+  request. You
+  can request the following record sets:
+
+    *
+
+  `Dkim` – Easy DKIM.
+
+    *
+
+  `MailFrom` – A custom MAIL FROM domain.
+
+    *
+
+  `Dmarc` – Domain-based Message Authentication,
+  Reporting, and Conformance (DMARC).
+
+    *
+
+  `Tracking` – Open and click tracking.
+
+    *
+
+  `Bimi` – Brand Indicators for Message Identification
+  (BIMI).
+
+  You must supply at least one of these blocks. If you don't, the request returns
+  a
+  `BadRequestException`.
+
+  For each record set that you request, the `SetupRecords` field in the
+  response reports whether that set was `INCLUDED` in the URL or
+  `SKIPPED`. When a set is skipped, the field also reports the reason.
+
+  Amazon SES skips a record set for one of the following reasons:
+
+    *
+  The records already exist, and Amazon SES keeps them.
+
+    *
+  The records would conflict with records that Amazon SES manages, or
+  Amazon SES can't resolve the DNS name.
+
+    *
+  The identity has nothing to publish for the set.
+
+    *
+  The identity doesn't use Easy DKIM for signing.
+
+  The response includes `SetupUrl` only when at least one requested record set
+  is `INCLUDED`. When no record set is included, the response
+  omits `SetupUrl` and reports the outcome for each requested set. For manual
+  setup, get the DKIM tokens and MAIL FROM domain from `GetEmailIdentity`.
+
+  The `EmailIdentity` that you specify must be a domain identity in your
+  account. If you specify an email address identity, the request returns a
+  `BadRequestException`. If the domain identity doesn't exist in your account,
+  the request returns a `NotFoundException`.
+
+  If the domain's DNS provider doesn't support automatic setup, the request
+  returns a
+  `DnsSetupNotSupportedException`.
+  """
+  @spec create_dns_setup_url(map(), String.t() | atom(), create_dns_setup_url_request(), list()) ::
+          {:ok, create_dns_setup_url_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_dns_setup_url_errors()}
+  def create_dns_setup_url(%Client{} = client, email_identity, input, options \\ []) do
+    url_path = "/v2/email/identities/#{AWS.Util.encode_uri(email_identity)}/dns-setup-url"
     headers = []
     custom_headers = []
     query_params = []
@@ -5754,6 +6324,9 @@ defmodule AWS.SESv2 do
 
   @doc """
   Deletes a contact list and all of the contacts on that list.
+
+  While a configuration set uses the contact list in its
+  `ContactListOptions`, the request fails.
   """
   @spec delete_contact_list(map(), String.t() | atom(), delete_contact_list_request(), list()) ::
           {:ok, delete_contact_list_response(), any()}
@@ -6707,6 +7280,29 @@ defmodule AWS.SESv2 do
   end
 
   @doc """
+  Retrieves the health of your Amazon SES account in the current Amazon Web
+  Services Region: a score out of 100, its
+  status, and the state of each vital.
+
+  For each vital, the response lists the issues that lower its score
+  and the recommendations that fix them.
+  """
+  @spec get_health(map(), list()) ::
+          {:ok, get_health_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_health_errors()}
+  def get_health(%Client{} = client, options \\ []) do
+    url_path = "/v2/email/vdm/health"
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Provides information about an import job.
   """
   @spec get_import_job(map(), String.t() | atom(), list()) ::
@@ -6760,6 +7356,25 @@ defmodule AWS.SESv2 do
           | {:error, get_multi_region_endpoint_errors()}
   def get_multi_region_endpoint(%Client{} = client, endpoint_name, options \\ []) do
     url_path = "/v2/email/multi-region-endpoints/#{AWS.Util.encode_uri(endpoint_name)}"
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Retrieves details about a recommendation for your Amazon SES account in the
+  current Amazon Web Services Region.
+  """
+  @spec get_recommendation(map(), String.t() | atom(), list()) ::
+          {:ok, get_recommendation_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_recommendation_errors()}
+  def get_recommendation(%Client{} = client, recommendation_id, options \\ []) do
+    url_path = "/v2/email/vdm/recommendations/#{AWS.Util.encode_uri(recommendation_id)}"
     headers = []
     query_params = []
 
@@ -7407,6 +8022,44 @@ defmodule AWS.SESv2 do
   end
 
   @doc """
+  Lists the history of a recommendation in your Amazon SES account in the current
+  Amazon Web Services Region: what Amazon SES
+  observed, each decision and change, and what Amazon SES observed after a change.
+  """
+  @spec list_recommendation_events(
+          map(),
+          String.t() | atom(),
+          list_recommendation_events_request(),
+          list()
+        ) ::
+          {:ok, list_recommendation_events_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_recommendation_events_errors()}
+  def list_recommendation_events(%Client{} = client, recommendation_id, input, options \\ []) do
+    url_path =
+      "/v2/email/vdm/recommendations/#{AWS.Util.encode_uri(recommendation_id)}/events/list"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Lists the recommendations present in your Amazon SES account in the current
   Amazon Web Services Region.
 
@@ -7963,10 +8616,12 @@ defmodule AWS.SESv2 do
   end
 
   @doc """
-  Associate a configuration set with a dedicated IP pool.
+  Specify the delivery options for a configuration set.
 
-  You can use dedicated IP pools
-  to create groups of dedicated IP addresses for sending specific types of email.
+  You can associate the
+  configuration set with a dedicated IP pool, and set its TLS policy, maximum
+  delivery
+  time, and shared pool delivery mode.
   """
   @spec put_configuration_set_delivery_options(
           map(),
@@ -9059,7 +9714,15 @@ defmodule AWS.SESv2 do
   @doc """
   Updates contact list metadata.
 
-  This operation does a complete replacement.
+  The request replaces the description and the topics of
+  the contact list. If you don't specify `Description` or `Topics`,
+  Amazon SES API v2 removes it from the contact list. The contact attributes
+  schema changes only if
+  you specify `AttributesSchema`.
+
+  The request fails if it removes a topic that a configuration set uses in its
+  `ContactListOptions`, or if it specifies a different
+  `SubscriptionManagement` value for an existing topic.
   """
   @spec update_contact_list(map(), String.t() | atom(), update_contact_list_request(), list()) ::
           {:ok, update_contact_list_response(), any()}
@@ -9210,6 +9873,57 @@ defmodule AWS.SESv2 do
           | {:error, update_email_template_errors()}
   def update_email_template(%Client{} = client, template_name, input, options \\ []) do
     url_path = "/v2/email/templates/#{AWS.Util.encode_uri(template_name)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :put,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Records your decision on a recommendation in your Amazon SES account in the
+  current Amazon Web Services Region.
+
+  `ACCEPTED` lets Amazon SES make the change that the recommendation's action
+  describes.
+  `REJECTED` declines the change.
+
+  A successful response confirms that your decision is recorded. Action execution
+  is asynchronous.
+  Use `GetRecommendation` to check progress. An action status of `SUCCESS`
+  means the action completed. A recommendation status of `FIXED` means the success
+  condition has been met.
+
+  Retry a failed request with the same decision. Repeating a recorded decision
+  preserves it.
+  Retrying `ACCEPTED` can resume action execution.
+
+  `ConflictException` indicates that the decision conflicts with the
+  recommendation's
+  current state. `BadRequestException` indicates a request with no decision to
+  record,
+  because it omits the optional `Status`.
+  `NotFoundException` indicates that the recommendation or action is unavailable.
+  """
+  @spec update_recommendation(map(), String.t() | atom(), update_recommendation_request(), list()) ::
+          {:ok, update_recommendation_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_recommendation_errors()}
+  def update_recommendation(%Client{} = client, recommendation_id, input, options \\ []) do
+    url_path = "/v2/email/vdm/recommendations/#{AWS.Util.encode_uri(recommendation_id)}"
     headers = []
     custom_headers = []
     query_params = []

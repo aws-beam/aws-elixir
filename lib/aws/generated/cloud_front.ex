@@ -2283,7 +2283,9 @@ defmodule AWS.CloudFront do
       domain_result() :: %{
         "Domain" => String.t() | atom(),
         "ServeOn" => list(any()),
-        "Status" => list(any())
+        "Status" => list(any()),
+        "StatusReason" => String.t() | atom(),
+        "StatusReasonCode" => list(any())
       }
 
   """

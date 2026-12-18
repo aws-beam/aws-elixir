@@ -459,6 +459,7 @@ defmodule AWS.DSQL do
 
       multi_region_properties() :: %{
         "clusters" => list(String.t() | atom()),
+        "multiRegionEnabled" => [boolean()],
         "witnessRegion" => String.t() | atom()
       }
 
@@ -752,9 +753,9 @@ defmodule AWS.DSQL do
   The CreateCluster API allows you to create both single-Region clusters and
   multi-Region clusters.
 
-  With the addition of the *multiRegionProperties* parameter, you can create a
-  cluster with witness Region support and establish peer relationships with
-  clusters in other Regions during creation.
+  Use the *multiRegionProperties* parameter to create a cluster that is part of a
+  multi-Region cluster. A multi-Region cluster has either two peer Regions and a
+  witness Region, or three peer Regions and no witness Region.
 
   Creating multi-Region clusters requires additional IAM permissions beyond those
   needed for single-Region clusters, as detailed in the ## Required permissions
@@ -1318,8 +1319,9 @@ defmodule AWS.DSQL do
   The *UpdateCluster* API allows you to modify both single-Region and multi-Region
   cluster configurations.
 
-  With the *multiRegionProperties* parameter, you can set the witness Region and
-  peer clusters of a multi-Region cluster.
+  Use the *multiRegionProperties* parameter to set the peer clusters of a
+  multi-Region cluster. For a cluster that has a witness Region, you can also set
+  the witness Region.
 
   *UpdateCluster* accepts *multiRegionProperties* when a multi-Region cluster is
   in the `PENDING_SETUP` state. After peering completes, *UpdateCluster* rejects

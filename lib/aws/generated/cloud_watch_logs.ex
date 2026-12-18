@@ -5120,10 +5120,12 @@ defmodule AWS.CloudWatchLogs do
           service_unavailable_exception() | resource_not_found_exception()
 
   @type put_account_policy_errors() ::
-          service_unavailable_exception()
+          throttling_exception()
+          | service_unavailable_exception()
           | operation_aborted_exception()
           | limit_exceeded_exception()
           | invalid_parameter_exception()
+          | access_denied_exception()
 
   @type put_bearer_token_authentication_errors() ::
           service_unavailable_exception()
@@ -5236,12 +5238,14 @@ defmodule AWS.CloudWatchLogs do
           | access_denied_exception()
 
   @type put_subscription_filter_errors() ::
-          service_unavailable_exception()
+          throttling_exception()
+          | service_unavailable_exception()
           | resource_not_found_exception()
           | operation_aborted_exception()
           | limit_exceeded_exception()
           | invalid_parameter_exception()
           | invalid_operation_exception()
+          | access_denied_exception()
 
   @type put_syslog_configuration_errors() ::
           throttling_exception()
@@ -7752,7 +7756,12 @@ defmodule AWS.CloudWatchLogs do
     *
   To create a subscription filter policy, you must have the
   `logs:PutSubscriptionFilter` and `logs:PutAccountPolicy`
-  permissions.
+  permissions. For a policy that delivers to an OpenTelemetry Protocol (OTLP)
+  endpoint, you
+  must also have `secretsmanager:GetSecretValue` permission on the secret that the
+  policy references. You must also have `kms:Decrypt` permission on its key. If
+  you can't read
+  the secret, the request fails with `AccessDeniedException`.
 
     *
   To create a transformer policy, you must have the `logs:PutTransformer` and
@@ -7832,14 +7841,15 @@ defmodule AWS.CloudWatchLogs do
   ## Subscription filter policy
 
   A subscription filter policy sets up a real-time feed of log events from
-  CloudWatch Logs to other Amazon Web Services services. Account-level
-  subscription filter policies apply to
-  both existing log groups and log groups that are created later in this account.
-  Supported
-  destinations are Kinesis Data Streams, Firehose, and Lambda. When log
-  events are sent to the receiving service, they are Base64 encoded and compressed
-  with the GZIP
-  format.
+  CloudWatch Logs to other Amazon Web Services services or to an OTLP endpoint.
+  Account-level subscription
+  filter policies apply to both existing log groups and log groups that are
+  created later in
+  this account. CloudWatch Logs Base64 encodes log events and compresses them with
+  the GZIP
+  format before it sends them to an Amazon Web Services destination. For an OTLP
+  endpoint,
+  CloudWatch Logs sends OTLP protobuf payloads compressed with the GZIP format.
 
   The following destinations are supported for subscription filters:
 
@@ -7862,13 +7872,18 @@ defmodule AWS.CloudWatchLogs do
   for cross-account delivery. Kinesis Data Streams and Firehose are supported as
   logical destinations.
 
+    *
+  An HTTPS endpoint that accepts OTLP data, such as a third-party observability
+  platform. Specify it with `OtlpDestination` instead of
+  `DestinationArn`.
+
   Each account can have one account-level subscription filter policy per Region.
   If you are
   updating an existing filter, you must specify the correct name in `PolicyName`.
   To
   perform a `PutAccountPolicy` subscription filter operation for any destination
-  except a Lambda function, you must also have the `iam:PassRole`
-  permission.
+  except a Lambda function or an OTLP endpoint, you must also have the
+  `iam:PassRole` permission.
 
   ## Transformer policy
 
@@ -9137,7 +9152,8 @@ defmodule AWS.CloudWatchLogs do
   `iam:PassRole` permission. For an OTLP endpoint, you don't need
   `iam:PassRole`. Instead, you must also have permission to read the secret
   referenced in `otlpDestination`: `secretsmanager:GetSecretValue` on the
-  secret and `kms:Decrypt` on its key.
+  secret and `kms:Decrypt` on its key. If you can't read the secret, the request
+  fails with `AccessDeniedException`.
   """
   @spec put_subscription_filter(map(), put_subscription_filter_request(), list()) ::
           {:ok, nil, any()}

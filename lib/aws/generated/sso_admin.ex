@@ -923,6 +923,7 @@ defmodule AWS.SSOAdmin do
       
       describe_instance_response() :: %{
         "CreatedDate" => non_neg_integer(),
+        "DelegatedAdministrators" => list(String.t() | atom()),
         "EncryptionConfigurationDetails" => encryption_configuration_details(),
         "IdentityStoreArn" => String.t() | atom(),
         "IdentityStoreId" => String.t() | atom(),

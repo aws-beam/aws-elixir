@@ -15,6 +15,14 @@ defmodule AWS.ConnectCases do
   interactions taken to resolve the issue, and the outcome. For more information,
   see [Connect Customer Cases](https://docs.aws.amazon.com/connect/latest/adminguide/cases.html) in the
   *Connect Customer Administrator Guide*.
+
+  Some operations accept a name in place of an ID. You can use the name of a
+  field, template, layout, or case rule, or the reference ID of a case. Cases
+  finds the ID for the name before it checks permissions.
+
+  Cases checks permissions on the resource ID, not on the name. Your IAM policies
+  and tag conditions apply the same way as when you send the ID. For example, to
+  use a field by its name, you need permission on that field's ID.
   """
 
   alias AWS.Client
@@ -352,7 +360,8 @@ defmodule AWS.ConnectCases do
   ## Example:
 
       case_rule_identifier() :: %{
-        "id" => String.t() | atom()
+        "id" => String.t() | atom(),
+        "name" => String.t() | atom()
       }
 
   """
@@ -515,10 +524,14 @@ defmodule AWS.ConnectCases do
 
       create_case_request() :: %{
         optional("clientToken") => [String.t() | atom()],
+        optional("customerId") => String.t() | atom(),
+        optional("fields") => list(field_value()),
         optional("performedBy") => list(),
+        optional("status") => String.t() | atom(),
         optional("tags") => map(),
-        required("fields") => list(field_value()),
-        required("templateId") => String.t() | atom()
+        optional("templateId") => String.t() | atom(),
+        optional("templateName") => String.t() | atom(),
+        optional("title") => String.t() | atom()
       }
 
   """
@@ -640,6 +653,7 @@ defmodule AWS.ConnectCases do
   ## Example:
 
       create_related_item_request() :: %{
+        optional("identifierType") => String.t() | atom(),
         optional("performedBy") => list(),
         required("content") => list(),
         required("type") => String.t() | atom()
@@ -737,10 +751,12 @@ defmodule AWS.ConnectCases do
 
   ## Example:
 
-      delete_case_request() :: %{}
+      delete_case_request() :: %{
+        optional("identifierType") => String.t() | atom()
+      }
 
   """
-  @type delete_case_request() :: %{}
+  @type delete_case_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -755,10 +771,12 @@ defmodule AWS.ConnectCases do
 
   ## Example:
 
-      delete_case_rule_request() :: %{}
+      delete_case_rule_request() :: %{
+        optional("identifierType") => String.t() | atom()
+      }
 
   """
-  @type delete_case_rule_request() :: %{}
+  @type delete_case_rule_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -791,10 +809,12 @@ defmodule AWS.ConnectCases do
 
   ## Example:
 
-      delete_field_request() :: %{}
+      delete_field_request() :: %{
+        optional("identifierType") => String.t() | atom()
+      }
 
   """
-  @type delete_field_request() :: %{}
+  @type delete_field_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -809,10 +829,12 @@ defmodule AWS.ConnectCases do
 
   ## Example:
 
-      delete_layout_request() :: %{}
+      delete_layout_request() :: %{
+        optional("identifierType") => String.t() | atom()
+      }
 
   """
-  @type delete_layout_request() :: %{}
+  @type delete_layout_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -827,10 +849,12 @@ defmodule AWS.ConnectCases do
 
   ## Example:
 
-      delete_related_item_request() :: %{}
+      delete_related_item_request() :: %{
+        optional("identifierType") => String.t() | atom()
+      }
 
   """
-  @type delete_related_item_request() :: %{}
+  @type delete_related_item_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -845,10 +869,12 @@ defmodule AWS.ConnectCases do
 
   ## Example:
 
-      delete_template_request() :: %{}
+      delete_template_request() :: %{
+        optional("identifierType") => String.t() | atom()
+      }
 
   """
-  @type delete_template_request() :: %{}
+  @type delete_template_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -944,7 +970,8 @@ defmodule AWS.ConnectCases do
   ## Example:
 
       field_identifier() :: %{
-        "id" => String.t() | atom()
+        "id" => String.t() | atom(),
+        "name" => String.t() | atom()
       }
 
   """
@@ -955,7 +982,8 @@ defmodule AWS.ConnectCases do
   ## Example:
 
       field_item() :: %{
-        "id" => String.t() | atom()
+        "id" => String.t() | atom(),
+        "name" => String.t() | atom()
       }
 
   """
@@ -1022,6 +1050,7 @@ defmodule AWS.ConnectCases do
 
       field_value() :: %{
         "id" => String.t() | atom(),
+        "name" => String.t() | atom(),
         "value" => list()
       }
 
@@ -1123,8 +1152,9 @@ defmodule AWS.ConnectCases do
   ## Example:
 
       get_case_request() :: %{
-        optional("nextToken") => String.t() | atom(),
-        required("fields") => list(field_identifier())
+        optional("fields") => list(field_identifier()),
+        optional("identifierType") => String.t() | atom(),
+        optional("nextToken") => String.t() | atom()
       }
 
   """
@@ -1213,10 +1243,12 @@ defmodule AWS.ConnectCases do
 
   ## Example:
 
-      get_layout_request() :: %{}
+      get_layout_request() :: %{
+        optional("identifierType") => String.t() | atom()
+      }
 
   """
-  @type get_layout_request() :: %{}
+  @type get_layout_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1262,10 +1294,12 @@ defmodule AWS.ConnectCases do
 
   ## Example:
 
-      get_template_request() :: %{}
+      get_template_request() :: %{
+        optional("identifierType") => String.t() | atom()
+      }
 
   """
-  @type get_template_request() :: %{}
+  @type get_template_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1319,7 +1353,8 @@ defmodule AWS.ConnectCases do
   ## Example:
 
       layout_configuration() :: %{
-        "defaultLayout" => String.t() | atom()
+        "defaultLayout" => String.t() | atom(),
+        "defaultLayoutName" => String.t() | atom()
       }
 
   """
@@ -1614,7 +1649,8 @@ defmodule AWS.ConnectCases do
   ## Example:
 
       required_field() :: %{
-        "fieldId" => String.t() | atom()
+        "fieldId" => String.t() | atom(),
+        "name" => String.t() | atom()
       }
 
   """
@@ -1737,6 +1773,7 @@ defmodule AWS.ConnectCases do
 
       search_related_items_request() :: %{
         optional("filters") => list(list()),
+        optional("identifierType") => String.t() | atom(),
         optional("maxResults") => [integer()],
         optional("nextToken") => String.t() | atom()
       }
@@ -1829,6 +1866,7 @@ defmodule AWS.ConnectCases do
 
       sla_input_configuration() :: %{
         "fieldId" => String.t() | atom(),
+        "fieldName" => String.t() | atom(),
         "name" => String.t() | atom(),
         "targetFieldValues" => list(list()),
         "targetSlaMinutes" => float(),
@@ -1984,8 +2022,12 @@ defmodule AWS.ConnectCases do
   ## Example:
 
       update_case_request() :: %{
+        optional("customerId") => String.t() | atom(),
+        optional("fields") => list(field_value()),
+        optional("identifierType") => String.t() | atom(),
         optional("performedBy") => list(),
-        required("fields") => list(field_value())
+        optional("status") => String.t() | atom(),
+        optional("title") => String.t() | atom()
       }
 
   """
@@ -2006,6 +2048,7 @@ defmodule AWS.ConnectCases do
 
       update_case_rule_request() :: %{
         optional("description") => String.t() | atom(),
+        optional("identifierType") => String.t() | atom(),
         optional("name") => String.t() | atom(),
         optional("rule") => list()
       }
@@ -2029,6 +2072,7 @@ defmodule AWS.ConnectCases do
       update_field_request() :: %{
         optional("attributes") => list(),
         optional("description") => String.t() | atom(),
+        optional("identifierType") => String.t() | atom(),
         optional("name") => String.t() | atom()
       }
 
@@ -2050,6 +2094,7 @@ defmodule AWS.ConnectCases do
 
       update_layout_request() :: %{
         optional("content") => list(),
+        optional("identifierType") => String.t() | atom(),
         optional("name") => String.t() | atom()
       }
 
@@ -2070,6 +2115,7 @@ defmodule AWS.ConnectCases do
   ## Example:
 
       update_related_item_request() :: %{
+        optional("identifierType") => String.t() | atom(),
         optional("performedBy") => list(),
         required("content") => list()
       }
@@ -2101,6 +2147,7 @@ defmodule AWS.ConnectCases do
 
       update_template_request() :: %{
         optional("description") => String.t() | atom(),
+        optional("identifierType") => String.t() | atom(),
         optional("layoutConfiguration") => layout_configuration(),
         optional("name") => String.t() | atom(),
         optional("requiredFields") => list(required_field()),
@@ -2744,12 +2791,17 @@ defmodule AWS.ConnectCases do
   Creates a case in the specified Cases domain. Case system and custom fields are
   taken as an array id/value pairs with a declared data types.
 
+  You can also set the title, status, and customer profile of the case through the
+  top-level `title`, `status`, and `customerId` parameters. Don't set the same
+  value both at the top level and in `fields`.
+
   When creating a case from a template that has tag propagation configurations,
   the specified tags are automatically applied to the case.
 
   The following field is always required when creating a case:
 
-    * `title`
+    * `title` - Provide it in `fields` or through the top-level `title`
+  parameter.
 
   The following field may be required depending on the template configuration:
 
@@ -2932,11 +2984,9 @@ defmodule AWS.ConnectCases do
   Creates a related item (comments, tasks, and contacts) and associates it with a
   case.
 
-  There's a quota for the number of fields allowed in a Custom type related item.
-  See [Connect Customer Cases quotas](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas).
-
-  There's a quota for the number of SLAs that can be attached to a case. See
-  [Connect Customer Cases quotas](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas).
+  There are quotas for the number of fields that you can add to a Custom type
+  related item and for the number of service level agreements (SLAs) that you can
+  attach to a case. See [Connect Customer Cases quotas](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas).
 
   ## Use cases
 
@@ -2999,7 +3049,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -3097,7 +3152,12 @@ defmodule AWS.ConnectCases do
     url_path = "/domains/#{AWS.Util.encode_uri(domain_id)}/cases/#{AWS.Util.encode_uri(case_id)}"
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -3138,7 +3198,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -3247,7 +3312,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -3295,7 +3365,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -3348,7 +3423,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -3398,7 +3478,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -3417,6 +3502,10 @@ defmodule AWS.ConnectCases do
 
   @doc """
   Returns information about a specific case if it exists.
+
+  To return all fields on the case, omit `fields` or provide an empty list. For a
+  case with many fields, the response can be large. If you need only some fields,
+  list them in `fields`.
   """
   @spec get_case(map(), String.t() | atom(), String.t() | atom(), get_case_request(), list()) ::
           {:ok, get_case_response(), any()}
@@ -3427,7 +3516,12 @@ defmodule AWS.ConnectCases do
     url_path = "/domains/#{AWS.Util.encode_uri(domain_id)}/cases/#{AWS.Util.encode_uri(case_id)}"
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -3558,7 +3652,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -3659,7 +3758,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -4130,7 +4234,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -4301,6 +4410,10 @@ defmodule AWS.ConnectCases do
   Updates the values of fields on a case. Fields to be updated are received as an
   array of id/value pairs identical to the `CreateCase` input.
 
+  You can also update the title, status, and customer profile of the case through
+  the top-level `title`, `status`, and `customerId` parameters. Don't set the same
+  value both at the top level and in `fields`.
+
   If the case is the secondary case of a merge that is running, the request fails
   with a `ConflictException`. For more information, see
   [StartMergeCases](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html).
@@ -4323,7 +4436,12 @@ defmodule AWS.ConnectCases do
     url_path = "/domains/#{AWS.Util.encode_uri(domain_id)}/cases/#{AWS.Util.encode_uri(case_id)}"
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -4364,7 +4482,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -4401,7 +4524,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -4447,7 +4575,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -4477,9 +4610,10 @@ defmodule AWS.ConnectCases do
   quotas](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas).
 
     * **Sla** - Update the target duration (`targetSlaMinutes`) of an
-  SLA. The new deadline is counted from when the SLA was created. The SLA status
-  is recalculated against the new deadline: an open SLA becomes Active or Overdue,
-  and a completed SLA becomes Met or NotMet.
+  SLA. The new deadline counts from the SLA's creation time, not from when you
+  make the update. When you update the SLA, Cases recalculates its status against
+  the new deadline: an open SLA becomes Active or Overdue, and a completed SLA
+  becomes Met or NotMet.
 
   ## Important things to know
 
@@ -4527,7 +4661,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 
@@ -4579,7 +4718,12 @@ defmodule AWS.ConnectCases do
 
     headers = []
     custom_headers = []
-    query_params = []
+
+    {query_params, input} =
+      [
+        {"identifierType", "identifierType"}
+      ]
+      |> Request.build_params(input)
 
     meta = metadata()
 

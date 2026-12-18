@@ -562,6 +562,7 @@ defmodule AWS.CodeDeploy do
         optional("autoScalingGroups") => list(String.t() | atom()),
         optional("blueGreenDeploymentConfiguration") => blue_green_deployment_configuration(),
         optional("deploymentConfigName") => String.t() | atom(),
+        optional("deploymentQueue") => deployment_queue(),
         optional("deploymentStyle") => deployment_style(),
         optional("ec2DeploymentOptions") => ec2_deployment_options(),
         optional("ec2TagFilters") => list(ec2_tag_filter()),
@@ -607,6 +608,7 @@ defmodule AWS.CodeDeploy do
         optional("fileExistsBehavior") => list(any()),
         optional("ignoreApplicationStopFailures") => boolean(),
         optional("overrideAlarmConfiguration") => alarm_configuration(),
+        optional("priority") => list(any()),
         optional("revision") => revision_location(),
         optional("targetInstances") => target_instances(),
         optional("updateOutdatedInstancesOnly") => boolean(),
@@ -844,6 +846,7 @@ defmodule AWS.CodeDeploy do
         "deploymentConfigName" => String.t() | atom(),
         "deploymentGroupId" => String.t() | atom(),
         "deploymentGroupName" => String.t() | atom(),
+        "deploymentQueue" => deployment_queue(),
         "deploymentStyle" => deployment_style(),
         "ec2DeploymentOptions" => ec2_deployment_options(),
         "ec2TagFilters" => list(ec2_tag_filter()),
@@ -927,13 +930,15 @@ defmodule AWS.CodeDeploy do
         "loadBalancerInfo" => load_balancer_info(),
         "overrideAlarmConfiguration" => alarm_configuration(),
         "previousRevision" => revision_location(),
+        "priority" => list(any()),
         "relatedDeployments" => related_deployments(),
         "revision" => revision_location(),
         "rollbackInfo" => rollback_info(),
         "startTime" => non_neg_integer(),
         "status" => list(any()),
         "targetInstances" => target_instances(),
-        "updateOutdatedInstancesOnly" => boolean()
+        "updateOutdatedInstancesOnly" => boolean(),
+        "waitInfo" => deployment_wait_info()
       }
       
   """
@@ -987,6 +992,17 @@ defmodule AWS.CodeDeploy do
       
   """
   @type deployment_overview() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      deployment_queue() :: %{
+        "status" => list(any())
+      }
+      
+  """
+  @type deployment_queue() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1059,6 +1075,18 @@ defmodule AWS.CodeDeploy do
       
   """
   @type deployment_target_list_size_exceeded_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      deployment_wait_info() :: %{
+        "reason" => list(any()),
+        "waitingBehindDeploymentId" => String.t() | atom()
+      }
+      
+  """
+  @type deployment_wait_info() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3140,6 +3168,7 @@ defmodule AWS.CodeDeploy do
         optional("autoScalingGroups") => list(String.t() | atom()),
         optional("blueGreenDeploymentConfiguration") => blue_green_deployment_configuration(),
         optional("deploymentConfigName") => String.t() | atom(),
+        optional("deploymentQueue") => deployment_queue(),
         optional("deploymentStyle") => deployment_style(),
         optional("ec2DeploymentOptions") => ec2_deployment_options(),
         optional("ec2TagFilters") => list(ec2_tag_filter()),
@@ -4399,7 +4428,8 @@ defmodule AWS.CodeDeploy do
   end
 
   @doc """
-  Attempts to stop an ongoing deployment.
+  Attempts to stop an ongoing deployment, or a deployment that is waiting to
+  start.
   """
   @spec stop_deployment(map(), stop_deployment_input(), list()) ::
           {:ok, stop_deployment_output(), any()}

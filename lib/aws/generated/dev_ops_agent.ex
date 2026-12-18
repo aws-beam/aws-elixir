@@ -3,13 +3,13 @@
 
 defmodule AWS.DevOpsAgent do
   @moduledoc """
-  AWS DevOps Agent is your always-available operations teammate.
+  AWS Ops Agent is your always-available operations teammate.
 
   It resolves and proactively prevents incidents, optimizes application
   reliability and performance, and handles on-demand SRE tasks across AWS,
-  multicloud, and on-premises environments. AWS DevOps Agent investigates
-  incidents as an experienced DevOps engineer would. It learns your applications
-  and their relationships. It works with your observability tools, runbooks, code
+  multicloud, and on-premises environments. AWS Ops Agent investigates incidents
+  as an experienced DevOps engineer would. It learns your applications and their
+  relationships. It works with your observability tools, runbooks, code
   repositories, and CI/CD pipelines. The agent correlates telemetry, code, and
   deployment data across all of them.
   """
@@ -5452,7 +5452,7 @@ defmodule AWS.DevOpsAgent do
   end
 
   @doc """
-  Lists tags for the specified AWS DevOps Agent resource.
+  Lists tags for the specified AWS Ops Agent resource.
   """
   @spec list_tags_for_resource(map(), String.t() | atom(), list()) ::
           {:ok, list_tags_for_resource_response(), any()}
@@ -5619,7 +5619,7 @@ defmodule AWS.DevOpsAgent do
   end
 
   @doc """
-  Adds or overwrites tags for the specified AWS DevOps Agent resource.
+  Adds or overwrites tags for the specified AWS Ops Agent resource.
   """
   @spec tag_resource(map(), String.t() | atom(), tag_resource_request(), list()) ::
           {:ok, tag_resource_response(), any()}
@@ -5648,7 +5648,7 @@ defmodule AWS.DevOpsAgent do
   end
 
   @doc """
-  Removes tags from the specified AWS DevOps Agent resource.
+  Removes tags from the specified AWS Ops Agent resource.
   """
   @spec untag_resource(map(), String.t() | atom(), untag_resource_request(), list()) ::
           {:ok, untag_resource_response(), any()}

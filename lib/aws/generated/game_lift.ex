@@ -7597,6 +7597,10 @@ defmodule AWS.GameLift do
   instance.
 
     *
+  For a managed container fleet, this operation returns information about the
+  container group and the instance it's running on.
+
+    *
   For an Anywhere fleet, this operation returns information about the registered
   compute.
   """
@@ -8970,6 +8974,12 @@ defmodule AWS.GameLift do
   details, see [ Starting a session (CLI)](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-cli)
   in the *Amazon EC2 Systems Manager User
   Guide*.
+
+    *
+  With a managed container fleet, use these credentials and the target value
+  with SSM to connect to the fleet instance with the container group. When
+  connected to the instance, use Docker commands to interact with the container
+  using the container name and runtime ID.
   """
   @spec get_compute_access(map(), get_compute_access_input(), list()) ::
           {:ok, get_compute_access_output(), any()}
@@ -9011,6 +9021,13 @@ defmodule AWS.GameLift do
   compute where the Agent is running. If you're not using
   the Agent, create a mechanism to retrieve and refresh auth tokens for computes
   that are running game server processes.
+
+    *
+  For managed container fleets, if you're using the Amazon GameLift Servers Agent,
+  auth token
+  retrieval and refresh is handled automatically for any container or Anywhere
+  compute where the Agent is running. If you're not using the Agent, use the
+  alternative authentication method instead of using this operation.
 
   ## Learn more
 
@@ -9244,6 +9261,10 @@ defmodule AWS.GameLift do
   Retrieve a list of all computes in a specific fleet location. Specify a fleet
   ID and location.
 
+    *
+  Retrieve a list of managed container fleets based on compute status. Specify a
+  fleet ID, status, and (optionally) location.
+
   ## Results
 
   If successful, this operation returns information on a set of computes.
@@ -9261,6 +9282,12 @@ defmodule AWS.GameLift do
   `RegisterCompute`. This includes
   `GameLiftServiceSdkEndpoint` or
   `GameLiftAgentEndpoint`.
+
+    *
+  For a managed container fleet, this operation returns information about the
+  fleet's container groups and the instances they're running on. Compute names
+  refer to game server container groups, which can include multiple
+  containers.
   """
   @spec list_compute(map(), list_compute_input(), list()) ::
           {:ok, list_compute_output(), any()}

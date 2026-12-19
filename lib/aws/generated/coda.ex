@@ -187,7 +187,6 @@ defmodule AWS.CODA do
         "CapabilityGrantArn" => String.t() | atom(),
         "CreatedAt" => non_neg_integer(),
         "DelegationArn" => String.t() | atom(),
-        "ExpiresAt" => non_neg_integer(),
         "LinkedAccountArn" => String.t() | atom(),
         "Parameters" => list(parameter_value()),
         "RoleArn" => String.t() | atom(),
@@ -209,7 +208,6 @@ defmodule AWS.CODA do
         "CapabilityGrantArn" => String.t() | atom(),
         "CreatedAt" => non_neg_integer(),
         "DelegationArn" => String.t() | atom(),
-        "ExpiresAt" => non_neg_integer(),
         "LinkedAccountArn" => String.t() | atom(),
         "Status" => list(any()),
         "Type" => list(any()),
@@ -340,7 +338,6 @@ defmodule AWS.CODA do
         optional("CapabilityParameters") => list(delegation_capability_parameter()),
         optional("ClientToken") => String.t() | atom(),
         optional("Description") => String.t() | atom(),
-        optional("Message") => String.t() | atom(),
         optional("RoleTags") => map(),
         optional("Tags") => map(),
         optional("TargetName") => String.t() | atom(),
@@ -370,7 +367,6 @@ defmodule AWS.CODA do
       
       create_delegation_renewal_input() :: %{
         optional("ClientToken") => String.t() | atom(),
-        optional("Message") => String.t() | atom(),
         required("DelegationArn") => String.t() | atom(),
         required("ProposedExpiresAt") => non_neg_integer()
       }
@@ -458,14 +454,12 @@ defmodule AWS.CODA do
         "DelegationArn" => String.t() | atom(),
         "Description" => String.t() | atom(),
         "ExpiresAt" => non_neg_integer(),
-        "Message" => String.t() | atom(),
         "PackageArn" => String.t() | atom(),
         "ProposedExpiresAt" => non_neg_integer(),
         "RenewalStatus" => list(any()),
         "RevokedAt" => non_neg_integer(),
         "RoleTags" => map(),
         "Status" => list(any()),
-        "StatusReason" => String.t() | atom(),
         "Tags" => map(),
         "Target" => list(),
         "TargetAccountId" => String.t() | atom(),
@@ -502,7 +496,6 @@ defmodule AWS.CODA do
         "RenewalStatus" => list(any()),
         "RevokedAt" => non_neg_integer(),
         "Status" => list(any()),
-        "StatusReason" => String.t() | atom(),
         "Tags" => map(),
         "TargetAccountId" => String.t() | atom(),
         "TargetName" => String.t() | atom(),
@@ -521,13 +514,11 @@ defmodule AWS.CODA do
         "AcceptedAt" => non_neg_integer(),
         "CreatedAt" => non_neg_integer(),
         "DelegationArn" => String.t() | atom(),
-        "Description" => String.t() | atom(),
         "ExpiresAt" => non_neg_integer(),
         "PackageArn" => String.t() | atom(),
         "RenewalStatus" => list(any()),
         "RevokedAt" => non_neg_integer(),
         "Status" => list(any()),
-        "StatusReason" => String.t() | atom(),
         "Target" => list(),
         "TargetAccountId" => String.t() | atom(),
         "UpdatedAt" => non_neg_integer()
@@ -1142,7 +1133,6 @@ defmodule AWS.CODA do
       
       reject_delegation_input() :: %{
         optional("ClientToken") => String.t() | atom(),
-        optional("StatusReason") => String.t() | atom(),
         required("DelegationArn") => String.t() | atom()
       }
       
@@ -1166,7 +1156,6 @@ defmodule AWS.CODA do
       
       reject_delegation_renewal_input() :: %{
         optional("ClientToken") => String.t() | atom(),
-        optional("StatusReason") => String.t() | atom(),
         required("DelegationArn") => String.t() | atom()
       }
       
@@ -1215,7 +1204,6 @@ defmodule AWS.CODA do
       
       revoke_delegation_input() :: %{
         optional("ClientToken") => String.t() | atom(),
-        optional("StatusReason") => String.t() | atom(),
         required("DelegationArn") => String.t() | atom()
       }
       

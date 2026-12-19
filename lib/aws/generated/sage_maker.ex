@@ -210,8 +210,35 @@ defmodule AWS.SageMaker do
 
   ## Example:
       
+      a_i_recommendation_cluster_config() :: %{
+        "ClusterArn" => String.t() | atom(),
+        "ComputeAllowance" => a_i_recommendation_compute_allowance(),
+        "Namespace" => String.t() | atom(),
+        "PriorityClassName" => String.t() | atom(),
+        "QueueName" => String.t() | atom()
+      }
+      
+  """
+  @type a_i_recommendation_cluster_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      a_i_recommendation_compute_allowance() :: %{
+        "NodeLimits" => list(a_i_recommendation_node_limit())
+      }
+      
+  """
+  @type a_i_recommendation_compute_allowance() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       a_i_recommendation_compute_spec() :: %{
         "CapacityReservationConfig" => a_i_capacity_reservation_config(),
+        "ClusterConfig" => a_i_recommendation_cluster_config(),
         "InstanceTypes" => list(list(any())()),
         "ResourceLimits" => a_i_recommendation_resource_limits()
       }
@@ -327,6 +354,18 @@ defmodule AWS.SageMaker do
       
   """
   @type a_i_recommendation_model_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      a_i_recommendation_node_limit() :: %{
+        "MaxNodes" => integer(),
+        "Selector" => a_i_recommendation_node_selector()
+      }
+      
+  """
+  @type a_i_recommendation_node_limit() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -26834,9 +26873,6 @@ defmodule AWS.SageMaker do
 
   The operation runs synchronously and is idempotent. If you retry the request
   with the same `ClientToken`, you get the result of the original request.
-
-  This operation is in public preview release for Amazon SageMaker AI and is
-  subject to change. This feature is not recommended for production environments.
   """
   @spec create_model_monitor_config(map(), create_model_monitor_config_request(), list()) ::
           {:ok, create_model_monitor_config_response(), any()}
@@ -28512,9 +28548,6 @@ defmodule AWS.SageMaker do
   Deletion is asynchronous: the status of the configuration changes to `Deleting`,
   and SageMaker AI removes the configuration when deletion completes. The response
   is empty.
-
-  This operation is in public preview release for Amazon SageMaker AI and is
-  subject to change. This feature is not recommended for production environments.
   """
   @spec delete_model_monitor_config(map(), delete_model_monitor_config_request(), list()) ::
           {:ok, delete_model_monitor_config_response(), any()}
@@ -30597,9 +30630,6 @@ defmodule AWS.SageMaker do
   Returns information about a model monitor configuration.
 
   You identify the configuration by its name or Amazon Resource Name (ARN).
-
-  This operation is in public preview release for Amazon SageMaker AI and is
-  subject to change. This feature is not recommended for production environments.
   """
   @spec get_model_monitor_config(map(), get_model_monitor_config_request(), list()) ::
           {:ok, get_model_monitor_config_response(), any()}
@@ -30618,9 +30648,6 @@ defmodule AWS.SageMaker do
 
   You identify the execution by the name or Amazon Resource Name (ARN) of the
   configuration and the time that the execution was scheduled to run.
-
-  This operation is in public preview release for Amazon SageMaker AI and is
-  subject to change. This feature is not recommended for production environments.
   """
   @spec get_model_monitor_execution(map(), get_model_monitor_execution_request(), list()) ::
           {:ok, get_model_monitor_execution_response(), any()}
@@ -31772,9 +31799,6 @@ defmodule AWS.SageMaker do
   get the next page, use `NextToken`. A target can have more than one
   configuration, so the response includes every configuration that is attached to
   the target that you specify.
-
-  This operation is in public preview release for Amazon SageMaker AI and is
-  subject to change. This feature is not recommended for production environments.
   """
   @spec list_model_monitor_configs(map(), list_model_monitor_configs_request(), list()) ::
           {:ok, list_model_monitor_configs_response(), any()}
@@ -31791,9 +31815,6 @@ defmodule AWS.SageMaker do
   Lists the executions of a model monitor configuration, newest first.
 
   Results are paginated. To get the next page, use `NextToken`.
-
-  This operation is in public preview release for Amazon SageMaker AI and is
-  subject to change. This feature is not recommended for production environments.
   """
   @spec list_model_monitor_executions(map(), list_model_monitor_executions_request(), list()) ::
           {:ok, list_model_monitor_executions_response(), any()}
@@ -33836,9 +33857,6 @@ defmodule AWS.SageMaker do
 
   The operation runs synchronously and is idempotent. If you retry the request
   with the same `ClientToken`, you get the result of the original request.
-
-  This operation is in public preview release for Amazon SageMaker AI and is
-  subject to change. This feature is not recommended for production environments.
   """
   @spec update_model_monitor_config(map(), update_model_monitor_config_request(), list()) ::
           {:ok, update_model_monitor_config_response(), any()}

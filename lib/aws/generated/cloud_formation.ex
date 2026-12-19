@@ -3739,6 +3739,7 @@ defmodule AWS.CloudFormation do
   ## Example:
       
       stack_summary() :: %{
+        "AliasName" => String.t() | atom(),
         "CreationTime" => non_neg_integer(),
         "DeletionTime" => non_neg_integer(),
         "DriftInformation" => stack_drift_information_summary(),

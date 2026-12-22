@@ -9271,6 +9271,91 @@ defmodule AWS.SecurityHub do
 
   ## Example:
 
+      create_provider_deployment_request() :: %{
+        optional("AutoDeploymentMode") => list(any()),
+        optional("ClientToken") => String.t() | atom(),
+        optional("CrossAccountRoleArns") => list(String.t() | atom()),
+        optional("DeploymentParameters") => list(deployment_parameter()),
+        optional("Tags") => map(),
+        required("CapabilityId") => String.t() | atom(),
+        required("DeploymentTargets") => deployment_targets(),
+        required("InvokerRoleArn") => String.t() | atom(),
+        required("TargetRegions") => list(String.t() | atom()),
+        required("TenantId") => String.t() | atom()
+      }
+
+  """
+  @type create_provider_deployment_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_provider_deployment_response() :: %{
+        "AutoDeploymentMode" => list(any()),
+        "CapabilityId" => String.t() | atom(),
+        "CapabilityVersion" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "CrossAccountRoleArns" => list(String.t() | atom()),
+        "DeploymentArn" => String.t() | atom(),
+        "DeploymentId" => String.t() | atom(),
+        "DeploymentParameters" => list(deployment_parameter()),
+        "DeploymentRequestToken" => String.t() | atom(),
+        "DeploymentResourceArn" => String.t() | atom(),
+        "DeploymentStatus" => list(any()),
+        "DeploymentStatusReason" => String.t() | atom(),
+        "DeploymentTargets" => deployment_targets(),
+        "InvokerRoleArn" => String.t() | atom(),
+        "ProductId" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "TargetRegions" => list(String.t() | atom()),
+        "TenantId" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type create_provider_deployment_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_provider_tenant_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("EncryptionKeyType") => list(any()),
+        optional("KmsEncryptionKeyId") => String.t() | atom(),
+        optional("Tags") => map(),
+        optional("TenantData") => list(tenant_data_item()),
+        required("ProductId") => String.t() | atom()
+      }
+
+  """
+  @type create_provider_tenant_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_provider_tenant_response() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "EncryptionKeyType" => list(any()),
+        "KmsEncryptionKeyArn" => String.t() | atom(),
+        "ProductId" => String.t() | atom(),
+        "TenantArn" => String.t() | atom(),
+        "TenantData" => list(tenant_data_item()),
+        "TenantId" => String.t() | atom(),
+        "TenantStatus" => list(any()),
+        "TenantStatusReason" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type create_provider_tenant_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       create_ticket_v2_request() :: %{
         optional("ClientToken") => String.t() | atom(),
         optional("Mode") => list(any()),
@@ -9646,6 +9731,80 @@ defmodule AWS.SecurityHub do
 
   """
   @type delete_members_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_provider_deployment_request() :: %{
+        optional("ClientToken") => String.t() | atom()
+      }
+
+  """
+  @type delete_provider_deployment_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_provider_deployment_response() :: %{
+        "DeploymentArn" => String.t() | atom(),
+        "DeploymentId" => String.t() | atom(),
+        "DeploymentStatus" => list(any()),
+        "DeploymentStatusReason" => String.t() | atom()
+      }
+
+  """
+  @type delete_provider_deployment_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_provider_tenant_request() :: %{
+        optional("ClientToken") => String.t() | atom()
+      }
+
+  """
+  @type delete_provider_tenant_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_provider_tenant_response() :: %{
+        "TenantArn" => String.t() | atom(),
+        "TenantId" => String.t() | atom(),
+        "TenantStatus" => list(any()),
+        "TenantStatusReason" => String.t() | atom()
+      }
+
+  """
+  @type delete_provider_tenant_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      deployment_parameter() :: %{
+        "Key" => String.t() | atom(),
+        "Value" => String.t() | atom()
+      }
+
+  """
+  @type deployment_parameter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      deployment_targets() :: %{
+        "OrganizationalUnitIds" => list(String.t() | atom()),
+        "TargetType" => list(any())
+      }
+
+  """
+  @type deployment_targets() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -11066,6 +11225,73 @@ defmodule AWS.SecurityHub do
 
   ## Example:
 
+      get_provider_deployment_request() :: %{}
+
+  """
+  @type get_provider_deployment_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_provider_deployment_response() :: %{
+        "AutoDeploymentMode" => list(any()),
+        "CapabilityId" => String.t() | atom(),
+        "CapabilityVersion" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "CrossAccountRoleArns" => list(String.t() | atom()),
+        "DeploymentArn" => String.t() | atom(),
+        "DeploymentId" => String.t() | atom(),
+        "DeploymentParameters" => list(deployment_parameter()),
+        "DeploymentRequestToken" => String.t() | atom(),
+        "DeploymentResourceArn" => String.t() | atom(),
+        "DeploymentStatus" => list(any()),
+        "DeploymentStatusReason" => String.t() | atom(),
+        "DeploymentTargets" => deployment_targets(),
+        "InvokerRoleArn" => String.t() | atom(),
+        "ProductId" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "TargetRegions" => list(String.t() | atom()),
+        "TenantId" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type get_provider_deployment_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      get_provider_tenant_request() :: %{}
+
+  """
+  @type get_provider_tenant_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_provider_tenant_response() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "EncryptionKeyType" => list(any()),
+        "KmsEncryptionKeyArn" => String.t() | atom(),
+        "ProductId" => String.t() | atom(),
+        "TenantArn" => String.t() | atom(),
+        "TenantData" => list(tenant_data_item()),
+        "TenantId" => String.t() | atom(),
+        "TenantStatus" => list(any()),
+        "TenantStatusReason" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type get_provider_tenant_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_recommended_policy_v2_request() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom()
@@ -12047,6 +12273,56 @@ defmodule AWS.SecurityHub do
 
   ## Example:
 
+      list_provider_deployments_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("TenantId") => String.t() | atom()
+      }
+
+  """
+  @type list_provider_deployments_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_provider_deployments_response() :: %{
+        "NextToken" => String.t() | atom(),
+        "ProviderDeployments" => list(provider_deployment_summary())
+      }
+
+  """
+  @type list_provider_deployments_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_provider_tenants_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("ProductId") => String.t() | atom()
+      }
+
+  """
+  @type list_provider_tenants_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_provider_tenants_response() :: %{
+        "NextToken" => String.t() | atom(),
+        "ProviderTenants" => list(provider_tenant_summary())
+      }
+
+  """
+  @type list_provider_tenants_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       list_security_control_definitions_request() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
@@ -12665,6 +12941,39 @@ defmodule AWS.SecurityHub do
 
   ## Example:
 
+      provider_deployment_summary() :: %{
+        "AutoDeploymentMode" => list(any()),
+        "CapabilityId" => String.t() | atom(),
+        "CapabilityVersion" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "DeploymentArn" => String.t() | atom(),
+        "DeploymentId" => String.t() | atom(),
+        "DeploymentStatus" => list(any()),
+        "ProductId" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "TenantId" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type provider_deployment_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      provider_parameter() :: %{
+        "Key" => String.t() | atom(),
+        "Value" => String.t() | atom()
+      }
+
+  """
+  @type provider_parameter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       provider_summary() :: %{
         "ConnectorStatus" => list(any()),
         "ProviderConfiguration" => list(),
@@ -12673,6 +12982,50 @@ defmodule AWS.SecurityHub do
 
   """
   @type provider_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      provider_tenant_summary() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "ProductId" => String.t() | atom(),
+        "TenantArn" => String.t() | atom(),
+        "TenantId" => String.t() | atom(),
+        "TenantStatus" => list(any()),
+        "TenantStatusReason" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type provider_tenant_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_provider_parameters_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("FailedReason") => String.t() | atom(),
+        optional("ProviderParameters") => list(provider_parameter()),
+        required("CustomerAccountId") => String.t() | atom(),
+        required("ProvisioningStatus") => list(any())
+      }
+
+  """
+  @type put_provider_parameters_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_provider_parameters_response() :: %{
+        "Error" => String.t() | atom(),
+        "MessageId" => String.t() | atom()
+      }
+
+  """
+  @type put_provider_parameters_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -14377,6 +14730,46 @@ defmodule AWS.SecurityHub do
 
   ## Example:
 
+      start_provider_deployment_request() :: %{
+        optional("ClientToken") => String.t() | atom()
+      }
+
+  """
+  @type start_provider_deployment_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      start_provider_deployment_response() :: %{
+        "AutoDeploymentMode" => list(any()),
+        "CapabilityId" => String.t() | atom(),
+        "CapabilityVersion" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "CrossAccountRoleArns" => list(String.t() | atom()),
+        "DeploymentArn" => String.t() | atom(),
+        "DeploymentId" => String.t() | atom(),
+        "DeploymentParameters" => list(deployment_parameter()),
+        "DeploymentRequestToken" => String.t() | atom(),
+        "DeploymentResourceArn" => String.t() | atom(),
+        "DeploymentStatus" => list(any()),
+        "DeploymentStatusReason" => String.t() | atom(),
+        "DeploymentTargets" => deployment_targets(),
+        "InvokerRoleArn" => String.t() | atom(),
+        "ProductId" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "TargetRegions" => list(String.t() | atom()),
+        "TenantId" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type start_provider_deployment_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       stateless_custom_action_definition() :: %{
         "PublishMetricAction" => stateless_custom_publish_metric_action()
       }
@@ -14476,6 +14869,18 @@ defmodule AWS.SecurityHub do
 
   """
   @type tag_resource_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      tenant_data_item() :: %{
+        "Key" => String.t() | atom(),
+        "Value" => String.t() | atom()
+      }
+
+  """
+  @type tenant_data_item() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -14903,6 +15308,85 @@ defmodule AWS.SecurityHub do
 
   """
   @type update_organization_configuration_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      update_provider_deployment_request() :: %{
+        optional("AutoDeploymentMode") => list(any()),
+        optional("ClientToken") => String.t() | atom(),
+        optional("CrossAccountRoleArns") => list(String.t() | atom()),
+        optional("DeploymentParameters") => list(deployment_parameter()),
+        optional("DeploymentTargets") => deployment_targets(),
+        optional("InvokerRoleArn") => String.t() | atom(),
+        optional("TargetRegions") => list(String.t() | atom())
+      }
+
+  """
+  @type update_provider_deployment_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_provider_deployment_response() :: %{
+        "AutoDeploymentMode" => list(any()),
+        "CapabilityId" => String.t() | atom(),
+        "CapabilityVersion" => String.t() | atom(),
+        "CreatedAt" => non_neg_integer(),
+        "CrossAccountRoleArns" => list(String.t() | atom()),
+        "DeploymentArn" => String.t() | atom(),
+        "DeploymentId" => String.t() | atom(),
+        "DeploymentParameters" => list(deployment_parameter()),
+        "DeploymentRequestToken" => String.t() | atom(),
+        "DeploymentResourceArn" => String.t() | atom(),
+        "DeploymentStatus" => list(any()),
+        "DeploymentStatusReason" => String.t() | atom(),
+        "DeploymentTargets" => deployment_targets(),
+        "InvokerRoleArn" => String.t() | atom(),
+        "ProductId" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "TargetRegions" => list(String.t() | atom()),
+        "TenantId" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type update_provider_deployment_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_provider_tenant_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("EncryptionKeyType") => list(any()),
+        optional("KmsEncryptionKeyId") => String.t() | atom()
+      }
+
+  """
+  @type update_provider_tenant_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_provider_tenant_response() :: %{
+        "CreatedAt" => non_neg_integer(),
+        "EncryptionKeyType" => list(any()),
+        "KmsEncryptionKeyArn" => String.t() | atom(),
+        "ProductId" => String.t() | atom(),
+        "TenantArn" => String.t() | atom(),
+        "TenantData" => list(tenant_data_item()),
+        "TenantId" => String.t() | atom(),
+        "TenantStatus" => list(any()),
+        "TenantStatusReason" => String.t() | atom(),
+        "UpdatedAt" => non_neg_integer()
+      }
+
+  """
+  @type update_provider_tenant_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -15349,6 +15833,21 @@ defmodule AWS.SecurityHub do
           | internal_exception()
           | access_denied_exception()
 
+  @type create_provider_deployment_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type create_provider_tenant_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type create_ticket_v2_errors() ::
           validation_exception()
           | throttling_exception()
@@ -15439,6 +15938,22 @@ defmodule AWS.SecurityHub do
           | invalid_input_exception()
           | invalid_access_exception()
           | internal_exception()
+
+  @type delete_provider_deployment_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type delete_provider_tenant_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
 
   @type describe_action_targets_errors() ::
           resource_not_found_exception()
@@ -15733,6 +16248,21 @@ defmodule AWS.SecurityHub do
           | invalid_access_exception()
           | internal_exception()
 
+  @type get_provider_deployment_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type get_provider_tenant_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type get_recommended_policy_v2_errors() ::
           validation_exception()
           | throttling_exception()
@@ -15919,6 +16449,18 @@ defmodule AWS.SecurityHub do
           | invalid_access_exception()
           | internal_exception()
 
+  @type list_provider_deployments_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
+  @type list_provider_tenants_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | access_denied_exception()
+
   @type list_security_control_definitions_errors() ::
           limit_exceeded_exception()
           | invalid_input_exception()
@@ -15933,6 +16475,13 @@ defmodule AWS.SecurityHub do
 
   @type list_tags_for_resource_errors() ::
           resource_not_found_exception() | invalid_input_exception() | internal_exception()
+
+  @type put_provider_parameters_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
 
   @type register_connector_v2_errors() ::
           validation_exception()
@@ -15964,6 +16513,14 @@ defmodule AWS.SecurityHub do
           | service_quota_exceeded_exception()
           | organizational_unit_not_found_exception()
           | organization_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type start_provider_deployment_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
           | internal_server_exception()
           | conflict_exception()
           | access_denied_exception()
@@ -16051,6 +16608,22 @@ defmodule AWS.SecurityHub do
           | invalid_input_exception()
           | invalid_access_exception()
           | internal_exception()
+          | access_denied_exception()
+
+  @type update_provider_deployment_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
+  @type update_provider_tenant_errors() ::
+          validation_exception()
+          | throttling_exception()
+          | resource_not_found_exception()
+          | internal_server_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type update_security_control_errors() ::
@@ -17158,6 +17731,80 @@ defmodule AWS.SecurityHub do
   end
 
   @doc """
+  Creates a provider deployment.
+
+  A provider deployment is a configuration that you can deploy to the accounts in
+  your organization. It deploys one capability of an Extended plan product.
+
+  Only the Security Hub delegated administrator account can call this operation.
+  For more information, see [Deploying Extended plan products with auto deployment](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html)
+  in the *Security Hub User Guide*.
+  """
+  @spec create_provider_deployment(map(), create_provider_deployment_request(), list()) ::
+          {:ok, create_provider_deployment_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_provider_deployment_errors()}
+  def create_provider_deployment(%Client{} = client, input, options \\ []) do
+    url_path = "/providerdeployments"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      201
+    )
+  end
+
+  @doc """
+  Creates a provider tenant for an Extended plan product.
+
+  A provider tenant registers your organization with the provider of the product.
+  Security Hub sends the tenant data to the provider, and the provider provisions
+  your tenant.
+
+  Only the Security Hub delegated administrator account can call this operation.
+  Your organization can have only one tenant for each product. For more
+  information, see [Deploying Extended plan products with auto deployment](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html)
+  in the *Security Hub User Guide*.
+  """
+  @spec create_provider_tenant(map(), create_provider_tenant_request(), list()) ::
+          {:ok, create_provider_tenant_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_provider_tenant_errors()}
+  def create_provider_tenant(%Client{} = client, input, options \\ []) do
+    url_path = "/providertenants"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      201
+    )
+  end
+
+  @doc """
   Grants permission to create a ticket in the chosen ITSM based on finding
   information for the provided finding metadata UID.
   """
@@ -17572,6 +18219,102 @@ defmodule AWS.SecurityHub do
       client,
       meta,
       :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Deletes a provider deployment and the resources that it deployed to the accounts
+  in your organization.
+
+  The deletion runs asynchronously. To check the progress, call
+  `GetProviderDeployment`.
+
+  Only the Security Hub delegated administrator account can call this operation.
+  You can't delete a deployment if its status is `DEPLOYING` or `DELETING`. If you
+  started the deployment before, you also can't delete it if its status is
+  `CAPABILITY_PROVISIONING_IN_PROGRESS`. For more information, see [Deleting a deployment](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-deployment)
+  in the *Security Hub User Guide*.
+  """
+  @spec delete_provider_deployment(
+          map(),
+          String.t() | atom(),
+          delete_provider_deployment_request(),
+          list()
+        ) ::
+          {:ok, delete_provider_deployment_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_provider_deployment_errors()}
+  def delete_provider_deployment(%Client{} = client, deployment_id, input, options \\ []) do
+    url_path = "/providerdeployments/#{AWS.Util.encode_uri(deployment_id)}"
+    headers = []
+    custom_headers = []
+
+    {query_params, input} =
+      [
+        {"ClientToken", "ClientToken"}
+      ]
+      |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      202
+    )
+  end
+
+  @doc """
+  Deletes a provider tenant.
+
+  Security Hub tells the provider to remove your sign-up. Delete all provider
+  deployments of the tenant before you delete the tenant.
+
+  Only the Security Hub delegated administrator account can call this operation.
+  You can't delete a tenant if its status is `PROVIDER_PROVISIONING_IN_PROGRESS`.
+  For more information, see [Deleting a tenant](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-tenant)
+  in the *Security Hub User Guide*.
+  """
+  @spec delete_provider_tenant(
+          map(),
+          String.t() | atom(),
+          delete_provider_tenant_request(),
+          list()
+        ) ::
+          {:ok, delete_provider_tenant_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_provider_tenant_errors()}
+  def delete_provider_tenant(%Client{} = client, tenant_id, input, options \\ []) do
+    url_path = "/providertenants/#{AWS.Util.encode_uri(tenant_id)}"
+    headers = []
+    custom_headers = []
+
+    {query_params, input} =
+      [
+        {"ClientToken", "ClientToken"}
+      ]
+      |> Request.build_params(input)
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
       url_path,
       query_params,
       custom_headers ++ headers,
@@ -19029,6 +19772,57 @@ defmodule AWS.SecurityHub do
   end
 
   @doc """
+  Returns the details of a provider deployment, including its status.
+
+  Only the Security Hub delegated administrator account that owns the deployment
+  can call this operation. For the meaning of each status, see [Deployment statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status)
+  in the *Security Hub User Guide*.
+  """
+  @spec get_provider_deployment(map(), String.t() | atom(), list()) ::
+          {:ok, get_provider_deployment_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_provider_deployment_errors()}
+  def get_provider_deployment(%Client{} = client, deployment_id, options \\ []) do
+    url_path = "/providerdeployments/#{AWS.Util.encode_uri(deployment_id)}"
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns the details of a provider tenant, including the tenant data.
+
+  The Security Hub delegated administrator account that owns the tenant can call
+  this operation. The provider of the product can also call it through the tenant
+  access role. For more information, see [Prerequisites for auto deployment of Extended plan
+  products](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html)
+  in the *Security Hub User Guide*.
+
+  If the customer managed key that encrypts the tenant data is disabled, scheduled
+  for deletion, or deleted, this operation returns a `ConflictException`. For how
+  to restore access, see [Key availability](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability)
+  in the *Security Hub User Guide*.
+  """
+  @spec get_provider_tenant(map(), String.t() | atom(), list()) ::
+          {:ok, get_provider_tenant_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_provider_tenant_errors()}
+  def get_provider_tenant(%Client{} = client, tenant_id, options \\ []) do
+    url_path = "/providertenants/#{AWS.Util.encode_uri(tenant_id)}"
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Retrieves the recommended policy to remediate a Security Hub finding.
 
   `GetRecommendedPolicyV2` only supports findings for unused permissions.
@@ -20209,6 +21003,114 @@ defmodule AWS.SecurityHub do
   end
 
   @doc """
+  Returns a list of the provider deployments in your account.
+
+  The results don't include deleted deployments. Only the Security Hub delegated
+  administrator account can call this operation.
+  """
+  @spec list_provider_deployments(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_provider_deployments_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_provider_deployments_errors()}
+  def list_provider_deployments(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        tenant_id \\ nil,
+        options \\ []
+      ) do
+    url_path = "/providerdeployments"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(tenant_id) do
+        [{"TenantId", tenant_id} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Returns a list of the provider tenants in your account.
+
+  The results don't include deleted tenants. Only the Security Hub delegated
+  administrator account can call this operation.
+  """
+  @spec list_provider_tenants(
+          map(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_provider_tenants_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_provider_tenants_errors()}
+  def list_provider_tenants(
+        %Client{} = client,
+        max_results \\ nil,
+        next_token \\ nil,
+        product_id \\ nil,
+        options \\ []
+      ) do
+    url_path = "/providertenants"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"MaxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"NextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(product_id) do
+        [{"ProductId", product_id} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
 
   Lists all of the security controls that apply to a specified standard.
   """
@@ -20341,6 +21243,47 @@ defmodule AWS.SecurityHub do
     meta = metadata()
 
     Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Reports the status of a provisioning request to Security Hub, and sends the
+  provider parameters.
+
+  Security Hub sends a provisioning request to the provider for a provider tenant
+  or a provider deployment. Call this operation to respond to it.
+
+  Only the provider of an Extended plan product can call this operation, from its
+  registered Amazon Web Services account.
+  """
+  @spec put_provider_parameters(
+          map(),
+          String.t() | atom(),
+          put_provider_parameters_request(),
+          list()
+        ) ::
+          {:ok, put_provider_parameters_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_provider_parameters_errors()}
+  def put_provider_parameters(%Client{} = client, message_id, input, options \\ []) do
+    url_path = "/providerparameters/#{AWS.Util.encode_uri(message_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
   end
 
   @doc """
@@ -20500,6 +21443,51 @@ defmodule AWS.SecurityHub do
           | {:error, start_export_job_v2_errors()}
   def start_export_job_v2(%Client{} = client, input, options \\ []) do
     url_path = "/exportjobsv2"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      202
+    )
+  end
+
+  @doc """
+  Starts a provider deployment.
+
+  Security Hub assumes the deployment invoker role, and then creates or updates an
+  CloudFormation stack from the template of the provider. The deployment runs
+  asynchronously. Use `GetProviderDeployment` to monitor the status.
+
+  Only the Security Hub delegated administrator account can call this operation.
+  You can start a deployment if its status is `PENDING_DEPLOYMENT`, `DEPLOYED`, or
+  `DEPLOY_FAILED`. Start a deployment that is `DEPLOYED` to run it again with the
+  current provider parameters. For more information, see [Deploying Extended plan products with auto
+  deployment](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html)
+  in the *Security Hub User Guide*.
+  """
+  @spec start_provider_deployment(
+          map(),
+          String.t() | atom(),
+          start_provider_deployment_request(),
+          list()
+        ) ::
+          {:ok, start_provider_deployment_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, start_provider_deployment_errors()}
+  def start_provider_deployment(%Client{} = client, deployment_id, input, options \\ []) do
+    url_path = "/providerdeployments/#{AWS.Util.encode_uri(deployment_id)}/start"
     headers = []
     custom_headers = []
     query_params = []
@@ -20912,6 +21900,100 @@ defmodule AWS.SecurityHub do
       client,
       meta,
       :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates a provider deployment.
+
+  Specify only the parameters that you want to change. The update doesn't change
+  the resources in your accounts. The changes apply the next time the deployment
+  starts, when you call `StartProviderDeployment` or when Security Hub starts it
+  automatically.
+
+  Only the Security Hub delegated administrator account can call this operation.
+  You can't update a deployment if its status is
+  `CAPABILITY_PROVISIONING_IN_PROGRESS`, `DEPLOYING`, `DELETING`, or
+  `DELETE_FAILED`. For more information, see [Updating a deployment](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-update.html#securityhub-v2-extended-plan-deployment-setup-update)
+  in the *Security Hub User Guide*.
+  """
+  @spec update_provider_deployment(
+          map(),
+          String.t() | atom(),
+          update_provider_deployment_request(),
+          list()
+        ) ::
+          {:ok, update_provider_deployment_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_provider_deployment_errors()}
+  def update_provider_deployment(%Client{} = client, deployment_id, input, options \\ []) do
+    url_path = "/providerdeployments/#{AWS.Util.encode_uri(deployment_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates a provider tenant.
+
+  Use this operation to change the key that Security Hub uses to encrypt your
+  tenant data, or to try again after the tenant status is
+  `PROVIDER_PROVISIONING_FAILED`. You can't change the tenant data.
+
+  Only the Security Hub delegated administrator account can call this operation.
+  You can update a tenant only if its status is `PROVIDER_PROVISIONING_COMPLETED`
+  or `PROVIDER_PROVISIONING_FAILED`. For more information, see [Encryption at rest for Extended plan tenant
+  data](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html)
+  in the *Security Hub User Guide*.
+
+  If the customer managed key that currently encrypts the tenant data is disabled,
+  scheduled for deletion, or deleted, this operation returns a
+  `ConflictException`. For how to restore access, see [Key availability](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability)
+  in the *Security Hub User Guide*.
+  """
+  @spec update_provider_tenant(
+          map(),
+          String.t() | atom(),
+          update_provider_tenant_request(),
+          list()
+        ) ::
+          {:ok, update_provider_tenant_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_provider_tenant_errors()}
+  def update_provider_tenant(%Client{} = client, tenant_id, input, options \\ []) do
+    url_path = "/providertenants/#{AWS.Util.encode_uri(tenant_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :patch,
       url_path,
       query_params,
       custom_headers ++ headers,

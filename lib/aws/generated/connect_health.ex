@@ -56,6 +56,15 @@ defmodule AWS.ConnectHealth do
 
   ## Example:
 
+      all_base_sections() :: %{}
+
+  """
+  @type all_base_sections() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
       artifact_details() :: %{
         "failureReason" => String.t() | atom(),
         "outputLocation" => String.t() | atom(),
@@ -241,6 +250,7 @@ defmodule AWS.ConnectHealth do
   ## Example:
 
       custom_template() :: %{
+        "baseSectionsToInclude" => list(),
         "templateInstructions" => list(template_section_instruction()),
         "templateType" => list(any())
       }

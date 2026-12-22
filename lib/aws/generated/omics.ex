@@ -1702,6 +1702,7 @@ defmodule AWS.Omics do
         "priority" => [integer()],
         "requesterPaysEnabled" => [boolean()],
         "resourceDigests" => map(),
+        "resourceDigestsUri" => String.t() | atom(),
         "retentionMode" => String.t() | atom(),
         "roleArn" => String.t() | atom(),
         "runGroupId" => String.t() | atom(),
@@ -2133,6 +2134,7 @@ defmodule AWS.Omics do
         "outputBucketOwnerId" => String.t() | atom(),
         "outputUri" => String.t() | atom(),
         "parameters" => any(),
+        "parametersUri" => String.t() | atom(),
         "priority" => [integer()],
         "runSettingId" => String.t() | atom(),
         "runTags" => map()

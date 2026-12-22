@@ -355,6 +355,22 @@ defmodule AWS.Continuum do
 
   ## Example:
 
+      code_source_repository() :: %{
+        "branch" => String.t() | atom(),
+        "commitSha" => String.t() | atom(),
+        "integrationId" => String.t() | atom(),
+        "provider" => list(any()),
+        "repository" => String.t() | atom(),
+        "workspaceName" => String.t() | atom()
+      }
+
+  """
+  @type code_source_repository() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       collector_details() :: %{
         "collectorDataAccessRoleArn" => String.t() | atom()
       }
@@ -1024,6 +1040,7 @@ defmodule AWS.Continuum do
         "severity" => list(any()),
         "source" => String.t() | atom(),
         "sourceFindingId" => String.t() | atom(),
+        "sourceRepository" => code_source_repository(),
         "status" => list(any()),
         "statusMessage" => String.t() | atom(),
         "statusUpdatedAt" => [non_neg_integer()],
@@ -1143,6 +1160,7 @@ defmodule AWS.Continuum do
         "severity" => list(any()),
         "source" => String.t() | atom(),
         "sourceFindingId" => String.t() | atom(),
+        "sourceRepository" => code_source_repository(),
         "sourceStatus" => String.t() | atom(),
         "sourceStatusId" => [integer()],
         "status" => list(any()),
@@ -1212,6 +1230,7 @@ defmodule AWS.Continuum do
         "phase" => list(any()),
         "severity" => list(any()),
         "severityReasoning" => String.t() | atom(),
+        "sourceRepository" => code_source_repository(),
         "status" => list(any()),
         "statusMessage" => String.t() | atom(),
         "statusReason" => list(any()),
@@ -1519,6 +1538,7 @@ defmodule AWS.Continuum do
   ## Example:
 
       git_hub_configuration() :: %{
+        "accessToken" => String.t() | atom(),
         "authorization" => git_hub_authorization_configuration(),
         "organizationName" => String.t() | atom()
       }
@@ -1689,6 +1709,7 @@ defmodule AWS.Continuum do
         "name" => String.t() | atom(),
         "phase" => list(any()),
         "severity" => list(any()),
+        "sourceRepository" => code_source_repository(),
         "status" => list(any()),
         "statusMessage" => String.t() | atom(),
         "statusReason" => list(any()),

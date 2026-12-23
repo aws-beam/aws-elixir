@@ -3,7 +3,17 @@
 
 defmodule AWS.Account do
   @moduledoc """
-  Operations for Amazon Web Services Account Management
+  Amazon Web Services Account Management provides operations to view and modify
+  the settings of an Amazon Web Services account.
+
+  You can manage the account name and the primary contact information, and verify
+  the contact phone number. You can also set the alternate contacts for billing,
+  operations, and security. You can update the primary email address and control
+  the Amazon Web Services Regions available to the account.
+
+  By default, an operation applies to the account that calls it. If you are in an
+  Organizations management account or a delegated administrator account, you can
+  specify the account ID of a member account in the same organization.
   """
 
   alias AWS.Client
@@ -14,7 +24,8 @@ defmodule AWS.Account do
   ## Example:
 
       accept_primary_email_update_request() :: %{
-        required("AccountId") => String.t() | atom(),
+        optional("AccountId") => String.t() | atom(),
+        optional("RequesterComment") => String.t() | atom(),
         required("Otp") => String.t() | atom(),
         required("PrimaryEmail") => String.t() | atom()
       }
@@ -27,6 +38,7 @@ defmodule AWS.Account do
   ## Example:
 
       accept_primary_email_update_response() :: %{
+        "MpaSessionArn" => String.t() | atom(),
         "Status" => String.t() | atom()
       }
 
@@ -59,6 +71,24 @@ defmodule AWS.Account do
 
   """
   @type alternate_contact() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      configuration_request_details() :: %{
+        "CompletedAt" => non_neg_integer(),
+        "CurrentTeamSessionArn" => String.t() | atom(),
+        "NewTeamSessionArn" => String.t() | atom(),
+        "Operation" => String.t() | atom(),
+        "RequestedProtectedActionsVersion" => String.t() | atom(),
+        "RequestedTeamArn" => String.t() | atom(),
+        "StartedAt" => non_neg_integer(),
+        "Status" => String.t() | atom()
+      }
+
+  """
+  @type configuration_request_details() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -105,6 +135,29 @@ defmodule AWS.Account do
 
   """
   @type delete_alternate_contact_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_mpa_configuration_request() :: %{
+        optional("ClientToken") => [String.t() | atom()],
+        optional("RequesterComment") => String.t() | atom()
+      }
+
+  """
+  @type delete_mpa_configuration_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_mpa_configuration_response() :: %{
+        "MpaSessionArn" => String.t() | atom()
+      }
+
+  """
+  @type delete_mpa_configuration_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -228,8 +281,30 @@ defmodule AWS.Account do
 
   ## Example:
 
+      get_mpa_configuration_request() :: %{}
+
+  """
+  @type get_mpa_configuration_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      get_mpa_configuration_response() :: %{
+        "ConfigurationRequest" => configuration_request_details(),
+        "MpaApprovalTeamArn" => String.t() | atom(),
+        "ProtectedActionsVersion" => String.t() | atom()
+      }
+
+  """
+  @type get_mpa_configuration_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_primary_email_request() :: %{
-        required("AccountId") => String.t() | atom()
+        optional("AccountId") => String.t() | atom()
       }
 
   """
@@ -262,6 +337,7 @@ defmodule AWS.Account do
   ## Example:
 
       get_primary_email_update_status_response() :: %{
+        "MpaStatus" => primary_email_mpa_status(),
         "Status" => String.t() | atom(),
         "UpdatedAt" => [non_neg_integer()]
       }
@@ -335,6 +411,18 @@ defmodule AWS.Account do
 
   ## Example:
 
+      primary_email_mpa_status() :: %{
+        "SessionArn" => String.t() | atom(),
+        "Status" => String.t() | atom()
+      }
+
+  """
+  @type primary_email_mpa_status() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       put_account_name_request() :: %{
         optional("AccountId") => String.t() | atom(),
         required("AccountName") => String.t() | atom()
@@ -370,6 +458,32 @@ defmodule AWS.Account do
 
   """
   @type put_contact_information_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_mpa_configuration_request() :: %{
+        optional("ClientToken") => [String.t() | atom()],
+        optional("RequesterComment") => String.t() | atom(),
+        required("MpaApprovalTeamArn") => String.t() | atom(),
+        required("ProtectedActionsVersion") => String.t() | atom()
+      }
+
+  """
+  @type put_mpa_configuration_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      put_mpa_configuration_response() :: %{
+        "CurrentTeamSessionArn" => String.t() | atom(),
+        "NewTeamSessionArn" => String.t() | atom()
+      }
+
+  """
+  @type put_mpa_configuration_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -434,7 +548,7 @@ defmodule AWS.Account do
   ## Example:
 
       start_primary_email_update_request() :: %{
-        required("AccountId") => String.t() | atom(),
+        optional("AccountId") => String.t() | atom(),
         required("PrimaryEmail") => String.t() | atom()
       }
 
@@ -527,6 +641,13 @@ defmodule AWS.Account do
           | internal_server_exception()
           | access_denied_exception()
 
+  @type delete_mpa_configuration_errors() ::
+          validation_exception()
+          | too_many_requests_exception()
+          | internal_server_exception()
+          | conflict_exception()
+          | access_denied_exception()
+
   @type disable_region_errors() ::
           validation_exception()
           | too_many_requests_exception()
@@ -568,6 +689,9 @@ defmodule AWS.Account do
           | resource_not_found_exception()
           | internal_server_exception()
           | access_denied_exception()
+
+  @type get_mpa_configuration_errors() ::
+          too_many_requests_exception() | internal_server_exception() | access_denied_exception()
 
   @type get_primary_email_errors() ::
           validation_exception()
@@ -611,6 +735,13 @@ defmodule AWS.Account do
           validation_exception()
           | too_many_requests_exception()
           | internal_server_exception()
+          | access_denied_exception()
+
+  @type put_mpa_configuration_errors() ::
+          validation_exception()
+          | too_many_requests_exception()
+          | internal_server_exception()
+          | conflict_exception()
           | access_denied_exception()
 
   @type send_phone_number_verification_errors() ::
@@ -718,6 +849,39 @@ defmodule AWS.Account do
       input,
       options,
       200
+    )
+  end
+
+  @doc """
+  Removes multi-party approval from the calling management account.
+
+  This operation starts an approval session for the currently associated team and
+  returns an HTTP 202 response. Multi-party approval stays in effect for your
+  account until the team approves the session.
+  """
+  @spec delete_mpa_configuration(map(), delete_mpa_configuration_request(), list()) ::
+          {:ok, delete_mpa_configuration_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_mpa_configuration_errors()}
+  def delete_mpa_configuration(%Client{} = client, input, options \\ []) do
+    url_path = "/deleteMpaConfiguration"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      202
     )
   end
 
@@ -923,6 +1087,38 @@ defmodule AWS.Account do
   end
 
   @doc """
+  Returns the multi-party approval configuration of the calling account, which
+  must be the management account of an organization.
+
+  A call from any other account returns an `AccessDeniedException`.
+  """
+  @spec get_mpa_configuration(map(), get_mpa_configuration_request(), list()) ::
+          {:ok, get_mpa_configuration_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, get_mpa_configuration_errors()}
+  def get_mpa_configuration(%Client{} = client, input, options \\ []) do
+    url_path = "/getMpaConfiguration"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Retrieves the primary email address for the specified account.
   """
   @spec get_primary_email(map(), get_primary_email_request(), list()) ::
@@ -955,7 +1151,7 @@ defmodule AWS.Account do
   Retrieves the status of the most recent primary email update for the specified
   account.
 
-  For complete details about how to update the primary email address, see [Update the primary email address for your AWS
+  For more information about updating the primary email address, see [Update the primary email address for your AWS
   account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html).
   """
   @spec get_primary_email_update_status(map(), get_primary_email_update_status_request(), list()) ::
@@ -1118,6 +1314,9 @@ defmodule AWS.Account do
   @doc """
   Updates the primary contact information of an Amazon Web Services account.
 
+  Changing the phone number doesn't send a verification code. To verify the new
+  phone number, call `SendPhoneNumberVerification`.
+
   For complete details about how to use the primary contact operations, see
   [Update the primary contact for your Amazon Web Services account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html).
   """
@@ -1148,10 +1347,57 @@ defmodule AWS.Account do
   end
 
   @doc """
-  Sends a one-time passcode to the phone number in the primary contact information
-  of an Amazon Web Services account.
+  Enables multi-party approval for the calling management account, or changes its
+  approval team.
 
-  Use `VerifyPhoneNumber` to submit the passcode and complete the verification.
+  The operation starts the required approval sessions and returns an HTTP 202
+  response. The change takes effect only after every session is approved.
+
+  To enable multi-party approval, the new team must approve. To change the team,
+  both the new team and the currently associated team must approve.
+
+  Each approval session lasts 24 hours. If a session is rejected or expires, the
+  configuration doesn't change. The account can have only one pending
+  configuration request at a time.
+
+  When multi-party approval isn't yet enabled, the request must come from the root
+  user of the management account.
+  """
+  @spec put_mpa_configuration(map(), put_mpa_configuration_request(), list()) ::
+          {:ok, put_mpa_configuration_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, put_mpa_configuration_errors()}
+  def put_mpa_configuration(%Client{} = client, input, options \\ []) do
+    url_path = "/putMpaConfiguration"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      202
+    )
+  end
+
+  @doc """
+  Sends a one-time passcode (OTP) by SMS to the primary contact phone number that
+  is currently associated with the specified Amazon Web Services account, to begin
+  verifying that phone number.
+
+  You do not supply a phone number in the request; the operation uses the number
+  currently on file for the account. To use this operation, you must have the
+  `account:SendPhoneNumberVerification` IAM permission. After the code is
+  delivered, call `VerifyPhoneNumber` with that code to complete verification.
 
   For complete details about how to use the primary contact operations, see
   [Update the primary contact for your Amazon Web Services account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html).
@@ -1213,9 +1459,19 @@ defmodule AWS.Account do
   end
 
   @doc """
-  Verifies the phone number in the primary contact information of an Amazon Web
-  Services account by submitting the one-time passcode that
-  `SendPhoneNumberVerification` sent to that phone number.
+  Completes verification of the primary contact phone number for the specified
+  Amazon Web Services account by submitting the one-time passcode (OTP) that was
+  delivered by `SendPhoneNumberVerification`.
+
+  You do not supply a phone number in the request; the operation verifies the
+  number that the code was sent to. To use this operation, you must have the
+  `account:VerifyPhoneNumber` IAM permission.
+
+  If the primary contact phone number changes after you call
+  `SendPhoneNumberVerification`, this operation returns a `ConflictException`.
+  Call `SendPhoneNumberVerification` again to send a code to the current phone
+  number. If the code is incorrect or has expired, request a new code and try
+  again.
 
   For complete details about how to use the primary contact operations, see
   [Update the primary contact for your Amazon Web Services account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html).

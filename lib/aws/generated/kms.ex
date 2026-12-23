@@ -4959,14 +4959,15 @@ defmodule AWS.KMS do
   custom key store. To get the type and origin of your KMS key, use the
   `DescribeKey` operation.
 
-  Use the `KeyPairSpec` parameter to choose an RSA or Elliptic Curve (ECC) data
-  key pair. In China Regions, you can also choose an SM2 data key pair. KMS
-  recommends that
-  you use ECC key pairs for signing, and use RSA and SM2 key pairs for either
-  encryption or
-  signing, but not both. However, KMS cannot enforce any restrictions on the use
-  of data key
-  pairs outside of KMS.
+  Use the `KeyPairSpec` parameter to choose an RSA, ECC, ML-KEM, or ML-DSA data
+  key pair. In the China Regions, you can also choose an SM2 data key pair. Use
+  ECC key pairs
+  for either ECDSA signing or ECDH key agreement, but not both.
+  Use RSA key pairs for either encryption or signing, but not both. Use SM2 key
+  pairs for
+  encryption, signing, or ECDH key agreement, but only one of these purposes.
+  However, KMS
+  cannot enforce any restrictions on the use of data key pairs outside of KMS.
 
   If you are using the data key pair to encrypt data, or for any operation where
   you don't
@@ -4988,11 +4989,11 @@ defmodule AWS.KMS do
   specified in [RFC 5280](https://tools.ietf.org/html/rfc5280). The private key is a DER-encoded PKCS8 PrivateKeyInfo, as specified in [RFC
   5958](https://tools.ietf.org/html/rfc5958).
 
-  For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the
-  private key
-  in seed format. As a result, the length of the private key is the same for all
-  ML-KEM key pair
-  specs.
+  For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8 PrivateKeyInfo
+  contains the
+  private key in seed format. The private key length is the same for all key pair
+  specs within
+  each family.
 
   `GenerateDataKeyPair` also supports [Amazon Web Services Nitro Enclaves](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitro-enclave.html),
   which provide an
@@ -5097,14 +5098,15 @@ defmodule AWS.KMS do
   custom key store. To get the type and origin of your KMS key, use the
   `DescribeKey` operation.
 
-  Use the `KeyPairSpec` parameter to choose an RSA or Elliptic Curve (ECC) data
-  key pair. In China Regions, you can also choose an SM2 data key pair. KMS
-  recommends that
-  you use ECC key pairs for signing, and use RSA and SM2 key pairs for either
-  encryption or
-  signing, but not both. However, KMS cannot enforce any restrictions on the use
-  of data key
-  pairs outside of KMS.
+  Use the `KeyPairSpec` parameter to choose an RSA, ECC, ML-KEM, or ML-DSA data
+  key pair. In the China Regions, you can also choose an SM2 data key pair. Use
+  ECC key pairs
+  for either ECDSA signing or ECDH key agreement, but not both.
+  Use RSA key pairs for either encryption or signing, but not both. Use SM2 key
+  pairs for
+  encryption, signing, or ECDH key agreement, but only one of these purposes.
+  However, KMS
+  cannot enforce any restrictions on the use of data key pairs outside of KMS.
 
   `GenerateDataKeyPairWithoutPlaintext` returns a unique data key pair for each
   request. The bytes in the key are not related to the caller or KMS key that is
@@ -5112,11 +5114,11 @@ defmodule AWS.KMS do
   the private key. The public key is a DER-encoded X.509 SubjectPublicKeyInfo, as
   specified in
   [RFC 5280](https://tools.ietf.org/html/rfc5280). 
-  For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains the
-  private key
-  in seed format. As a result, the length of the private key is the same for all
-  ML-KEM key pair
-  specs.
+  For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8 PrivateKeyInfo
+  contains the
+  private key in seed format. The private key length is the same for all key pair
+  specs within
+  each family.
 
   You can use an optional encryption context to add additional security to the
   encryption
@@ -7166,9 +7168,9 @@ defmodule AWS.KMS do
   sign. You can submit messages of up to 4096 bytes. To sign a larger message,
   generate a
   hash digest of the message, and then provide the hash digest in the `Message`
-  parameter. To indicate whether the message is a full message, a digest, or an
+  parameter. To indicate whether the message is a full message, a digest, an
   ML-DSA
-  EXTERNAL_MU, use the `MessageType` parameter.
+  EXTERNAL_MU, or an Ed25519ph pre-hash, use the `MessageType` parameter.
 
     *
   Choose a signing algorithm that is compatible with the KMS key.

@@ -420,6 +420,18 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      analytics_boolean_filter_condition() :: %{
+        "Comparison" => list(any()),
+        "Key" => String.t() | atom()
+      }
+
+  """
+  @type analytics_boolean_filter_condition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       analytics_configuration() :: %{
         "LanguageConfiguration" => language_configuration(),
         "RedactionConfiguration" => redaction_configuration(),
@@ -430,6 +442,114 @@ defmodule AWS.Connect do
 
   """
   @type analytics_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_dashboard_definition() :: %{
+        "Arn" => String.t() | atom(),
+        "CreatedTime" => non_neg_integer(),
+        "CreatedUser" => list(),
+        "DataSegments" => list(analytics_data_segment()),
+        "Description" => String.t() | atom(),
+        "FilterOptions" => list(analytics_filter_option()),
+        "Filters" => analytics_filter_search_criteria(),
+        "Id" => String.t() | atom(),
+        "LastModifiedRegion" => String.t() | atom(),
+        "LastModifiedTime" => non_neg_integer(),
+        "LastModifiedUser" => list(),
+        "Name" => String.t() | atom(),
+        "OwnerId" => String.t() | atom(),
+        "Status" => list(any()),
+        "Tags" => map(),
+        "TemplateType" => String.t() | atom(),
+        "TemplateVersion" => integer(),
+        "Type" => list(any()),
+        "Widgets" => list(analytics_dashboard_widget())
+      }
+
+  """
+  @type analytics_dashboard_definition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_dashboard_metric_configuration() :: %{
+        "DataSegments" => list(analytics_data_segment()),
+        "DefaultResourceType" => String.t() | atom(),
+        "Filters" => analytics_filter_search_criteria(),
+        "Groupings" => list(analytics_widget_grouping()),
+        "Metrics" => list(analytics_widget_metric()),
+        "Overrides" => analytics_metric_configuration_overrides(),
+        "SortOrder" => analytics_widget_sort_order()
+      }
+
+  """
+  @type analytics_dashboard_metric_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_dashboard_search_criteria() :: %{
+        "AndConditions" => list(analytics_dashboard_search_criteria()),
+        "DateTimeCondition" => date_time_condition(),
+        "OrConditions" => list(analytics_dashboard_search_criteria()),
+        "StringCondition" => string_condition()
+      }
+
+  """
+  @type analytics_dashboard_search_criteria() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_dashboard_search_filter() :: %{
+        "TagFilter" => control_plane_tag_filter()
+      }
+
+  """
+  @type analytics_dashboard_search_filter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_dashboard_summary() :: %{
+        "Arn" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "LastModifiedRegion" => String.t() | atom(),
+        "LastModifiedTime" => non_neg_integer(),
+        "Name" => String.t() | atom(),
+        "Status" => list(any()),
+        "Type" => list(any())
+      }
+
+  """
+  @type analytics_dashboard_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_dashboard_widget() :: %{
+        "Description" => String.t() | atom(),
+        "FilterOptions" => list(analytics_filter_option()),
+        "Id" => String.t() | atom(),
+        "MetricConfiguration" => analytics_dashboard_metric_configuration(),
+        "Name" => String.t() | atom(),
+        "Overrides" => String.t() | atom(),
+        "Presentation" => String.t() | atom(),
+        "RefId" => String.t() | atom(),
+        "TemplateType" => String.t() | atom(),
+        "TemplateVersion" => integer()
+      }
+
+  """
+  @type analytics_dashboard_widget() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -450,6 +570,19 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      analytics_data_segment() :: %{
+        "Filters" => analytics_filter_search_criteria(),
+        "Id" => String.t() | atom(),
+        "TimeRange" => analytics_time_range_segment()
+      }
+
+  """
+  @type analytics_data_segment() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       analytics_data_sets_result() :: %{
         "DataSetId" => String.t() | atom(),
         "DataSetName" => String.t() | atom()
@@ -457,6 +590,292 @@ defmodule AWS.Connect do
 
   """
   @type analytics_data_sets_result() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_filter_option() :: %{
+        "Id" => String.t() | atom()
+      }
+
+  """
+  @type analytics_filter_option() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_filter_search_criteria() :: %{
+        "AndConditions" => list(analytics_filter_search_criteria()),
+        "BooleanCondition" => analytics_boolean_filter_condition(),
+        "MetricCondition" => analytics_metric_filter_condition(),
+        "NumberCondition" => analytics_number_filter_condition(),
+        "OrConditions" => list(analytics_filter_search_criteria()),
+        "StringCondition" => analytics_string_filter_condition(),
+        "TagCondition" => analytics_tag_filter_condition()
+      }
+
+  """
+  @type analytics_filter_search_criteria() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_metric_configuration_overrides() :: %{
+        "Filters" => analytics_filter_search_criteria(),
+        "SortOrder" => analytics_widget_sort_order()
+      }
+
+  """
+  @type analytics_metric_configuration_overrides() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_metric_definition() :: %{
+        "Alias" => String.t() | atom(),
+        "MetricExpression" => String.t() | atom(),
+        "MetricExpressionComponents" => list(analytics_metric_expression_component()),
+        "MetricFilters" => list(metric_filter_v2()),
+        "MetricId" => String.t() | atom(),
+        "SegmentId" => String.t() | atom(),
+        "Thresholds" => list(metric_threshold())
+      }
+
+  """
+  @type analytics_metric_definition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_metric_expression_component() :: %{
+        "Alias" => String.t() | atom(),
+        "DropLastGrouping" => boolean(),
+        "MetricFilters" => list(metric_filter_v2()),
+        "MetricId" => String.t() | atom(),
+        "SegmentId" => String.t() | atom(),
+        "Thresholds" => list(metric_threshold())
+      }
+
+  """
+  @type analytics_metric_expression_component() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_metric_filter_condition() :: %{
+        "Comparison" => list(any()),
+        "MetricAlias" => String.t() | atom(),
+        "Values" => list(float())
+      }
+
+  """
+  @type analytics_metric_filter_condition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_number_filter_condition() :: %{
+        "Comparison" => list(any()),
+        "FilterKeyType" => String.t() | atom(),
+        "Key" => String.t() | atom(),
+        "Unit" => list(any()),
+        "Values" => list(float())
+      }
+
+  """
+  @type analytics_number_filter_condition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_string_filter_condition() :: %{
+        "Comparison" => list(any()),
+        "FilterKeyType" => String.t() | atom(),
+        "Key" => String.t() | atom(),
+        "Values" => list(String.t() | atom())
+      }
+
+  """
+  @type analytics_string_filter_condition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_tag_filter_condition() :: %{
+        "ResourceType" => String.t() | atom(),
+        "Values" => list(analytics_tag_filter_value())
+      }
+
+  """
+  @type analytics_tag_filter_condition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_tag_filter_value() :: %{
+        "Key" => String.t() | atom(),
+        "Value" => String.t() | atom()
+      }
+
+  """
+  @type analytics_tag_filter_value() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_time_range_segment() :: %{
+        "End" => String.t() | atom(),
+        "Start" => String.t() | atom(),
+        "Timezone" => String.t() | atom()
+      }
+
+  """
+  @type analytics_time_range_segment() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_widget_definition() :: %{
+        "Arn" => String.t() | atom(),
+        "Category" => String.t() | atom(),
+        "CreatedTime" => non_neg_integer(),
+        "CreatedUser" => list(),
+        "Description" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "LastModifiedRegion" => String.t() | atom(),
+        "LastModifiedTime" => non_neg_integer(),
+        "LastModifiedUser" => list(),
+        "MetricConfiguration" => analytics_widget_metric_configuration(),
+        "Name" => String.t() | atom(),
+        "Presentation" => String.t() | atom(),
+        "Status" => list(any()),
+        "Tags" => map(),
+        "TemplateType" => String.t() | atom(),
+        "TemplateVersion" => integer(),
+        "Type" => list(any())
+      }
+
+  """
+  @type analytics_widget_definition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_widget_grouping() :: %{
+        "DisplayProperties" => String.t() | atom(),
+        "Id" => String.t() | atom()
+      }
+
+  """
+  @type analytics_widget_grouping() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_widget_metric() :: %{
+        "DisplayProperties" => String.t() | atom(),
+        "MetricDefinition" => analytics_metric_definition(),
+        "Overrides" => analytics_widget_metric_overrides(),
+        "Visibility" => String.t() | atom()
+      }
+
+  """
+  @type analytics_widget_metric() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_widget_metric_configuration() :: %{
+        "DataSegments" => list(analytics_data_segment()),
+        "DefaultResourceType" => String.t() | atom(),
+        "Filters" => analytics_filter_search_criteria(),
+        "Groupings" => list(analytics_widget_grouping()),
+        "Metrics" => list(analytics_widget_metric()),
+        "SortOrder" => analytics_widget_sort_order()
+      }
+
+  """
+  @type analytics_widget_metric_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_widget_metric_overrides() :: %{
+        "Name" => String.t() | atom()
+      }
+
+  """
+  @type analytics_widget_metric_overrides() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_widget_search_criteria() :: %{
+        "AndConditions" => list(analytics_widget_search_criteria()),
+        "DateTimeCondition" => date_time_condition(),
+        "OrConditions" => list(analytics_widget_search_criteria()),
+        "StringCondition" => string_condition()
+      }
+
+  """
+  @type analytics_widget_search_criteria() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_widget_search_filter() :: %{
+        "TagFilter" => control_plane_tag_filter()
+      }
+
+  """
+  @type analytics_widget_search_filter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_widget_sort_order() :: %{
+        "Direction" => list(any()),
+        "MetricAlias" => String.t() | atom()
+      }
+
+  """
+  @type analytics_widget_sort_order() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      analytics_widget_summary() :: %{
+        "Arn" => String.t() | atom(),
+        "Id" => String.t() | atom(),
+        "LastModifiedRegion" => String.t() | atom(),
+        "LastModifiedTime" => non_neg_integer(),
+        "Name" => String.t() | atom(),
+        "Status" => list(any()),
+        "Type" => list(any())
+      }
+
+  """
+  @type analytics_widget_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2618,6 +3037,71 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      create_analytics_dashboard_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("DataSegments") => list(analytics_data_segment()),
+        optional("Description") => String.t() | atom(),
+        optional("FilterOptions") => list(analytics_filter_option()),
+        optional("Filters") => analytics_filter_search_criteria(),
+        optional("OwnerId") => String.t() | atom(),
+        optional("Tags") => map(),
+        optional("TemplateType") => String.t() | atom(),
+        optional("TemplateVersion") => integer(),
+        optional("Widgets") => list(analytics_dashboard_widget()),
+        required("Name") => String.t() | atom(),
+        required("Status") => list(any())
+      }
+
+  """
+  @type create_analytics_dashboard_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_analytics_dashboard_response() :: %{
+        "DashboardArn" => String.t() | atom(),
+        "DashboardId" => String.t() | atom()
+      }
+
+  """
+  @type create_analytics_dashboard_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_analytics_widget_request() :: %{
+        optional("ClientToken") => String.t() | atom(),
+        optional("Description") => String.t() | atom(),
+        optional("Tags") => map(),
+        optional("TemplateType") => String.t() | atom(),
+        optional("TemplateVersion") => integer(),
+        required("MetricConfiguration") => analytics_widget_metric_configuration(),
+        required("Name") => String.t() | atom(),
+        required("Presentation") => String.t() | atom(),
+        required("Status") => list(any())
+      }
+
+  """
+  @type create_analytics_widget_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_analytics_widget_response() :: %{
+        "WidgetArn" => String.t() | atom(),
+        "WidgetId" => String.t() | atom()
+      }
+
+  """
+  @type create_analytics_widget_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       create_attached_file_request() :: %{
         optional("ClientToken") => String.t() | atom(),
         optional("Tags") => map(),
@@ -4202,6 +4686,42 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      delete_analytics_dashboard_request() :: %{}
+
+  """
+  @type delete_analytics_dashboard_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_analytics_dashboard_response() :: %{}
+
+  """
+  @type delete_analytics_dashboard_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_analytics_widget_request() :: %{}
+
+  """
+  @type delete_analytics_widget_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      delete_analytics_widget_response() :: %{}
+
+  """
+  @type delete_analytics_widget_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
       delete_attached_file_request() :: %{
         required("AssociatedResourceArn") => String.t() | atom()
       }
@@ -4829,6 +5349,46 @@ defmodule AWS.Connect do
 
   """
   @type describe_agent_status_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      describe_analytics_dashboard_request() :: %{}
+
+  """
+  @type describe_analytics_dashboard_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      describe_analytics_dashboard_response() :: %{
+        "Dashboard" => analytics_dashboard_definition()
+      }
+
+  """
+  @type describe_analytics_dashboard_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      describe_analytics_widget_request() :: %{}
+
+  """
+  @type describe_analytics_widget_request() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      describe_analytics_widget_response() :: %{
+        "Widget" => analytics_widget_definition()
+      }
+
+  """
+  @type describe_analytics_widget_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -8639,6 +9199,31 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      list_analytics_dashboards_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("Type") => list(any())
+      }
+
+  """
+  @type list_analytics_dashboards_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_analytics_dashboards_response() :: %{
+        "DashboardSummaryList" => list(analytics_dashboard_summary()),
+        "NextToken" => String.t() | atom()
+      }
+
+  """
+  @type list_analytics_dashboards_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       list_analytics_data_associations_request() :: %{
         optional("DataSetId") => String.t() | atom(),
         optional("MaxResults") => integer(),
@@ -8683,6 +9268,31 @@ defmodule AWS.Connect do
 
   """
   @type list_analytics_data_lake_data_sets_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_analytics_widgets_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("Type") => list(any())
+      }
+
+  """
+  @type list_analytics_widgets_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      list_analytics_widgets_response() :: %{
+        "NextToken" => String.t() | atom(),
+        "WidgetSummaryList" => list(analytics_widget_summary())
+      }
+
+  """
+  @type list_analytics_widgets_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -10787,6 +11397,19 @@ defmodule AWS.Connect do
 
   """
   @type metric_summary() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      metric_threshold() :: %{
+        "Comparison" => list(any()),
+        "ThresholdValue" => float(),
+        "Unit" => list(any())
+      }
+
+  """
+  @type metric_threshold() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -12903,6 +13526,62 @@ defmodule AWS.Connect do
 
   """
   @type search_agent_statuses_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      search_analytics_dashboards_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("SearchCriteria") => analytics_dashboard_search_criteria(),
+        optional("SearchFilter") => analytics_dashboard_search_filter(),
+        required("InstanceId") => String.t() | atom()
+      }
+
+  """
+  @type search_analytics_dashboards_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      search_analytics_dashboards_response() :: %{
+        "ApproximateTotalCount" => float(),
+        "Dashboards" => list(analytics_dashboard_definition()),
+        "NextToken" => String.t() | atom()
+      }
+
+  """
+  @type search_analytics_dashboards_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      search_analytics_widgets_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("SearchCriteria") => analytics_widget_search_criteria(),
+        optional("SearchFilter") => analytics_widget_search_filter(),
+        required("InstanceId") => String.t() | atom()
+      }
+
+  """
+  @type search_analytics_widgets_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      search_analytics_widgets_response() :: %{
+        "ApproximateTotalCount" => float(),
+        "NextToken" => String.t() | atom(),
+        "Widgets" => list(analytics_widget_definition())
+      }
+
+  """
+  @type search_analytics_widgets_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -15465,6 +16144,99 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      update_analytics_dashboard_content_request() :: %{
+        optional("DataSegments") => list(analytics_data_segment()),
+        optional("FilterOptions") => list(analytics_filter_option()),
+        optional("Filters") => analytics_filter_search_criteria(),
+        optional("TemplateType") => String.t() | atom(),
+        optional("TemplateVersion") => integer(),
+        optional("Widgets") => list(analytics_dashboard_widget())
+      }
+
+  """
+  @type update_analytics_dashboard_content_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_analytics_dashboard_content_response() :: %{}
+
+  """
+  @type update_analytics_dashboard_content_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      update_analytics_dashboard_metadata_request() :: %{
+        optional("Description") => String.t() | atom(),
+        optional("Name") => String.t() | atom(),
+        optional("OwnerId") => String.t() | atom(),
+        optional("Status") => list(any())
+      }
+
+  """
+  @type update_analytics_dashboard_metadata_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_analytics_dashboard_metadata_response() :: %{}
+
+  """
+  @type update_analytics_dashboard_metadata_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      update_analytics_widget_content_request() :: %{
+        optional("MetricConfiguration") => analytics_widget_metric_configuration(),
+        optional("Presentation") => String.t() | atom(),
+        optional("TemplateType") => String.t() | atom(),
+        optional("TemplateVersion") => integer()
+      }
+
+  """
+  @type update_analytics_widget_content_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_analytics_widget_content_response() :: %{}
+
+  """
+  @type update_analytics_widget_content_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
+      update_analytics_widget_metadata_request() :: %{
+        optional("Description") => String.t() | atom(),
+        optional("Name") => String.t() | atom(),
+        optional("Status") => list(any())
+      }
+
+  """
+  @type update_analytics_widget_metadata_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      update_analytics_widget_metadata_response() :: %{}
+
+  """
+  @type update_analytics_widget_metadata_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+
       update_attached_files_configuration_request() :: %{
         optional("ExtensionConfiguration") => extension_configuration(),
         optional("MaximumSizeLimitInBytes") => float()
@@ -17915,6 +18687,25 @@ defmodule AWS.Connect do
           | internal_service_exception()
           | duplicate_resource_exception()
 
+  @type create_analytics_dashboard_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | resource_conflict_exception()
+          | limit_exceeded_exception()
+          | invalid_request_exception()
+          | invalid_parameter_exception()
+          | internal_service_exception()
+          | access_denied_exception()
+
+  @type create_analytics_widget_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | resource_conflict_exception()
+          | limit_exceeded_exception()
+          | invalid_request_exception()
+          | internal_service_exception()
+          | access_denied_exception()
+
   @type create_attached_file_errors() ::
           throttling_exception()
           | service_quota_exceeded_exception()
@@ -18315,6 +19106,23 @@ defmodule AWS.Connect do
           | internal_service_exception()
           | access_denied_exception()
 
+  @type delete_analytics_dashboard_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | resource_conflict_exception()
+          | invalid_request_exception()
+          | invalid_parameter_exception()
+          | internal_service_exception()
+          | access_denied_exception()
+
+  @type delete_analytics_widget_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | resource_in_use_exception()
+          | invalid_request_exception()
+          | internal_service_exception()
+          | access_denied_exception()
+
   @type delete_attached_file_errors() ::
           throttling_exception()
           | resource_not_found_exception()
@@ -18636,6 +19444,20 @@ defmodule AWS.Connect do
           | invalid_request_exception()
           | invalid_parameter_exception()
           | internal_service_exception()
+
+  @type describe_analytics_dashboard_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | invalid_request_exception()
+          | internal_service_exception()
+          | access_denied_exception()
+
+  @type describe_analytics_widget_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | invalid_request_exception()
+          | internal_service_exception()
+          | access_denied_exception()
 
   @type describe_attached_files_configuration_errors() ::
           throttling_exception()
@@ -19183,6 +20005,14 @@ defmodule AWS.Connect do
           | invalid_parameter_exception()
           | internal_service_exception()
 
+  @type list_analytics_dashboards_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | invalid_request_exception()
+          | invalid_parameter_exception()
+          | internal_service_exception()
+          | access_denied_exception()
+
   @type list_analytics_data_associations_errors() ::
           throttling_exception()
           | resource_not_found_exception()
@@ -19196,6 +20026,13 @@ defmodule AWS.Connect do
           | invalid_request_exception()
           | invalid_parameter_exception()
           | internal_service_exception()
+
+  @type list_analytics_widgets_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | invalid_request_exception()
+          | internal_service_exception()
+          | access_denied_exception()
 
   @type list_approved_origins_errors() ::
           throttling_exception()
@@ -19778,6 +20615,20 @@ defmodule AWS.Connect do
           | invalid_parameter_exception()
           | internal_service_exception()
 
+  @type search_analytics_dashboards_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | invalid_request_exception()
+          | internal_service_exception()
+          | access_denied_exception()
+
+  @type search_analytics_widgets_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | invalid_request_exception()
+          | internal_service_exception()
+          | access_denied_exception()
+
   @type search_available_phone_numbers_errors() ::
           throttling_exception()
           | invalid_parameter_exception()
@@ -20233,6 +21084,40 @@ defmodule AWS.Connect do
           | invalid_parameter_exception()
           | internal_service_exception()
           | duplicate_resource_exception()
+
+  @type update_analytics_dashboard_content_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | resource_conflict_exception()
+          | invalid_request_exception()
+          | invalid_parameter_exception()
+          | internal_service_exception()
+          | access_denied_exception()
+
+  @type update_analytics_dashboard_metadata_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | invalid_request_exception()
+          | invalid_parameter_exception()
+          | internal_service_exception()
+          | duplicate_resource_exception()
+          | access_denied_exception()
+
+  @type update_analytics_widget_content_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | resource_conflict_exception()
+          | invalid_request_exception()
+          | internal_service_exception()
+          | access_denied_exception()
+
+  @type update_analytics_widget_metadata_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | invalid_request_exception()
+          | internal_service_exception()
+          | duplicate_resource_exception()
+          | access_denied_exception()
 
   @type update_attached_files_configuration_errors() ::
           throttling_exception()
@@ -20902,7 +21787,7 @@ defmodule AWS.Connect do
   @doc """
   This API is in preview release for Connect Customer and is subject to change.
 
-  Associates an approved origin to an Connect Customer instance.
+  Associates an approved origin to a Connect Customer instance.
   """
   @spec associate_approved_origin(
           map(),
@@ -21107,7 +21992,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Associates an email address alias with an existing email address in an Connect
+  Associates an email address alias with an existing email address in a Connect
   Customer instance.
 
   This creates
@@ -21172,7 +22057,7 @@ defmodule AWS.Connect do
 
     *
 
-  [DisassociateEmailAddressAlias](https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html): Removes the alias association between two email addresses in an Connect Customer
+  [DisassociateEmailAddressAlias](https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html): Removes the alias association between two email addresses in a Connect Customer
   instance.
 
     *
@@ -22375,6 +23260,82 @@ defmodule AWS.Connect do
   end
 
   @doc """
+  Creates an analytics dashboard for the specified Connect Customer instance.
+
+  A dashboard contains data segments, optional filters and filter options, and a
+  list of widgets. Each widget is either a link to a saved analytics widget or an
+  inline widget that is defined in the dashboard itself.
+  """
+  @spec create_analytics_dashboard(
+          map(),
+          String.t() | atom(),
+          create_analytics_dashboard_request(),
+          list()
+        ) ::
+          {:ok, create_analytics_dashboard_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_analytics_dashboard_errors()}
+  def create_analytics_dashboard(%Client{} = client, instance_id, input, options \\ []) do
+    url_path = "/analytics-dashboards/#{AWS.Util.encode_uri(instance_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :put,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Creates an analytics widget for the specified Connect Customer instance.
+
+  A widget defines the metrics, groupings, data segments, filters, and
+  presentation of a visualization. You can link a saved widget from one or more
+  dashboards.
+  """
+  @spec create_analytics_widget(
+          map(),
+          String.t() | atom(),
+          create_analytics_widget_request(),
+          list()
+        ) ::
+          {:ok, create_analytics_widget_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, create_analytics_widget_errors()}
+  def create_analytics_widget(%Client{} = client, instance_id, input, options \\ []) do
+    url_path = "/analytics-widgets/#{AWS.Util.encode_uri(instance_id)}"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :put,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
   Creates an attached file for a completed voice contact by copying a recording
   from a source S3 URI into
   Connect Customer managed storage.
@@ -22986,7 +23947,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Creates an hours of operation override in an Connect Customer hours of operation
+  Creates an hours of operation override in a Connect Customer hours of operation
   resource.
   """
   @spec create_hours_of_operation_override(
@@ -23032,13 +23993,13 @@ defmodule AWS.Connect do
   @doc """
   This API is in preview release for Connect Customer and is subject to change.
 
-  Initiates an Connect Customer instance with all the supported channels enabled.
+  Initiates a Connect Customer instance with all the supported channels enabled.
   It does not attach any
   storage, such as Amazon Simple Storage Service (Amazon S3) or Amazon Kinesis. It
   also does not allow for any
   configurations on features, such as Contact Lens for Connect Customer.
 
-  For more information, see [Create an Connect Customer instance](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html)
+  For more information, see [Create a Connect Customer instance](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html)
   in the
   *Connect Customer Administrator Guide*.
 
@@ -23076,7 +24037,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Creates an Amazon Web Services resource association with an Connect Customer
+  Creates an Amazon Web Services resource association with a Connect Customer
   instance.
   """
   @spec create_integration_association(
@@ -23651,7 +24612,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Creates a traffic distribution group given an Connect Customer instance that has
+  Creates a traffic distribution group given a Connect Customer instance that has
   been replicated.
 
   The `SignInConfig` distribution is available only on a
@@ -24100,6 +25061,89 @@ defmodule AWS.Connect do
       client,
       meta,
       :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Deletes an analytics dashboard from the specified Connect Customer instance.
+  """
+  @spec delete_analytics_dashboard(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          delete_analytics_dashboard_request(),
+          list()
+        ) ::
+          {:ok, delete_analytics_dashboard_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_analytics_dashboard_errors()}
+  def delete_analytics_dashboard(
+        %Client{} = client,
+        dashboard_id,
+        instance_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/analytics-dashboards/#{AWS.Util.encode_uri(instance_id)}/#{AWS.Util.encode_uri(dashboard_id)}"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Deletes an analytics widget from the specified Connect Customer instance.
+
+  This operation fails with `ResourceInUseException` if the widget is linked from
+  a dashboard.
+  """
+  @spec delete_analytics_widget(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          delete_analytics_widget_request(),
+          list()
+        ) ::
+          {:ok, delete_analytics_widget_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, delete_analytics_widget_errors()}
+  def delete_analytics_widget(%Client{} = client, instance_id, widget_id, input, options \\ []) do
+    url_path =
+      "/analytics-widgets/#{AWS.Util.encode_uri(instance_id)}/#{AWS.Util.encode_uri(widget_id)}"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :delete,
       url_path,
       query_params,
       custom_headers ++ headers,
@@ -24790,7 +25834,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Deletes an hours of operation override in an Connect Customer hours of operation
+  Deletes an hours of operation override in a Connect Customer hours of operation
   resource.
   """
   @spec delete_hours_of_operation_override(
@@ -24882,7 +25926,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Deletes an Amazon Web Services resource association from an Connect Customer
+  Deletes an Amazon Web Services resource association from a Connect Customer
   instance.
 
   The association must not
@@ -25921,6 +26965,48 @@ defmodule AWS.Connect do
   end
 
   @doc """
+  Retrieves the full definition of an analytics dashboard in the specified Connect
+  Customer instance.
+  """
+  @spec describe_analytics_dashboard(map(), String.t() | atom(), String.t() | atom(), list()) ::
+          {:ok, describe_analytics_dashboard_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_analytics_dashboard_errors()}
+  def describe_analytics_dashboard(%Client{} = client, dashboard_id, instance_id, options \\ []) do
+    url_path =
+      "/analytics-dashboards/#{AWS.Util.encode_uri(instance_id)}/#{AWS.Util.encode_uri(dashboard_id)}"
+
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Retrieves the full definition of an analytics widget in the specified Connect
+  Customer instance.
+  """
+  @spec describe_analytics_widget(map(), String.t() | atom(), String.t() | atom(), list()) ::
+          {:ok, describe_analytics_widget_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, describe_analytics_widget_errors()}
+  def describe_analytics_widget(%Client{} = client, instance_id, widget_id, options \\ []) do
+    url_path =
+      "/analytics-widgets/#{AWS.Util.encode_uri(instance_id)}/#{AWS.Util.encode_uri(widget_id)}"
+
+    headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Describes the attached files configuration for the specified Connect Customer
   instance and attachment scope.
 
@@ -26875,7 +27961,7 @@ defmodule AWS.Connect do
 
   The view identifier can contain an optional qualifier, for example, `:$SAVED`,
   which
-  is either an actual version number or an Connect Customer managed qualifier
+  is either an actual version number or a Connect Customer managed qualifier
   `$SAVED | $LATEST`. If it is
   not supplied, then `$LATEST` is assumed for customer managed views and an error
   is returned if there is no
@@ -27046,7 +28132,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Removes the alias association between two email addresses in an Connect Customer
+  Removes the alias association between two email addresses in a Connect Customer
   instance.
 
   After
@@ -27113,7 +28199,7 @@ defmodule AWS.Connect do
 
     *
 
-  [AssociateEmailAddressAlias](https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html): Associates an email address alias with an existing email address in an
+  [AssociateEmailAddressAlias](https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html): Associates an email address alias with an existing email address in a
   Connect Customer instance.
 
     *
@@ -28593,7 +29679,7 @@ defmodule AWS.Connect do
 
   @doc """
   Imports a claimed phone number from an external service, such as Amazon Web
-  Services End User Messaging, into an
+  Services End User Messaging, into a
   Connect Customer instance.
 
   You can call this API only in the same Amazon Web Services Region where the
@@ -28741,6 +29827,62 @@ defmodule AWS.Connect do
   end
 
   @doc """
+  Retrieves a paginated list of analytics dashboard summaries for the specified
+  Connect Customer instance.
+
+  Use pagination to ensure that the operation returns quickly and successfully.
+  """
+  @spec list_analytics_dashboards(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_analytics_dashboards_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_analytics_dashboards_errors()}
+  def list_analytics_dashboards(
+        %Client{} = client,
+        instance_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        type \\ nil,
+        options \\ []
+      ) do
+    url_path = "/analytics-dashboards/#{AWS.Util.encode_uri(instance_id)}"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(type) do
+        [{"type", type} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
   Lists the association status of requested dataset ID for a given Connect
   Customer instance.
   """
@@ -28830,6 +29972,62 @@ defmodule AWS.Connect do
     query_params =
       if !is_nil(next_token) do
         [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    meta = metadata()
+
+    Request.request_rest(client, meta, :get, url_path, query_params, headers, nil, options, 200)
+  end
+
+  @doc """
+  Retrieves a paginated list of analytics widget summaries for the specified
+  Connect Customer instance.
+
+  Use pagination to ensure that the operation returns quickly and successfully.
+  """
+  @spec list_analytics_widgets(
+          map(),
+          String.t() | atom(),
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          String.t() | atom() | nil,
+          list()
+        ) ::
+          {:ok, list_analytics_widgets_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_analytics_widgets_errors()}
+  def list_analytics_widgets(
+        %Client{} = client,
+        instance_id,
+        max_results \\ nil,
+        next_token \\ nil,
+        type \\ nil,
+        options \\ []
+      ) do
+    url_path = "/analytics-widgets/#{AWS.Util.encode_uri(instance_id)}"
+    headers = []
+    query_params = []
+
+    query_params =
+      if !is_nil(max_results) do
+        [{"maxResults", max_results} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(next_token) do
+        [{"nextToken", next_token} | query_params]
+      else
+        query_params
+      end
+
+    query_params =
+      if !is_nil(type) do
+        [{"type", type} | query_params]
       else
         query_params
       end
@@ -32625,7 +33823,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Releases a phone number previously claimed to an Connect Customer instance or
+  Releases a phone number previously claimed to a Connect Customer instance or
   traffic distribution group.
 
   You can call this API
@@ -32695,11 +33893,11 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Replicates an Connect Customer instance in the specified Amazon Web Services
+  Replicates a Connect Customer instance in the specified Amazon Web Services
   Region and copies configuration
   information for Connect Customer resources across Amazon Web Services Regions.
 
-  For more information about replicating an Connect Customer instance, see [Create a replica of your existing Connect Customer
+  For more information about replicating a Connect Customer instance, see [Create a replica of your existing Connect Customer
   instance](https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html)
   in the *Connect Customer Administrator Guide*.
   """
@@ -32796,7 +33994,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches AgentStatuses in an Connect Customer instance, with optional filtering.
+  Searches AgentStatuses in a Connect Customer instance, with optional filtering.
   """
   @spec search_agent_statuses(map(), search_agent_statuses_request(), list()) ::
           {:ok, search_agent_statuses_response(), any()}
@@ -32805,6 +34003,70 @@ defmodule AWS.Connect do
           | {:error, search_agent_statuses_errors()}
   def search_agent_statuses(%Client{} = client, input, options \\ []) do
     url_path = "/search-agent-statuses"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Searches for analytics dashboards in the specified Connect Customer instance
+  using search criteria and optional tag-based filters.
+
+  Use pagination to ensure that the operation returns quickly and successfully.
+  """
+  @spec search_analytics_dashboards(map(), search_analytics_dashboards_request(), list()) ::
+          {:ok, search_analytics_dashboards_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, search_analytics_dashboards_errors()}
+  def search_analytics_dashboards(%Client{} = client, input, options \\ []) do
+    url_path = "/search-analytics-dashboards"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Searches for analytics widgets in the specified Connect Customer instance using
+  search criteria and optional tag-based filters.
+
+  Use pagination to ensure that the operation returns quickly and successfully.
+  """
+  @spec search_analytics_widgets(map(), search_analytics_widgets_request(), list()) ::
+          {:ok, search_analytics_widgets_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, search_analytics_widgets_errors()}
+  def search_analytics_widgets(%Client{} = client, input, options \\ []) do
+    url_path = "/search-analytics-widgets"
     headers = []
     custom_headers = []
     query_params = []
@@ -32860,7 +34122,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches contact evaluations in an Connect Customer instance, with optional
+  Searches contact evaluations in a Connect Customer instance, with optional
   filtering.
 
   ## Use cases
@@ -32911,7 +34173,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches the flow modules in an Connect Customer instance, with optional
+  Searches the flow modules in a Connect Customer instance, with optional
   filtering.
   """
   @spec search_contact_flow_modules(map(), search_contact_flow_modules_request(), list()) ::
@@ -32941,7 +34203,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches the flows in an Connect Customer instance, with optional filtering.
+  Searches the flows in a Connect Customer instance, with optional filtering.
   """
   @spec search_contact_flows(map(), search_contact_flows_request(), list()) ::
           {:ok, search_contact_flows_response(), any()}
@@ -32970,7 +34232,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches contacts in an Connect Customer instance.
+  Searches contacts in a Connect Customer instance.
   """
   @spec search_contacts(map(), search_contacts_request(), list()) ::
           {:ok, search_contacts_response(), any()}
@@ -33062,7 +34324,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches evaluation forms in an Connect Customer instance, with optional
+  Searches evaluation forms in a Connect Customer instance, with optional
   filtering.
 
   ## Use cases
@@ -33150,7 +34412,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches the hours of operation in an Connect Customer instance, with optional
+  Searches the hours of operation in a Connect Customer instance, with optional
   filtering.
   """
   @spec search_hours_of_operations(map(), search_hours_of_operations_request(), list()) ::
@@ -33291,7 +34553,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches prompts in an Connect Customer instance, with optional filtering.
+  Searches prompts in a Connect Customer instance, with optional filtering.
   """
   @spec search_prompts(map(), search_prompts_request(), list()) ::
           {:ok, search_prompts_response(), any()}
@@ -33320,7 +34582,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches queues in an Connect Customer instance, with optional filtering.
+  Searches queues in a Connect Customer instance, with optional filtering.
   """
   @spec search_queues(map(), search_queues_request(), list()) ::
           {:ok, search_queues_response(), any()}
@@ -33349,8 +34611,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches quick connects in an Connect Customer instance, with optional
-  filtering.
+  Searches quick connects in a Connect Customer instance, with optional filtering.
   """
   @spec search_quick_connects(map(), search_quick_connects_request(), list()) ::
           {:ok, search_quick_connects_response(), any()}
@@ -33379,7 +34640,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches tags used in an Connect Customer instance using optional search
+  Searches tags used in a Connect Customer instance using optional search
   criteria.
   """
   @spec search_resource_tags(map(), search_resource_tags_request(), list()) ::
@@ -33409,7 +34670,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches routing profiles in an Connect Customer instance, with optional
+  Searches routing profiles in a Connect Customer instance, with optional
   filtering.
 
   `SearchRoutingProfiles` does not populate LastModifiedRegion, LastModifiedTime,
@@ -33445,7 +34706,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches rules in an Connect Customer instance, with optional filtering.
+  Searches rules in a Connect Customer instance, with optional filtering.
   """
   @spec search_rules(map(), search_rules_request(), list()) ::
           {:ok, search_rules_response(), any()}
@@ -33474,7 +34735,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches security profiles in an Connect Customer instance, with optional
+  Searches security profiles in a Connect Customer instance, with optional
   filtering.
 
   For information about security profiles, see [Security Profiles](https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html)
@@ -33540,7 +34801,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches UserHierarchyGroups in an Connect Customer instance, with optional
+  Searches UserHierarchyGroups in a Connect Customer instance, with optional
   filtering.
 
   The UserHierarchyGroup with `"LevelId": "0"` is the foundation for building
@@ -33574,7 +34835,7 @@ defmodule AWS.Connect do
   end
 
   @doc """
-  Searches users in an Connect Customer instance, with optional filtering.
+  Searches users in a Connect Customer instance, with optional filtering.
 
   `AfterContactWorkTimeLimit` is returned in milliseconds.
   """
@@ -34701,7 +35962,13 @@ defmodule AWS.Connect do
     *
   MONITOR
 
-  Chat and task contacts can be terminated in any state, regardless of initiation
+  For voice contacts that use these initiation methods, `StopContact` returns
+  `InvalidRequestException`. If the contact has already disconnected,
+  `StopContact` may
+  result in receiving its contact record more than once. For more information, see
+  *Important things to know* in [Data model for contact records](https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html).
+
+  You can end chat and task contacts in any state, regardless of initiation
   method.
   """
   @spec stop_contact(map(), stop_contact_request(), list()) ::
@@ -35197,6 +36464,192 @@ defmodule AWS.Connect do
   def update_agent_status(%Client{} = client, agent_status_id, instance_id, input, options \\ []) do
     url_path =
       "/agent-status/#{AWS.Util.encode_uri(instance_id)}/#{AWS.Util.encode_uri(agent_status_id)}"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates the content of an analytics dashboard in the specified Connect Customer
+  instance: its data segments, filters, filter options, template, and widgets.
+
+  To update the name, description, status, or owner, use
+  `UpdateAnalyticsDashboardMetadata`.
+  """
+  @spec update_analytics_dashboard_content(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          update_analytics_dashboard_content_request(),
+          list()
+        ) ::
+          {:ok, update_analytics_dashboard_content_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_analytics_dashboard_content_errors()}
+  def update_analytics_dashboard_content(
+        %Client{} = client,
+        dashboard_id,
+        instance_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/analytics-dashboards/#{AWS.Util.encode_uri(instance_id)}/#{AWS.Util.encode_uri(dashboard_id)}/content"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates the name, description, status, and owner of an analytics dashboard in
+  the specified Connect Customer instance.
+
+  To update the widgets, filters, or data segments, use
+  `UpdateAnalyticsDashboardContent`.
+  """
+  @spec update_analytics_dashboard_metadata(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          update_analytics_dashboard_metadata_request(),
+          list()
+        ) ::
+          {:ok, update_analytics_dashboard_metadata_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_analytics_dashboard_metadata_errors()}
+  def update_analytics_dashboard_metadata(
+        %Client{} = client,
+        dashboard_id,
+        instance_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/analytics-dashboards/#{AWS.Util.encode_uri(instance_id)}/#{AWS.Util.encode_uri(dashboard_id)}/metadata"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates the presentation and metric configuration of an analytics widget in the
+  specified Connect Customer instance.
+
+  To update the name, description, or status, use `UpdateAnalyticsWidgetMetadata`.
+  """
+  @spec update_analytics_widget_content(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          update_analytics_widget_content_request(),
+          list()
+        ) ::
+          {:ok, update_analytics_widget_content_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_analytics_widget_content_errors()}
+  def update_analytics_widget_content(
+        %Client{} = client,
+        instance_id,
+        widget_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/analytics-widgets/#{AWS.Util.encode_uri(instance_id)}/#{AWS.Util.encode_uri(widget_id)}/content"
+
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Updates the name, description, and status of an analytics widget in the
+  specified Connect Customer instance.
+
+  To update the presentation or the metrics, use `UpdateAnalyticsWidgetContent`.
+  """
+  @spec update_analytics_widget_metadata(
+          map(),
+          String.t() | atom(),
+          String.t() | atom(),
+          update_analytics_widget_metadata_request(),
+          list()
+        ) ::
+          {:ok, update_analytics_widget_metadata_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, update_analytics_widget_metadata_errors()}
+  def update_analytics_widget_metadata(
+        %Client{} = client,
+        instance_id,
+        widget_id,
+        input,
+        options \\ []
+      ) do
+    url_path =
+      "/analytics-widgets/#{AWS.Util.encode_uri(instance_id)}/#{AWS.Util.encode_uri(widget_id)}/metadata"
 
     headers = []
     custom_headers = []

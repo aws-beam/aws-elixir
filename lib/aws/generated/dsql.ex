@@ -79,13 +79,16 @@ defmodule AWS.DSQL do
         optional("bypassPolicyLockoutSafetyCheck") => boolean(),
         optional("clientToken") => String.t() | atom(),
         optional("deletionProtectionEnabled") => boolean(),
+        optional("earlyAccess") => list(String.t() | atom()),
+        optional("ephemeral") => String.t() | atom(),
         optional("kmsEncryptionKey") => String.t() | atom(),
         optional("metricGroups") => list(metric_group_request()),
         optional("multiRegionProperties") => multi_region_properties(),
         optional("policy") => String.t() | atom(),
         optional("recoveryPeriodInDays") => integer(),
         optional("source") => list(),
-        optional("tags") => map()
+        optional("tags") => map(),
+        optional("versions") => list(create_cluster_version_entry())
       }
 
   """
@@ -99,18 +102,32 @@ defmodule AWS.DSQL do
         "arn" => String.t() | atom(),
         "creationTime" => non_neg_integer(),
         "deletionProtectionEnabled" => boolean(),
+        "earlyAccess" => list(String.t() | atom()),
         "encryptionDetails" => encryption_details(),
         "endpoint" => String.t() | atom(),
+        "ephemeral" => ephemeral_details(),
         "identifier" => String.t() | atom(),
         "metricGroups" => list(metric_group_response()),
         "multiRegionProperties" => multi_region_properties(),
         "recoveryDetails" => recovery_details(),
         "source" => list(),
-        "status" => list(any())
+        "status" => list(any()),
+        "versions" => list(version_entry_response())
       }
 
   """
   @type create_cluster_output() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      create_cluster_version_entry() :: %{
+        "version" => String.t() | atom()
+      }
+
+  """
+  @type create_cluster_version_entry() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -235,6 +252,17 @@ defmodule AWS.DSQL do
 
   ## Example:
 
+      ephemeral_details() :: %{
+        "clusterWillBeDeletedAt" => [non_neg_integer()]
+      }
+
+  """
+  @type ephemeral_details() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       get_cluster_input() :: %{
         optional("includeDeleted") => boolean()
       }
@@ -252,8 +280,10 @@ defmodule AWS.DSQL do
         "creationTime" => non_neg_integer(),
         "deletionProtectionEnabled" => boolean(),
         "deletionTime" => non_neg_integer(),
+        "earlyAccess" => list(String.t() | atom()),
         "encryptionDetails" => encryption_details(),
         "endpoint" => String.t() | atom(),
+        "ephemeral" => ephemeral_details(),
         "identifier" => String.t() | atom(),
         "metricGroups" => list(metric_group_response()),
         "multiRegionProperties" => multi_region_properties(),
@@ -261,7 +291,8 @@ defmodule AWS.DSQL do
         "source" => list(),
         "status" => list(any()),
         "statusReason" => cluster_status_reason(),
-        "tags" => map()
+        "tags" => map(),
+        "versions" => list(version_entry_response())
       }
 
   """
@@ -685,6 +716,20 @@ defmodule AWS.DSQL do
   """
   @type validation_exception_field() :: %{(String.t() | atom()) => any()}
 
+  @typedoc """
+
+  ## Example:
+
+      version_entry_response() :: %{
+        "action" => list(any()),
+        "status" => list(any()),
+        "statusReason" => [String.t() | atom()],
+        "version" => String.t() | atom()
+      }
+
+  """
+  @type version_entry_response() :: %{(String.t() | atom()) => any()}
+
   @type create_cluster_errors() ::
           validation_exception()
           | service_quota_exceeded_exception()
@@ -753,9 +798,9 @@ defmodule AWS.DSQL do
   The CreateCluster API allows you to create both single-Region clusters and
   multi-Region clusters.
 
-  Use the *multiRegionProperties* parameter to create a cluster that is part of a
-  multi-Region cluster. A multi-Region cluster has either two peer Regions and a
-  witness Region, or three peer Regions and no witness Region.
+  Use the *multiRegionProperties* parameter to create a multi-Region cluster. A
+  multi-Region cluster has either two peer Regions and a witness Region, or three
+  peer Regions and no witness Region.
 
   Creating multi-Region clusters requires additional IAM permissions beyond those
   needed for single-Region clusters, as detailed in the ## Required permissions

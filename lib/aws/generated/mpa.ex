@@ -174,6 +174,17 @@ defmodule AWS.MPA do
 
   ## Example:
 
+      deletion_failure_detail() :: %{
+        "ServiceName" => String.t() | atom()
+      }
+
+  """
+  @type deletion_failure_detail() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       filter() :: %{
         "FieldName" => list(any()),
         "Operator" => list(any()),
@@ -201,6 +212,7 @@ defmodule AWS.MPA do
         "Approvers" => list(get_approval_team_response_approver()),
         "Arn" => String.t() | atom(),
         "CreationTime" => non_neg_integer(),
+        "DeletionFailureDetails" => list(deletion_failure_detail()),
         "Description" => String.t() | atom(),
         "LastUpdateTime" => non_neg_integer(),
         "Name" => String.t() | atom(),

@@ -254,6 +254,7 @@ defmodule AWS.MediaLive do
   ## Example:
 
       audio_description() :: %{
+        "AribDynamicAudioTrack" => integer(),
         "AudioDashRoles" => list(list(any())()),
         "AudioNormalizationSettings" => audio_normalization_settings(),
         "AudioSelectorName" => String.t() | atom(),

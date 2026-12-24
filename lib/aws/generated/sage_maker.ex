@@ -25463,14 +25463,11 @@ defmodule AWS.SageMaker do
   end
 
   @doc """
-  Replaces specific nodes within a SageMaker HyperPod cluster with new hardware.
+  Replaces specific nodes within a SageMaker HyperPod cluster with new instances.
 
   `BatchReplaceClusterNodes` terminates the specified instances and provisions new
-  replacement instances with the same configuration but fresh hardware. The Amazon
+  replacement instances with the same configuration but freshly booted. The Amazon
   Machine Image (AMI) and instance configuration remain the same.
-
-  This operation is useful for recovering from hardware failures or persistent
-  issues that cannot be resolved through a reboot.
 
      **Data Loss Warning:** Replacing nodes destroys all instance
   volumes, including both root and secondary volumes. All data stored on these

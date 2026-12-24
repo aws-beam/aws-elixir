@@ -129,6 +129,7 @@ defmodule AWS.ConnectCampaignsV2 do
       channel_subtype_config() :: %{
         "email" => email_channel_subtype_config(),
         "sms" => sms_channel_subtype_config(),
+        "task" => task_channel_subtype_config(),
         "telephony" => telephony_channel_subtype_config(),
         "whatsApp" => whats_app_channel_subtype_config()
       }
@@ -1013,6 +1014,19 @@ defmodule AWS.ConnectCampaignsV2 do
 
   ## Example:
 
+      segment_attribute_value() :: %{
+        "valueInteger" => [integer()],
+        "valueMap" => map(),
+        "valueString" => [String.t() | atom()]
+      }
+
+  """
+  @type segment_attribute_value() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       service_quota_exceeded_exception() :: %{
         "message" => [String.t() | atom()],
         "xAmzErrorType" => String.t() | atom()
@@ -1146,6 +1160,65 @@ defmodule AWS.ConnectCampaignsV2 do
 
   """
   @type tag_resource_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      task_channel_subtype_config() :: %{
+        "capacity" => float(),
+        "connectQueueId" => String.t() | atom(),
+        "defaultOutboundConfig" => task_outbound_config(),
+        "outboundMode" => list()
+      }
+
+  """
+  @type task_channel_subtype_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      task_channel_subtype_parameters() :: %{
+        "attributes" => map(),
+        "contactFlowId" => String.t() | atom(),
+        "previousContactId" => String.t() | atom(),
+        "quickConnectId" => String.t() | atom(),
+        "references" => map(),
+        "relatedContactId" => String.t() | atom(),
+        "scheduledTime" => non_neg_integer(),
+        "segmentAttributes" => map(),
+        "taskDescription" => String.t() | atom(),
+        "taskName" => String.t() | atom(),
+        "taskTemplateId" => String.t() | atom()
+      }
+
+  """
+  @type task_channel_subtype_parameters() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      task_outbound_config() :: %{
+        "contactFlowId" => String.t() | atom(),
+        "taskTemplateId" => String.t() | atom()
+      }
+
+  """
+  @type task_outbound_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      task_reference() :: %{
+        "type" => String.t() | atom(),
+        "value" => String.t() | atom()
+      }
+
+  """
+  @type task_reference() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 

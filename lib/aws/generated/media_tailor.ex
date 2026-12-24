@@ -635,6 +635,20 @@ defmodule AWS.MediaTailor do
 
   ## Example:
 
+      dash_node_processor_configuration() :: %{
+        "NodeFilter" => list(list(any())()),
+        "Output" => map(),
+        "RunCondition" => String.t() | atom(),
+        "Runtime" => list(any())
+      }
+
+  """
+  @type dash_node_processor_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       dash_playlist_settings() :: %{
         "ManifestWindowSeconds" => integer(),
         "MinBufferTimeSeconds" => integer(),
@@ -1041,6 +1055,7 @@ defmodule AWS.MediaTailor do
         "AwsServiceRequestConfiguration" => aws_service_request_configuration(),
         "ConcurrentExecutorConfiguration" => concurrent_executor_configuration(),
         "CustomOutputConfiguration" => custom_output_configuration(),
+        "DashNodeProcessorConfiguration" => dash_node_processor_configuration(),
         "Description" => String.t() | atom(),
         "FunctionId" => String.t() | atom(),
         "FunctionType" => list(any()),
@@ -1551,6 +1566,7 @@ defmodule AWS.MediaTailor do
         "AwsServiceRequestConfiguration" => aws_service_request_configuration(),
         "ConcurrentExecutorConfiguration" => concurrent_executor_configuration(),
         "CustomOutputConfiguration" => custom_output_configuration(),
+        "DashNodeProcessorConfiguration" => dash_node_processor_configuration(),
         "Description" => String.t() | atom(),
         "FunctionId" => String.t() | atom(),
         "FunctionType" => list(any()),
@@ -1713,6 +1729,7 @@ defmodule AWS.MediaTailor do
         optional("AwsServiceRequestConfiguration") => aws_service_request_configuration(),
         optional("ConcurrentExecutorConfiguration") => concurrent_executor_configuration(),
         optional("CustomOutputConfiguration") => custom_output_configuration(),
+        optional("DashNodeProcessorConfiguration") => dash_node_processor_configuration(),
         optional("Description") => String.t() | atom(),
         optional("HlsTagProcessorConfiguration") => hls_tag_processor_configuration(),
         optional("HttpRequestConfiguration") => http_request_configuration(),
@@ -1734,6 +1751,7 @@ defmodule AWS.MediaTailor do
         "AwsServiceRequestConfiguration" => aws_service_request_configuration(),
         "ConcurrentExecutorConfiguration" => concurrent_executor_configuration(),
         "CustomOutputConfiguration" => custom_output_configuration(),
+        "DashNodeProcessorConfiguration" => dash_node_processor_configuration(),
         "Description" => String.t() | atom(),
         "FunctionId" => String.t() | atom(),
         "FunctionType" => list(any()),

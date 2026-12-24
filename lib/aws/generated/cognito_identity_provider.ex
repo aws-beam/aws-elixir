@@ -640,6 +640,7 @@ defmodule AWS.CognitoIdentityProvider do
       
       admin_reset_user_password_request() :: %{
         optional("ClientMetadata") => map(),
+        optional("MessageAction") => list(any()),
         required("UserPoolId") => String.t() | atom(),
         required("Username") => String.t() | atom()
       }
@@ -939,6 +940,30 @@ defmodule AWS.CognitoIdentityProvider do
 
   ## Example:
       
+      associate_managed_login_branding_request() :: %{
+        required("ClientId") => String.t() | atom(),
+        required("ManagedLoginBrandingId") => String.t() | atom(),
+        required("UserPoolId") => String.t() | atom()
+      }
+      
+  """
+  @type associate_managed_login_branding_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_managed_login_branding_response() :: %{
+        "ManagedLoginBrandingAssociation" => managed_login_branding_association_type()
+      }
+      
+  """
+  @type associate_managed_login_branding_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       associate_software_token_request() :: %{
         optional("AccessToken") => String.t() | atom(),
         optional("Session") => String.t() | atom()
@@ -958,6 +983,30 @@ defmodule AWS.CognitoIdentityProvider do
       
   """
   @type associate_software_token_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_terms_request() :: %{
+        required("ClientId") => String.t() | atom(),
+        required("TermsId") => String.t() | atom(),
+        required("UserPoolId") => String.t() | atom()
+      }
+      
+  """
+  @type associate_terms_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      associate_terms_response() :: %{
+        "TermsAssociation" => terms_association_type()
+      }
+      
+  """
+  @type associate_terms_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1441,9 +1490,10 @@ defmodule AWS.CognitoIdentityProvider do
       
       create_managed_login_branding_request() :: %{
         optional("Assets") => list(asset_type()),
+        optional("ClientId") => String.t() | atom(),
+        optional("ManagedLoginBrandingName") => String.t() | atom(),
         optional("Settings") => any(),
         optional("UseCognitoProvidedValues") => boolean(),
-        required("ClientId") => String.t() | atom(),
         required("UserPoolId") => String.t() | atom()
       }
       
@@ -1491,8 +1541,8 @@ defmodule AWS.CognitoIdentityProvider do
   ## Example:
       
       create_terms_request() :: %{
+        optional("ClientId") => String.t() | atom(),
         optional("Links") => map(),
-        required("ClientId") => String.t() | atom(),
         required("Enforcement") => list(any()),
         required("TermsName") => String.t() | atom(),
         required("TermsSource") => list(any()),
@@ -2308,6 +2358,50 @@ defmodule AWS.CognitoIdentityProvider do
       
   """
   @type device_type() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_managed_login_branding_request() :: %{
+        required("ClientId") => String.t() | atom(),
+        required("ManagedLoginBrandingId") => String.t() | atom(),
+        required("UserPoolId") => String.t() | atom()
+      }
+      
+  """
+  @type disassociate_managed_login_branding_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_managed_login_branding_response() :: %{}
+      
+  """
+  @type disassociate_managed_login_branding_response() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_terms_request() :: %{
+        required("ClientId") => String.t() | atom(),
+        required("TermsId") => String.t() | atom(),
+        required("UserPoolId") => String.t() | atom()
+      }
+      
+  """
+  @type disassociate_terms_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      disassociate_terms_response() :: %{}
+      
+  """
+  @type disassociate_terms_response() :: %{}
 
   @typedoc """
 
@@ -3433,6 +3527,57 @@ defmodule AWS.CognitoIdentityProvider do
 
   ## Example:
       
+      list_managed_login_branding_associations_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("ManagedLoginBrandingId") => String.t() | atom(),
+        required("UserPoolId") => String.t() | atom()
+      }
+      
+  """
+  @type list_managed_login_branding_associations_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_managed_login_branding_associations_response() :: %{
+        "ManagedLoginBrandingAssociations" => list(managed_login_branding_association_type()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_managed_login_branding_associations_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_managed_login_brandings_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("UserPoolId") => String.t() | atom()
+      }
+      
+  """
+  @type list_managed_login_brandings_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_managed_login_brandings_response() :: %{
+        "ManagedLoginBrandings" => list(managed_login_brandings_description_type()),
+        "NextToken" => String.t() | atom()
+      }
+      
+  """
+  @type list_managed_login_brandings_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       list_point_in_time_recoveries_request() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
@@ -3500,6 +3645,32 @@ defmodule AWS.CognitoIdentityProvider do
       
   """
   @type list_tags_for_resource_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_terms_associations_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        required("TermsId") => String.t() | atom(),
+        required("UserPoolId") => String.t() | atom()
+      }
+      
+  """
+  @type list_terms_associations_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      list_terms_associations_response() :: %{
+        "NextToken" => String.t() | atom(),
+        "TermsAssociations" => list(terms_association_type())
+      }
+      
+  """
+  @type list_terms_associations_response() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3783,6 +3954,20 @@ defmodule AWS.CognitoIdentityProvider do
 
   ## Example:
       
+      managed_login_branding_association_type() :: %{
+        "ClientId" => String.t() | atom(),
+        "CreationDate" => non_neg_integer(),
+        "ManagedLoginBrandingId" => String.t() | atom(),
+        "UserPoolId" => String.t() | atom()
+      }
+      
+  """
+  @type managed_login_branding_association_type() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       managed_login_branding_exists_exception() :: %{
         "message" => String.t() | atom()
       }
@@ -3799,6 +3984,7 @@ defmodule AWS.CognitoIdentityProvider do
         "CreationDate" => non_neg_integer(),
         "LastModifiedDate" => non_neg_integer(),
         "ManagedLoginBrandingId" => String.t() | atom(),
+        "ManagedLoginBrandingName" => String.t() | atom(),
         "Settings" => any(),
         "UseCognitoProvidedValues" => boolean(),
         "UserPoolId" => String.t() | atom()
@@ -3806,6 +3992,22 @@ defmodule AWS.CognitoIdentityProvider do
       
   """
   @type managed_login_branding_type() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      managed_login_brandings_description_type() :: %{
+        "CreationDate" => non_neg_integer(),
+        "LastModifiedDate" => non_neg_integer(),
+        "ManagedLoginBrandingId" => String.t() | atom(),
+        "ManagedLoginBrandingName" => String.t() | atom(),
+        "UseCognitoProvidedValues" => boolean(),
+        "UserPoolId" => String.t() | atom()
+      }
+      
+  """
+  @type managed_login_brandings_description_type() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -4793,6 +4995,20 @@ defmodule AWS.CognitoIdentityProvider do
 
   ## Example:
       
+      terms_association_type() :: %{
+        "ClientId" => String.t() | atom(),
+        "CreationDate" => non_neg_integer(),
+        "TermsId" => String.t() | atom(),
+        "UserPoolId" => String.t() | atom()
+      }
+      
+  """
+  @type terms_association_type() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       terms_description_type() :: %{
         "CreationDate" => non_neg_integer(),
         "Enforcement" => list(any()),
@@ -5140,6 +5356,7 @@ defmodule AWS.CognitoIdentityProvider do
       update_managed_login_branding_request() :: %{
         optional("Assets") => list(asset_type()),
         optional("ManagedLoginBrandingId") => String.t() | atom(),
+        optional("ManagedLoginBrandingName") => String.t() | atom(),
         optional("Settings") => any(),
         optional("UseCognitoProvidedValues") => boolean(),
         optional("UserPoolId") => String.t() | atom()
@@ -6251,6 +6468,15 @@ defmodule AWS.CognitoIdentityProvider do
           | invalid_parameter_exception()
           | internal_error_exception()
 
+  @type associate_managed_login_branding_errors() ::
+          too_many_requests_exception()
+          | resource_not_found_exception()
+          | operation_not_enabled_exception()
+          | not_authorized_exception()
+          | invalid_parameter_exception()
+          | internal_error_exception()
+          | concurrent_modification_exception()
+
   @type associate_software_token_errors() ::
           software_token_mfa_not_found_exception()
           | resource_not_found_exception()
@@ -6259,6 +6485,15 @@ defmodule AWS.CognitoIdentityProvider do
           | invalid_parameter_exception()
           | internal_error_exception()
           | forbidden_exception()
+          | concurrent_modification_exception()
+
+  @type associate_terms_errors() ::
+          too_many_requests_exception()
+          | resource_not_found_exception()
+          | operation_not_enabled_exception()
+          | not_authorized_exception()
+          | invalid_parameter_exception()
+          | internal_error_exception()
           | concurrent_modification_exception()
 
   @type cancel_point_in_time_recovery_errors() ::
@@ -6706,6 +6941,24 @@ defmodule AWS.CognitoIdentityProvider do
           | invalid_parameter_exception()
           | internal_error_exception()
 
+  @type disassociate_managed_login_branding_errors() ::
+          too_many_requests_exception()
+          | resource_not_found_exception()
+          | operation_not_enabled_exception()
+          | not_authorized_exception()
+          | invalid_parameter_exception()
+          | internal_error_exception()
+          | concurrent_modification_exception()
+
+  @type disassociate_terms_errors() ::
+          too_many_requests_exception()
+          | resource_not_found_exception()
+          | operation_not_enabled_exception()
+          | not_authorized_exception()
+          | invalid_parameter_exception()
+          | internal_error_exception()
+          | concurrent_modification_exception()
+
   @type forget_device_errors() ::
           user_not_found_exception()
           | user_not_confirmed_exception()
@@ -6989,6 +7242,22 @@ defmodule AWS.CognitoIdentityProvider do
           | invalid_parameter_exception()
           | internal_error_exception()
 
+  @type list_managed_login_branding_associations_errors() ::
+          too_many_requests_exception()
+          | resource_not_found_exception()
+          | operation_not_enabled_exception()
+          | not_authorized_exception()
+          | invalid_parameter_exception()
+          | internal_error_exception()
+
+  @type list_managed_login_brandings_errors() ::
+          too_many_requests_exception()
+          | resource_not_found_exception()
+          | operation_not_enabled_exception()
+          | not_authorized_exception()
+          | invalid_parameter_exception()
+          | internal_error_exception()
+
   @type list_point_in_time_recoveries_errors() ::
           too_many_requests_exception()
           | resource_not_found_exception()
@@ -7015,6 +7284,14 @@ defmodule AWS.CognitoIdentityProvider do
           | internal_error_exception()
 
   @type list_terms_errors() ::
+          too_many_requests_exception()
+          | resource_not_found_exception()
+          | operation_not_enabled_exception()
+          | not_authorized_exception()
+          | invalid_parameter_exception()
+          | internal_error_exception()
+
+  @type list_terms_associations_errors() ::
           too_many_requests_exception()
           | resource_not_found_exception()
           | operation_not_enabled_exception()
@@ -7570,6 +7847,9 @@ defmodule AWS.CognitoIdentityProvider do
 
   Supports up to 2 active secrets per app client for zero-downtime credential
   rotation workflows.
+
+  `DescribeUserPoolClient` and `UpdateUserPoolClient` don't
+  return secrets that you add with this operation.
   """
   @spec add_user_pool_client_secret(map(), add_user_pool_client_secret_request(), list()) ::
           {:ok, add_user_pool_client_secret_response(), any()}
@@ -8923,6 +9203,60 @@ defmodule AWS.CognitoIdentityProvider do
   end
 
   @doc """
+  Assigns an Amazon Cognito managed login branding style to an app client.
+
+  The app client then
+  displays that style in managed login. You can assign one style to multiple app
+  clients
+  and reuse a single style across your user pool.
+
+  When the app client currently displays another style, this operation moves it to
+  the
+  requested style in one step, so that managed login is never without a style. The
+  style
+  that the app client left remains in your user pool, even when it has no other
+  app
+  clients. You can assign it to app clients again, or delete it.
+
+  When the app client already displays the requested style, this operation changes
+  nothing and returns the existing assignment.
+
+  You can assign a style to a maximum of 100 app clients. For more information
+  about
+  quotas, see [Quotas in Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html).
+
+  Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+  requests for this API operation. For
+  this operation, you must use IAM credentials to authorize requests, and you must
+  grant yourself the corresponding IAM permission in a policy.
+
+  ## Learn more
+
+    
+
+  [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+
+    
+
+  [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+  """
+  @spec associate_managed_login_branding(
+          map(),
+          associate_managed_login_branding_request(),
+          list()
+        ) ::
+          {:ok, associate_managed_login_branding_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, associate_managed_login_branding_errors()}
+  def associate_managed_login_branding(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AssociateManagedLoginBranding", input, options)
+  end
+
+  @doc """
   Begins setup of time-based one-time password (TOTP) multi-factor authentication
   (MFA)
   for a user, with a unique private key that Amazon Cognito generates and returns
@@ -8955,6 +9289,63 @@ defmodule AWS.CognitoIdentityProvider do
       metadata()
 
     Request.request_post(client, meta, "AssociateSoftwareToken", input, options)
+  end
+
+  @doc """
+  Assigns a set of Amazon Cognito terms documents to an app client.
+
+  The app client then displays
+  links to those documents in the sign-up page of managed login. You can assign
+  one set of
+  terms documents to multiple app clients and reuse a single set across your user
+  pool.
+
+  An app client displays one set of terms documents for each `TermsName`, for
+  example one `terms-of-use` document and one `privacy-policy`
+  document. When the app client is already assigned another set with the same
+  `TermsName`, this operation moves it to the requested set in one step.
+  The set that the app client left remains in your user pool, even when it has no
+  other
+  app clients. You can assign it to app clients again, or delete it.
+
+  When the `TermsName` differs, the app client keeps its existing assignment
+  and gains an additional one.
+
+  When the app client is already assigned the requested terms documents, this
+  operation
+  changes nothing and returns the existing assignment.
+
+  You can assign a set of terms documents to a maximum of 100 app clients. For
+  more
+  information about quotas, see [Quotas in Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html).
+
+  For more information, see [Terms documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+  Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+  requests for this API operation. For
+  this operation, you must use IAM credentials to authorize requests, and you must
+  grant yourself the corresponding IAM permission in a policy.
+
+  ## Learn more
+
+    
+
+  [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+
+    
+
+  [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+  """
+  @spec associate_terms(map(), associate_terms_request(), list()) ::
+          {:ok, associate_terms_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, associate_terms_errors()}
+  def associate_terms(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "AssociateTerms", input, options)
   end
 
   @doc """
@@ -9142,11 +9533,11 @@ defmodule AWS.CognitoIdentityProvider do
   @doc """
   Creates a Client ID Metadata Document (CIMD) policy for an app client.
 
-  A CIMD policy
-  lets OAuth clients identify themselves to your user pool with an HTTPS URL as
-  their
-  client ID. Amazon Cognito retrieves the client metadata document from that URL
-  and
+  With a CIMD
+  policy, OAuth clients can identify themselves to your user pool with an HTTPS
+  URL as
+  their client ID. Amazon Cognito retrieves the client metadata document from that
+  URL and
   accepts the client only when the URL matches one of the URL patterns in the
   policy.
 
@@ -9247,12 +9638,14 @@ defmodule AWS.CognitoIdentityProvider do
   end
 
   @doc """
-  Creates a new set of branding settings for a user pool style and associates it
-  with an
-  app client.
+  Creates a new set of branding settings for a user pool style in Amazon Cognito.
 
-  This operation is the programmatic option for the creation of a new style in
-  the branding editor.
+  This operation
+  programmatically creates a new style in the branding editor.
+
+  To assign the new style to an app client immediately, provide a
+  `ClientId`. To create a style that you want to assign to app clients
+  later, omit `ClientId` and then assign the style with .
 
   Provides values for UI customization in a `Settings` JSON object and image
   files in an `Assets` array. To send the JSON object `Document`
@@ -9335,12 +9728,16 @@ defmodule AWS.CognitoIdentityProvider do
   end
 
   @doc """
-  Creates terms documents for the requested app client.
+  Creates terms documents in an Amazon Cognito user pool.
 
-  When Terms and conditions and
-  Privacy policy documents are configured, the app client displays links to them
-  in the
-  sign-up page of managed login for the app client.
+  When Terms and conditions and Privacy
+  policy documents are configured, an app client that is assigned them displays
+  links to
+  them in the sign-up page of managed login for the app client.
+
+  To assign the new terms documents to an app client immediately, provide a
+  `ClientId`. To create terms documents that you want to assign to app
+  clients later, omit `ClientId` and then assign them with .
 
   You can provide URLs for terms documents in the languages that are supported by
   [managed login localization](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization).
@@ -9719,6 +10116,10 @@ defmodule AWS.CognitoIdentityProvider do
   you
   create a new style or switch the domain branding version.
 
+  You can't delete a style that more than one app client displays. Remove the
+  additional assignments with
+  before you delete the style.
+
   Amazon Cognito evaluates Identity and Access Management (IAM) policies in
   requests for this API operation. For
   this operation, you must use IAM credentials to authorize requests, and you must
@@ -9784,6 +10185,10 @@ defmodule AWS.CognitoIdentityProvider do
 
   @doc """
   Deletes the terms documents with the requested ID from your app client.
+
+  You can't delete terms documents that more than one app client displays.
+  Remove the additional assignments with before
+  you delete the documents.
 
   Amazon Cognito evaluates Identity and Access Management (IAM) policies in
   requests for this API operation. For
@@ -9909,6 +10314,11 @@ defmodule AWS.CognitoIdentityProvider do
 
   After you delete an app client, users can no longer
   sign in to the associated application.
+
+  Deleting an app client doesn't delete the managed login branding style or the
+  terms documents that the app client displayed. Those resources remain in your
+  user
+  pool, and you can assign them to other app clients or delete them.
   """
   @spec delete_user_pool_client(map(), delete_user_pool_client_request(), list()) ::
           {:ok, nil, any()}
@@ -9926,6 +10336,10 @@ defmodule AWS.CognitoIdentityProvider do
   Deletes a specific client secret from a user pool app client.
 
   You cannot delete the last remaining secret for an app client.
+
+  When you delete the secret that the app client had when you created it,
+  `DescribeUserPoolClient` and `UpdateUserPoolClient` no longer
+  return `ClientSecret` for the app client.
   """
   @spec delete_user_pool_client_secret(map(), delete_user_pool_client_secret_request(), list()) ::
           {:ok, delete_user_pool_client_secret_response(), any()}
@@ -10314,6 +10728,15 @@ defmodule AWS.CognitoIdentityProvider do
   configuration to another app client. For more information about app clients, see
   [App clients](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html).
 
+  The response includes `ClientSecret` only when Amazon Cognito generated the app
+  client's original secret and you haven't deleted it. The response doesn't
+  include custom secrets that you provided, or secrets that you added with
+  `AddUserPoolClientSecret`. After you delete the original secret with
+  `DeleteUserPoolClientSecret`, the response doesn't include
+  `ClientSecret`. To get the IDs and creation dates of all of an app
+  client's secrets without their values, use
+  `ListUserPoolClientSecrets`.
+
   Amazon Cognito evaluates Identity and Access Management (IAM) policies in
   requests for this API operation. For
   this operation, you must use IAM credentials to authorize requests, and you must
@@ -10377,6 +10800,98 @@ defmodule AWS.CognitoIdentityProvider do
       metadata()
 
     Request.request_post(client, meta, "DescribeUserPoolDomain", input, options)
+  end
+
+  @doc """
+  Removes the assignment of a managed login branding style from an app client.
+
+  The app
+  client then displays the default Amazon Cognito style in managed login.
+
+  The branding style remains in your user pool, even when the requested app client
+  was
+  its last one. You can assign it to app clients again, or delete it with .
+
+  When the requested app client doesn't display the requested style, this
+  operation
+  changes nothing and succeeds. When the requested style doesn't exist, this
+  operation
+  returns a `ResourceNotFoundException` error.
+
+  Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+  requests for this API operation. For
+  this operation, you must use IAM credentials to authorize requests, and you must
+  grant yourself the corresponding IAM permission in a policy.
+
+  ## Learn more
+
+    
+
+  [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+
+    
+
+  [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+  """
+  @spec disassociate_managed_login_branding(
+          map(),
+          disassociate_managed_login_branding_request(),
+          list()
+        ) ::
+          {:ok, disassociate_managed_login_branding_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, disassociate_managed_login_branding_errors()}
+  def disassociate_managed_login_branding(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DisassociateManagedLoginBranding", input, options)
+  end
+
+  @doc """
+  Removes the assignment of a set of terms documents from an app client.
+
+  The sign-up
+  page of managed login for the app client stops displaying links to those
+  documents.
+
+  The terms documents remain in your user pool, even when the requested app client
+  was
+  their last one. You can assign them to app clients again, or delete them with .
+
+  When the requested app client isn't assigned the requested terms documents, this
+  operation changes nothing and succeeds. When the requested terms documents don't
+  exist,
+  this operation returns a `ResourceNotFoundException` error.
+
+  For more information, see [Terms documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+  Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+  requests for this API operation. For
+  this operation, you must use IAM credentials to authorize requests, and you must
+  grant yourself the corresponding IAM permission in a policy.
+
+  ## Learn more
+
+    
+
+  [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+
+    
+
+  [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+  """
+  @spec disassociate_terms(map(), disassociate_terms_request(), list()) ::
+          {:ok, disassociate_terms_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, disassociate_terms_errors()}
+  def disassociate_terms(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "DisassociateTerms", input, options)
   end
 
   @doc """
@@ -11464,6 +11979,88 @@ defmodule AWS.CognitoIdentityProvider do
   end
 
   @doc """
+  Returns the app clients that display a managed login branding style.
+
+  Results are
+  paginated. To retrieve additional results, present the pagination token from the
+  response in a new request with the same parameters.
+
+  A pagination token is bound to the user pool and the branding style that you
+  requested
+  it with. To list the app clients of another style, start a new request without a
+  pagination token.
+
+  When the requested style doesn't exist in the requested user pool, this
+  operation
+  returns a `ResourceNotFoundException` error.
+
+  Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+  requests for this API operation. For
+  this operation, you must use IAM credentials to authorize requests, and you must
+  grant yourself the corresponding IAM permission in a policy.
+
+  ## Learn more
+
+    
+
+  [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+
+    
+
+  [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+  """
+  @spec list_managed_login_branding_associations(
+          map(),
+          list_managed_login_branding_associations_request(),
+          list()
+        ) ::
+          {:ok, list_managed_login_branding_associations_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_managed_login_branding_associations_errors()}
+  def list_managed_login_branding_associations(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListManagedLoginBrandingAssociations", input, options)
+  end
+
+  @doc """
+  Returns the managed login branding styles in a user pool, with a summary of
+  each.
+
+  Results are paginated. To retrieve additional results, present the pagination
+  token from
+  the response in a new request with the same parameters.
+
+  Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+  requests for this API operation. For
+  this operation, you must use IAM credentials to authorize requests, and you must
+  grant yourself the corresponding IAM permission in a policy.
+
+  ## Learn more
+
+    
+
+  [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+
+    
+
+  [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+  """
+  @spec list_managed_login_brandings(map(), list_managed_login_brandings_request(), list()) ::
+          {:ok, list_managed_login_brandings_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_managed_login_brandings_errors()}
+  def list_managed_login_brandings(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListManagedLoginBrandings", input, options)
+  end
+
+  @doc """
   Lists the point-in-time recoveries of a user pool, including the active recovery
   and past recoveries.
 
@@ -11577,6 +12174,52 @@ defmodule AWS.CognitoIdentityProvider do
       metadata()
 
     Request.request_post(client, meta, "ListTerms", input, options)
+  end
+
+  @doc """
+  Returns the app clients that display a set of terms documents.
+
+  Results are paginated.
+  To retrieve additional results, present the pagination token from the response
+  in a new
+  request with the same parameters.
+
+  A pagination token is bound to the user pool and the terms documents that you
+  requested
+  it with. To list the app clients of another set of terms documents, start a new
+  request
+  without a pagination token.
+
+  When the requested terms documents don't exist in the requested user pool, this
+  operation returns a `ResourceNotFoundException` error.
+
+  For more information, see [Terms documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+  Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+  requests for this API operation. For
+  this operation, you must use IAM credentials to authorize requests, and you must
+  grant yourself the corresponding IAM permission in a policy.
+
+  ## Learn more
+
+    
+
+  [Signing Amazon Web Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+
+    
+
+  [Using the Amazon Cognito user pools API and user pool endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+  """
+  @spec list_terms_associations(map(), list_terms_associations_request(), list()) ::
+          {:ok, list_terms_associations_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, list_terms_associations_errors()}
+  def list_terms_associations(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ListTermsAssociations", input, options)
   end
 
   @doc """
@@ -12601,9 +13244,9 @@ defmodule AWS.CognitoIdentityProvider do
   end
 
   @doc """
-  Changes the cache state of a client metadata document URL for a client ID
-  metadata
-  document (CIMD) policy.
+  Changes the cache state of a client metadata document URL for a Client ID
+  Metadata
+  Document (CIMD) policy.
 
   Refresh a URL to make Amazon Cognito retrieve the client
   metadata document again, or invalidate it to remove the cached document.
@@ -12797,9 +13440,11 @@ defmodule AWS.CognitoIdentityProvider do
   The value must be between the
   default limit and your account-level maximum limit in Service Quotas.
 
-  Managed login user pools don't support adjustments to the
-  `UserAuthentication` or `UserFederation` categories. To
-  increase these limits, submit a Service Quotas increase request.
+  If you use managed login user pools, submit an Amazon Web Services Support case
+  and receive Amazon Cognito
+  approval before you adjust the `UserAuthentication` or
+  `UserFederation` categories. Without approval, adjustments succeed but
+  don't apply to managed login.
 
   Amazon Cognito evaluates Identity and Access Management (IAM) policies in
   requests for this API operation. For
@@ -12887,6 +13532,12 @@ defmodule AWS.CognitoIdentityProvider do
   requests.
 
   For more information, see [Terms documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+  You can't rename terms documents that more than one app client displays. To
+  give an app client terms documents with a different name, assign it another set
+  of
+  documents with . To change where the current
+  documents point, update `Links`.
 
   Amazon Cognito evaluates Identity and Access Management (IAM) policies in
   requests for this API operation. For

@@ -2282,6 +2282,7 @@ defmodule AWS.Lightsail do
         "fromDiskName" => String.t() | atom(),
         "fromInstanceArn" => String.t() | atom(),
         "fromInstanceName" => String.t() | atom(),
+        "fullSnapshotSizeInBytes" => float(),
         "isFromAutoSnapshot" => boolean(),
         "location" => resource_location(),
         "name" => String.t() | atom(),
@@ -4370,6 +4371,7 @@ defmodule AWS.Lightsail do
         "fromBundleId" => String.t() | atom(),
         "fromInstanceArn" => String.t() | atom(),
         "fromInstanceName" => String.t() | atom(),
+        "fullSnapshotSizeInBytes" => float(),
         "isFromAutoSnapshot" => boolean(),
         "location" => resource_location(),
         "name" => String.t() | atom(),
@@ -8254,6 +8256,14 @@ defmodule AWS.Lightsail do
   [Creating container images for your Amazon Lightsail container services](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-creating-container-images)
   in the
   *Amazon Lightsail Developer Guide*.
+
+  Amazon Lightsail container services run on the `x86_64` architecture. The
+  container images you deploy must be built for the `linux/amd64` platform. This
+  matters most if you build on an `arm64` machine, such as a Mac with Apple
+  silicon
+  or a Graviton instance. Add the `--platform linux/amd64` option to your
+  `docker build` command. Containers built for another platform fail to start, and
+  the deployment fails.
   """
   @spec create_container_service_deployment(
           map(),
@@ -10982,6 +10992,12 @@ defmodule AWS.Lightsail do
   more information, see [Pushing and managing container images on your Amazon Lightsail container
   services](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-pushing-container-images)
   in the *Amazon Lightsail Developer Guide*.
+
+  Amazon Lightsail container services run on the `x86_64` architecture. You
+  must build a `linux/amd64` image. This matters most if you build on
+  an `arm64` machine, such as a Mac with Apple silicon or a Graviton instance. Add
+  the `--platform linux/amd64` option to your `docker build` command.
+  Containers built for another platform fail to start, and the deployment fails.
   """
   @spec register_container_image(map(), register_container_image_request(), list()) ::
           {:ok, register_container_image_result(), any()}

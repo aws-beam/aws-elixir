@@ -155,6 +155,21 @@ defmodule AWS.Resiliencehubv2 do
 
   ## Example:
 
+      attributed_resource() :: %{
+        "awsRegion" => String.t() | atom(),
+        "identifier" => [String.t() | atom()],
+        "name" => [String.t() | atom()],
+        "queryCount" => [float()],
+        "resourceType" => [String.t() | atom()]
+      }
+
+  """
+  @type attributed_resource() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       availability_slo() :: %{
         "target" => [float()]
       }
@@ -805,6 +820,7 @@ defmodule AWS.Resiliencehubv2 do
   ## Example:
 
       dependency_summary() :: %{
+        "attributedResourceCount" => [integer()],
         "comment" => [String.t() | atom()],
         "criticality" => list(any()),
         "dependencyId" => String.t() | atom(),
@@ -815,7 +831,8 @@ defmodule AWS.Resiliencehubv2 do
         "provider" => [String.t() | atom()],
         "queryRange" => query_range(),
         "serviceArn" => String.t() | atom(),
-        "sourceRegions" => list(String.t() | atom())
+        "sourceRegions" => list(String.t() | atom()),
+        "topAttributedResources" => list(attributed_resource())
       }
 
   """
@@ -2477,6 +2494,7 @@ defmodule AWS.Resiliencehubv2 do
   ## Example:
 
       query_data_point() :: %{
+        "attributedResourceCount" => [integer()],
         "queryCount" => [float()],
         "timestamp" => [non_neg_integer()]
       }

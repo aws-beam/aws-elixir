@@ -1,10 +1,10 @@
 # AWS clients for Elixir
 
-[![Actions Status](https://github.com/aws-beam/aws-elixir/workflows/Build/badge.svg)](https://github.com/aws-beam/aws-elixir/actions)
+[![Actions Status](https://github.com/aws-beam/aws-elixir/actions/workflows/build.yml/badge.svg)](https://github.com/aws-beam/aws-elixir/actions)
 [![Module Version](https://img.shields.io/hexpm/v/aws.svg)](https://hex.pm/packages/aws)
 [![Hex Docs](https://img.shields.io/badge/hex-docs-lightgreen.svg)](https://hexdocs.pm/aws/)
 [![Total Download](https://img.shields.io/hexpm/dt/aws.svg)](https://hex.pm/packages/aws)
-[![License](https://img.shields.io/hexpm/l/aws.svg)](https://github.com/aws-beam/aws-elixir/blob/master/LICENSE.md)
+[![License](https://img.shields.io/hexpm/l/aws.svg)](https://github.com/aws-beam/aws-elixir/blob/master/LICENSE)
 [![Last Updated](https://img.shields.io/github/last-commit/aws-beam/aws-elixir.svg)](https://github.com/aws-beam/aws-elixir/commits/master)
 
 🌳 With this library you can have access to almost all AWS services without hassle. ⚡

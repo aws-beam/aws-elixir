@@ -117,6 +117,7 @@ defmodule AWS.Connect do
   ## Example:
 
       after_contact_work_config() :: %{
+        "AfterContactWorkMode" => list(any()),
         "AfterContactWorkTimeLimit" => integer()
       }
 
@@ -146,6 +147,17 @@ defmodule AWS.Connect do
 
   """
   @type agent_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      agent_contact_handling_config() :: %{
+        "AfterContactWorkHandling" => list(any())
+      }
+
+  """
+  @type agent_contact_handling_config() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -2257,6 +2269,7 @@ defmodule AWS.Connect do
 
       contact() :: %{
         "AdditionalEmailRecipients" => additional_email_recipients(),
+        "AgentContactHandlingConfig" => agent_contact_handling_config(),
         "AgentInfo" => agent_info(),
         "AnsweringMachineDetectionStatus" => list(any()),
         "Arn" => String.t() | atom(),
@@ -16491,6 +16504,7 @@ defmodule AWS.Connect do
 
       update_contact_request() :: %{
         optional("AdditionalRecipients") => nullable_additional_recipients(),
+        optional("AgentContactHandlingConfig") => agent_contact_handling_config(),
         optional("CustomerEndpoint") => endpoint(),
         optional("Description") => String.t() | atom(),
         optional("Name") => String.t() | atom(),

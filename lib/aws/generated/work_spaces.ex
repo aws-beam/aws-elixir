@@ -2784,6 +2784,17 @@ defmodule AWS.WorkSpaces do
 
   ## Example:
       
+      iam_properties() :: %{
+        "WorkspaceIamRoleArn" => String.t() | atom()
+      }
+      
+  """
+  @type iam_properties() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
       id_c_config() :: %{
         "ApplicationArn" => String.t() | atom(),
         "InstanceArn" => String.t() | atom()
@@ -3521,6 +3532,28 @@ defmodule AWS.WorkSpaces do
       
   """
   @type modify_workspace_creation_properties_result() :: %{}
+
+  @typedoc """
+
+  ## Example:
+      
+      modify_workspace_iam_properties_request() :: %{
+        optional("PropertiesToDelete") => list(list(any())()),
+        optional("WorkspaceIamRoleArn") => String.t() | atom(),
+        required("ResourceId") => String.t() | atom()
+      }
+      
+  """
+  @type modify_workspace_iam_properties_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      modify_workspace_iam_properties_result() :: %{}
+      
+  """
+  @type modify_workspace_iam_properties_result() :: %{}
 
   @typedoc """
 
@@ -4583,6 +4616,7 @@ defmodule AWS.WorkSpaces do
         "DirectoryId" => String.t() | atom(),
         "ErrorCode" => String.t() | atom(),
         "ErrorMessage" => String.t() | atom(),
+        "IamProperties" => iam_properties(),
         "IpAddress" => String.t() | atom(),
         "Ipv6Address" => String.t() | atom(),
         "ModificationStates" => list(modification_state()),
@@ -4730,6 +4764,7 @@ defmodule AWS.WorkSpaces do
         "EndpointEncryptionMode" => list(any()),
         "ErrorMessage" => String.t() | atom(),
         "IDCConfig" => id_c_config(),
+        "IamProperties" => iam_properties(),
         "IamRoleId" => String.t() | atom(),
         "MicrosoftEntraConfig" => microsoft_entra_config(),
         "RegistrationCode" => String.t() | atom(),
@@ -4883,6 +4918,7 @@ defmodule AWS.WorkSpaces do
         "AgenticPersonaConfigurationId" => String.t() | atom(),
         "BundleId" => String.t() | atom(),
         "DirectoryId" => String.t() | atom(),
+        "IamProperties" => iam_properties(),
         "Ipv6Address" => String.t() | atom(),
         "RootVolumeEncryptionEnabled" => boolean(),
         "Tags" => list(tag()),
@@ -5582,6 +5618,13 @@ defmodule AWS.WorkSpaces do
 
   @type modify_workspace_creation_properties_errors() ::
           resource_not_found_exception()
+          | operation_not_supported_exception()
+          | invalid_parameter_values_exception()
+          | access_denied_exception()
+
+  @type modify_workspace_iam_properties_errors() ::
+          resource_not_found_exception()
+          | resource_limit_exceeded_exception()
           | operation_not_supported_exception()
           | invalid_parameter_values_exception()
           | access_denied_exception()
@@ -7889,6 +7932,44 @@ defmodule AWS.WorkSpaces do
       metadata()
 
     Request.request_post(client, meta, "ModifyWorkspaceCreationProperties", input, options)
+  end
+
+  @doc """
+  Modifies the IAM role associated with a WorkSpace or with a WorkSpace
+  directory.
+
+  Specify the identifier of a WorkSpace to set the role for that WorkSpace, or the
+  identifier of a directory to set the default role for the WorkSpaces in that
+  directory.
+  WorkSpaces that have a role of their own keep it; a WorkSpace that has no role
+  of its own
+  uses the default role of its directory.
+
+  To remove a role instead of replacing it, specify `WORKSPACE_IAM_ROLE_ARN` in
+  `PropertiesToDelete`.
+
+  Removing or replacing a role does not revoke credentials that a WorkSpace
+  already
+  obtained for it. Those credentials remain valid until they expire. To end them
+  sooner,
+  revoke the active sessions for the role in IAM.
+
+  Revoking sessions affects every use of the role, not only the WorkSpaces that
+  you
+  changed. A WorkSpace that still uses the role obtains new credentials the next
+  time it
+  requests them.
+  """
+  @spec modify_workspace_iam_properties(map(), modify_workspace_iam_properties_request(), list()) ::
+          {:ok, modify_workspace_iam_properties_result(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, modify_workspace_iam_properties_errors()}
+  def modify_workspace_iam_properties(%Client{} = client, input, options \\ []) do
+    meta =
+      metadata()
+
+    Request.request_post(client, meta, "ModifyWorkspaceIamProperties", input, options)
   end
 
   @doc """

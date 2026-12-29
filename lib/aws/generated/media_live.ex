@@ -83,6 +83,54 @@ defmodule AWS.MediaLive do
 
   ## Example:
 
+      ac4_bed() :: %{
+        "BitstreamMode" => list(any()),
+        "CodingMode" => list(any())
+      }
+
+  """
+  @type ac4_bed() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ac4_presentation() :: %{
+        "Bed" => ac4_bed(),
+        "Name" => String.t() | atom()
+      }
+
+  """
+  @type ac4_presentation() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ac4_settings() :: %{
+        "Bitrate" => float(),
+        "DialogueEnhancementMaxGain" => float(),
+        "DynamicRangeCompressionFlatPanelTv" => list(any()),
+        "DynamicRangeCompressionHomeTheater" => list(any()),
+        "DynamicRangeCompressionPortableHeadphones" => list(any()),
+        "DynamicRangeCompressionPortableSpeakers" => list(any()),
+        "HeightDownmixGain" => list(any()),
+        "HeightDownmixTarget" => list(any()),
+        "LoRoCenterMixLevel" => list(any()),
+        "LoRoSurroundMixLevel" => list(any()),
+        "LtRtCenterMixLevel" => list(any()),
+        "LtRtSurroundMixLevel" => list(any()),
+        "Presentations" => list(ac4_presentation()),
+        "StereoDownmix" => list(any())
+      }
+
+  """
+  @type ac4_settings() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       accept_input_device_transfer_request() :: %{}
 
   """
@@ -239,6 +287,7 @@ defmodule AWS.MediaLive do
       audio_codec_settings() :: %{
         "AacSettings" => aac_settings(),
         "Ac3Settings" => ac3_settings(),
+        "Ac4Settings" => ac4_settings(),
         "Eac3AtmosSettings" => eac3_atmos_settings(),
         "Eac3Settings" => eac3_settings(),
         "Mp2Settings" => mp2_settings(),
@@ -1260,7 +1309,8 @@ defmodule AWS.MediaLive do
   ## Example:
 
       cmaf_ingest_output_settings() :: %{
-        "NameModifier" => String.t() | atom()
+        "NameModifier" => String.t() | atom(),
+        "SwitchingSetId" => String.t() | atom()
       }
 
   """

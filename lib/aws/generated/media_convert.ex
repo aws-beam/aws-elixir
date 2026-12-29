@@ -677,6 +677,7 @@ defmodule AWS.MediaConvert do
         "Destination" => String.t() | atom(),
         "DestinationSettings" => destination_settings(),
         "Encryption" => cmaf_encryption_settings(),
+        "FinalSegmentFill" => list(any()),
         "FragmentLength" => integer(),
         "ImageBasedTrickPlay" => list(any()),
         "ImageBasedTrickPlaySettings" => cmaf_image_based_trick_play_settings(),
@@ -1064,6 +1065,7 @@ defmodule AWS.MediaConvert do
         "Destination" => String.t() | atom(),
         "DestinationSettings" => destination_settings(),
         "Encryption" => dash_iso_encryption_settings(),
+        "FinalSegmentFill" => list(any()),
         "FragmentLength" => integer(),
         "HbbtvCompliance" => list(any()),
         "ImageBasedTrickPlay" => list(any()),
@@ -1456,6 +1458,7 @@ defmodule AWS.MediaConvert do
   ## Example:
 
       dynamic_multiview_settings() :: %{
+        "BorderWidth" => integer(),
         "Enabled" => list(any()),
         "Regions" => list(rectangle())
       }
@@ -2157,6 +2160,7 @@ defmodule AWS.MediaConvert do
         "DestinationSettings" => destination_settings(),
         "DirectoryStructure" => list(any()),
         "Encryption" => hls_encryption_settings(),
+        "FinalSegmentFill" => list(any()),
         "ImageBasedTrickPlay" => list(any()),
         "ImageBasedTrickPlaySettings" => hls_image_based_trick_play_settings(),
         "ImageBasedTrickPlayVariants" => list(hls_image_based_trick_play_variant()),
@@ -2942,6 +2946,8 @@ defmodule AWS.MediaConvert do
   ## Example:
 
       motion_image_inserter() :: %{
+        "Duration" => integer(),
+        "EndTime" => String.t() | atom(),
         "Framerate" => motion_image_insertion_framerate(),
         "Input" => String.t() | atom(),
         "InsertionMode" => list(any()),
@@ -3178,8 +3184,20 @@ defmodule AWS.MediaConvert do
 
   ## Example:
 
+      mxf_as10_profile_settings() :: %{
+        "ShimName" => list(any())
+      }
+
+  """
+  @type mxf_as10_profile_settings() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       mxf_settings() :: %{
         "AfdSignaling" => list(any()),
+        "As10ProfileSettings" => mxf_as10_profile_settings(),
         "Profile" => list(any()),
         "UncompressedAudioWrapping" => list(any()),
         "XavcProfileSettings" => mxf_xavc_profile_settings()

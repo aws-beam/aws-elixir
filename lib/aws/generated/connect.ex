@@ -349,6 +349,17 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      aggregate_reduction() :: %{
+        "Aggregates" => list(event_aggregate())
+      }
+
+  """
+  @type aggregate_reduction() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       ai_agent_info() :: %{
         "AiAgentEscalated" => boolean(),
         "AiAgentVersionId" => String.t() | atom(),
@@ -3640,6 +3651,8 @@ defmodule AWS.Connect do
         optional("ClientToken") => String.t() | atom(),
         optional("Description") => String.t() | atom(),
         optional("PositiveTrendIndicator") => list(any()),
+        optional("PrimaryEventSource") => String.t() | atom(),
+        optional("RelatedEventSources") => list(related_event_source()),
         optional("Status") => list(any()),
         optional("Tags") => map(),
         required("MetricCalculation") => metric_calculation(),
@@ -7706,6 +7719,19 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      event_aggregate() :: %{
+        "Alias" => String.t() | atom(),
+        "MetricName" => String.t() | atom(),
+        "Stat" => String.t() | atom()
+      }
+
+  """
+  @type event_aggregate() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       event_bridge_action_definition() :: %{
         "Name" => String.t() | atom()
       }
@@ -8284,15 +8310,16 @@ defmodule AWS.Connect do
   ## Example:
 
       get_metric_data_v2_request() :: %{
+        optional("EndTime") => non_neg_integer(),
         optional("Groupings") => list(String.t() | atom()),
         optional("Interval") => interval_details(),
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
-        required("EndTime") => non_neg_integer(),
+        optional("SnapshotTimes") => list(non_neg_integer()),
+        optional("StartTime") => non_neg_integer(),
         required("Filters") => list(filter_v2()),
         required("Metrics") => list(metric_v2()),
-        required("ResourceArn") => String.t() | atom(),
-        required("StartTime") => non_neg_integer()
+        required("ResourceArn") => String.t() | atom()
       }
 
   """
@@ -11268,6 +11295,7 @@ defmodule AWS.Connect do
         "PrimaryEventSource" => String.t() | atom(),
         "PrimaryEventSourceEffectiveTimestampType" => String.t() | atom(),
         "RefreshRate" => float(),
+        "RelatedEventSources" => list(related_event_source()),
         "Status" => list(any()),
         "SupportedStats" => list(String.t() | atom()),
         "SupportsCustomCalculation" => boolean(),
@@ -11363,7 +11391,8 @@ defmodule AWS.Connect do
       metric_result_v2() :: %{
         "Collections" => list(metric_data_v2()),
         "Dimensions" => map(),
-        "MetricInterval" => metric_interval()
+        "MetricInterval" => metric_interval(),
+        "MetricResultType" => list(any())
       }
 
   """
@@ -11376,6 +11405,7 @@ defmodule AWS.Connect do
       metric_search_criteria() :: %{
         "AndConditions" => list(metric_search_criteria()),
         "BooleanCondition" => boolean_condition(),
+        "DateTimeCondition" => date_time_condition(),
         "OrConditions" => list(metric_search_criteria()),
         "StringCondition" => string_condition()
       }
@@ -12907,6 +12937,34 @@ defmodule AWS.Connect do
 
   """
   @type redaction_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      related_event_source() :: %{
+        "Alias" => String.t() | atom(),
+        "Conditions" => list(related_event_source_condition()),
+        "ParentAlias" => String.t() | atom(),
+        "Relationship" => String.t() | atom(),
+        "RelationshipCardinality" => list(any()),
+        "RelationshipCardinalityReduction" => list()
+      }
+
+  """
+  @type related_event_source() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      related_event_source_condition() :: %{
+        "Attribute" => String.t() | atom(),
+        "Condition" => list()
+      }
+
+  """
+  @type related_event_source_condition() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -14780,6 +14838,18 @@ defmodule AWS.Connect do
 
   """
   @type sign_in_distribution() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      single_event_selection() :: %{
+        "PositionAttribute" => String.t() | atom(),
+        "SelectedPosition" => list(any())
+      }
+
+  """
+  @type single_event_selection() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -16836,6 +16906,8 @@ defmodule AWS.Connect do
       update_metric_content_request() :: %{
         optional("MetricCalculation") => metric_calculation(),
         optional("PositiveTrendIndicator") => list(any()),
+        optional("PrimaryEventSource") => String.t() | atom(),
+        optional("RelatedEventSources") => list(related_event_source()),
         optional("Unit") => list(any())
       }
 

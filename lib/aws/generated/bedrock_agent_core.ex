@@ -723,6 +723,7 @@ defmodule AWS.BedrockAgentCore do
   ## Example:
 
       complete_resource_token_auth_request() :: %{
+        optional("completionCode") => String.t() | atom(),
         required("sessionUri") => String.t() | atom(),
         required("userIdentifier") => list()
       }

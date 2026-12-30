@@ -1431,6 +1431,7 @@ defmodule AWS.MediaPackageV2 do
         "Scte" => scte(),
         "SegmentDurationSeconds" => [integer()],
         "SegmentName" => [String.t() | atom()],
+        "TsId3Configuration" => ts_id3_configuration(),
         "TsIncludeDvbSubtitles" => [boolean()],
         "TsUseAudioRenditionGroup" => [boolean()]
       }
@@ -1500,6 +1501,17 @@ defmodule AWS.MediaPackageV2 do
 
   """
   @type throttling_exception() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      ts_id3_configuration() :: %{
+        "SampleAesAudioSetupInformationTag" => list(any())
+      }
+
+  """
+  @type ts_id3_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 

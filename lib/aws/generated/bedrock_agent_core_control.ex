@@ -6582,6 +6582,7 @@ defmodule AWS.BedrockAgentCoreControl do
 
       mcp_lambda_target_configuration() :: %{
         "lambdaArn" => String.t() | atom(),
+        "propagatedHeadersEncoding" => list(any()),
         "toolSchema" => list()
       }
 

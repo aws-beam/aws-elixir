@@ -2950,6 +2950,7 @@ defmodule AWS.Mgn do
         "logicalID" => String.t() | atom(),
         "name" => String.t() | atom(),
         "properties" => map(),
+        "resourceConfiguration" => resource_configuration(),
         "updatedAt" => [non_neg_integer()]
       }
 
@@ -3288,6 +3289,17 @@ defmodule AWS.Mgn do
 
   """
   @type replication_configuration_template() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      resource_configuration() :: %{
+        "subnet" => subnet_configuration()
+      }
+
+  """
+  @type resource_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -3953,6 +3965,17 @@ defmodule AWS.Mgn do
 
   """
   @type storage_configuration() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      subnet_configuration() :: %{
+        "availabilityZoneID" => String.t() | atom()
+      }
+
+  """
+  @type subnet_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 

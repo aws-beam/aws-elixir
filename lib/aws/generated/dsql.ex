@@ -671,7 +671,8 @@ defmodule AWS.DSQL do
         optional("kmsEncryptionKey") => String.t() | atom(),
         optional("metricGroups") => list(metric_group_request()),
         optional("multiRegionProperties") => multi_region_properties(),
-        optional("recoveryPeriodInDays") => integer()
+        optional("recoveryPeriodInDays") => integer(),
+        optional("versions") => list(version_entry_request())
       }
 
   """
@@ -715,6 +716,18 @@ defmodule AWS.DSQL do
 
   """
   @type validation_exception_field() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      version_entry_request() :: %{
+        "action" => list(any()),
+        "version" => String.t() | atom()
+      }
+
+  """
+  @type version_entry_request() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -1361,12 +1374,13 @@ defmodule AWS.DSQL do
   end
 
   @doc """
-  The *UpdateCluster* API allows you to modify both single-Region and multi-Region
+  With the *UpdateCluster* API, you can modify both single-Region and multi-Region
   cluster configurations.
 
   Use the *multiRegionProperties* parameter to set the peer clusters of a
   multi-Region cluster. For a cluster that has a witness Region, you can also set
-  the witness Region.
+  the witness Region. Use the *versions* parameter to start and manage a major
+  version upgrade.
 
   *UpdateCluster* accepts *multiRegionProperties* when a multi-Region cluster is
   in the `PENDING_SETUP` state. After peering completes, *UpdateCluster* rejects
@@ -1393,6 +1407,16 @@ defmodule AWS.DSQL do
 
   With this permission, you can set the cluster's recovery period. You need this
   permission when you specify `recoveryPeriodInDays`.
+
+  Resources: `arn:aws:dsql:*region*:*account-id*:cluster/*cluster-id* `
+
+  ## Definitions
+
+  ### dsql:UpdateClusterVersions
+
+  To specify `versions` in *UpdateCluster*, you must have the
+  `dsql:UpdateClusterVersions` permission. You specify `versions` to start and
+  manage a major version upgrade of the cluster.
 
   Resources: `arn:aws:dsql:*region*:*account-id*:cluster/*cluster-id* `
 

@@ -105,7 +105,6 @@ defmodule AWS.NeptuneGraph do
   ## Example:
 
       create_graph_input() :: %{
-        optional("computeConfiguration") => list(),
         optional("deletionProtection") => [boolean()],
         optional("kmsKeyIdentifier") => String.t() | atom(),
         optional("provisionedMemory") => integer(),
@@ -113,6 +112,7 @@ defmodule AWS.NeptuneGraph do
         optional("replicaCount") => integer(),
         optional("tags") => map(),
         optional("vectorSearchConfiguration") => vector_search_configuration(),
+        required("computeConfiguration") => list(),
         required("graphName") => String.t() | atom()
       }
 
@@ -1043,12 +1043,12 @@ defmodule AWS.NeptuneGraph do
   ## Example:
 
       restore_graph_from_snapshot_input() :: %{
-        optional("computeConfiguration") => list(),
         optional("deletionProtection") => [boolean()],
         optional("provisionedMemory") => integer(),
         optional("publicConnectivity") => [boolean()],
         optional("replicaCount") => integer(),
         optional("tags") => map(),
+        required("computeConfiguration") => list(),
         required("graphName") => String.t() | atom()
       }
 
@@ -1310,7 +1310,8 @@ defmodule AWS.NeptuneGraph do
         optional("computeConfiguration") => list(),
         optional("deletionProtection") => [boolean()],
         optional("provisionedMemory") => integer(),
-        optional("publicConnectivity") => [boolean()]
+        optional("publicConnectivity") => [boolean()],
+        optional("replicaCount") => integer()
       }
 
   """

@@ -4439,6 +4439,7 @@ defmodule AWS.SageMaker do
         optional("HubDisplayName") => String.t() | atom(),
         optional("HubSearchKeywords") => list(String.t() | atom()),
         optional("S3StorageConfig") => hub_s3_storage_config(),
+        optional("SecurityConfig") => hub_security_config(),
         optional("Tags") => list(tag()),
         required("HubDescription") => String.t() | atom(),
         required("HubName") => String.t() | atom()
@@ -8458,6 +8459,7 @@ defmodule AWS.SageMaker do
       
       describe_hub_content_request() :: %{
         optional("HubContentVersion") => String.t() | atom(),
+        optional("IncludedData") => list(any()),
         required("HubContentName") => String.t() | atom(),
         required("HubContentType") => list(any()),
         required("HubName") => String.t() | atom()
@@ -8525,7 +8527,8 @@ defmodule AWS.SageMaker do
         "HubStatus" => list(any()),
         "LastModifiedBy" => user_context(),
         "LastModifiedTime" => non_neg_integer(),
-        "S3StorageConfig" => hub_s3_storage_config()
+        "S3StorageConfig" => hub_s3_storage_config(),
+        "SecurityConfig" => hub_security_config()
       }
       
   """
@@ -12092,6 +12095,17 @@ defmodule AWS.SageMaker do
       
   """
   @type hub_s3_storage_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+      
+      hub_security_config() :: %{
+        "KmsKeyId" => String.t() | atom()
+      }
+      
+  """
+  @type hub_security_config() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -29570,6 +29584,11 @@ defmodule AWS.SageMaker do
 
   @doc """
   Describe the content of a hub.
+
+  To read hub content metadata without `kms:Decrypt` permission on the hub's
+  customer managed key in KMS, set `IncludedData` to `MetadataOnly`. The default
+  is `AllData`, which returns the full hub content. If the hub uses a customer
+  managed key, you need `kms:Decrypt` permission on the key for `AllData`.
   """
   @spec describe_hub_content(map(), describe_hub_content_request(), list()) ::
           {:ok, describe_hub_content_response(), any()}

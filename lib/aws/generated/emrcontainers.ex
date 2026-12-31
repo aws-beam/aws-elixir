@@ -901,6 +901,7 @@ defmodule AWS.EMRcontainers do
 
       parametric_monitoring_configuration() :: %{
         "cloudWatchMonitoringConfiguration" => parametric_cloud_watch_monitoring_configuration(),
+        "managedLogs" => managed_logs(),
         "persistentAppUI" => String.t() | atom(),
         "s3MonitoringConfiguration" => parametric_s3_monitoring_configuration()
       }
@@ -913,6 +914,7 @@ defmodule AWS.EMRcontainers do
   ## Example:
 
       parametric_s3_monitoring_configuration() :: %{
+        "encryptionKeyArn" => String.t() | atom(),
         "logUri" => String.t() | atom()
       }
 

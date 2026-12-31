@@ -3984,6 +3984,7 @@ defmodule AWS.Connect do
         optional("Description") => String.t() | atom(),
         optional("SelfAssignFlowId") => String.t() | atom(),
         optional("Status") => list(any()),
+        optional("Tags") => map(),
         required("Fields") => list(task_template_field()),
         required("Name") => String.t() | atom()
       }
@@ -14291,6 +14292,34 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      search_task_templates_request() :: %{
+        optional("MaxResults") => integer(),
+        optional("NextToken") => String.t() | atom(),
+        optional("SearchCriteria") => task_template_search_criteria(),
+        optional("SearchFilter") => task_template_search_filter(),
+        required("InstanceId") => String.t() | atom()
+      }
+
+  """
+  @type search_task_templates_request() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      search_task_templates_response() :: %{
+        "ApproximateTotalCount" => float(),
+        "NextToken" => String.t() | atom(),
+        "TaskTemplates" => list(task_template_search_summary())
+      }
+
+  """
+  @type search_task_templates_response() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       search_test_cases_request() :: %{
         optional("MaxResults") => integer(),
         optional("NextToken") => String.t() | atom(),
@@ -15807,6 +15836,30 @@ defmodule AWS.Connect do
 
   ## Example:
 
+      task_template_attribute_and_condition() :: %{
+        "TagConditions" => list(tag_condition())
+      }
+
+  """
+  @type task_template_attribute_and_condition() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      task_template_attribute_filter() :: %{
+        "AndCondition" => task_template_attribute_and_condition(),
+        "OrConditions" => list(task_template_attribute_and_condition()),
+        "TagCondition" => tag_condition()
+      }
+
+  """
+  @type task_template_attribute_filter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
       task_template_constraints() :: %{
         "InvisibleFields" => list(invisible_field_info()),
         "ReadOnlyFields" => list(read_only_field_info()),
@@ -15903,6 +15956,53 @@ defmodule AWS.Connect do
 
   """
   @type task_template_metadata() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      task_template_search_criteria() :: %{
+        "AndConditions" => list(task_template_search_criteria()),
+        "OrConditions" => list(task_template_search_criteria()),
+        "StringCondition" => string_condition()
+      }
+
+  """
+  @type task_template_search_criteria() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      task_template_search_filter() :: %{
+        "AttributeFilter" => control_plane_attribute_filter(),
+        "TaskTemplateAttributeFilter" => task_template_attribute_filter()
+      }
+
+  """
+  @type task_template_search_filter() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      task_template_search_summary() :: %{
+        "Arn" => String.t() | atom(),
+        "ContactFlowId" => String.t() | atom(),
+        "CreatedTime" => non_neg_integer(),
+        "Description" => String.t() | atom(),
+        "Fields" => list(task_template_field()),
+        "Id" => String.t() | atom(),
+        "InstanceId" => String.t() | atom(),
+        "LastModifiedTime" => non_neg_integer(),
+        "Name" => String.t() | atom(),
+        "SelfAssignFlowId" => String.t() | atom(),
+        "Status" => list(any()),
+        "Tags" => map()
+      }
+
+  """
+  @type task_template_search_summary() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -20858,6 +20958,14 @@ defmodule AWS.Connect do
           | invalid_request_exception()
           | invalid_parameter_exception()
           | internal_service_exception()
+
+  @type search_task_templates_errors() ::
+          throttling_exception()
+          | resource_not_found_exception()
+          | invalid_request_exception()
+          | invalid_parameter_exception()
+          | internal_service_exception()
+          | access_denied_exception()
 
   @type search_test_cases_errors() ::
           throttling_exception()
@@ -34837,6 +34945,36 @@ defmodule AWS.Connect do
           | {:error, search_security_profiles_errors()}
   def search_security_profiles(%Client{} = client, input, options \\ []) do
     url_path = "/search-security-profiles"
+    headers = []
+    custom_headers = []
+    query_params = []
+
+    meta = metadata()
+
+    Request.request_rest(
+      client,
+      meta,
+      :post,
+      url_path,
+      query_params,
+      custom_headers ++ headers,
+      input,
+      options,
+      200
+    )
+  end
+
+  @doc """
+  Searches task templates in an Connect Customer instance, with optional
+  filtering.
+  """
+  @spec search_task_templates(map(), search_task_templates_request(), list()) ::
+          {:ok, search_task_templates_response(), any()}
+          | {:error, {:unexpected_response, any()}}
+          | {:error, term()}
+          | {:error, search_task_templates_errors()}
+  def search_task_templates(%Client{} = client, input, options \\ []) do
+    url_path = "/search-task-templates"
     headers = []
     custom_headers = []
     query_params = []

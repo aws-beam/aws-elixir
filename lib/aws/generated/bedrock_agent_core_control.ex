@@ -380,7 +380,8 @@ defmodule AWS.BedrockAgentCoreControl do
       bedrock_evaluator_model_config() :: %{
         "additionalModelRequestFields" => any(),
         "inferenceConfig" => inference_configuration(),
-        "modelId" => String.t() | atom()
+        "modelId" => String.t() | atom(),
+        "promptCachingConfig" => prompt_caching_configuration()
       }
 
   """
@@ -7016,6 +7017,7 @@ defmodule AWS.BedrockAgentCoreControl do
       open_responses_evaluator_model_config() :: %{
         "maxOutputTokens" => [integer()],
         "modelId" => String.t() | atom(),
+        "promptCachingConfig" => prompt_caching_configuration(),
         "reasoning" => reasoning_configuration(),
         "temperature" => [float()],
         "topP" => [float()]
@@ -7419,6 +7421,17 @@ defmodule AWS.BedrockAgentCoreControl do
 
   """
   @type private_key_jwt_config() :: %{(String.t() | atom()) => any()}
+
+  @typedoc """
+
+  ## Example:
+
+      prompt_caching_configuration() :: %{
+        "mode" => list(any())
+      }
+
+  """
+  @type prompt_caching_configuration() :: %{(String.t() | atom()) => any()}
 
   @typedoc """
 
@@ -13725,11 +13738,10 @@ defmodule AWS.BedrockAgentCoreControl do
   end
 
   @doc """
-  Returns the account's service-defined default Agent Insight Store.
+  Gets the default Agent Insight Store for your account.
 
-  The
-  logical default exists for every enrolled account; its backing state may be
-  initialized on first access.
+  AgentCore provides one Agent Insight Store for each account, so you don't create
+  it yourself.
   """
   @spec get_agent_insight_store(map(), String.t() | atom(), list()) ::
           {:ok, get_agent_insight_store_response(), any()}
@@ -14583,10 +14595,10 @@ defmodule AWS.BedrockAgentCoreControl do
   end
 
   @doc """
-  Lists the account's service-defined default Agent Insight Store.
+  Lists the Agent Insight Stores in your account.
 
-  The
-  singleton backing state may be initialized on first access.
+  Each account has one default Agent Insight Store, so the response contains at
+  most one store.
   """
   @spec list_agent_insight_stores(map(), list_agent_insight_stores_request(), list()) ::
           {:ok, list_agent_insight_stores_response(), any()}
